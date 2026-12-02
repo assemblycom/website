@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { HomeContent } from "@/components/home/home-content";
 import { HomeVersion } from "@/components/home/home-version";
-import { armFromQuery, parseArm } from "@/lib/hero-variants";
+import { armFromQuery, parseArm, SHIPPED_LAYOUT } from "@/lib/hero-variants";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -9,10 +8,11 @@ export const metadata: Metadata = {
 
 /**
  * `/` as it renders when middleware does not enrol the visitor: logged in,
- * the test switched off, or a preview deployment. They get today's homepage.
+ * the test switched off, or a preview deployment. They get the shipped hero,
+ * the same one every enrolled visitor sees.
  *
- * On a preview, `?v=1|2|3` (or `?copy=&layout=`) shows a test version for
- * review, since middleware only runs the test in production.
+ * On a preview, `?v=1|2|3` (or `?copy=&layout=`) still shows any Round 4
+ * version for review, since middleware only enrols visitors in production.
  */
 export default async function HomePage({
   searchParams,
@@ -24,7 +24,6 @@ export default async function HomePage({
       (entry): entry is [string, string] => typeof entry[1] === "string",
     ),
   );
-  const parsed = parseArm(armFromQuery(params));
-  if (parsed) return <HomeVersion layout={parsed.layout} />;
-  return <HomeContent />;
+  const layout = parseArm(armFromQuery(params))?.layout ?? SHIPPED_LAYOUT;
+  return <HomeVersion layout={layout} />;
 }
