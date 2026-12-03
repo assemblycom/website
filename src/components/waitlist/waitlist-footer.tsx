@@ -33,15 +33,30 @@ export function WaitlistFooter() {
         <ul aria-label="Social" className="flex flex-wrap gap-x-5 gap-y-1.5">
           {SOCIAL_LINKS.map((s) => (
             <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" className={LINK}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+              >
                 {s.label}
               </a>
             </li>
           ))}
         </ul>
       </div>
-      <Sheet open={open} onClose={() => setOpen(false)} title="FAQ" restoreFocusTo={trigger}>
-        <Accordion items={WAITLIST_FAQ} twoColumn={false} variant="divided" flushTop={false} />
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="FAQ"
+        restoreFocusTo={trigger}
+      >
+        <Accordion
+          items={WAITLIST_FAQ}
+          twoColumn={false}
+          variant="divided"
+          flushTop={false}
+        />
       </Sheet>
     </footer>
   );

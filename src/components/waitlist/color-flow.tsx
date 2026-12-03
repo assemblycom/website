@@ -19,7 +19,13 @@ const arc = (...stops: string[]) =>
 const ARCS = [
   {
     cls: "waitlist-arc-a left-[-18%] bottom-[-52%] h-[128%] w-[66%]",
-    bg: arc(`${CORAL} 0 24%`, `${PINK} 44%`, `${LILAC} 62%`, `${BLUE} 76%`, "rgba(138,172,250,0) 100%"),
+    bg: arc(
+      `${CORAL} 0 24%`,
+      `${PINK} 44%`,
+      `${LILAC} 62%`,
+      `${BLUE} 76%`,
+      "rgba(138,172,250,0) 100%",
+    ),
   },
   {
     cls: "waitlist-arc-b left-[24%] bottom-[-60%] h-[110%] w-[36%] opacity-90",
@@ -27,11 +33,21 @@ const ARCS = [
   },
   {
     cls: "waitlist-arc-c left-[48%] bottom-[-54%] h-[124%] w-[48%]",
-    bg: arc(`${BLUE} 0 26%`, `${LILAC} 52%`, `${MINT} 70%`, "rgba(211,240,236,0) 100%"),
+    bg: arc(
+      `${BLUE} 0 26%`,
+      `${LILAC} 52%`,
+      `${MINT} 70%`,
+      "rgba(211,240,236,0) 100%",
+    ),
   },
   {
     cls: "waitlist-arc-d right-[-22%] bottom-[-56%] h-[126%] w-[58%]",
-    bg: arc(`${CORAL} 0 24%`, `${PINK} 50%`, `${LILAC} 72%`, "rgba(223,224,252,0) 100%"),
+    bg: arc(
+      `${CORAL} 0 24%`,
+      `${PINK} 50%`,
+      `${LILAC} 72%`,
+      "rgba(223,224,252,0) 100%",
+    ),
   },
 ];
 

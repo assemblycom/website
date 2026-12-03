@@ -58,7 +58,10 @@ export function WaitlistSubhead() {
       if (col && col.right + 32 + PEEK_W + 24 <= vw) {
         // Beside the column, centred on the phrase.
         left = col.right + 32;
-        top = Math.min(Math.max(first.top + first.height / 2 - h / 2, MARGIN), vh - h - MARGIN);
+        top = Math.min(
+          Math.max(first.top + first.height / 2 - h / 2, MARGIN),
+          vh - h - MARGIN,
+        );
       } else {
         // Narrow desktop: under the phrase, or above it when there is no room.
         left = Math.min(Math.max(first.left, MARGIN), vw - PEEK_W - MARGIN);
@@ -79,7 +82,11 @@ export function WaitlistSubhead() {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && hide(true);
     const onDown = (e: PointerEvent) => {
       const t = e.target as Element;
-      if (!t.closest("[data-waitlist-chip]") && !t.closest("[data-waitlist-peek]")) hide(true);
+      if (
+        !t.closest("[data-waitlist-chip]") &&
+        !t.closest("[data-waitlist-peek]")
+      )
+        hide(true);
     };
     const onResize = () => hide(true);
     document.addEventListener("keydown", onKey);
@@ -118,7 +125,9 @@ export function WaitlistSubhead() {
         showTimer.current = window.setTimeout(() => show(i, el), 70);
       }}
       onMouseLeave={() => canHover() && hide()}
-      onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(i, e.currentTarget)}
+      onFocus={(e) =>
+        e.currentTarget.matches(":focus-visible") && show(i, e.currentTarget)
+      }
       onBlur={() => hide()}
       onClick={(e) => {
         // Touch: tap toggles. With a pointer, hover already did the work.
@@ -156,27 +165,43 @@ export function WaitlistSubhead() {
           />
           Slack
         </span>{" "}
-        to help manage your clients. Assembly&rsquo;s assistant {chip(0)}, {chip(1)} from your
-        clients and {chip(2)}, and your clients hear back from you wherever you communicate with
-        them.
+        to help manage your clients. Assembly&rsquo;s assistant {chip(0)},{" "}
+        {chip(1)} from your clients and {chip(2)}, and your clients hear back
+        from you wherever you communicate with them.
       </p>
 
       {/* The floating demo. Always mounted so its size can be measured; hidden
-          until a phrase asks for it. Decorative: the same information is in the
-          sentence above. */}
+          until a phrase asks for it. The phone is decorative (the same
+          information is in the sentence above), so only it is aria-hidden; the
+          phone sheet's close button sits outside that subtree so assistive tech
+          can find it. */}
       <div
         ref={peek}
         data-waitlist-peek
-        aria-hidden
         className={`fixed z-[60] transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           scene === null
             ? "pointer-events-none invisible translate-y-1.5 opacity-0"
             : `visible translate-y-0 opacity-100 ${sheet ? "" : "pointer-events-none"}`
         } ${sheet ? "inset-x-4 bottom-[max(12px,env(safe-area-inset-bottom))]" : ""}`}
-        style={!sheet && place ? { left: place.left, top: place.top, width: PEEK_W } : undefined}
+        style={
+          !sheet && place
+            ? { left: place.left, top: place.top, width: PEEK_W }
+            : undefined
+        }
       >
-        {scene !== null && (
-          <DemoPhone key={scene} sceneIndex={scene} onClose={sheet ? () => hide(true) : undefined} />
+        <div aria-hidden>
+          {scene !== null && <DemoPhone key={scene} sceneIndex={scene} />}
+        </div>
+        {scene !== null && sheet && (
+          // Laid over the phone's header, where the demo's own close used to be.
+          <button
+            type="button"
+            aria-label="Close preview"
+            onClick={() => hide(true)}
+            className="absolute right-5 top-10 grid size-7 cursor-pointer place-items-center rounded-full border border-border bg-[var(--v69-box)] text-base leading-none text-[var(--v69-ink)]"
+          >
+            &times;
+          </button>
         )}
       </div>
     </div>

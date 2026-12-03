@@ -6388,6 +6388,18 @@ html:not([data-authed]) .auth-only {
   outline: 2px solid var(--foreground);
   outline-offset: 2px;
 }
+/* The hover demo's surfaces in dark: the mock ladder the hero rail uses
+   (.v76-card-row), scoped to the demo so its cards, wells, chips and ink flip
+   together with the page instead of staying light on a dark page. */
+[data-theme="dark"] .waitlist-demo {
+  --v69-box: #1b1b1b;
+  --v69-card: #1f1f1f;
+  --v69-well: #2b2b2b;
+  --v69-well-2: #333333;
+  --v69-chip: #2e2e2e;
+  --v69-chip-border: rgba(255, 255, 255, 0.12);
+  --v69-ink: #f2f3f5;
+}
 .waitlist-arc-a {
   animation: waitlist-drift-a 26s ease-in-out infinite alternate;
 }

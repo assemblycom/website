@@ -54,7 +54,9 @@ export function WaitlistPage() {
         <div className="mx-auto w-full max-w-[1600px] px-6 pt-[clamp(1.5rem,7vh,5rem)] md:px-10">
           <div className="max-w-2xl">
             <p className="type-eyebrow text-muted-foreground">Early access</p>
-            <h1 className="type-display mt-3.5 text-balance">{WAITLIST_HEADLINE}</h1>
+            <h1 className="type-display mt-3.5 text-balance">
+              {WAITLIST_HEADLINE}
+            </h1>
             <WaitlistSubhead />
             <div className="mt-7 min-h-[52px]">
               <WaitlistJoin />

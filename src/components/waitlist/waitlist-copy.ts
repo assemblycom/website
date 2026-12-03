@@ -45,7 +45,6 @@ export const WAITLIST_FAQ: FAQEntry[] = [
   },
   {
     question: "What will it cost?",
-    answer:
-      "Early access is free. Pricing is announced before open sign-up.",
+    answer: "Early access is free. Pricing is announced before open sign-up.",
   },
 ];
