@@ -7,7 +7,7 @@ import { WaitlistSubhead } from "./waitlist-subhead";
 import { WAITLIST_HEADLINE, WAITLIST_SKIP_URL } from "./waitlist-copy";
 
 const SKIP =
-  "underline decoration-foreground/30 decoration-1 underline-offset-4 transition-colors hover:decoration-foreground";
+  "text-muted-foreground transition-colors hover:text-foreground";
 
 const SkipLink = ({ className }: { className: string }) => (
   <a
@@ -16,7 +16,7 @@ const SkipLink = ({ className }: { className: string }) => (
     rel="noopener noreferrer"
     className={`${SKIP} ${className}`}
   >
-    Already on Assembly? Skip the line.
+    Customers skip the line
   </a>
 );
 
@@ -54,11 +54,11 @@ export function WaitlistPage() {
         <div className="mx-auto w-full max-w-[1600px] px-6 pt-[clamp(1.5rem,7vh,5rem)] md:px-10">
           <div className="max-w-2xl">
             <p className="type-eyebrow text-muted-foreground">Early access</p>
-            <h1 className="type-display mt-3.5 text-balance">
+            <h1 className="type-display mt-3 text-balance">
               {WAITLIST_HEADLINE}
             </h1>
             <WaitlistSubhead />
-            <div className="mt-7 min-h-[52px]">
+            <div className="mt-8 min-h-[44px]">
               <WaitlistJoin />
             </div>
             <SkipLink className="type-caption mt-4 inline-block text-muted-foreground md:hidden" />

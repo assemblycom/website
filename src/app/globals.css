@@ -6328,14 +6328,6 @@ html:not([data-authed]) .auth-only {
     transform: translate3d(-12%, -6%, 0) scale(0.96);
   }
 }
-@keyframes waitlist-shimmer {
-  from {
-    background-position: 130% 0;
-  }
-  to {
-    background-position: -30% 0;
-  }
-}
 @keyframes waitlist-pop {
   from {
     opacity: 0;
@@ -6356,33 +6348,12 @@ html:not([data-authed]) .auth-only {
   }
 }
 
-/* The phrase chip: the site's accent haze behind the words, a shade deeper and
-   with a soft sheen passing through it on hover, focus or while its demo is
-   open. Plain text at rest, not a link, so the cursor stays the default. */
+/* The phrase chip: plain text in the foreground colour against the muted
+   sentence, with no fill or underline. It is not a link, so the cursor stays
+   the default; hover, focus or tap opens its demo. */
 .waitlist-chip {
   cursor: default;
-  border-radius: 6px;
-  padding: 1px 5px;
-  margin-inline: -1px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  background-color: color-mix(in srgb, var(--mock-accent-bg-4) 70%, transparent);
-  background-image: linear-gradient(
-    100deg,
-    rgba(255, 255, 255, 0) 35%,
-    rgba(255, 255, 255, 0.7) 50%,
-    rgba(255, 255, 255, 0) 65%
-  );
-  background-size: 260% 100%;
-  background-position: 130% 0;
-  background-repeat: no-repeat;
-  transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.waitlist-chip:hover,
-.waitlist-chip:focus-visible,
-.waitlist-chip[aria-expanded="true"] {
-  background-color: color-mix(in srgb, var(--mock-accent-bg-3) 85%, transparent);
-  animation: waitlist-shimmer 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  border-radius: 4px;
 }
 .waitlist-chip:focus-visible {
   outline: 2px solid var(--foreground);
@@ -6419,9 +6390,6 @@ html:not([data-authed]) .auth-only {
   animation: waitlist-blink 1s infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .waitlist-chip:hover,
-  .waitlist-chip:focus-visible,
-  .waitlist-chip[aria-expanded="true"],
   .waitlist-arc-a,
   .waitlist-arc-b,
   .waitlist-arc-c,
@@ -6429,8 +6397,5 @@ html:not([data-authed]) .auth-only {
   .waitlist-pop,
   .waitlist-dot {
     animation: none;
-  }
-  .waitlist-chip {
-    transition: none;
   }
 }

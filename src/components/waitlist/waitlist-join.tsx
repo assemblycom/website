@@ -100,7 +100,7 @@ export function WaitlistJoin() {
         ref={done}
         tabIndex={-1}
         role="status"
-        className="type-h3 outline-none md:text-[1.5rem]"
+        className="type-h4 outline-none"
       >
         You&rsquo;re on the list
         <span className="type-body mt-1 block text-muted-foreground">
@@ -156,7 +156,7 @@ export function WaitlistJoin() {
           type="submit"
           disabled={pending}
           aria-busy={pending}
-          className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-[opacity,scale] hover:opacity-90 active:scale-[0.96] disabled:opacity-60 sm:w-auto"
+          className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
         >
           Join the waitlist
         </button>
@@ -179,17 +179,9 @@ export function WaitlistJoin() {
       type="button"
       aria-expanded={false}
       onClick={open}
-      className="group inline-flex cursor-pointer items-baseline gap-2.5 text-[clamp(1.25rem,1rem+0.7vw,1.625rem)] leading-tight tracking-[-0.01em] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+      className="w-full max-w-xs cursor-pointer rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:w-auto"
     >
-      <span className="bg-[linear-gradient(transparent_62%,var(--mock-accent-bg-4)_62%,var(--mock-accent-bg-4)_92%,transparent_92%)] px-0.5 transition-[background-image] group-hover:bg-[linear-gradient(transparent_40%,var(--mock-accent-bg-4)_40%,var(--mock-accent-bg-4)_92%,transparent_92%)]">
-        Join the waitlist
-      </span>
-      <span
-        aria-hidden
-        className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none"
-      >
-        &rarr;
-      </span>
+      Join the waitlist
     </button>
   );
 }

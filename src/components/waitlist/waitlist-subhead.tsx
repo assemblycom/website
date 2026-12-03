@@ -151,7 +151,7 @@ export function WaitlistSubhead() {
 
   return (
     <div ref={column}>
-      <p className="type-h3 mt-4 text-pretty text-muted-foreground md:text-[1.5rem]">
+      <p className="type-lead mt-6 max-w-xl text-pretty text-muted-foreground">
         Tag Assembly from{" "}
         {/* Slack's own mark, unaltered, bound to the word so the line cannot
             break between them. */}

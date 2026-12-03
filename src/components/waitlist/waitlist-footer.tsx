@@ -7,7 +7,7 @@ import { Sheet } from "./waitlist-sheet";
 import { WAITLIST_FAQ } from "./waitlist-copy";
 
 const LINK =
-  "cursor-pointer underline decoration-foreground/30 decoration-1 underline-offset-4 transition-colors hover:decoration-foreground";
+  "cursor-pointer text-muted-foreground transition-colors hover:text-foreground";
 
 /** The one-line footer: © Assembly, the FAQ (which opens a side sheet) and the socials. */
 export function WaitlistFooter() {
@@ -18,7 +18,7 @@ export function WaitlistFooter() {
     <footer className="relative z-10">
       <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pb-[max(22px,env(safe-area-inset-bottom))] pt-5 type-caption md:px-10">
         <div className="flex items-center gap-6">
-          <span>&copy; Assembly</span>
+          <span className="text-muted-foreground">&copy; Assembly</span>
           <button
             ref={trigger}
             type="button"
