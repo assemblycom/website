@@ -3,23 +3,25 @@
 import { useRef, useState, type FormEvent } from "react";
 import { FIELD_CLS } from "@/components/ui/select-menu";
 import { INVALID_EMAIL_ERROR } from "@/lib/constants";
-import { WAITLIST_FORM_IS_DEMO } from "./waitlist-copy";
+import { WAITLIST_HONEYPOT_FIELD } from "@/lib/waitlist-fields";
 
 // Same pattern the demo form validates with.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Mode = "idle" | "open" | "done";
 
+const SEND_ERROR = "We couldn't add you just now. Try again in a moment.";
+
 /**
  * "Join the waitlist →" as a text action that opens into a single email field
- * and the site's solid pill.
- *
- * NOT WIRED. While WAITLIST_FORM_IS_DEMO is true nothing leaves the page: the
- * address is validated, the friendly state is shown, and the value is dropped.
+ * and the site's solid pill. Submitting POSTs the address to /api/waitlist,
+ * which writes it to the Notion waitlist; the friendly "You're on the list"
+ * state shows only once that succeeds.
  */
 export function WaitlistJoin() {
   const [mode, setMode] = useState<Mode>("idle");
   const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const done = useRef<HTMLParagraphElement>(null);
@@ -36,20 +38,42 @@ export function WaitlistJoin() {
     requestAnimationFrame(() => trigger.current?.focus());
   };
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (pending) return;
     const value = (input.current?.value ?? "").trim();
     if (!EMAIL_PATTERN.test(value)) {
       setError(INVALID_EMAIL_ERROR);
       input.current?.focus();
       return;
     }
-    // TODO(waitlist): send `value` to the real waitlist here, and only then show
-    // the success state. Until WAITLIST_FORM_IS_DEMO is false this is UI only:
-    // the address is not sent anywhere and not stored.
-    if (!WAITLIST_FORM_IS_DEMO) return;
-    setMode("done");
-    requestAnimationFrame(() => done.current?.focus());
+    // The honeypot: hidden from people and assistive tech, filled by bots.
+    const trap = new FormData(e.currentTarget).get(WAITLIST_HONEYPOT_FIELD);
+    setError("");
+    setPending(true);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email: value,
+          [WAITLIST_HONEYPOT_FIELD]: typeof trap === "string" ? trap : "",
+        }),
+      });
+      if (res.ok) {
+        setMode("done");
+        requestAnimationFrame(() => done.current?.focus());
+        return;
+      }
+      // A 400 means the server did not accept the address; anything else is on
+      // our side and worth retrying.
+      setError(res.status === 400 ? INVALID_EMAIL_ERROR : SEND_ERROR);
+    } catch {
+      setError(SEND_ERROR);
+    } finally {
+      setPending(false);
+    }
+    input.current?.focus();
   };
 
   if (mode === "done") {
@@ -88,14 +112,33 @@ export function WaitlistJoin() {
           autoComplete="email"
           placeholder="you@company.com"
           required
-          aria-invalid={error ? true : undefined}
+          aria-invalid={error === INVALID_EMAIL_ERROR ? true : undefined}
           aria-describedby={error ? "waitlist-email-error" : undefined}
           onChange={() => error && setError("")}
           className={`${FIELD_CLS} min-w-0 flex-1 basis-56 aria-[invalid=true]:border-[var(--mock-negative-fg)]`}
         />
+        {/* Honeypot: out of sight, out of the tab order and out of the
+            accessibility tree (inert + aria-hidden). */}
+        <div
+          aria-hidden
+          inert
+          className="absolute -left-[9999px] size-px overflow-hidden"
+        >
+          <label>
+            Company
+            <input
+              type="text"
+              name={WAITLIST_HONEYPOT_FIELD}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </label>
+        </div>
         <button
           type="submit"
-          className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-[opacity,scale] hover:opacity-90 active:scale-[0.96] sm:w-auto"
+          disabled={pending}
+          aria-busy={pending}
+          className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-[opacity,scale] hover:opacity-90 active:scale-[0.96] disabled:opacity-60 sm:w-auto"
         >
           Join the waitlist
         </button>

@@ -51,6 +51,24 @@ Add `ANTHROPIC_API_KEY` under **Project → Settings → Environment Variables**
 The key is only ever read server-side in the API route — it is never sent to the
 browser.
 
+## Waitlist form (`/waitlist`) — Notion
+
+`POST /api/waitlist` writes each signup as a row in the **Assistant Waitlist**
+Notion database (Email, Status = New, Source = Website). Server-side only, no
+`NEXT_PUBLIC_` prefix; the token never reaches the browser.
+
+| Variable | Scope | Notes |
+| --- | --- | --- |
+| `NOTION_WAITLIST_TOKEN` | Preview, Staging, Production | Internal integration token (`ntn_…` / `secret_…`). |
+| `NOTION_WAITLIST_DATA_SOURCE_ID` | Preview, Staging, Production | The database's **data source** id (Notion → the database's ••• menu → Manage data sources → copy ID), not the database id. |
+
+Share the Assistant Waitlist database with the integration (••• → Connections),
+or Notion answers `object_not_found`. Without both variables the route answers
+503 and the form shows a retryable error: no signups are collected.
+
+Local development: set both in `.env.local`, or leave them unset and the form
+shows that error.
+
 ## Analytics — Segment and GTM
 
 Tracking scripts load only when their env vars are set, so preview/local

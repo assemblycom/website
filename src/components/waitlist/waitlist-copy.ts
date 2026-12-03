@@ -12,14 +12,6 @@ export const WAITLIST_HEADLINE_B =
  */
 export const WAITLIST_HEADLINE = WAITLIST_HEADLINE_A;
 
-/**
- * TRUE UNTIL THE FORM IS WIRED. While this is true the email form validates the
- * address and shows the friendly "You're on the list" state, but sends nothing
- * and stores nothing, so no signup is collected. Replace the TODO in
- * waitlist-join.tsx with a real submit and flip this to false.
- */
-export const WAITLIST_FORM_IS_DEMO = true;
-
 /** "Already on Assembly? Skip the line." Placeholder until the real flow exists. */
 export const WAITLIST_SKIP_URL = "https://assembly.com";
 
