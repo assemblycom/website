@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FIELD_CLS } from "@/components/ui/select-menu";
 import { INVALID_EMAIL_ERROR } from "@/lib/constants";
 import { WAITLIST_HONEYPOT_FIELD } from "@/lib/waitlist-fields";
@@ -25,6 +25,12 @@ export function WaitlistJoin() {
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const done = useRef<HTMLParagraphElement>(null);
+  // The request in flight, if any. Closing the form (or leaving the page)
+  // aborts it, so a late answer to an earlier address can never confirm the one
+  // typed after it.
+  const inflight = useRef<AbortController | null>(null);
+
+  useEffect(() => () => inflight.current?.abort(), []);
 
   const open = () => {
     setMode("open");
@@ -33,6 +39,9 @@ export function WaitlistJoin() {
   };
 
   const close = () => {
+    inflight.current?.abort();
+    inflight.current = null;
+    setPending(false);
     setMode("idle");
     setError("");
     requestAnimationFrame(() => trigger.current?.focus());
@@ -51,15 +60,20 @@ export function WaitlistJoin() {
     const trap = new FormData(e.currentTarget).get(WAITLIST_HONEYPOT_FIELD);
     setError("");
     setPending(true);
+    const controller = new AbortController();
+    inflight.current = controller;
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
+        signal: controller.signal,
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           email: value,
           [WAITLIST_HONEYPOT_FIELD]: typeof trap === "string" ? trap : "",
         }),
       });
+      // Superseded while it was out (the form was closed): drop the answer.
+      if (controller.signal.aborted) return;
       if (res.ok) {
         setMode("done");
         requestAnimationFrame(() => done.current?.focus());
@@ -69,9 +83,13 @@ export function WaitlistJoin() {
       // our side and worth retrying.
       setError(res.status === 400 ? INVALID_EMAIL_ERROR : SEND_ERROR);
     } catch {
+      if (controller.signal.aborted) return;
       setError(SEND_ERROR);
     } finally {
-      setPending(false);
+      if (inflight.current === controller) {
+        inflight.current = null;
+        setPending(false);
+      }
     }
     input.current?.focus();
   };

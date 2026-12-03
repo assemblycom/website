@@ -87,6 +87,17 @@ export async function handleWaitlistSignup(
     return json({ error: "Forbidden" }, 403);
   }
 
+  // The form sends JSON. Refusing anything else keeps the route off the simple
+  // cross-site form and text posts a browser will send without a preflight.
+  if (
+    !request.headers
+      .get("content-type")
+      ?.toLowerCase()
+      .startsWith("application/json")
+  ) {
+    return json({ error: "Unsupported media type" }, 415);
+  }
+
   // Bounded read: nothing here is bigger than an email address.
   const raw = await request.text();
   if (raw.length > MAX_BODY_BYTES) return json({ error: "Invalid body" }, 413);

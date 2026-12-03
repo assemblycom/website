@@ -7,7 +7,7 @@ const ENV = { NOTION_WAITLIST_TOKEN: 'secret-token', NOTION_WAITLIST_DATA_SOURCE
 const post = (body, headers = {}) =>
   new Request('https://assembly.example/api/waitlist', {
     method: 'POST',
-    headers: { host: 'assembly.example', origin: 'https://assembly.example', ...headers },
+    headers: { host: 'assembly.example', origin: 'https://assembly.example', 'content-type': 'application/json', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 
@@ -135,4 +135,14 @@ test('a Notion failure answers 503 and logs no email or token', async () => {
     assert.ok(!line.includes('private@person.co'), line);
     assert.ok(!line.includes('secret-token'), line);
   }
+});
+
+test('a body that is not sent as JSON is refused', async () => {
+  for (const headers of [{ 'content-type': 'text/plain' }, { 'content-type': 'application/x-www-form-urlencoded' }, { 'content-type': '' }]) {
+    const { res, n } = await run({ email: 'a@b.co' }, { headers });
+    assert.equal(res.status, 415);
+    assert.equal(n.calls.length, 0);
+  }
+  const ok = await run({ email: 'a@b.co' }, { headers: { 'content-type': 'Application/JSON; charset=utf-8' } });
+  assert.equal(ok.res.status, 200);
 });
