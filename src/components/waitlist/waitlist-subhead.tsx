@@ -189,20 +189,24 @@ export function WaitlistSubhead() {
             : undefined
         }
       >
-        <div aria-hidden>
-          {scene !== null && <DemoPhone key={scene} sceneIndex={scene} />}
+        {/* One centred, width-capped box holds both, so the close button stays
+            over the phone's header whatever the screen width. */}
+        <div className="relative mx-auto w-full max-w-[380px]">
+          <div aria-hidden>
+            {scene !== null && <DemoPhone key={scene} sceneIndex={scene} />}
+          </div>
+          {scene !== null && sheet && (
+            // Laid over the phone's header, where the demo's own close used to be.
+            <button
+              type="button"
+              aria-label="Close preview"
+              onClick={() => hide(true)}
+              className="absolute right-5 top-10 grid size-7 cursor-pointer place-items-center rounded-full border border-border bg-[var(--v69-box)] text-base leading-none text-[var(--v69-ink)]"
+            >
+              &times;
+            </button>
+          )}
         </div>
-        {scene !== null && sheet && (
-          // Laid over the phone's header, where the demo's own close used to be.
-          <button
-            type="button"
-            aria-label="Close preview"
-            onClick={() => hide(true)}
-            className="absolute right-5 top-10 grid size-7 cursor-pointer place-items-center rounded-full border border-border bg-[var(--v69-box)] text-base leading-none text-[var(--v69-ink)]"
-          >
-            &times;
-          </button>
-        )}
       </div>
     </div>
   );
