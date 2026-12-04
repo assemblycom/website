@@ -39,12 +39,23 @@ export function WaitlistPage() {
           the header and footer, so the layout sits on its lines: from xl the
           sentence takes the first four columns, the links the last four and
           the phone the middle. */}
-      <div aria-hidden className="pointer-events-none fixed inset-0">
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 [--grid-line:color-mix(in_srgb,var(--foreground)_6%,transparent)] [--grid-step:calc((1600px-80px)/12)]"
+      >
+        {/* Past the content's widest the lines carry on at the same
+            spacing to the window's edges, so a very wide window is more grid
+            rather than a box of it floating in black. */}
+        <div className="absolute inset-0 hidden min-[1600px]:flex">
+          <span className="flex-1 [background:repeating-linear-gradient(to_left,transparent_0_calc(var(--grid-step)-1px),var(--grid-line)_calc(var(--grid-step)-1px)_var(--grid-step))]" />
+          <span className="w-[calc(1600px-80px)]" />
+          <span className="flex-1 [background:repeating-linear-gradient(to_right,transparent_0_calc(var(--grid-step)-1px),var(--grid-line)_calc(var(--grid-step)-1px)_var(--grid-step))]" />
+        </div>
         <div className="mx-auto flex h-full w-full max-w-[1600px] justify-between px-6 md:px-10">
           {Array.from({ length: GRID_LINES }, (_, i) => (
             <span
               key={i}
-              className={`w-px bg-foreground/[0.06] ${i % GRID_PHONE_STEP === 0 ? "" : "hidden md:block"}`}
+              className={`w-px bg-[var(--grid-line)] ${i % GRID_PHONE_STEP === 0 ? "" : "hidden md:block"}`}
             />
           ))}
         </div>
@@ -54,8 +65,11 @@ export function WaitlistPage() {
         className="relative flex min-h-dvh flex-col overflow-x-clip text-foreground xl:h-[min(100dvh,1480px)] xl:min-h-0 xl:overflow-clip"
       >
         <WaitlistDemoProvider>
-          <header className="relative z-10">
-            <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-4 px-6 md:px-10">
+          {/* From xl the page block is centred on tall windows, but the bar
+              stays pinned to the top of the window; its slot keeps the
+              block's spacing. */}
+          <header className="relative z-10 h-16">
+            <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-4 px-6 md:px-10 xl:fixed xl:inset-x-0 xl:top-0">
               {/* The full lockup, or the square app tile on phones, where the
                 lockup and the skip link crowd one row. */}
               <Link href="/" aria-label="Assembly">

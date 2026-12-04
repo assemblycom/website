@@ -123,7 +123,7 @@ export function WaitlistEmailForm({
         type="email"
         inputMode="email"
         autoComplete="email"
-        placeholder="you@company.com"
+        placeholder="Your email"
         required
         aria-invalid={error === INVALID_EMAIL_ERROR ? true : undefined}
         aria-describedby={error ? errorId : undefined}

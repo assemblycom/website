@@ -72,7 +72,7 @@ export function WaitlistDemoPhone({
 const HERO_PHONE_TOP_GAP = 48;
 /** Largest the desktop phone grows to on tall windows. */
 const HERO_PHONE_MAX_ZOOM = 1.75;
-/** Least space between the phone and the sentence's columns beside it. */
+/** Least space between the phone and the sentence and links beside it. */
 const HERO_PHONE_SIDE_GAP = 24;
 
 /**
@@ -86,16 +86,26 @@ export function WaitlistHeroPhone() {
     const root = frame.current?.closest<HTMLElement>("[data-waitlist-root]");
     const join = root?.querySelector("[data-waitlist-join]");
     const lead = root?.querySelector("footer p");
+    const links = root?.querySelector("footer nav");
     const el = frame.current;
-    if (!root || !join || !lead || !el) return;
+    if (!root || !join || !lead || !links || !el) return;
     const fit = () => {
       const zoom = parseFloat(getComputedStyle(el).zoom) || 1;
-      const height = el.getBoundingClientRect().height / zoom;
+      // The frame's box is drawn at the current zoom, so both sides are divided
+      // back to the phone's own size.
+      const box = el.getBoundingClientRect();
+      const height = box.height / zoom;
+      const width = box.width / zoom;
+      const centre = box.left + box.width / 2;
       const bottom = el.parentElement!.getBoundingClientRect().bottom;
       const top = join.getBoundingClientRect().bottom + HERO_PHONE_TOP_GAP;
       const byHeight = (bottom - top) / height;
-      const side = lead.getBoundingClientRect().right + HERO_PHONE_SIDE_GAP;
-      const byWidth = (innerWidth / 2 - side) / (el.offsetWidth / zoom / 2);
+      // Clear of the sentence on the left and the links on the right.
+      const room = Math.min(
+        centre - lead.getBoundingClientRect().right,
+        links.getBoundingClientRect().left - centre,
+      );
+      const byWidth = (room - HERO_PHONE_SIDE_GAP) / (width / 2);
       const next = Math.max(
         0.5,
         Math.min(byHeight, byWidth, HERO_PHONE_MAX_ZOOM),
