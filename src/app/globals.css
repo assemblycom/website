@@ -6360,6 +6360,15 @@ html:not([data-authed]) .auth-only {
   --waitlist-phone-zoom: 1;
 }
 
+/* The waitlist page is always dark: the document behind it is too, so the
+   space a phone shows past the page's ends and under its toolbars isn't the
+   site's white. Same value as the dark theme's --background. */
+html:has([data-waitlist-root]),
+html:has([data-waitlist-root]) body {
+  background-color: #0a0a0a;
+  color-scheme: dark;
+}
+
 /* The waitlist page draws its own cursor (WaitlistCursor), with a mouse
    only. Text fields keep the system's text cursor. */
 @media (pointer: fine) {

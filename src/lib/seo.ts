@@ -92,9 +92,10 @@ export const PAGE_SEO = {
     path: "/security",
   },
   waitlist: {
-    title: "Assembly AI assistant for client work",
+    // " | Assembly" is added to every title, so this one doesn't repeat it.
+    title: "AI assistant for client work, join the waitlist",
     description:
-      "Ask from Slack. Assembly follows up, collects payment and sends contracts, and your clients hear back where they are.",
+      "Tag Assembly in Slack and its assistant follows up, collects payments and sends contracts to sign. Coming soon, join the waitlist.",
     path: "/waitlist",
   },
   brand: {
