@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { handleWaitlistSignup, WAITLIST_UNAVAILABLE_ERROR } from './waitlist.ts';
 
-const ENV = { NOTION_WAITLIST_TOKEN: 'secret-token', NOTION_WAITLIST_DATA_SOURCE_ID: 'ds-123' };
+const WEBHOOK = 'https://hooks.slack.example/services/secret-path';
+const ENV = { SLACK_WAITLIST_WEBHOOK_URL: WEBHOOK };
 
 const post = (body, headers = {}) =>
   new Request('https://assembly.example/api/waitlist', {
@@ -11,81 +12,47 @@ const post = (body, headers = {}) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 
-// A fake Notion: records every call, answers the lookup and the create.
-function notion({ existing = 0, lookupStatus = 200, createStatus = 200, throwOn } = {}) {
+// A fake Slack webhook: records every call and answers with the given status.
+function slack({ status = 200, throws = false } = {}) {
   const calls = [];
   const fn = async (url, init) => {
     calls.push({ url, init, body: init?.body ? JSON.parse(init.body) : undefined });
-    if (throwOn && url.includes(throwOn)) throw new Error('network down (secret-token)');
-    if (url.includes('/query')) {
-      return Response.json(
-        lookupStatus === 200 ? { results: Array.from({ length: existing }, () => ({ id: 'row-1' })) } : { code: 'unauthorized' },
-        { status: lookupStatus },
-      );
-    }
-    return Response.json(createStatus === 200 ? { id: 'page' } : { code: 'validation_error' }, { status: createStatus });
+    if (throws) throw new Error(`network down (${WEBHOOK})`);
+    return new Response(status === 200 ? 'ok' : 'invalid_payload', { status });
   };
   return { fn, calls };
 }
 
-const run = (body, { deps = {}, headers, n = notion() } = {}) =>
+const run = (body, { deps = {}, headers, n = slack() } = {}) =>
   handleWaitlistSignup(post(body, headers), { env: ENV, fetch: n.fn, isExistingCustomer: async () => null, ...deps }).then(
     (res) => ({ res, n }),
   );
 
-test('a new email is written to Notion with Status New and Source Website', async () => {
+test('a new email is posted to the Slack webhook', async () => {
   const { res, n } = await run({ email: '  Jane@Company.COM ' });
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true });
-  assert.equal(n.calls.length, 2);
-  const [lookup, create] = n.calls;
-  assert.equal(lookup.url, 'https://api.notion.com/v1/data_sources/ds-123/query');
-  assert.deepEqual(lookup.body.filter, { property: 'Email', title: { equals: 'jane@company.com' } });
-  assert.equal(create.url, 'https://api.notion.com/v1/pages');
-  assert.deepEqual(create.body.parent, { type: 'data_source_id', data_source_id: 'ds-123' });
-  assert.equal(create.body.properties.Email.title[0].text.content, 'jane@company.com');
-  assert.equal(create.body.properties.Status.status.name, 'New');
-  assert.equal(create.body.properties.Source.select.name, 'Website');
-  assert.equal('Existing Assembly customer' in create.body.properties, false);
-  assert.equal(create.init.headers.authorization, 'Bearer secret-token');
-  assert.equal(create.init.headers['notion-version'], '2025-09-03');
-});
-
-test('a skip request is written with Source Skip the line', async () => {
-  const { res, n } = await run({ email: 'jane@company.com', source: 'skip' });
-  assert.equal(res.status, 200);
-  const create = n.calls[1];
-  assert.equal(create.body.properties.Source.select.name, 'Skip the line');
-});
-
-test('a skip request for an email already on the list marks that row', async () => {
-  const { res, n } = await run({ email: 'jane@company.com', source: 'skip' }, { n: notion({ existing: 1 }) });
-  assert.equal(res.status, 200);
-  assert.equal(n.calls.length, 2);
-  const update = n.calls[1];
-  assert.equal(update.url, 'https://api.notion.com/v1/pages/row-1');
-  assert.equal(update.init.method, 'PATCH');
-  assert.deepEqual(update.body.properties, { Source: { select: { name: 'Skip the line' } } });
-});
-
-test('a failed skip update is reported, not confirmed', async () => {
-  const { res } = await run({ email: 'jane@company.com', source: 'skip' }, { n: notion({ existing: 1, createStatus: 500 }) });
-  assert.equal(res.status, 503);
-});
-
-test('an email already on the list gets the same success and no second row', async () => {
-  const { res, n } = await run({ email: 'jane@company.com' }, { n: notion({ existing: 1 }) });
-  assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { ok: true });
   assert.equal(n.calls.length, 1);
-  assert.ok(n.calls[0].url.endsWith('/query'));
+  assert.equal(n.calls[0].url, WEBHOOK);
+  assert.equal(n.calls[0].init.method, 'POST');
+  assert.equal(n.calls[0].body.text, 'New waitlist signup: jane@company.com');
 });
 
-test('the customer box is ticked only when the check says true', async () => {
-  for (const [answer, ticked] of [[true, true], [false, false], [null, false]]) {
+test('Slack control syntax in the address is escaped, not sent as a mention', async () => {
+  const { res, n } = await run({ email: '<!channel>@example.com' });
+  assert.equal(res.status, 200);
+  assert.equal(n.calls[0].body.text, 'New waitlist signup: &lt;!channel&gt;@example.com');
+});
+
+test('a skip request says so in the message', async () => {
+  const { n } = await run({ email: 'jane@company.com', source: 'skip' });
+  assert.equal(n.calls[0].body.text, 'New waitlist signup: jane@company.com (asked to skip the line)');
+});
+
+test('the customer note appears only when the check says true', async () => {
+  for (const [answer, noted] of [[true, true], [false, false], [null, false]]) {
     const { n } = await run({ email: 'a@b.co' }, { deps: { isExistingCustomer: async () => answer } });
-    assert.equal('Existing Assembly customer' in n.calls[1].body.properties, ticked);
-    if (ticked) assert.equal(n.calls[1].body.properties['Existing Assembly customer'].checkbox, true);
+    assert.equal(n.calls[0].body.text.includes('existing Assembly customer'), noted);
   }
 });
 
@@ -95,10 +62,10 @@ test('a failing customer check does not block the signup', async () => {
     { deps: { isExistingCustomer: async () => { throw new Error('boom'); } } },
   );
   assert.equal(res.status, 200);
-  assert.equal(n.calls.length, 2);
+  assert.equal(n.calls.length, 1);
 });
 
-test('invalid emails are refused before Notion is called', async () => {
+test('invalid emails are refused before Slack is called', async () => {
   for (const email of ['', 'nope', 'a@b', 'a b@c.co', 42, null, `${'a'.repeat(250)}@b.co`]) {
     const { res, n } = await run({ email });
     assert.equal(res.status, 400, String(email));
@@ -129,33 +96,31 @@ test('a request from another origin, or with none, is refused', async () => {
   assert.equal(ok.res.status, 200);
 });
 
-test('missing configuration answers 503 and does not call Notion', async () => {
-  for (const env of [{}, { NOTION_WAITLIST_TOKEN: 'x' }, { NOTION_WAITLIST_DATA_SOURCE_ID: 'x' }]) {
-    const n = notion();
-    const res = await handleWaitlistSignup(post({ email: 'a@b.co' }), { env, fetch: n.fn });
-    assert.equal(res.status, 503);
-    assert.equal((await res.json()).error, WAITLIST_UNAVAILABLE_ERROR);
-    assert.equal(n.calls.length, 0);
-  }
+test('missing configuration answers 503 and does not call Slack', async () => {
+  const n = slack();
+  const res = await handleWaitlistSignup(post({ email: 'a@b.co' }), { env: {}, fetch: n.fn });
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, WAITLIST_UNAVAILABLE_ERROR);
+  assert.equal(n.calls.length, 0);
 });
 
-test('a Notion failure answers 503 and logs no email or token', async () => {
+test('a Slack failure answers 503 and logs no email or webhook URL', async () => {
   const logged = [];
   const orig = console.error;
   console.error = (...a) => logged.push(a.join(' '));
   try {
-    for (const opts of [{ lookupStatus: 401 }, { createStatus: 400 }, { throwOn: '/query' }, { throwOn: '/pages' }]) {
-      const { res } = await run({ email: 'private@person.co' }, { n: notion(opts) });
+    for (const opts of [{ status: 400 }, { status: 500 }, { throws: true }]) {
+      const { res } = await run({ email: 'private@person.co' }, { n: slack(opts) });
       assert.equal(res.status, 503);
       assert.equal((await res.json()).error, WAITLIST_UNAVAILABLE_ERROR);
     }
   } finally {
     console.error = orig;
   }
-  assert.ok(logged.length >= 4);
+  assert.ok(logged.length >= 3);
   for (const line of logged) {
     assert.ok(!line.includes('private@person.co'), line);
-    assert.ok(!line.includes('secret-token'), line);
+    assert.ok(!line.includes('secret-path'), line);
   }
 });
 

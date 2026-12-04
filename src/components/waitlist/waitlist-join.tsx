@@ -9,7 +9,7 @@ type Mode = "idle" | "open" | "done";
 /**
  * "Join the waitlist →" as a text action that opens into a single email field
  * and the site's solid pill. Submitting POSTs the address to /api/waitlist,
- * which writes it to the Notion waitlist; the friendly "You're on the list"
+ * which posts it to the waitlist Slack channel; the friendly "You're on the list"
  * state shows only once that succeeds.
  */
 export function WaitlistJoin() {

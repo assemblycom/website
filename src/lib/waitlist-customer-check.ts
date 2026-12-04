@@ -1,10 +1,10 @@
 /**
  * Whether this email already belongs to an Assembly customer, for the waitlist's
- * "Existing Assembly customer" checkbox.
+ * "existing Assembly customer" note in Slack.
  *
  * PENDING: which user database to check has not been decided, so this answers
- * "don't know" (null) and the checkbox is left unticked. The signup route sets
- * the box only when this returns true, so wiring the real lookup is a change to
+ * "don't know" (null) and the note is left out. The signup route adds
+ * the note only when this returns true, so wiring the real lookup is a change to
  * this one function and nothing else.
  *
  * TODO(waitlist): pending an answer on which user DB to check. Return true or

@@ -216,12 +216,32 @@ const ICONS: ReactNode[] = [
   <ContractsIcon key="c" />,
 ];
 
+/** Set on <html> while the visitor is moving focus with Tab (see globals.css). */
+const KEYBOARD_ATTR = "data-waitlist-keyboard";
+
 export function WaitlistSubhead() {
   const { scene, play } = useWaitlistDemo();
   const para = useRef<HTMLParagraphElement>(null);
   const [iconWords, setIconWords] = useState(() =>
     ICON_WORDS.map((words) => words[0] ?? ""),
   );
+
+  // The chips show a focus ring only after the keyboard moved focus: some
+  // browsers count a click on a focusable span as focus-visible too.
+  useEffect(() => {
+    const html = document.documentElement;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab") html.setAttribute(KEYBOARD_ATTR, "");
+    };
+    const onPointer = () => html.removeAttribute(KEYBOARD_ATTR);
+    addEventListener("keydown", onKey, true);
+    addEventListener("pointerdown", onPointer, true);
+    return () => {
+      removeEventListener("keydown", onKey, true);
+      removeEventListener("pointerdown", onPointer, true);
+      html.removeAttribute(KEYBOARD_ATTR);
+    };
+  }, []);
 
   // Re-pick on every width change; the font loading late changes it too.
   useEffect(() => {

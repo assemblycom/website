@@ -9,22 +9,14 @@ import {
 // WAITLIST SIGNUP — the logic behind POST /api/waitlist, kept out of the route
 // file so it can be tested without a server.
 //
-// A signup becomes one row in the "Assistant Waitlist" Notion database. The
-// Notion token is a secret, so this only ever runs on the server; the browser
-// sends an email and gets back "ok" or an error.
+// A signup becomes one message in the team's waitlist Slack channel, posted
+// through an incoming webhook. The webhook URL is a secret, so this only ever
+// runs on the server; the browser sends an email and gets back "ok" or an
+// error.
 //
-// Properties written (the database's own names): Email (title), Status = New,
-// Source = Website (or "Skip the line" for a skip request), and "Existing Assembly customer" only when the customer
-// check says true. "Joined at" is Notion's own created-time column.
-//
-// Every success looks the same to the caller, including an address that is
-// already on the list and a honeypot hit, so the response cannot be used to
-// find out who has signed up.
+// Every success looks the same to the caller, including a honeypot hit, so
+// the response cannot be used to find out who has signed up.
 // ─────────────────────────────────────────────────────────────────────────
-
-/** A version that has data sources (parent: data_source_id, /data_sources/…/query). */
-const NOTION_VERSION = "2025-09-03";
-const NOTION_API = "https://api.notion.com/v1";
 
 const MAX_BODY_BYTES = 2048;
 // RFC 5321's limit for an address.
@@ -32,10 +24,7 @@ const MAX_EMAIL_LENGTH = 254;
 // Same pattern the demo-booking form validates with.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** The Source a signup gets, by where it came from: the waitlist form, or the
- *  "Customers skip the line" request, which asks the team to reach out. */
-const SOURCE_WEBSITE = "Website";
-const SOURCE_SKIP = "Skip the line";
+const SLACK_TIMEOUT_MS = 8000;
 
 export const WAITLIST_UNAVAILABLE_ERROR =
   "We couldn't add you just now. Try again in a moment.";
@@ -64,22 +53,18 @@ function sameOrigin(request: Request): boolean {
   }
 }
 
-function notionHeaders(token: string) {
-  return {
-    authorization: `Bearer ${token}`,
-    "notion-version": NOTION_VERSION,
-    "content-type": "application/json",
-  };
-}
+// Slack reads <…> as mentions and links, so a visitor's text could otherwise
+// ping the channel; these three are the escapes Slack documents.
+const escapeSlack = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-async function notionError(res: Response, step: string) {
-  // Notion's error code only ("object_not_found", "unauthorized"…), never the
-  // body, which can echo what was sent.
-  let code = "unknown";
-  try {
-    code = ((await res.json()) as { code?: string }).code ?? code;
-  } catch {}
-  console.error(`[waitlist] Notion ${step} failed: ${res.status} ${code}`);
+/** The Slack message for one signup: the address, plus what the team acts on. */
+function slackText(email: string, skip: boolean, customer: boolean | null) {
+  const notes = [
+    skip ? "asked to skip the line" : "",
+    customer === true ? "existing Assembly customer" : "",
+  ].filter(Boolean);
+  return `New waitlist signup: ${escapeSlack(email)}${notes.length ? ` (${notes.join(", ")})` : ""}`;
 }
 
 export async function handleWaitlistSignup(
@@ -133,94 +118,38 @@ export async function handleWaitlistSignup(
   }
 
   const skip = fields.source === WAITLIST_SKIP_SOURCE;
-  const source = skip ? SOURCE_SKIP : SOURCE_WEBSITE;
 
-  const token = env.NOTION_WAITLIST_TOKEN;
-  const dataSourceId = env.NOTION_WAITLIST_DATA_SOURCE_ID;
-  if (!token || !dataSourceId) {
-    console.error(
-      "[waitlist] NOTION_WAITLIST_TOKEN or NOTION_WAITLIST_DATA_SOURCE_ID is not set",
-    );
+  const webhook = env.SLACK_WAITLIST_WEBHOOK_URL;
+  if (!webhook) {
+    console.error("[waitlist] SLACK_WAITLIST_WEBHOOK_URL is not set");
     return json({ error: WAITLIST_UNAVAILABLE_ERROR }, 503);
   }
 
-  const headers = notionHeaders(token);
+  // Only noted when the check positively says so; "don't know" (null) and a
+  // failed check both leave it out.
+  let customer: boolean | null = null;
   try {
-    // Already on the list? Say the same thing and write nothing.
-    const found = await doFetch(
-      `${NOTION_API}/data_sources/${encodeURIComponent(dataSourceId)}/query`,
-      {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          filter: { property: "Email", title: { equals: email } },
-          page_size: 1,
-        }),
-        signal: AbortSignal.timeout(8000),
-      },
-    );
-    if (!found.ok) {
-      await notionError(found, "lookup");
-      return json({ error: WAITLIST_UNAVAILABLE_ERROR }, 503);
-    }
-    const existing = (await found.json()) as { results?: { id?: string }[] };
-    const row = existing.results?.[0];
-    if (row) {
-      // Someone already on the list asking to skip it: mark their row so the
-      // team sees the request. A plain signup leaves the row as it is.
-      if (skip && row.id) {
-        const updated = await doFetch(
-          `${NOTION_API}/pages/${encodeURIComponent(row.id)}`,
-          {
-            method: "PATCH",
-            headers,
-            body: JSON.stringify({
-              properties: { Source: { select: { name: source } } },
-            }),
-            signal: AbortSignal.timeout(8000),
-          },
-        );
-        if (!updated.ok) {
-          await notionError(updated, "update");
-          return json({ error: WAITLIST_UNAVAILABLE_ERROR }, 503);
-        }
-      }
-      return json({ ok: true }, 200);
-    }
+    customer = await isExistingCustomer(email);
+  } catch {
+    console.error("[waitlist] customer check failed");
+  }
 
-    // Only ticked when the check positively says so; "don't know" (null) and a
-    // failed check both leave it unticked.
-    let customer: boolean | null = null;
-    try {
-      customer = await isExistingCustomer(email);
-    } catch {
-      console.error("[waitlist] customer check failed");
-    }
-
-    const created = await doFetch(`${NOTION_API}/pages`, {
+  try {
+    const posted = await doFetch(webhook, {
       method: "POST",
-      headers,
-      body: JSON.stringify({
-        parent: { type: "data_source_id", data_source_id: dataSourceId },
-        properties: {
-          Email: { title: [{ text: { content: email } }] },
-          Status: { status: { name: "New" } },
-          Source: { select: { name: source } },
-          ...(customer === true
-            ? { "Existing Assembly customer": { checkbox: true } }
-            : {}),
-        },
-      }),
-      signal: AbortSignal.timeout(8000),
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: slackText(email, skip, customer) }),
+      signal: AbortSignal.timeout(SLACK_TIMEOUT_MS),
     });
-    if (!created.ok) {
-      await notionError(created, "create");
+    if (!posted.ok) {
+      // Status only: the URL is the secret and the body can echo the email.
+      console.error(`[waitlist] Slack post failed: ${posted.status}`);
       return json({ error: WAITLIST_UNAVAILABLE_ERROR }, 503);
     }
     return json({ ok: true }, 200);
   } catch {
-    // Network error or timeout. No detail: the error can carry the request.
-    console.error("[waitlist] Notion request failed");
+    // Network error or timeout. No detail: the error can carry the URL.
+    console.error("[waitlist] Slack request failed");
     return json({ error: WAITLIST_UNAVAILABLE_ERROR }, 503);
   }
 }
