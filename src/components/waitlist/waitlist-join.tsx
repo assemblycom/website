@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { WaitlistEmailForm } from "./waitlist-email-form";
+import { CheckDots } from "./waitlist-dots";
 
 type Mode = "idle" | "open" | "done";
 
@@ -30,16 +31,16 @@ export function WaitlistJoin() {
 
   if (mode === "done") {
     return (
+      // The same height and shape as the button it replaces, so the page
+      // doesn't shift: the dotted check and the news.
       <p
         ref={done}
         tabIndex={-1}
         role="status"
-        className="type-h4 outline-none"
+        className="waitlist-pop inline-flex h-11 items-center gap-3 rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,var(--background))] pl-4 pr-5 text-sm outline-none"
       >
-        You&rsquo;re on the list
-        <span className="type-body mt-1 block text-muted-foreground">
-          We&rsquo;ll email you when it&rsquo;s your turn.
-        </span>
+        <CheckDots />
+        <span>You&rsquo;re on the list, we&rsquo;ll email you</span>
       </p>
     );
   }

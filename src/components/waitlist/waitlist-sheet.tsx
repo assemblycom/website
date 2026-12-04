@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { CloseDots } from "./waitlist-dots";
 
 // ─────────────────────────────────────────────────────────────────────────
 // SHEET — a quiet modal panel of frosted glass: a right-hand panel from md
@@ -22,41 +23,6 @@ import { createPortal } from "react-dom";
 // ─────────────────────────────────────────────────────────────────────────
 
 const EXIT_MS = 350;
-
-/** Corner dots of the close mark, as [x, y] offsets from its centre. */
-const CLOSE_CORNERS = [
-  [-1, -1],
-  [1, -1],
-  [-1, 1],
-  [1, 1],
-] as const;
-const CLOSE_STEP = 6;
-const CLOSE_DOT_R = 1.75;
-
-/** The close mark: an x drawn in five dots, whose corners spread on hover. */
-function CloseDots() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="-9 -9 18 18"
-      fill="currentColor"
-      aria-hidden
-    >
-      <circle r={CLOSE_DOT_R} />
-      {CLOSE_CORNERS.map(([x, y]) => (
-        <circle
-          key={`${x}${y}`}
-          cx={x * CLOSE_STEP}
-          cy={y * CLOSE_STEP}
-          r={CLOSE_DOT_R}
-          style={{ "--x": `${x}px`, "--y": `${y}px` } as React.CSSProperties}
-          className="transition-transform duration-200 ease-out group-hover:translate-x-[var(--x)] group-hover:translate-y-[var(--y)] motion-reduce:transition-none"
-        />
-      ))}
-    </svg>
-  );
-}
 
 export function Sheet({
   open,
