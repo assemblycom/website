@@ -7,6 +7,7 @@ import { WAITLIST_HONEYPOT_FIELD } from "@/lib/waitlist-fields";
 // Same pattern the demo form validates with.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const EMPTY_EMAIL_ERROR = "Enter your email";
 const INVALID_EMAIL_ERROR = "Enter a valid email";
 const SEND_ERROR = "Something went wrong, try again";
 
@@ -19,6 +20,9 @@ const FIELD = "h-11 !rounded-full !bg-foreground/[0.04] !px-5 !py-0";
 const STACKED_FIELD = "basis-full";
 // The button goes last, so an error shows right under the field it is about.
 const STACKED_SUBMIT = "order-last sm:w-full";
+// Inline, the button wraps under the field on phones; it goes last there too,
+// so the error sits under the field rather than under the button.
+const INLINE_SUBMIT = "max-sm:order-last";
 
 /**
  * One email field and the site's solid pill, posting to /api/waitlist. Used by
@@ -64,7 +68,7 @@ export function WaitlistEmailForm({
     if (pending) return;
     const value = (input.current?.value ?? "").trim();
     if (!EMAIL_PATTERN.test(value)) {
-      setError(INVALID_EMAIL_ERROR);
+      setError(value ? INVALID_EMAIL_ERROR : EMPTY_EMAIL_ERROR);
       input.current?.focus();
       return;
     }
@@ -125,7 +129,11 @@ export function WaitlistEmailForm({
         autoComplete="email"
         placeholder="Your email"
         required
-        aria-invalid={error === INVALID_EMAIL_ERROR ? true : undefined}
+        aria-invalid={
+          error === INVALID_EMAIL_ERROR || error === EMPTY_EMAIL_ERROR
+            ? true
+            : undefined
+        }
         aria-describedby={error ? errorId : undefined}
         onChange={() => error && setError("")}
         className={`${FIELD_CLS} min-w-0 flex-1 basis-56 aria-[invalid=true]:border-[var(--mock-negative-fg)] ${FIELD} ${stacked ? STACKED_FIELD : ""}`}
@@ -151,7 +159,7 @@ export function WaitlistEmailForm({
         type="submit"
         disabled={pending}
         aria-busy={pending}
-        className={stacked ? `${SUBMIT} ${STACKED_SUBMIT}` : SUBMIT}
+        className={`${SUBMIT} ${stacked ? STACKED_SUBMIT : INLINE_SUBMIT}`}
       >
         {submitLabel}
       </button>

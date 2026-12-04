@@ -42,6 +42,7 @@ export function Sheet({
   const [entered, setEntered] = useState(false);
   const [prevOpen, setPrevOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
   // Mount as soon as it is asked for (adjusting state while rendering, rather
@@ -131,12 +132,33 @@ export function Sheet({
     [onClose],
   );
 
+  // The layer follows the part of the screen actually visible. On iPhone the
+  // keyboard (and the page scroll it causes) doesn't resize the page, so a
+  // drawer pinned to the page's bottom would sit behind the keyboard.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const el = layer.current;
+    if (!mounted || !vv || !el) return;
+    const follow = () => {
+      el.style.top = `${vv.offsetTop}px`;
+      el.style.height = `${vv.height}px`;
+    };
+    follow();
+    vv.addEventListener("resize", follow);
+    vv.addEventListener("scroll", follow);
+    return () => {
+      vv.removeEventListener("resize", follow);
+      vv.removeEventListener("scroll", follow);
+    };
+  }, [mounted]);
+
   if (!mounted) return null;
 
   return createPortal(
     <div
+      ref={layer}
       data-theme="dark"
-      className="fixed inset-0 z-[100] text-foreground"
+      className="fixed inset-x-0 top-0 z-[100] h-dvh text-foreground"
       onKeyDown={onKeyDown}
     >
       <div
@@ -151,7 +173,7 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-[20px] border-t border-border bg-background/60 backdrop-blur-2xl transition-[opacity,translate] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[min(460px,100%)] sm:rounded-none sm:border-l sm:border-t-0 ${
+        className={`absolute inset-x-0 bottom-0 flex max-h-[88%] flex-col rounded-t-[20px] border-t border-border bg-background/60 backdrop-blur-2xl transition-[opacity,translate] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[min(460px,100%)] sm:rounded-none sm:border-l sm:border-t-0 ${
           shown
             ? "translate-x-0 translate-y-0 opacity-100"
             : "translate-y-8 opacity-0 sm:translate-x-7 sm:translate-y-0"
