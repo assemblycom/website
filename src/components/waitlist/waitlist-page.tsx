@@ -1,72 +1,116 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ColorFlow } from "./color-flow";
 import { WaitlistFooter } from "./waitlist-footer";
 import { WaitlistJoin } from "./waitlist-join";
 import { WaitlistSubhead } from "./waitlist-subhead";
-import { WAITLIST_HEADLINE, WAITLIST_SKIP_URL } from "./waitlist-copy";
+import {
+  WaitlistDemoPhone,
+  WaitlistDemoProvider,
+  WaitlistHeroPhone,
+} from "./waitlist-demo";
+import { WAITLIST_HEADLINE } from "./waitlist-copy";
+import { WaitlistSkip } from "./waitlist-skip";
+import { WaitlistCursor } from "./waitlist-cursor";
 
-const SKIP =
-  "text-muted-foreground transition-colors hover:text-foreground";
-
-const SkipLink = ({ className }: { className: string }) => (
-  <a
-    href={WAITLIST_SKIP_URL}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={`${SKIP} ${className}`}
-  >
-    Customers skip the line
-  </a>
-);
+/** Lines in the background grid: 12 columns from md, 4 on phones. */
+const GRID_LINES = 13;
+const GRID_LINES_PHONE = 5;
+/** On phones every third line stays, which keeps them evenly spaced. */
+const GRID_PHONE_STEP = (GRID_LINES - 1) / (GRID_LINES_PHONE - 1);
 
 /**
- * The waitlist one-pager. One screen on a desktop: logo and a small link on the
- * top row, one narrow left-aligned column of copy with a single action, and the
- * footer row, over the drifting colour flow. The page renders its own chrome
+ * The waitlist one-pager: logo and the skip link on the top row, the headline
+ * and its action centred, then the sentence, the demo phone and the footer
+ * links, always in the dark theme. The page renders its own chrome
  * (see RootShell), so there is no site nav or footer around it.
  */
 export function WaitlistPage() {
   return (
+    // Always dark, whatever the visitor's theme: the page carries the dark
+    // tokens itself rather than reading <html data-theme>.
+    // From xl the page is one screen, capped at the height where the phone
+    // reaches full size and centred, so a very tall window gets even space
+    // above and below rather than a gap between the action and the phone.
     <div
-      data-waitlist-root
-      className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground"
+      data-theme="dark"
+      className="bg-background xl:flex xl:min-h-dvh xl:flex-col xl:justify-center"
     >
-      <ColorFlow />
-
-      <header className="relative z-10">
-        <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-6 px-6 md:px-10">
-          <Link href="/" aria-label="Assembly">
-            <Image
-              src="/images/logo-lockup.svg"
-              alt="Assembly"
-              width={108}
-              height={20}
-              priority
-              className="[[data-theme=dark]_&]:brightness-0 [[data-theme=dark]_&]:invert"
+      {/* A faint column grid behind the page, on the same content box as
+          the header and footer, so the layout sits on its lines: from xl the
+          sentence takes the first four columns, the links the last four and
+          the phone the middle. */}
+      <div aria-hidden className="pointer-events-none fixed inset-0">
+        <div className="mx-auto flex h-full w-full max-w-[1600px] justify-between px-6 md:px-10">
+          {Array.from({ length: GRID_LINES }, (_, i) => (
+            <span
+              key={i}
+              className={`w-px bg-foreground/[0.06] ${i % GRID_PHONE_STEP === 0 ? "" : "hidden md:block"}`}
             />
-          </Link>
-          <SkipLink className="type-caption hidden md:inline" />
+          ))}
         </div>
-      </header>
-
-      <main id="main" className="relative flex-1">
-        <div className="mx-auto w-full max-w-[1600px] px-6 pt-[clamp(1.5rem,7vh,5rem)] md:px-10">
-          <div className="max-w-2xl">
-            <p className="type-eyebrow text-muted-foreground">Early access</p>
-            <h1 className="type-display mt-3 text-balance">
-              {WAITLIST_HEADLINE}
-            </h1>
-            <WaitlistSubhead />
-            <div className="mt-8 min-h-[44px]">
-              <WaitlistJoin />
+      </div>
+      <div
+        data-waitlist-root
+        className="relative flex min-h-dvh flex-col overflow-x-clip text-foreground xl:h-[min(100dvh,1480px)] xl:min-h-0 xl:overflow-clip"
+      >
+        <WaitlistDemoProvider>
+          <header className="relative z-10">
+            <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-4 px-6 md:px-10">
+              {/* The full lockup, or the square app tile on phones, where the
+                lockup and the skip link crowd one row. */}
+              <Link href="/" aria-label="Assembly">
+                <Image
+                  src="/images/logo-lockup.svg"
+                  alt=""
+                  width={108}
+                  height={20}
+                  priority
+                  className="hidden sm:block [[data-theme=dark]_&]:brightness-0 [[data-theme=dark]_&]:invert"
+                />
+                <Image
+                  src="/images/waitlist/logo-tile.svg"
+                  alt=""
+                  width={28}
+                  height={28}
+                  priority
+                  className="sm:hidden"
+                />
+              </Link>
+              <WaitlistSkip className="whitespace-nowrap" />
             </div>
-            <SkipLink className="type-caption mt-4 inline-block text-muted-foreground md:hidden" />
-          </div>
-        </div>
-      </main>
+          </header>
 
-      <WaitlistFooter />
+          <main id="main" className="relative flex-1">
+            <div className="mx-auto w-full max-w-[1600px] px-6 pb-5 md:px-10 md:pb-7">
+              {/* The headline and its one action, centred. The sentence and the
+              demo phone sit in the footer row (see WaitlistFooter). From xl the
+              phone rises out of that row into this space, so it is kept at
+              least as tall as it takes for the phone's top to clear the
+              headline. */}
+              <section className="flex flex-col items-center pb-6 pt-14 text-center md:py-16 xl:-mt-12 xl:pt-0">
+                <h1 className="type-display-xl max-w-[14ch] text-balance">
+                  {WAITLIST_HEADLINE}
+                </h1>
+                <div
+                  data-waitlist-join
+                  className="mt-6 flex min-h-[44px] w-full items-start justify-center"
+                >
+                  <WaitlistJoin />
+                </div>
+              </section>
+            </div>
+          </main>
+
+          {/* From xl the demo phone stands on the footer line, centred under
+            the action. */}
+          <WaitlistHeroPhone />
+          <WaitlistCursor />
+          <WaitlistFooter
+            lead={<WaitlistSubhead />}
+            phone={<WaitlistDemoPhone />}
+          />
+        </WaitlistDemoProvider>
+      </div>
     </div>
   );
 }

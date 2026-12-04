@@ -10,8 +10,9 @@ import {
 import { createPortal } from "react-dom";
 
 // ─────────────────────────────────────────────────────────────────────────
-// SHEET — a quiet modal panel: a right-hand panel from md up, a bottom sheet on
-// phones, over a soft dim. Used for the waitlist FAQ.
+// SHEET — a quiet modal panel of frosted glass: a right-hand panel from md
+// up, a bottom sheet on phones, over a soft dim. Used for the waitlist FAQ and
+// the skip-the-line request.
 //
 // It is a real dialog: role="dialog" + aria-modal, focus moves in and is
 // trapped, Esc / the backdrop / "Close" all close it and focus returns to what
@@ -21,6 +22,41 @@ import { createPortal } from "react-dom";
 // ─────────────────────────────────────────────────────────────────────────
 
 const EXIT_MS = 350;
+
+/** Corner dots of the close mark, as [x, y] offsets from its centre. */
+const CLOSE_CORNERS = [
+  [-1, -1],
+  [1, -1],
+  [-1, 1],
+  [1, 1],
+] as const;
+const CLOSE_STEP = 6;
+const CLOSE_DOT_R = 1.75;
+
+/** The close mark: an x drawn in five dots, whose corners spread on hover. */
+function CloseDots() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="-9 -9 18 18"
+      fill="currentColor"
+      aria-hidden
+    >
+      <circle r={CLOSE_DOT_R} />
+      {CLOSE_CORNERS.map(([x, y]) => (
+        <circle
+          key={`${x}${y}`}
+          cx={x * CLOSE_STEP}
+          cy={y * CLOSE_STEP}
+          r={CLOSE_DOT_R}
+          style={{ "--x": `${x}px`, "--y": `${y}px` } as React.CSSProperties}
+          className="transition-transform duration-200 ease-out group-hover:translate-x-[var(--x)] group-hover:translate-y-[var(--y)] motion-reduce:transition-none"
+        />
+      ))}
+    </svg>
+  );
+}
 
 export function Sheet({
   open,
@@ -132,7 +168,11 @@ export function Sheet({
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100]" onKeyDown={onKeyDown}>
+    <div
+      data-theme="dark"
+      className="fixed inset-0 z-[100] text-foreground"
+      onKeyDown={onKeyDown}
+    >
       <div
         aria-hidden
         onClick={onClose}
@@ -145,24 +185,22 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-[20px] border-t border-border bg-background transition-[opacity,translate] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[min(520px,100%)] sm:rounded-none sm:border-l sm:border-t-0 ${
+        className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-[20px] border-t border-border bg-background/60 backdrop-blur-2xl transition-[opacity,translate] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[min(460px,100%)] sm:rounded-none sm:border-l sm:border-t-0 ${
           shown
             ? "translate-x-0 translate-y-0 opacity-100"
             : "translate-y-8 opacity-0 sm:translate-x-7 sm:translate-y-0"
         }`}
       >
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7 sm:py-5">
+        <div className="flex shrink-0 items-center justify-between gap-4 px-5 pb-5 pt-5 sm:px-7 sm:pb-6 sm:pt-7">
           <h2 className="type-h3">{title}</h2>
           <button
             ref={closeBtn}
             type="button"
             onClick={onClose}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-foreground/20 px-4 py-1.5 text-sm text-foreground transition-colors hover:bg-foreground/[0.06] [[data-theme=dark]_&]:border-white/25"
+            aria-label="Close"
+            className="group -mr-3 grid size-11 shrink-0 cursor-pointer place-items-center text-foreground"
           >
-            Close
-            <span aria-hidden className="text-lg leading-none">
-              &times;
-            </span>
+            <CloseDots />
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(28px,env(safe-area-inset-bottom))] sm:px-7">

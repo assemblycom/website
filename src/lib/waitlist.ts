@@ -1,6 +1,9 @@
 import { INVALID_EMAIL_ERROR } from "./constants";
 import { isExistingAssemblyCustomer } from "./waitlist-customer-check";
-import { WAITLIST_HONEYPOT_FIELD } from "./waitlist-fields";
+import {
+  WAITLIST_HONEYPOT_FIELD,
+  WAITLIST_SKIP_SOURCE,
+} from "./waitlist-fields";
 
 // ─────────────────────────────────────────────────────────────────────────
 // WAITLIST SIGNUP — the logic behind POST /api/waitlist, kept out of the route
@@ -11,7 +14,7 @@ import { WAITLIST_HONEYPOT_FIELD } from "./waitlist-fields";
 // sends an email and gets back "ok" or an error.
 //
 // Properties written (the database's own names): Email (title), Status = New,
-// Source = Website, and "Existing Assembly customer" only when the customer
+// Source = Website (or "Skip the line" for a skip request), and "Existing Assembly customer" only when the customer
 // check says true. "Joined at" is Notion's own created-time column.
 //
 // Every success looks the same to the caller, including an address that is
@@ -28,6 +31,11 @@ const MAX_BODY_BYTES = 2048;
 const MAX_EMAIL_LENGTH = 254;
 // Same pattern the demo-booking form validates with.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** The Source a signup gets, by where it came from: the waitlist form, or the
+ *  "Customers skip the line" request, which asks the team to reach out. */
+const SOURCE_WEBSITE = "Website";
+const SOURCE_SKIP = "Skip the line";
 
 export const WAITLIST_UNAVAILABLE_ERROR =
   "We couldn't add you just now. Try again in a moment.";
@@ -124,6 +132,9 @@ export async function handleWaitlistSignup(
     return json({ error: INVALID_EMAIL_ERROR }, 400);
   }
 
+  const skip = fields.source === WAITLIST_SKIP_SOURCE;
+  const source = skip ? SOURCE_SKIP : SOURCE_WEBSITE;
+
   const token = env.NOTION_WAITLIST_TOKEN;
   const dataSourceId = env.NOTION_WAITLIST_DATA_SOURCE_ID;
   if (!token || !dataSourceId) {
@@ -152,8 +163,28 @@ export async function handleWaitlistSignup(
       await notionError(found, "lookup");
       return json({ error: WAITLIST_UNAVAILABLE_ERROR }, 503);
     }
-    const existing = (await found.json()) as { results?: unknown[] };
-    if (existing.results && existing.results.length > 0) {
+    const existing = (await found.json()) as { results?: { id?: string }[] };
+    const row = existing.results?.[0];
+    if (row) {
+      // Someone already on the list asking to skip it: mark their row so the
+      // team sees the request. A plain signup leaves the row as it is.
+      if (skip && row.id) {
+        const updated = await doFetch(
+          `${NOTION_API}/pages/${encodeURIComponent(row.id)}`,
+          {
+            method: "PATCH",
+            headers,
+            body: JSON.stringify({
+              properties: { Source: { select: { name: source } } },
+            }),
+            signal: AbortSignal.timeout(8000),
+          },
+        );
+        if (!updated.ok) {
+          await notionError(updated, "update");
+          return json({ error: WAITLIST_UNAVAILABLE_ERROR }, 503);
+        }
+      }
       return json({ ok: true }, 200);
     }
 
@@ -174,7 +205,7 @@ export async function handleWaitlistSignup(
         properties: {
           Email: { title: [{ text: { content: email } }] },
           Status: { status: { name: "New" } },
-          Source: { select: { name: "Website" } },
+          Source: { select: { name: source } },
           ...(customer === true
             ? { "Existing Assembly customer": { checkbox: true } }
             : {}),

@@ -19,7 +19,7 @@ function notion({ existing = 0, lookupStatus = 200, createStatus = 200, throwOn 
     if (throwOn && url.includes(throwOn)) throw new Error('network down (secret-token)');
     if (url.includes('/query')) {
       return Response.json(
-        lookupStatus === 200 ? { results: Array.from({ length: existing }, () => ({})) } : { code: 'unauthorized' },
+        lookupStatus === 200 ? { results: Array.from({ length: existing }, () => ({ id: 'row-1' })) } : { code: 'unauthorized' },
         { status: lookupStatus },
       );
     }
@@ -49,6 +49,28 @@ test('a new email is written to Notion with Status New and Source Website', asyn
   assert.equal('Existing Assembly customer' in create.body.properties, false);
   assert.equal(create.init.headers.authorization, 'Bearer secret-token');
   assert.equal(create.init.headers['notion-version'], '2025-09-03');
+});
+
+test('a skip request is written with Source Skip the line', async () => {
+  const { res, n } = await run({ email: 'jane@company.com', source: 'skip' });
+  assert.equal(res.status, 200);
+  const create = n.calls[1];
+  assert.equal(create.body.properties.Source.select.name, 'Skip the line');
+});
+
+test('a skip request for an email already on the list marks that row', async () => {
+  const { res, n } = await run({ email: 'jane@company.com', source: 'skip' }, { n: notion({ existing: 1 }) });
+  assert.equal(res.status, 200);
+  assert.equal(n.calls.length, 2);
+  const update = n.calls[1];
+  assert.equal(update.url, 'https://api.notion.com/v1/pages/row-1');
+  assert.equal(update.init.method, 'PATCH');
+  assert.deepEqual(update.body.properties, { Source: { select: { name: 'Skip the line' } } });
+});
+
+test('a failed skip update is reported, not confirmed', async () => {
+  const { res } = await run({ email: 'jane@company.com', source: 'skip' }, { n: notion({ existing: 1, createStatus: 500 }) });
+  assert.equal(res.status, 503);
 });
 
 test('an email already on the list gets the same success and no second row', async () => {

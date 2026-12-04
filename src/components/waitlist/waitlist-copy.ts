@@ -12,9 +12,6 @@ export const WAITLIST_HEADLINE_B =
  */
 export const WAITLIST_HEADLINE = WAITLIST_HEADLINE_A;
 
-/** "Customers skip the line" link. Placeholder until the real flow exists. */
-export const WAITLIST_SKIP_URL = "https://assembly.com";
-
 export const WAITLIST_FAQ: FAQEntry[] = [
   {
     question: "Do I need to use Assembly already?",
