@@ -38,6 +38,12 @@ test('a new email is posted to the Slack webhook', async () => {
   assert.equal(n.calls[0].body.text, 'New waitlist signup: jane@company.com');
 });
 
+test('Slack control syntax in the address is escaped, not sent as a mention', async () => {
+  const { res, n } = await run({ email: '<!channel>@example.com' });
+  assert.equal(res.status, 200);
+  assert.equal(n.calls[0].body.text, 'New waitlist signup: &lt;!channel&gt;@example.com');
+});
+
 test('a skip request says so in the message', async () => {
   const { n } = await run({ email: 'jane@company.com', source: 'skip' });
   assert.equal(n.calls[0].body.text, 'New waitlist signup: jane@company.com (asked to skip the line)');

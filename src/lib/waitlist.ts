@@ -53,13 +53,18 @@ function sameOrigin(request: Request): boolean {
   }
 }
 
+// Slack reads <…> as mentions and links, so a visitor's text could otherwise
+// ping the channel; these three are the escapes Slack documents.
+const escapeSlack = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 /** The Slack message for one signup: the address, plus what the team acts on. */
 function slackText(email: string, skip: boolean, customer: boolean | null) {
   const notes = [
     skip ? "asked to skip the line" : "",
     customer === true ? "existing Assembly customer" : "",
   ].filter(Boolean);
-  return `New waitlist signup: ${email}${notes.length ? ` (${notes.join(", ")})` : ""}`;
+  return `New waitlist signup: ${escapeSlack(email)}${notes.length ? ` (${notes.join(", ")})` : ""}`;
 }
 
 export async function handleWaitlistSignup(
