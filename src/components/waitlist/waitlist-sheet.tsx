@@ -113,7 +113,7 @@ export function Sheet({
         panel.current.querySelectorAll<HTMLElement>(
           "button, [href], summary, input, [tabindex]:not([tabindex='-1'])",
         ),
-      ).filter((n) => n.offsetParent !== null);
+      ).filter((n) => n.offsetParent !== null && !n.matches(":disabled"));
       if (!f.length) return;
       const first = f[0];
       const last = f[f.length - 1];

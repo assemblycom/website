@@ -6403,13 +6403,18 @@ html:has([data-waitlist-root]) body {
 
 /* The phrase chip: plain text in the foreground colour against the muted
    sentence, with no fill or underline. It is not a link, so the cursor stays
-   the default; hover, focus or tap opens its demo, and the demo playing is
-   the focus cue, so the chip draws no ring. */
+   the default; hover, focus or tap opens its demo. A mouse or tap draws no
+   ring; tabbing to it does, since the demo alone may not change. */
 .waitlist-chip {
   cursor: default;
+  border-radius: 4px;
 }
 .waitlist-chip:focus-visible {
   outline: none;
+}
+html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--foreground) 45%, transparent);
+  outline-offset: 3px;
 }
 /* The hover demo's surfaces in dark: the mock ladder the hero rail uses
    (.v76-card-row), scoped to the demo so its cards, wells, chips and ink flip
