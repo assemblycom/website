@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import { CustomersCta } from "@/components/customers/customers-cta";
 import { PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta";
-import { YearField } from "@/components/year-in-review/year-field";
+import { CustomersCta } from "@/components/customers/customers-cta";
+import { GlitchTitle } from "@/components/year-in-review/glitch-title";
 import { CodeBlock } from "@/components/year-in-review/code-block";
+import {
+  ReleaseIndex,
+  type Release,
+} from "@/components/year-in-review/release-index";
 import {
   DataTable,
   type DataRow,
@@ -49,20 +53,108 @@ const NUMBER_ROWS: DataRow[] = [
   { label: "Median first response", values: ["3h 10m", "1h 45m", "38m"] },
 ];
 
+const RELEASES: Release[] = [
+  {
+    name: "App builder",
+    month: "Apr",
+    href: "/ai-app-builder",
+    features: [
+      {
+        label: "Templates",
+        detail:
+          "Left beta in April and now builds from templates, so a firm starts from a working intake form or tracker instead of a blank page.",
+      },
+      {
+        label: "Chat edits",
+        detail:
+          "Shape an app by describing the change. The builder edits the running app and keeps the version that worked.",
+      },
+      {
+        label: "Publishing",
+        detail:
+          "Publish to the client portal in one step, with the same permissions the rest of the workspace already uses.",
+      },
+    ],
+  },
+  {
+    name: "Client portal",
+    month: "Jun",
+    href: "/client-portal",
+    features: [
+      {
+        label: "Editor",
+        detail:
+          "A new editor for the portal's pages, so a firm can rearrange what clients see without asking us.",
+      },
+      {
+        label: "Themes",
+        detail:
+          "Themes that follow a firm's brand, from the login screen to the emails clients receive.",
+      },
+      {
+        label: "Mobile app",
+        detail:
+          "Clients can upload a document or approve an invoice from their phone.",
+      },
+    ],
+  },
+  {
+    name: "CRM",
+    month: "Sep",
+    href: "/updates",
+    features: [
+      {
+        label: "Companies",
+        detail:
+          "Every contact at a client in one place, with the company's files, invoices and messages beside them.",
+      },
+      {
+        label: "Archiving",
+        detail:
+          "Set aside relationships that have ended without losing their history.",
+      },
+      {
+        label: "Custom views",
+        detail: "Save the filters a team looks at every morning.",
+      },
+    ],
+  },
+  {
+    name: "Billing",
+    month: "Nov",
+    href: "/updates",
+    features: [
+      {
+        label: "Retainers",
+        detail:
+          "Charge a fixed amount every month and track what it covers, the way most firms already sell.",
+      },
+      {
+        label: "Refunds",
+        detail: "Refund a payment from the invoice it came from.",
+      },
+      {
+        label: "Usage pricing",
+        detail: "Bill clients by the hour, the filing or the seat.",
+      },
+    ],
+  },
+];
+
 // Wide elements break out of the reading column to one shared width, centred
 // on it, the way the blog's announcement covers do.
 const WIDE = "relative left-1/2 w-[min(100vw-3rem,64rem)] -translate-x-1/2";
 // The reading column, with the blog's article type and no orphaned last words.
+// The release index runs wider still, because each row holds three columns.
+const WIDER = "relative left-1/2 w-[min(100vw-3rem,80rem)] -translate-x-1/2";
 const PROSE = "post-body [&_:is(p,blockquote)]:text-pretty [&_h2]:text-balance";
 
 export default function YearInReviewPage() {
   return (
     <article className="px-6 pb-24 pt-4 md:px-10 md:pb-32 md:pt-6">
-      {/* The hero: a centred stack of date, title and deck over a field of
-          squares that lights up around the cursor, the way OpenAI opens its
-          research posts. The field is the artwork, so there is no cover image. */}
+      {/* The hero: a centred stack of date, title and deck. The title's slow
+          smear is the artwork, so there is no cover image. */}
       <section className="relative mx-auto max-w-[80rem] py-24 md:py-36">
-        <YearField />
         <header className="relative mx-auto max-w-[64rem] text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="rounded-sm bg-muted px-2.5 py-1 text-xs uppercase leading-none tracking-[0.06em] text-muted-foreground [font-family:var(--font-diatype-mono),ui-monospace,monospace] [[data-theme=dark]_&]:bg-white/[0.06]">
@@ -70,9 +162,10 @@ export default function YearInReviewPage() {
             </span>
             <p className="type-body text-muted-foreground">December 15, 2026</p>
           </div>
-          <h1 className="type-display-xl mt-5 text-balance text-foreground">
-            Looking back on 2026
-          </h1>
+          <GlitchTitle
+            text="Looking back on 2026"
+            className="type-display-xl mt-5 text-balance text-foreground"
+          />
           <p className="type-lead mx-auto mt-5 max-w-[34rem] text-balance text-muted-foreground md:text-lg">
             What we built, who built with us, and what we learned along the way.
           </p>
@@ -180,46 +273,17 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <div className={cn(WIDE, "mt-12 grid gap-6 md:grid-cols-2")}>
-          <Figure
-            ratio="aspect-[4/3]"
-            caption="Placeholder caption. Templates in the app builder."
-          />
-          <Figure
-            ratio="aspect-[4/3]"
-            caption="Placeholder caption. The new client portal editor."
-          />
-        </div>
-
-        <div className={cn(PROSE, "mt-12")}>
+        <div className={cn(PROSE, "mt-6")}>
           <p>
             Most of the year went into the parts firms touch every day. Each
             release started with the same question: what are firms still doing
             by hand, and what would it take to stop?
           </p>
-          <ul>
-            <li>
-              The <Link href="/ai-app-builder">app builder</Link> left beta in
-              April and now builds from templates, so a firm starts from a
-              working intake form or tracker and shapes it by chat instead of
-              starting from a blank page.
-            </li>
-            <li>
-              The <Link href="/client-portal">client portal</Link> got a new
-              editor, themes that follow a firm&apos;s brand, and a mobile app,
-              so clients can upload a document or approve an invoice from their
-              phone.
-            </li>
-            <li>
-              The CRM learned companies, archiving and custom views. A firm can
-              now see every contact at a client in one place and set aside the
-              relationships that have ended without losing their history.
-            </li>
-            <li>
-              Billing added retainers, refunds and usage pricing, which covers
-              most of the ways our customers charge their own clients.
-            </li>
-          </ul>
+        </div>
+
+        <ReleaseIndex className={cn(WIDER, "mt-14")} releases={RELEASES} />
+
+        <div className={cn(PROSE, "mt-16")}>
           <p>
             On the platform side, the{" "}
             <a href="https://docs.assembly.com/reference">public API</a> gained
@@ -273,13 +337,6 @@ export default function YearInReviewPage() {
             <Link href="/customers">customers page</Link>, and several became
             templates that other firms now start from.
           </p>
-          <blockquote>
-            We replaced four tools in a month, and our clients noticed before we
-            told them.
-            <footer>
-              <cite>Placeholder Name</cite>, Placeholder Firm
-            </footer>
-          </blockquote>
           <p>
             At vero eos et accusamus et iusto odio dignissimos ducimus qui
             blanditiis praesentium voluptatum deleniti atque corrupti quos
