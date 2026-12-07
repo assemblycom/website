@@ -24,15 +24,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-  searchParams,
 }: {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  params: Promise<{ slug: string; page?: string }>;
 }): Promise<Metadata> {
-  const [{ slug }, { page: requested }] = await Promise.all([
-    params,
-    searchParams,
-  ]);
+  const { slug, page: requested } = await params;
   const category = await findCategory(slug);
   if (!category) return {};
   const page = pageFromParam(
@@ -53,15 +48,10 @@ export async function generateMetadata({
 
 export default async function BlogTagPage({
   params,
-  searchParams,
 }: {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  params: Promise<{ slug: string; page?: string }>;
 }) {
-  const [{ slug }, { page: requested }] = await Promise.all([
-    params,
-    searchParams,
-  ]);
+  const { slug, page: requested } = await params;
   const [category, categories, posts] = await Promise.all([
     findCategory(slug),
     getCategories(),

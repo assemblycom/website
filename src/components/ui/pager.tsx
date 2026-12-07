@@ -94,6 +94,7 @@ export function Pager({
     return hrefFor ? (
       <Link
         href={hrefFor(target)}
+        prefetch={false}
         aria-label={aria}
         className={`${STEP_CLS} ${STEP_ENABLED}`}
       >
@@ -136,7 +137,13 @@ export function Pager({
           "aria-current": page === current ? ("page" as const) : undefined,
         };
         return hrefFor ? (
-          <Link key={page} href={hrefFor(page)} className={cls} {...aria}>
+          <Link
+            key={page}
+            href={hrefFor(page)}
+            prefetch={false}
+            className={cls}
+            {...aria}
+          >
             {page}
           </Link>
         ) : (
