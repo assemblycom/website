@@ -79,6 +79,8 @@ const EXCLUDED = new Set<string>([
   // there is no reachable URL for a crawler to index. See the page's own
   // comment in src/app/hero-variant/[arm]/page.tsx.
   "/hero-variant",
+  // The `?v=` review links' rewrite target, the same case as /hero-variant.
+  "/home-version",
 ]);
 
 // /about is finished but held on staging, where it redirects to the homepage in

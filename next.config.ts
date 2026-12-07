@@ -57,6 +57,11 @@ const nextConfig: NextConfig = {
   // rather than mounted in the function.
   outputFileTracingIncludes: {
     "/updates": ["./src/content/updates/**", "./public/images/updates/**"],
+    // The changelog's ?page=N pages, which middleware serves from here.
+    "/updates/page/[page]": [
+      "./src/content/updates/**",
+      "./public/images/updates/**",
+    ],
     "/updates/[slug]": [
       "./src/content/updates/**",
       "./public/images/updates/**",

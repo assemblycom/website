@@ -19,15 +19,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-  searchParams,
 }: {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  params: Promise<{ slug: string; page?: string }>;
 }): Promise<Metadata> {
-  const [{ slug }, { page: requested }] = await Promise.all([
-    params,
-    searchParams,
-  ]);
+  const { slug, page: requested } = await params;
   const author = await getAuthor(slug);
   if (!author) return {};
   const page = pageFromParam(
@@ -49,15 +44,10 @@ export async function generateMetadata({
 
 export default async function AuthorPage({
   params,
-  searchParams,
 }: {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  params: Promise<{ slug: string; page?: string }>;
 }) {
-  const [{ slug }, { page: requested }] = await Promise.all([
-    params,
-    searchParams,
-  ]);
+  const { slug, page: requested } = await params;
   const [author, posts] = await Promise.all([
     getAuthor(slug),
     getPostsByAuthor(slug),
