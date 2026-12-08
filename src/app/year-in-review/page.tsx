@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta";
 import { CustomersCta } from "@/components/customers/customers-cta";
 import { GlitchTitle } from "@/components/year-in-review/glitch-title";
+import { RibbonTrail } from "@/components/year-in-review/ribbon-trail";
 import { CodeBlock } from "@/components/year-in-review/code-block";
 import {
   ReleaseIndex,
@@ -408,7 +409,11 @@ export default function YearInReviewPage() {
 
       <div className="-mx-6 -mb-24 mt-20 md:-mx-10 md:-mb-32 md:mt-28">
         <div className="border-t border-border" />
-        <CustomersCta />
+        {/* The shared close, with a ribbon trailing the cursor on this page only. */}
+        <div className="relative">
+          <RibbonTrail text="Wrapped 2026" />
+          <CustomersCta />
+        </div>
       </div>
     </article>
   );
