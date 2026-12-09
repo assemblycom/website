@@ -62,7 +62,7 @@ export const AI_POLICY: LegalDocument = {
           ],
         },
         {
-          id: "part-1-assembly-assistant-ai-model-providers",
+          id: "part-1-assembly-assistant-openai-as-service-provider",
           heading: "AI model providers",
           blocks: [
             { type: "p", text: "Anthropic's Claude models generate the Assistant's responses. Requests reach those models through OpenRouter, which routes them. Assembly does not use Assembly Assistant inputs or outputs to train AI models." },
