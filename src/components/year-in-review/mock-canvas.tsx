@@ -12,6 +12,20 @@ const inter = Inter({
   display: "swap",
 });
 
+// The light mock grays carry a slight blue cast; these are the same steps with
+// equal RGB, so the pictures read as neutral gray. Dark's grays are already
+// neutral, so only light is touched.
+const NEUTRAL_GRAYS = [
+  "light-ui:[--mock-window:#fcfcfc]",
+  "light-ui:[--mock-well:#f7f7f7]",
+  "light-ui:[--mock-well-2:#f2f2f2]",
+  "light-ui:[--mock-well-3:#ececec]",
+  "light-ui:[--mock-line:#e8e8e8]",
+  "light-ui:[--mock-nav-rest:#8f8f8f]",
+  "light-ui:[--muted:#f6f6f6]",
+  "light-ui:[--color-muted:#f6f6f6]",
+];
+
 /**
  * Draws a product picture once on a fixed canvas and scales it to fill the
  * card's width, so it crops the same way at every width instead of reflowing
@@ -47,6 +61,7 @@ export function MockCanvas({
       aria-hidden
       className={cn(
         inter.className,
+        NEUTRAL_GRAYS,
         "absolute inset-0 select-none overflow-hidden",
         className,
       )}

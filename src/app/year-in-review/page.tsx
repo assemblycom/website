@@ -299,9 +299,21 @@ export default function YearInReviewPage() {
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="customers">Customers who made our year</h2>
           <p>
-            A few of the firms who built the most with us this year. You can
-            read more of their stories on our{" "}
-            <Link href="/customers">customers page</Link>.
+            A few of the firms who built the most with us this year. Some
+            replaced a stack of tools with apps of their own, some moved their
+            whole client experience into one portal, and some simply kept
+            building, week after week. Each award below is a small thank you for
+            how much they taught us about what to make next. You can read more
+            of their stories on our{" "}
+            {/* Reads as the paragraph's own text, darkening on hover, rather
+                than as an underlined link. */}
+            <Link
+              href="/customers"
+              className="!text-inherit !no-underline transition-colors hover:!text-foreground"
+            >
+              customers page
+            </Link>
+            .
           </p>
         </div>
 
