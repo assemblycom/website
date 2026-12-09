@@ -10,7 +10,11 @@ import {
   YearCalendar,
   type CalendarMonth,
 } from "@/components/year-in-review/year-calendar";
-import { ImagePlaceholder } from "@/components/year-in-review/placeholder";
+import { NumbersLoop } from "@/components/year-in-review/numbers-loop";
+import {
+  NumbersPanel,
+  type WeekdayBar,
+} from "@/components/year-in-review/numbers-panel";
 import {
   CustomerShoutouts,
   type Shoutout,
@@ -134,6 +138,22 @@ const MONTHS: CalendarMonth[] = [
   },
 ];
 
+const TOP_TEMPLATES = [
+  "Client onboarding wizard",
+  "Document collector",
+  "Project tracker",
+];
+
+const WEEKDAYS: WeekdayBar[] = [
+  { day: "Monday", share: 0.82 },
+  { day: "Tuesday", share: 1 },
+  { day: "Wednesday", share: 0.9 },
+  { day: "Thursday", share: 0.86 },
+  { day: "Friday", share: 0.64 },
+  { day: "Saturday", share: 0.18 },
+  { day: "Sunday", share: 0.14 },
+];
+
 const SHOUTOUTS: Shoutout[] = [
   {
     slug: "capital-one-luxury-travel",
@@ -237,7 +257,12 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <ImagePlaceholder ratio="aspect-square" className="mt-10" />
+        <NumbersLoop
+          className="mt-10"
+          from="A short description"
+          to="Running for clients"
+          total="38,620 apps"
+        />
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
@@ -253,7 +278,14 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <ImagePlaceholder ratio="aspect-square" className="mt-10" />
+        <NumbersPanel
+          className="mt-10"
+          templates={TOP_TEMPLATES}
+          weekdays={WEEKDAYS}
+          busiestDay="Tuesday"
+          countries="64"
+          longestThread="412 messages"
+        />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="customers">Customers who made our year</h2>
