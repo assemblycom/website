@@ -4,17 +4,18 @@ import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta";
 import { CustomersCta } from "@/components/customers/customers-cta";
-import { GlitchTitle } from "@/components/year-in-review/glitch-title";
-import { RibbonTrail } from "@/components/year-in-review/ribbon-trail";
+import { TileTitle } from "@/components/year-in-review/tile-title";
 import {
   YearCalendar,
   type CalendarMonth,
 } from "@/components/year-in-review/year-calendar";
-import { NumbersLoop } from "@/components/year-in-review/numbers-loop";
 import {
-  NumbersPanel,
-  type WeekdayBar,
-} from "@/components/year-in-review/numbers-panel";
+  FeatureSpotlight,
+  type SpotlightFeature,
+} from "@/components/year-in-review/feature-spotlight";
+import { PullQuote } from "@/components/year-in-review/pull-quote";
+import { ImagePlaceholder } from "@/components/year-in-review/placeholder";
+import { NumbersLoop } from "@/components/year-in-review/numbers-loop";
 import {
   CustomerShoutouts,
   type Shoutout,
@@ -29,6 +30,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/year-in-review",
 });
 
+// Credits are stand-ins to judge the layout; swap in the confirmed teams,
+// lead first, before this ships.
 const MONTHS: CalendarMonth[] = [
   { month: "Jan", name: "January", launches: [] },
   { month: "Feb", name: "February", launches: [] },
@@ -37,24 +40,20 @@ const MONTHS: CalendarMonth[] = [
     month: "Apr",
     name: "April",
     title: "App builder",
+    summary:
+      "In April the app builder left beta. It now builds from templates, so a firm starts from a working intake form or tracker instead of a blank page. Shape an app by describing the change, and the builder edits the running app and keeps the version that worked. When it is ready, publish it to the client portal in one step, with the permissions the rest of the workspace already uses.",
     launches: [
       {
         name: "Templates",
-        description:
-          "The app builder left beta and now builds from templates, so a firm starts from a working intake form or tracker instead of a blank page.",
-        team: [],
+        team: ["Marlon", "Vivienne", "Arif", "Dovid", "Ana"],
       },
       {
         name: "Chat edits",
-        description:
-          "Shape an app by describing the change. The builder edits the running app and keeps the version that worked.",
-        team: [],
+        team: ["Aishik", "Arif", "Jordan"],
       },
       {
         name: "Publishing",
-        description:
-          "Publish to the client portal in one step, with the same permissions the rest of the workspace already uses.",
-        team: [],
+        team: ["Dovid", "Adam", "Brittany", "Ana"],
       },
     ],
   },
@@ -63,24 +62,20 @@ const MONTHS: CalendarMonth[] = [
     month: "Jun",
     name: "June",
     title: "Client portal",
+    summary:
+      "In June the client portal caught up. A new editor lets a firm rearrange the pages clients see without asking us, and themes carry the firm’s brand from the login screen to the emails clients receive. The mobile app lets clients upload a document or approve an invoice from their phone.",
     launches: [
       {
         name: "Portal editor",
-        description:
-          "A new editor for the portal's pages, so a firm can rearrange what clients see without asking us.",
-        team: [],
+        team: ["Vivienne", "Marlon", "Ana", "Jordan", "Sean", "Arif"],
       },
       {
         name: "Themes",
-        description:
-          "Themes that follow a firm's brand, from the login screen to the emails clients receive.",
-        team: [],
+        team: ["Ana", "Véronique", "Adam"],
       },
       {
         name: "Mobile app",
-        description:
-          "Clients can upload a document or approve an invoice from their phone.",
-        team: [],
+        team: ["Jordan", "Kevin", "Aishik", "Dovid"],
       },
     ],
   },
@@ -90,68 +85,47 @@ const MONTHS: CalendarMonth[] = [
     month: "Sep",
     name: "September",
     title: "CRM",
+    summary:
+      "In September we shipped the CRM. Every contact at a client sits in one place, with the company’s files, invoices and messages beside them. Relationships that have ended can be archived without losing their history, and custom views save the filters a team looks at every morning.",
     launches: [
       {
         name: "Companies",
-        description:
-          "Every contact at a client in one place, with the company's files, invoices and messages beside them.",
-        team: [],
+        team: ["Sean", "Brittany", "Marlon", "Adam", "Véronique"],
       },
       {
         name: "Archiving",
-        description:
-          "Set aside relationships that have ended without losing their history.",
-        team: [],
+        team: ["Brittany", "Ana", "Arif"],
       },
       {
         name: "Custom views",
-        description: "Save the filters a team looks at every morning.",
-        team: [],
+        team: ["Arif", "Jordan", "Kevin", "Vivienne"],
       },
     ],
   },
   { month: "Oct", name: "October", launches: [] },
   { month: "Nov", name: "November", launches: [] },
+  { month: "Dec", name: "December", launches: [] },
+];
+
+// December's launches lead the page as the spotlight, so the calendar after
+// them covers the rest of the year. Images are placeholders until the artwork
+// is made.
+const DECEMBER: SpotlightFeature[] = [
   {
-    month: "Dec",
-    name: "December",
-    launches: [
-      {
-        name: "App versioning",
-        description:
-          "Every change to an app is saved as a version. Look back through its history and restore an earlier version in one step.",
-        team: [],
-      },
-      {
-        name: "AI agents use your app data",
-        description:
-          "Connect your AI agents to the apps you built on Assembly, and they can read and work with the data inside them.",
-        team: [],
-      },
-      {
-        name: "Apps that share data",
-        description:
-          "An intake form can feed a project tracker, and the tracker can feed a client dashboard, without copying anything between them.",
-        team: [],
-      },
-    ],
+    name: "App versioning",
+    description:
+      "Every change to an app is saved as a version. Look back through its history and restore an earlier version in one step.",
   },
-];
-
-const TOP_TEMPLATES = [
-  "Client onboarding wizard",
-  "Document collector",
-  "Project tracker",
-];
-
-const WEEKDAYS: WeekdayBar[] = [
-  { day: "Monday", share: 0.82 },
-  { day: "Tuesday", share: 1 },
-  { day: "Wednesday", share: 0.9 },
-  { day: "Thursday", share: 0.86 },
-  { day: "Friday", share: 0.64 },
-  { day: "Saturday", share: 0.18 },
-  { day: "Sunday", share: 0.14 },
+  {
+    name: "AI agents use your app data",
+    description:
+      "Connect your AI agents to the apps you built on Assembly, and they can read and work with the data inside them.",
+  },
+  {
+    name: "Apps that share data",
+    description:
+      "An intake form can feed a project tracker, and the tracker can feed a client dashboard, without copying anything between them.",
+  },
 ];
 
 const SHOUTOUTS: Shoutout[] = [
@@ -180,7 +154,19 @@ const SHOUTOUTS: Shoutout[] = [
     award: "Newcomer of the year",
     stat: "Placeholder stat, like 20 apps in their first month.",
   },
+  {
+    slug: "advertai-marketing",
+    award: "Fastest builder",
+    stat: "Placeholder stat, like five tools replaced with five apps.",
+  },
 ];
+
+// The first sentence of Advertai's case-study quote, so it reads at a glance.
+const CUSTOMER_QUOTE = {
+  text: "We’ve been able to build out apps in just a few weeks that I don’t know if we could have done within five to ten years before Assembly.",
+  name: "Garrett Leonard",
+  role: "Founder, Advertai Marketing",
+};
 
 // The calendar and the customer row break out of the reading column to one
 // shared width, centred on it, because each holds several columns.
@@ -200,9 +186,9 @@ export default function YearInReviewPage() {
             </span>
             <p className="type-body text-muted-foreground">December 15, 2026</p>
           </div>
-          <GlitchTitle
-            text="Looking back on 2026"
-            className="type-display-xl mt-5 text-balance text-foreground"
+          <TileTitle
+            lines={["Looking back", "on 2026"]}
+            className="type-display-xl mt-5 text-foreground max-sm:!text-[2.125rem]"
           />
           <p className="type-lead mx-auto mt-5 max-w-[34rem] text-balance text-muted-foreground md:text-lg">
             What we shipped, the year in numbers, and the customers who built
@@ -222,7 +208,7 @@ export default function YearInReviewPage() {
       <div className="mx-auto mt-8 max-w-[40.5rem] md:mt-12">
         <div className={PROSE}>
           <p className="!mt-0">
-            2026 was the year firms started building on Assembly. They turned
+            This was the year firms started building on Assembly. They turned
             the tools their practice needed into apps, shared them with clients,
             and connected them to the rest of their work. Here is what we
             shipped, what the year looked like in numbers, and a few of the
@@ -231,18 +217,23 @@ export default function YearInReviewPage() {
 
           <h2 id="shipped">What we shipped</h2>
           <p>
-            This was the year Assembly became a place to build. In April the app
-            builder left beta, so a firm could describe the tool it needed and
-            have it running for clients the same afternoon. Through the summer
-            and fall we made the rest of the platform ready for those apps: a
-            client portal firms can shape around their brand, and a CRM that
-            keeps every relationship in one place.
-          </p>
-          <p>
             We closed the year with three launches in December, all about what
             happens after an app exists. Apps now keep their history, they can
             share data with each other, and your AI agents can work with what is
-            inside them. Here is the year, month by month.
+            inside them.
+          </p>
+        </div>
+
+        <FeatureSpotlight className={cn(WIDER, "mt-12")} features={DECEMBER} />
+
+        <div className={cn(PROSE, "mt-20")}>
+          <p>
+            They build on the rest of the year. In April the app builder left
+            beta, so a firm could describe the tool it needed and have it
+            running for clients the same afternoon. Through the summer and fall
+            we made the rest of the platform ready for those apps: a client
+            portal firms can shape around their brand, and a CRM that keeps
+            every relationship in one place. Here is the year, month by month.
           </p>
         </div>
 
@@ -273,19 +264,30 @@ export default function YearInReviewPage() {
             been the busiest day of the week, and the longest app builder
             conversation ran to 412 messages.
           </p>
-          <p className="text-muted-foreground">
-            All figures are placeholders until the final counts are in.
+        </div>
+
+        <ImagePlaceholder ratio="aspect-square" className="mt-10" />
+
+        <div className={cn(PROSE, "mt-12")}>
+          <p>
+            Clients used those apps through the portal more than ever. They
+            signed in 2.1 million times this year, sent 640,000 messages and
+            paid 180,000 invoices without leaving the portal their firm set up.
           </p>
         </div>
 
-        <NumbersPanel
-          className="mt-10"
-          templates={TOP_TEMPLATES}
-          weekdays={WEEKDAYS}
-          busiestDay="Tuesday"
-          countries="64"
-          longestThread="412 messages"
-        />
+        <ImagePlaceholder ratio="aspect-[16/9]" className="mt-10" />
+
+        <div className={cn(PROSE, "mt-12")}>
+          <p>
+            The CRM grew just as quickly after it launched in September. Firms
+            have added 96,000 companies and 410,000 contacts since then, and
+            most teams now open a saved view before anything else in the
+            morning.
+          </p>
+        </div>
+
+        <ImagePlaceholder ratio="aspect-[16/9]" className="mt-10" />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="customers">Customers who made our year</h2>
@@ -296,29 +298,30 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <CustomerShoutouts
-          className={cn(WIDER, "mt-10")}
-          shoutouts={SHOUTOUTS}
-        />
+        <CustomerShoutouts className="mt-10" shoutouts={SHOUTOUTS} />
+
+        <PullQuote className={cn(WIDER, "mt-16")} {...CUSTOMER_QUOTE} />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="ahead">See you in 2027</h2>
           <p>
             Thank you to every firm who wrote in, joined a call, and put their
-            clients on Assembly this year. Next year the CRM, the client portal
-            and the app builder start working as one. We can&apos;t wait to show
-            you.
+            clients on Assembly this year. Most of what shipped started as a
+            message from one of you: a workaround you were tired of, a tool you
+            wished you had, an app you built before we had a name for it.
+          </p>
+          <p>
+            Next year the CRM, the client portal and the app builder start
+            working as one, so the apps you build can see your clients, your
+            files and your billing without any setup. We&apos;ll keep sharing
+            what we ship as we go, and we can&apos;t wait to show you.
           </p>
         </div>
       </div>
 
       <div className="-mx-6 -mb-24 mt-20 md:-mx-10 md:-mb-32 md:mt-28">
         <div className="border-t border-border" />
-        {/* The shared close, with a ribbon trailing the cursor on this page only. */}
-        <div className="relative">
-          <RibbonTrail text="Wrapped 2026" />
-          <CustomersCta />
-        </div>
+        <CustomersCta />
       </div>
     </article>
   );

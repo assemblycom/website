@@ -15,11 +15,7 @@ export function ImagePlaceholder({
   return (
     <div
       aria-hidden
-      className={cn(
-        "w-full rounded-lg bg-[var(--surface)]",
-        ratio,
-        className,
-      )}
+      className={cn("w-full rounded-lg bg-[var(--surface)]", ratio, className)}
     />
   );
 }

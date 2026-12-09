@@ -13,10 +13,12 @@ export interface CalendarMonth {
   name: string;
   // Names the month's release when its launches are parts of one product.
   title?: string;
+  // The month told as prose, set in the article's text column above its
+  // launches.
+  summary?: string;
   launches: Launch[];
 }
 
-const MONO = "[font-family:var(--font-diatype-mono),ui-monospace,monospace]";
 // Matches the site nav once it has shrunk on scroll (3rem and its 1px rule
 // below lg, 3.5rem above), so the bar sits flush under it.
 const BAR_OFFSET = "top-[calc(3rem+1px)] lg:top-14";
@@ -24,9 +26,13 @@ const SECTION_SCROLL_MARGIN = "scroll-mt-36";
 // A month counts as the one being read once its top passes this band near
 // the top of the screen.
 const ACTIVE_BAND = "-30% 0px -60% 0px";
+
 // Week marks between month marks, the way a tape has minor ticks between
 // numbers.
 const WEEK_TICKS = [25, 50, 75];
+// Hovering a month that shipped something lifts its ticks one after another,
+// so only the months that can be clicked answer the cursor.
+const TICK_STAGGER_MS = 40;
 
 const monthId = (month: string) => `shipped-${month.toLowerCase()}`;
 
@@ -67,26 +73,31 @@ export function YearCalendar({
 
   return (
     <div className={className}>
+      {/* Full bleed: the tape runs edge to edge of the window while the
+          launches below keep the page's width. */}
       <nav
         aria-label="Releases by month"
         className={cn(
-          "sticky z-10 -mx-6 border-b border-border bg-background px-6 md:mx-0 md:px-0",
+          "sticky z-10 ml-[calc(50%-50vw)] w-screen border-b border-border bg-background",
           BAR_OFFSET,
         )}
       >
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto px-6 md:px-10">
           <ol className="flex min-w-[40rem] pt-2.5">
             {months.map(({ month, launches }, i) => {
               const hasLaunches = launches.length > 0;
               const isActive = month === active;
-              // Ticks up to the month being read are inked, like tape pulled
-              // out to that point.
+              // Ticks up to the month being read are inked, like tape
+              // pulled out to that point.
               const isPast = i <= activeIndex;
+              const stagger = (n: number) => ({
+                transitionDelay: `${n * TICK_STAGGER_MS}ms`,
+              });
               const label = (
                 <span
                   className={cn(
-                    "block pl-1 text-[11px] leading-none transition-colors",
-                    MONO,
+                    "block pl-1 text-[13px] leading-none transition-[color,transform] duration-200",
+                    hasLaunches && "group-hover:-translate-y-0.5",
                     isActive
                       ? "text-foreground"
                       : hasLaunches
@@ -98,23 +109,31 @@ export function YearCalendar({
                 </span>
               );
               const ticks = (
-                <span aria-hidden className="relative mt-1.5 block h-2.5">
+                <span aria-hidden className="relative mt-1.5 block h-3">
                   <span
                     className={cn(
-                      "absolute bottom-0 left-0 w-px transition-all",
-                      isActive ? "h-2.5 bg-foreground" : "h-2",
-                      !isActive &&
-                        (isPast ? "bg-foreground/40" : "bg-foreground/15"),
+                      "absolute bottom-0 left-0 w-px transition-[height,background-color] duration-200 ease-out motion-reduce:transition-none",
+                      isActive ? "h-3" : "h-2",
+                      hasLaunches &&
+                        "group-hover:h-5 group-hover:bg-foreground",
+                      isActive
+                        ? "bg-foreground"
+                        : isPast
+                          ? "bg-foreground/40"
+                          : "bg-foreground/15",
                     )}
+                    style={stagger(0)}
                   />
-                  {WEEK_TICKS.map((left) => (
+                  {WEEK_TICKS.map((left, n) => (
                     <span
                       key={left}
                       className={cn(
-                        "absolute bottom-0 h-1 w-px transition-colors",
+                        "absolute bottom-0 h-1 w-px transition-[height,background-color] duration-200 ease-out motion-reduce:transition-none",
+                        hasLaunches &&
+                          "group-hover:h-3 group-hover:bg-foreground/60",
                         isPast ? "bg-foreground/25" : "bg-foreground/10",
                       )}
-                      style={{ left: `${left}%` }}
+                      style={{ left: `${left}%`, ...stagger(n + 1) }}
                     />
                   ))}
                 </span>
@@ -143,23 +162,23 @@ export function YearCalendar({
         </div>
       </nav>
 
-      <div ref={listRef} className="mt-14 flex flex-col gap-20 md:gap-24">
-        {shipped.map(({ month, name, title, launches }) => (
+      {/* No headings between months: each month's story is a paragraph in
+          the article's text column, and its launches follow as images. */}
+      <div ref={listRef} className="mt-14 flex flex-col gap-16 md:gap-20">
+        {shipped.map(({ month, name, title, summary, launches }) => (
           <section
             key={month}
             id={monthId(month)}
             data-month={month}
+            aria-label={title ? `${title}, ${name}` : name}
             className={SECTION_SCROLL_MARGIN}
           >
-            <div className="flex items-baseline gap-3">
-              <h3 className="type-h3 text-foreground">{title ?? name}</h3>
-              {title && (
-                <span className={cn("text-xs text-muted-foreground", MONO)}>
-                  {name}
-                </span>
-              )}
-            </div>
-            <LaunchList className="mt-8" launches={launches} />
+            {summary && (
+              <div className="post-body mx-auto max-w-[40.5rem]">
+                <p className="!mt-0 text-pretty">{summary}</p>
+              </div>
+            )}
+            <LaunchList className="mt-10" launches={launches} />
           </section>
         ))}
       </div>

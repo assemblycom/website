@@ -6,37 +6,33 @@ import { cn } from "@/lib/utils";
 const MONO = "[font-family:var(--font-diatype-mono),ui-monospace,monospace]";
 
 // The drawing lives in a 600 square; the coil runs between the two dots and
-// the dashed leads carry it in from and out to the panel's edges.
+// the dashed leads carry it in from and out to the panel's edges, where a
+// hairline ties each end to its label.
 const VIEW = 600;
 const MID_Y = VIEW / 2;
-const LEAD_IN = { from: 48, to: 168 };
-const LEAD_OUT = { from: 432, to: 552 };
+const LEAD_IN = { from: 40, to: 175 };
+const LEAD_OUT = { from: 425, to: 560 };
+const LEADER = 200;
 const LOOPS = 4;
-const RADIUS_X = 52;
+const RADIUS_X = 42;
 const RADIUS_Y = 120;
-const SAMPLES = 480;
+const SAMPLES = 600;
 const DRAW_MS = 2400;
 
-// How far into each end the coil takes to open to full size.
-const OPEN = 0.2;
-
-function smoothstep(edge0: number, edge1: number, x: number) {
-  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-}
-
-// A drifting ellipse that opens from nothing at the first dot and closes to
-// nothing at the second, so the line leaves and lands on the centre line and
-// the loops between are all one size.
+// Equal loops drifting right. The line leaves the first dot at a loop's left
+// edge and lands on the second at a loop's right edge, so no loop reaches
+// back over either lead.
 function coilPath() {
-  const span = LEAD_OUT.from - LEAD_IN.to;
+  const start = Math.PI;
+  const end = 2 * Math.PI * LOOPS;
+  const drift = LEAD_OUT.from - LEAD_IN.to - 2 * RADIUS_X;
+  const centre = LEAD_IN.to + RADIUS_X;
   const points: string[] = [];
   for (let i = 0; i <= SAMPLES; i++) {
-    const u = i / SAMPLES;
-    const swell = smoothstep(0, OPEN, u) * smoothstep(1, 1 - OPEN, u);
-    const angle = 2 * Math.PI * LOOPS * u;
-    const x = LEAD_IN.to + span * u - RADIUS_X * swell * Math.sin(angle);
-    const y = MID_Y + RADIUS_Y * swell * Math.cos(angle);
+    const t = i / SAMPLES;
+    const angle = start + (end - start) * t;
+    const x = centre + drift * t + RADIUS_X * Math.cos(angle);
+    const y = MID_Y - RADIUS_Y * Math.sin(angle);
     points.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`);
   }
   return points.join(" ");
@@ -109,6 +105,20 @@ export function NumbersLoop({
           y2={MID_Y}
           strokeDasharray="3 4"
         />
+        <g stroke="var(--muted-foreground)" strokeOpacity={0.6}>
+          <line
+            x1={LEAD_IN.from}
+            x2={LEAD_IN.from}
+            y1={MID_Y - LEADER}
+            y2={MID_Y}
+          />
+          <line
+            x1={LEAD_OUT.to}
+            x2={LEAD_OUT.to}
+            y1={MID_Y}
+            y2={MID_Y + LEADER}
+          />
+        </g>
         <path
           d={COIL}
           pathLength={1}
@@ -121,40 +131,29 @@ export function NumbersLoop({
           style={{ transitionDuration: `${DRAW_MS}ms` }}
         />
         {[LEAD_IN.to, LEAD_OUT.from].map((x) => (
-          <circle
-            key={x}
-            cx={x}
-            cy={MID_Y}
-            r={4}
-            fill="var(--surface)"
-          />
+          <circle key={x} cx={x} cy={MID_Y} r={4} fill="var(--surface)" />
         ))}
       </svg>
 
-      <span
+      {/* Each label hangs off its hairline: the first reads down from the
+          top of it, the second up from the bottom. */}
+      <p
         className={cn(
           MONO,
-          "absolute left-[8%] top-[calc(50%-2.25rem)] text-xs text-muted-foreground",
+          "absolute left-[calc(100%*40/600+0.625rem)] top-[calc(100%*100/600)] text-xs text-foreground",
         )}
       >
         {from}
-      </span>
-      <span
+      </p>
+      <p
         className={cn(
           MONO,
-          "absolute right-[8%] top-[calc(50%+1.25rem)] text-xs text-muted-foreground",
+          "absolute bottom-[calc(100%*100/600)] right-[calc(100%*40/600+0.625rem)] text-right text-xs",
         )}
       >
-        {to}
-      </span>
-      <span
-        className={cn(
-          MONO,
-          "absolute bottom-5 right-5 text-xs text-foreground md:bottom-6 md:right-6",
-        )}
-      >
-        {total}
-      </span>
+        <span className="block text-foreground">{to}</span>
+        <span className="mt-1 block text-muted-foreground">{total}</span>
+      </p>
     </div>
   );
 }

@@ -1,54 +1,46 @@
-import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { TEAM } from "@/lib/team";
 import { ImagePlaceholder } from "@/components/year-in-review/placeholder";
 
 export interface Launch {
   name: string;
-  description: string;
-  // Keys into TEAM. Empty until the credits are confirmed, which shows grey
-  // stand-ins so the card keeps its final shape.
+  // Who built it, by name, with the lead first. Empty until the credits are
+  // confirmed.
   team: string[];
 }
 
-const PLACEHOLDER_CREDITS = 4;
-
+// The lead's name sits on the artwork as a chip; the rest of the team opens
+// under it when the reader hovers the image, so the card stays quiet.
 function Credits({ team }: { team: string[] }) {
-  const members = team
-    .map((key) => TEAM.find((m) => m.value === key))
-    .filter((m) => m !== undefined);
+  const [lead, ...rest] = team;
+  if (!lead) return null;
 
   return (
-    <div>
-      <p className="type-caption text-muted-foreground">Built by</p>
-      <div className="mt-1.5 flex -space-x-1.5">
-        {members.length > 0
-          ? members.map((m) => (
-              <Image
-                key={m.value}
-                src={m.avatar}
-                alt={m.label}
-                title={m.label}
-                width={28}
-                height={28}
-                className="size-7 rounded-full object-cover ring-2 ring-background"
-              />
-            ))
-          : Array.from({ length: PLACEHOLDER_CREDITS }, (_, i) => (
-              <span
-                key={i}
-                aria-hidden
-                className="size-7 rounded-full bg-[var(--surface)] ring-2 ring-background"
-              />
-            ))}
-      </div>
+    <div
+      tabIndex={rest.length > 0 ? 0 : undefined}
+      className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-md bg-background px-2 py-1 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+    >
+      <p>
+        Led by {lead}
+        {rest.length > 0 && (
+          <span className="text-muted-foreground group-hover/art:hidden group-focus-within/art:hidden">
+            {" "}
+            +{rest.length}
+          </span>
+        )}
+      </p>
+      {rest.length > 0 && (
+        <p className="sr-only group-hover/art:not-sr-only group-focus-within/art:not-sr-only group-hover/art:text-muted-foreground group-focus-within/art:text-muted-foreground">
+          With {rest.join(", ")}
+        </p>
+      )}
     </div>
   );
 }
 
 /**
- * A month's launches as compact cards. The artwork is a small product crop
- * rather than a full-width shot, so it works with whatever imagery exists.
+ * A month's launches as images, the first one featured at half the row and
+ * the rest beside it as smaller portrait cards. Each carries only its name;
+ * the month's paragraph above tells the story.
  */
 export function LaunchList({
   launches,
@@ -58,19 +50,26 @@ export function LaunchList({
   className?: string;
 }) {
   return (
-    <ol className={cn("grid gap-x-8 gap-y-12 md:grid-cols-3", className)}>
-      {launches.map((launch) => (
-        <li key={launch.name} className="flex flex-col">
-          <ImagePlaceholder ratio="aspect-[4/3]" />
-          <h3 className="type-h4 mt-4 text-balance text-foreground">
-            {launch.name}
-          </h3>
-          <p className="type-body mt-1.5 text-pretty text-muted-foreground">
-            {launch.description}
-          </p>
-          <div className="mt-auto pt-6">
-            <Credits team={launch.team} />
-          </div>
+    <ol
+      className={cn(
+        "grid gap-x-5 gap-y-8 sm:grid-cols-2 md:grid-cols-4",
+        className,
+      )}
+    >
+      {launches.map((launch, i) => (
+        <li
+          key={launch.name}
+          className={cn(i === 0 && "sm:col-span-2 md:row-span-2")}
+        >
+          <figure>
+            <div className="group/art relative">
+              <ImagePlaceholder ratio="aspect-[4/5]" />
+              <Credits team={launch.team} />
+            </div>
+            <figcaption className="type-caption mt-3 text-foreground">
+              {launch.name}
+            </figcaption>
+          </figure>
         </li>
       ))}
     </ol>
