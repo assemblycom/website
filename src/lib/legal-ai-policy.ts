@@ -40,7 +40,7 @@ export const AI_POLICY: LegalDocument = {
             {
               type: "list",
               items: [
-                "Use prompts, inputs, outputs, tool calls, or tool responses to train, fine-tune, or improve any AI model — whether Assembly's or any third-party AI provider's.",
+                "Use prompts, inputs, outputs, tool calls, or tool responses to train, fine-tune, or improve any AI model.",
                 "Sell, or \"share\" (as that term is used under the California Privacy Rights Act, including for cross-context behavioral advertising), any data processed through these capabilities.",
                 "Use this data for advertising, marketing, or any purpose other than operating, securing, and debugging Assembly.",
               ],

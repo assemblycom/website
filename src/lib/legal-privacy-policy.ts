@@ -191,7 +191,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           id: "8-disclosure-of-data-for-law-enforcement-business-transaction",
           heading: "Business Transaction",
           blocks: [
-            { type: "p", text: "If we or our subsidiaries are involved in a merger, acquisition or asset sale, your Personal Data may be transferred, except as described in Section 17 (Google user data)." },
+            { type: "p", text: "If we or our subsidiaries are involved in a merger, acquisition or asset sale, your Personal Data may be transferred, except as described in the Google user data subsection of Section 17." },
           ],
         },
         {
