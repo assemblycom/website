@@ -1,0 +1,143 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { IconPlus } from "@/components/home/mock-icons";
+import { IconArrowUp } from "@/components/home/build-step-visual";
+import { MockCanvas } from "@/components/year-in-review/mock-canvas";
+import { cn } from "@/lib/utils";
+
+const CANVAS_W = 720;
+const CANVAS_H = 540;
+
+const TYPE_MS = 45;
+const HOLD_MS = 3200;
+const RESTART_MS = 700;
+
+// The prompt, with the two apps marked so they can be drawn as references and
+// shimmer the moment each one is typed: the picture's point is that two apps
+// are being joined.
+const SEGMENTS: { text: string; app?: boolean }[] = [
+  { text: "Pull paid invoices from " },
+  { text: "Billing app", app: true },
+  { text: " into my " },
+  { text: "KPI Goals app", app: true },
+];
+const STARTS = SEGMENTS.map((_, i) =>
+  SEGMENTS.slice(0, i).reduce((n, s) => n + s.text.length, 0),
+);
+const FULL_LENGTH =
+  STARTS[STARTS.length - 1] + SEGMENTS[SEGMENTS.length - 1].text.length;
+
+const SHIMMER_CSS = `
+@keyframes share-data-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+.share-data-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--mock-ink) 0%,
+    var(--mock-ink) 35%,
+    var(--mock-line) 50%,
+    var(--mock-ink) 65%,
+    var(--mock-ink) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: share-data-shimmer 1.1s ease-in-out 2;
+}
+`;
+
+/** How many characters are showing, typed out on a loop once the card is seen. */
+function useTypedLength() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [length, setLength] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      setVisible(entry.isIntersecting);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (still || !visible) return;
+    const delay =
+      length === 0 ? RESTART_MS : length < FULL_LENGTH ? TYPE_MS : HOLD_MS;
+    const timer = setTimeout(() => {
+      if (length < FULL_LENGTH) {
+        setLength(length + 1);
+      } else {
+        setLength(0);
+        setCycle((c) => c + 1);
+      }
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [length, visible, still]);
+
+  return { ref, length: still ? FULL_LENGTH : length, cycle, still };
+}
+
+/**
+ * The Apps that share data picture: a prompt being typed that names two of
+ * the firm's apps, each one shimmering as it lands.
+ */
+export function ShareDataMock() {
+  const { ref, length, cycle, still } = useTypedLength();
+
+  const typing = length < FULL_LENGTH;
+
+  return (
+    <MockCanvas width={CANVAS_W} height={CANVAS_H}>
+      <style>{SHIMMER_CSS}</style>
+      <div
+        ref={ref}
+        className="absolute left-1/2 top-1/2 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded bg-[var(--mock-window)] px-5 pb-4 pt-5 text-[color:var(--mock-ink)]"
+      >
+        <p className="min-h-[64px] text-[16px] leading-[1.5]">
+          {SEGMENTS.map((segment, i) => {
+            const shown = segment.text.slice(
+              0,
+              Math.max(0, length - STARTS[i]),
+            );
+            if (!shown) return null;
+            const done = shown.length === segment.text.length;
+            if (!segment.app) return <span key={i}>{shown}</span>;
+            return (
+              <span
+                // Keyed by cycle so the shimmer plays again on every loop.
+                key={`${i}-${cycle}-${done}`}
+                className={cn(
+                  "border-b border-dotted border-[var(--mock-ink)]",
+                  done && !still && "share-data-shimmer",
+                )}
+              >
+                {shown}
+              </span>
+            );
+          })}
+          {typing ? (
+            <span className="ml-px inline-block h-[18px] w-px translate-y-[3px] bg-[var(--mock-ink)]" />
+          ) : null}
+        </p>
+        <div className="mt-4 flex items-center">
+          <IconPlus className="size-[20px]" />
+          <span className="ml-auto text-[14px]">Sonnet 5</span>
+          <span className="ml-4 flex size-[28px] items-center justify-center rounded bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
+            <IconArrowUp className="size-[12px]" />
+          </span>
+        </div>
+      </div>
+    </MockCanvas>
+  );
+}

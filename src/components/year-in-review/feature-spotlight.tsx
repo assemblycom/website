@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 export interface SpotlightFeature {
   name: string;
   description: string;
+  /** A product shot laid inside the gray card, which keeps its own size. */
+  visual?: React.ReactNode;
 }
 
 type Pointer = "up" | "left" | "right";
@@ -74,7 +76,7 @@ export function FeatureSpotlight({
 }) {
   return (
     <div className={cn("flex flex-col gap-16 md:gap-24", className)}>
-      {features.map(({ name, description }, i) => {
+      {features.map(({ name, description, visual }, i) => {
         const layout = LAYOUTS[i % LAYOUTS.length];
         return (
           <figure
@@ -84,11 +86,13 @@ export function FeatureSpotlight({
             <div
               aria-hidden
               className={cn(
-                "w-full rounded-lg bg-[var(--surface)]",
+                "relative w-full overflow-hidden rounded-lg bg-[var(--surface)]",
                 layout.ratio,
                 layout.image,
               )}
-            />
+            >
+              {visual}
+            </div>
             <figcaption
               className={cn(
                 "type-caption flex max-w-[18rem] flex-col gap-2 text-pretty",

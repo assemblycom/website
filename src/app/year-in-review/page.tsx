@@ -13,6 +13,9 @@ import {
   FeatureSpotlight,
   type SpotlightFeature,
 } from "@/components/year-in-review/feature-spotlight";
+import { AgentLogos } from "@/components/year-in-review/agent-logos";
+import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
+import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
 import { ImagePlaceholder } from "@/components/year-in-review/placeholder";
 import { NumbersLoop } from "@/components/year-in-review/numbers-loop";
@@ -115,16 +118,19 @@ const DECEMBER: SpotlightFeature[] = [
     name: "App versioning",
     description:
       "Every change to an app is saved as a version. Look back through its history and restore an earlier version in one step.",
+    visual: <VersionHistoryMock />,
   },
   {
     name: "AI agents use your app data",
     description:
       "Connect your AI agents to the apps you built on Assembly, and they can read and work with the data inside them.",
+    visual: <AgentLogos />,
   },
   {
     name: "Apps that share data",
     description:
       "An intake form can feed a project tracker, and the tracker can feed a client dashboard, without copying anything between them.",
+    visual: <ShareDataMock />,
   },
 ];
 
@@ -226,7 +232,8 @@ export default function YearInReviewPage() {
 
         <FeatureSpotlight className={cn(WIDER, "mt-12")} features={DECEMBER} />
 
-        <div className={cn(PROSE, "mt-20")}>
+        <div className={cn(PROSE, "mt-28 md:mt-40")}>
+          <h2 id="more">And there is more</h2>
           <p>
             They build on the rest of the year. In April the app builder left
             beta, so a firm could describe the tool it needed and have it
@@ -237,7 +244,7 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <YearCalendar className={cn(WIDER, "mt-10")} months={MONTHS} />
+        <YearCalendar className={cn(WIDER, "mt-14 md:mt-20")} months={MONTHS} />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="numbers">The year in numbers</h2>
