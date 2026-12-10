@@ -40,11 +40,11 @@ const CARD =
   "rounded-lg border border-border bg-card transition-colors hover:bg-muted";
 
 /**
- * The two comparisons built as pages of their own (/comparison/lovable and
- * /comparison/base44) rather than from the frozen CMS set. They are listed
- * here and not added to FROZEN_COMPARISONS, because that list also feeds the
- * [slug] route's static params, which would then try to build the same two
- * URLs a second time. Only the fields a card reads.
+ * The comparisons built as pages of their own (/comparison/lovable,
+ * /comparison/base44, and /comparison/claude) rather than from the frozen CMS
+ * set. They are listed here and not added to FROZEN_COMPARISONS, because that
+ * list also feeds the [slug] route's static params, which would then try to
+ * build the same URLs a second time. Only the fields a card reads.
  */
 const BUILT_COMPARISONS: Pick<
   ComparisonPage,
@@ -67,6 +67,14 @@ const BUILT_COMPARISONS: Pick<
       url: "/images/comparison/base44-mark.png",
       alt: "Base44 logo",
     },
+  },
+  // No mark: the brief names Claude in text only, never its logo, so the card
+  // shows the name and summary without a tile (CompetitorMark renders nothing
+  // when a page carries no logo).
+  {
+    slug: "claude",
+    name: "Assembly vs. Claude",
+    summary: "Learn how Assembly compares to Claude",
   },
 ];
 
