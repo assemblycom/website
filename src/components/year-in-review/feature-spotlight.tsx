@@ -83,8 +83,9 @@ export function FeatureSpotlight({
             key={name}
             className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-x-6 md:gap-y-5"
           >
+            {/* The pictures hide themselves from assistive tech; a control
+                inside one, like a replay button, stays reachable. */}
             <div
-              aria-hidden
               className={cn(
                 "relative w-full overflow-hidden rounded-lg bg-[var(--surface)]",
                 layout.ratio,

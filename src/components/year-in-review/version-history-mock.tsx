@@ -15,7 +15,8 @@ import { cn } from "@/lib/utils";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
 
 const CANVAS_W = 1020;
-const CANVAS_H = 574;
+// 4:3, the shape of the third spotlight seat.
+const CANVAS_H = 765;
 
 const LINE = "border-[var(--mock-line)]";
 const ICON = "size-[12px] shrink-0";
@@ -134,6 +135,51 @@ const ROWS = [
     submitted: "",
     owner: "Marcus L.",
     tile: TILE.blue,
+  },
+  {
+    initials: "DE",
+    company: "Dunmore & Ellis",
+    status: "Submitted",
+    tone: STATUS.complete,
+    submitted: "Nov 28",
+    owner: "Dana W.",
+    tile: TILE.green,
+  },
+  {
+    initials: "EH",
+    company: "Elmhurst Advisory",
+    status: "In progress",
+    tone: STATUS.review,
+    submitted: "",
+    owner: "Priya N.",
+    tile: TILE.purple,
+  },
+  {
+    initials: "FL",
+    company: "Fairhaven Labs",
+    status: "Not started",
+    tone: STATUS.new,
+    submitted: "",
+    owner: "Marcus L.",
+    tile: TILE.blue,
+  },
+  {
+    initials: "GS",
+    company: "Granite Street",
+    status: "Submitted",
+    tone: STATUS.complete,
+    submitted: "Nov 21",
+    owner: "Dana W.",
+    tile: TILE.amber,
+  },
+  {
+    initials: "HM",
+    company: "Harbor Mill",
+    status: "Not started",
+    tone: STATUS.new,
+    submitted: "",
+    owner: "Priya N.",
+    tile: TILE.red,
   },
 ];
 
@@ -254,7 +300,7 @@ function AppPreview() {
           so it drops that border. */}
       <div
         className={cn(
-          "ml-3 mt-3 h-[520px] rounded-tl border border-r-0 bg-[var(--mock-window)] px-4 pt-5",
+          "ml-3 mt-3 h-[720px] rounded-tl border border-r-0 bg-[var(--mock-window)] px-4 pt-5",
           LINE,
         )}
       >
@@ -357,7 +403,7 @@ export function VersionHistoryMock() {
         <WorkspaceSidebar
           active="Client intake"
           apps={[{ icon: <IconBookBlank />, label: "Client intake" }]}
-          className="flex w-[168px]"
+          className="flex w-[168px] light-ui:!bg-[var(--mock-well-2)]"
         />
         <VersionPanel />
         <AppPreview />

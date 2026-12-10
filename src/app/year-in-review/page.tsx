@@ -13,7 +13,7 @@ import {
   FeatureSpotlight,
   type SpotlightFeature,
 } from "@/components/year-in-review/feature-spotlight";
-import { AgentLogos } from "@/components/year-in-review/agent-logos";
+import { AgentAppDataMock } from "@/components/year-in-review/agent-app-data-mock";
 import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
 import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
@@ -115,22 +115,22 @@ const MONTHS: CalendarMonth[] = [
 // is made.
 const DECEMBER: SpotlightFeature[] = [
   {
-    name: "App versioning",
-    description:
-      "Every change to an app is saved as a version. Look back through its history and restore an earlier version in one step.",
-    visual: <VersionHistoryMock />,
-  },
-  {
     name: "AI agents use your app data",
     description:
       "Connect your AI agents to the apps you built on Assembly, and they can read and work with the data inside them.",
-    visual: <AgentLogos />,
+    visual: <AgentAppDataMock />,
   },
   {
     name: "Apps that share data",
     description:
       "An intake form can feed a project tracker, and the tracker can feed a client dashboard, without copying anything between them.",
     visual: <ShareDataMock />,
+  },
+  {
+    name: "App versioning",
+    description:
+      "Every change to an app is saved as a version. Look back through its history and restore an earlier version in one step.",
+    visual: <VersionHistoryMock />,
   },
 ];
 
@@ -224,9 +224,9 @@ export default function YearInReviewPage() {
           <h2 id="shipped">What we shipped</h2>
           <p>
             We closed the year with three launches in December, all about what
-            happens after an app exists. Apps now keep their history, they can
-            share data with each other, and your AI agents can work with what is
-            inside them.
+            happens after an app exists. Your AI agents can now work with what is
+            inside your apps, apps can share data with each other, and every app
+            keeps its history.
           </p>
         </div>
 
