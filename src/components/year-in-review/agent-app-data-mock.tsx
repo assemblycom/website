@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  IconBrandMark,
-  IconCheck,
-  IconChevronDown,
-} from "@/components/home/mock-icons";
+import { IconBrandMark } from "@/components/home/mock-icons";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
+import { PlayToggle } from "@/components/year-in-review/play-toggle";
 import { cn } from "@/lib/utils";
 
 // Sized so the chat's type matches the other spotlight pictures.
@@ -228,10 +225,7 @@ function ChatPanel({
   );
 }
 
-/**
- * Claude's tool step as a card: the app it is reading, how long it took, and
- * a status line that turns from a spinner into a filled check when done.
- */
+/** Claude's tool step as a card: the app it is reading, through Assembly. */
 function ReadStatus({ done }: { done: boolean }) {
   return (
     <div className="w-[300px] rounded-[18px] bg-[var(--mock-raise)] px-3.5 py-3">
@@ -247,20 +241,6 @@ function ReadStatus({ done }: { done: boolean }) {
             Assembly
           </span>
         </span>
-        <span className="text-[11px] leading-none text-[color:var(--mock-nav-rest)]">
-          {done ? "4s" : ""}
-        </span>
-        <IconChevronDown className="size-[10px] text-[color:var(--mock-nav-rest)]" />
-      </div>
-      <div className="mt-3 flex items-center gap-2 text-[12px] leading-none">
-        {done ? (
-          <span className="flex size-[16px] items-center justify-center rounded-full bg-[var(--mock-info-fg)] text-white">
-            <IconCheck className="size-[9px]" />
-          </span>
-        ) : (
-          <span className="size-[16px] animate-spin rounded-full border-[1.5px] border-[var(--mock-line)] border-t-[var(--mock-ink)]" />
-        )}
-        {done ? "Found 8 clients" : "Reading clients"}
       </div>
     </div>
   );
@@ -294,7 +274,9 @@ export function AgentAppDataMock() {
         <Message show={answered}>
           <div className={cn(ASSISTANT_BUBBLE, "w-[300px]", TEXT)}>
             <Stagger show={answered} order={0}>
-              <p>Three clients are still missing documents:</p>
+              <p className="font-medium">
+                Three clients are still missing documents:
+              </p>
             </Stagger>
             <ul className="mt-2 flex flex-col gap-1">
               {ANSWER.map((r, i) => (
@@ -302,10 +284,7 @@ export function AgentAppDataMock() {
                   <li className="flex gap-2">
                     <span aria-hidden>•</span>
                     <span>
-                      {r.client},{" "}
-                      <span className="text-[color:var(--mock-nav-rest)]">
-                        {r.missing}
-                      </span>
+                      {r.client}, {r.missing}
                     </span>
                   </li>
                 </Stagger>
@@ -318,20 +297,7 @@ export function AgentAppDataMock() {
         </Message>
       </ChatPanel>
       {still ? null : (
-        <button
-          type="button"
-          onClick={playing ? stop : play}
-          aria-label={playing ? "Stop the animation" : "Play the animation"}
-          className="absolute bottom-4 right-4 flex size-8 items-center justify-center rounded-full bg-background text-foreground transition-colors hover:bg-muted md:bottom-5 md:right-5"
-        >
-          {playing ? (
-            <span className="size-[9px] rounded-[1.5px] bg-current" />
-          ) : (
-            <svg viewBox="0 0 12 12" aria-hidden className="ml-px size-[11px]">
-              <path d="M3 1.8v8.4L10 6z" fill="currentColor" />
-            </svg>
-          )}
-        </button>
+        <PlayToggle playing={playing} onPlay={play} onStop={stop} />
       )}
     </>
   );

@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { IconPlus } from "@/components/home/mock-icons";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
+import { PlayToggle } from "@/components/year-in-review/play-toggle";
 import { cn } from "@/lib/utils";
 
 const CANVAS_W = 880;
 const CANVAS_H = 660;
 
 const TYPE_MS = 45;
-const HOLD_MS = 3200;
-const RESTART_MS = 700;
+const START_MS = 700;
 
 // The prompt, with the two apps marked so they can be drawn as references and
 // shimmer the moment each one is typed: the picture's point is that two apps
@@ -51,41 +51,63 @@ const SHIMMER_CSS = `
 }
 `;
 
-/** How many characters are showing, typed out on a loop once the card is seen. */
+/**
+ * How many characters are showing. The prompt types out once the first time
+ * the card is seen and rests on the full text; it can be stopped or replayed.
+ */
 function useTypedLength() {
   const ref = useRef<HTMLDivElement>(null);
   const [length, setLength] = useState(0);
   const [cycle, setCycle] = useState(0);
-  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
   const [still, setStill] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || started) return;
     const observer = new IntersectionObserver(([entry]) => {
-      setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      setVisible(entry.isIntersecting);
+      if (!entry.isIntersecting) return;
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      setStill(reduced);
+      setStarted(true);
+      setPlaying(!reduced);
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [started]);
 
   useEffect(() => {
-    if (still || !visible) return;
-    const delay =
-      length === 0 ? RESTART_MS : length < FULL_LENGTH ? TYPE_MS : HOLD_MS;
-    const timer = setTimeout(() => {
-      if (length < FULL_LENGTH) {
-        setLength(length + 1);
-      } else {
-        setLength(0);
-        setCycle((c) => c + 1);
-      }
-    }, delay);
+    if (!playing) return;
+    const timer = setTimeout(
+      () => {
+        const next = length + 1;
+        setLength(next);
+        if (next >= FULL_LENGTH) setPlaying(false);
+      },
+      length === 0 ? START_MS : TYPE_MS,
+    );
     return () => clearTimeout(timer);
-  }, [length, visible, still]);
+  }, [length, playing]);
 
-  return { ref, length: still ? FULL_LENGTH : length, cycle, still };
+  return {
+    ref,
+    length: still ? FULL_LENGTH : length,
+    cycle,
+    still,
+    playing,
+    play: () => {
+      setLength(0);
+      setCycle((c) => c + 1);
+      setPlaying(true);
+    },
+    stop: () => {
+      setPlaying(false);
+      setLength(FULL_LENGTH);
+    },
+  };
 }
 
 /**
@@ -93,51 +115,56 @@ function useTypedLength() {
  * the firm's apps, each one shimmering as it lands.
  */
 export function ShareDataMock() {
-  const { ref, length, cycle, still } = useTypedLength();
+  const { ref, length, cycle, still, playing, play, stop } = useTypedLength();
 
   const typing = length < FULL_LENGTH;
 
   return (
-    <MockCanvas width={CANVAS_W} height={CANVAS_H}>
-      <style>{SHIMMER_CSS}</style>
-      <div
-        ref={ref}
-        className="absolute left-1/2 top-1/2 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-[18px] bg-[var(--mock-window)] px-5 pb-4 pt-5 text-[color:var(--mock-ink)]"
-      >
-        <p className="min-h-[64px] text-[16px] leading-[1.5]">
-          {SEGMENTS.map((segment, i) => {
-            const shown = segment.text.slice(
-              0,
-              Math.max(0, length - STARTS[i]),
-            );
-            if (!shown) return null;
-            const done = shown.length === segment.text.length;
-            if (!segment.app) return <span key={i}>{shown}</span>;
-            return (
-              <span
-                // Keyed by cycle so the shimmer plays again on every loop.
-                key={`${i}-${cycle}-${done}`}
-                className={cn(
-                  "border-b border-dotted border-[var(--mock-ink)]",
-                  done && !still && "share-data-shimmer",
-                )}
-              >
-                {shown}
-              </span>
-            );
-          })}
-          {typing ? (
-            <span className="ml-px inline-block h-[18px] w-px translate-y-[3px] bg-[var(--mock-ink)]" />
-          ) : null}
-        </p>
-        <div className="mt-4 flex items-center">
-          <IconPlus className="size-[20px]" />
-          <span className="ml-auto text-[14px]">Sonnet 5</span>
-          <span className="ml-4 flex size-[28px] items-center justify-center rounded-[8px] bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
-            <IconArrowUp className="size-[12px]" />
-          </span>
+    <>
+      <MockCanvas width={CANVAS_W} height={CANVAS_H}>
+        <style>{SHIMMER_CSS}</style>
+        <div
+          ref={ref}
+          className="absolute left-1/2 top-1/2 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-[18px] bg-[var(--mock-window)] px-5 pb-4 pt-5 text-[color:var(--mock-ink)]"
+        >
+          <p className="min-h-[64px] text-[16px] leading-[1.5]">
+            {SEGMENTS.map((segment, i) => {
+              const shown = segment.text.slice(
+                0,
+                Math.max(0, length - STARTS[i]),
+              );
+              if (!shown) return null;
+              const done = shown.length === segment.text.length;
+              if (!segment.app) return <span key={i}>{shown}</span>;
+              return (
+                <span
+                  // Keyed by cycle so the shimmer plays again on every loop.
+                  key={`${i}-${cycle}-${done}`}
+                  className={cn(
+                    "border-b border-dotted border-[var(--mock-ink)]",
+                    done && !still && "share-data-shimmer",
+                  )}
+                >
+                  {shown}
+                </span>
+              );
+            })}
+            {typing ? (
+              <span className="ml-px inline-block h-[18px] w-px translate-y-[3px] bg-[var(--mock-ink)]" />
+            ) : null}
+          </p>
+          <div className="mt-4 flex items-center">
+            <IconPlus className="size-[20px]" />
+            <span className="ml-auto text-[14px]">Sonnet 5</span>
+            <span className="ml-4 flex size-[28px] items-center justify-center rounded-[8px] bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
+              <IconArrowUp className="size-[12px]" />
+            </span>
+          </div>
         </div>
-      </div>
-    </MockCanvas>
+      </MockCanvas>
+      {still ? null : (
+        <PlayToggle playing={playing} onPlay={play} onStop={stop} />
+      )}
+    </>
   );
 }
