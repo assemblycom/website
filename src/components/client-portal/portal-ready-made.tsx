@@ -97,7 +97,8 @@ export function PortalReadyMade({
 }: {
   /** An anchor, for a section above that jumps here. */
   id?: string;
-  heading?: string;
+  /** A node, so a vertical page can set a two-tone (primary / muted) heading. */
+  heading?: React.ReactNode;
   body?: string;
   picks?: typeof PICKS;
   link?: { label: string; href: string };

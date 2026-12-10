@@ -535,7 +535,7 @@ export function FAQ({
   blockClassName,
   listClassName,
 }: {
-  heading?: string;
+  heading?: React.ReactNode;
   items?: FAQEntry[];
   twoColumn?: boolean;
   variant?: FAQVariant;
