@@ -102,7 +102,7 @@ export function ShareDataMock() {
       <style>{SHIMMER_CSS}</style>
       <div
         ref={ref}
-        className="absolute left-1/2 top-1/2 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded bg-[var(--mock-window)] px-5 pb-4 pt-5 text-[color:var(--mock-ink)]"
+        className="absolute left-1/2 top-1/2 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-[18px] bg-[var(--mock-window)] px-5 pb-4 pt-5 text-[color:var(--mock-ink)]"
       >
         <p className="min-h-[64px] text-[16px] leading-[1.5]">
           {SEGMENTS.map((segment, i) => {
@@ -133,7 +133,7 @@ export function ShareDataMock() {
         <div className="mt-4 flex items-center">
           <IconPlus className="size-[20px]" />
           <span className="ml-auto text-[14px]">Sonnet 5</span>
-          <span className="ml-4 flex size-[28px] items-center justify-center rounded bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
+          <span className="ml-4 flex size-[28px] items-center justify-center rounded-[8px] bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
             <IconArrowUp className="size-[12px]" />
           </span>
         </div>

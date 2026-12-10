@@ -136,9 +136,7 @@ function Message({
             align === "right"
               ? "origin-bottom-right justify-end"
               : "origin-bottom-left justify-start",
-            show
-              ? "translate-y-0 scale-100 opacity-100"
-              : "translate-y-3 scale-[0.97] opacity-0",
+            show ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
           )}
         >
           {children}
@@ -246,7 +244,7 @@ function ChatPanel({
  */
 function ReadStatus({ done }: { done: boolean }) {
   return (
-    <div className="w-[300px] rounded-[16px] bg-[var(--mock-raise)] px-3.5 py-3">
+    <div className="w-[300px] rounded-[18px] bg-[var(--mock-raise)] px-3.5 py-3">
       <div className="flex items-center gap-2.5">
         <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
           <IconBrandMark className="size-[10px]" />

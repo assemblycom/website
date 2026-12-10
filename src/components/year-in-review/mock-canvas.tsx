@@ -1,7 +1,7 @@
 "use client";
 
 import { Inter } from "next/font/google";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 // The product's own UI face, so a picture reads as the app rather than as the
@@ -43,11 +43,14 @@ export function MockCanvas({
   children: React.ReactNode;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  // Unknown until the card is measured; the picture stays hidden until then,
+  // so it never paints at its drawn size and then jumps to fit.
+  const [scale, setScale] = useState<number | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const box = boxRef.current;
     if (!box) return;
+    setScale(box.getBoundingClientRect().width / width);
     const observer = new ResizeObserver(([entry]) => {
       setScale(entry.contentRect.width / width);
     });
@@ -68,7 +71,12 @@ export function MockCanvas({
     >
       <div
         className="relative origin-top-left"
-        style={{ width, height, transform: `scale(${scale})` }}
+        style={{
+          width,
+          height,
+          transform: `scale(${scale ?? 1})`,
+          visibility: scale === null ? "hidden" : undefined,
+        }}
       >
         {children}
       </div>
