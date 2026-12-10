@@ -85,6 +85,14 @@ export const PAGE_SEO = {
       "Compare Assembly and Base44. Assembly puts your brand on every app, includes a client experience and CRM, and lets clients use your apps at no credit cost.",
     path: "/comparison/base44",
   },
+  // The Assembly vs. Claude landing page (MAR-1086). The title names the search
+  // it answers — building client apps with Claude — rather than only the match-up.
+  vsClaude: {
+    title: "Assembly vs. Claude for Building Client Apps",
+    description:
+      "Built an app with Claude? Bring it into Assembly, or build it there with Claude models, and give clients sign-in, permissions, and your brand.",
+    path: "/comparison/claude",
+  },
   security: {
     title: "Security",
     description:
