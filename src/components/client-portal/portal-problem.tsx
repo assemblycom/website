@@ -279,7 +279,8 @@ export function PortalProblem({
   linkFirst = false,
   split = false,
 }: {
-  heading?: string;
+  /** A node, so a vertical page can set a two-tone (primary / muted) heading. */
+  heading?: React.ReactNode;
   /** A lead under the heading. /client-portal deliberately has none. */
   body?: string;
   /**

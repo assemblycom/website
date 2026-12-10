@@ -73,6 +73,16 @@ export const PAGE_SEO = {
       "A branded client portal for marketing agencies, with ready-made apps for approvals, reports, proposals, and files, plus AI that builds the rest. Book a demo.",
     path: "/solutions/marketing-agency-client-portal",
   },
+  // The consulting cut of /client-portal, on the slug the CMS page used to
+  // serve. Title and description are the brief's, written for the search this
+  // page answers ("client portal for consultants") — a rebuild of a page that
+  // already ranks, not a new one.
+  consultingClientPortal: {
+    title: "Client Portal for Consultants",
+    description:
+      "A branded client portal for consultants: onboarding, deliverables, billing, a CRM of contacts and companies, and AI to build what your practice offers.",
+    path: "/solutions/consulting-client-portal",
+  },
   vsLovable: {
     title: "Assembly vs Lovable: The Client-Facing AI App Builder",
     description:
