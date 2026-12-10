@@ -6,8 +6,8 @@ import { IconArrowUp } from "@/components/home/build-step-visual";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
 import { cn } from "@/lib/utils";
 
-const CANVAS_W = 720;
-const CANVAS_H = 540;
+const CANVAS_W = 880;
+const CANVAS_H = 660;
 
 const TYPE_MS = 45;
 const HOLD_MS = 3200;

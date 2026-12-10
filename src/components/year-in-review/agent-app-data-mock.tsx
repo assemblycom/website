@@ -9,10 +9,9 @@ import {
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
 import { cn } from "@/lib/utils";
 
-// A smaller canvas than the other pictures, so the chat reads large in the
-// lead seat.
-const CANVAS_W = 880;
-const CANVAS_H = 495;
+// Sized so the chat's type matches the other spotlight pictures.
+const CANVAS_W = 1060;
+const CANVAS_H = 596;
 
 const APP_NAME = "Onboarding";
 // The question tags Assembly, the way a person points Claude at a connector.
@@ -38,7 +37,6 @@ type Step = (typeof STEPS)[number]["step"];
 
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 const TEXT = "text-[14px] leading-[1.45]";
-const SMALL = "text-[12px] leading-none";
 // The assistant speaks in white bubbles on the gray card, the person in gray
 // ones, as a messaging thread would.
 const ASSISTANT_BUBBLE = "rounded-[18px] bg-[var(--mock-raise)] p-3.5";
@@ -108,40 +106,32 @@ function useStory() {
 }
 
 /**
- * A message arriving: it takes no room until shown, then grows in from below,
- * so the thread above it slides up the way a chat scrolls.
+ * A message arriving. Every message keeps its place in the thread from the
+ * start, so one landing only fades and lifts into its own spot and nothing
+ * around it moves.
  */
 function Message({
   show,
   align = "left",
+  className,
   children,
 }: {
   show: boolean;
   align?: "left" | "right";
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
     <div
       className={cn(
-        "grid transition-[grid-template-rows] duration-700",
+        "flex pt-2.5 transition-[opacity,transform] duration-700",
         EASE,
-        show ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        align === "right" ? "justify-end" : "justify-start",
+        show ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+        className,
       )}
     >
-      <div className="min-h-0 overflow-hidden">
-        <div
-          className={cn(
-            "flex pt-2.5 transition-[opacity,transform] duration-700",
-            EASE,
-            align === "right"
-              ? "origin-bottom-right justify-end"
-              : "origin-bottom-left justify-start",
-            show ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
-          )}
-        >
-          {children}
-        </div>
-      </div>
+      {children}
     </div>
   );
 }
@@ -213,8 +203,8 @@ function Thinking({ show, still }: { show: boolean; still: boolean }) {
 }
 
 /**
- * A chat thread on the gray card, pinned near the foot so new messages push
- * the older ones up and off the top.
+ * A chat thread on the gray card, laid out at its finished size and centred,
+ * so messages fill in place instead of scrolling.
  */
 function ChatPanel({
   panelRef,
@@ -229,7 +219,7 @@ function ChatPanel({
         <style>{THINK_CSS}</style>
         <div
           ref={panelRef}
-          className="absolute inset-x-0 bottom-[48px] top-0 flex flex-col justify-end overflow-hidden text-[color:var(--mock-ink)] [mask-image:linear-gradient(to_bottom,transparent,#000_10%)]"
+          className="absolute inset-0 flex flex-col justify-center text-[color:var(--mock-ink)]"
         >
           <div className="mx-auto w-[340px]">{children}</div>
         </div>
@@ -291,27 +281,31 @@ export function AgentAppDataMock() {
           <span className="text-[color:var(--mock-info-fg)]">@Assembly</span>
           {QUESTION_TAIL}
         </Sent>
-        <Thinking show={is("think")} still={still} />
-        <Message show={reached("read")}>
-          <ReadStatus done={answered} />
-        </Message>
+        {/* The thinking dots sit in the slot the read card will take, and
+            hand over to it. */}
+        <div className="relative">
+          <Message show={reached("read")}>
+            <ReadStatus done={answered} />
+          </Message>
+          <div className="absolute inset-x-0 top-0">
+            <Thinking show={is("think")} still={still} />
+          </div>
+        </div>
         <Message show={answered}>
           <div className={cn(ASSISTANT_BUBBLE, "w-[300px]", TEXT)}>
             <Stagger show={answered} order={0}>
               <p>Three clients are still missing documents:</p>
             </Stagger>
-            <ul className="mt-2.5 flex flex-col gap-1.5">
+            <ul className="mt-2 flex flex-col gap-1">
               {ANSWER.map((r, i) => (
                 <Stagger key={r.client} show={answered} order={i + 1}>
-                  <li
-                    className={cn(
-                      "flex items-center justify-between rounded-[8px] bg-[var(--mock-well)] px-2.5 py-2",
-                      SMALL,
-                    )}
-                  >
-                    <span>{r.client}</span>
-                    <span className="text-[color:var(--mock-nav-rest)]">
-                      {r.missing}
+                  <li className="flex gap-2">
+                    <span aria-hidden>•</span>
+                    <span>
+                      {r.client},{" "}
+                      <span className="text-[color:var(--mock-nav-rest)]">
+                        {r.missing}
+                      </span>
                     </span>
                   </li>
                 </Stagger>
