@@ -224,9 +224,9 @@ export default function YearInReviewPage() {
           <h2 id="shipped">What we shipped</h2>
           <p>
             We closed the year with three launches in December, all about what
-            happens after an app exists. Your AI agents can now work with what is
-            inside your apps, apps can share data with each other, and every app
-            keeps its history.
+            happens after an app exists. Your AI agents can now work with what
+            is inside your apps, apps can share data with each other, and every
+            app keeps its history.
           </p>
         </div>
 
