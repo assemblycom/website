@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.partnerProgram);
  * /experts-program redirected here (src/lib/redirects.ts). Confirm before launch.
  */
 
-const DEMO_LINK = "Looking for someone to build your Assembly? Book a demo";
+const DEMO_LINK = "Book a demo";
 
 /** Section 2 — three verticals, each a card with a UI mockup (V2). */
 const BUILD_CARDS = [
@@ -194,14 +194,8 @@ export default function PartnerProgramPage() {
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
             <div className="lg:col-start-1 lg:row-start-1">
-              <p className="mb-4 text-sm text-muted-foreground">
-                Assembly partners
-              </p>
               <h1 className="type-display max-w-[30ch] text-balance">
-                Build client experiences{" "}
-                <span className="text-muted-foreground">
-                  for the businesses you serve
-                </span>
+                Build client experiences for the businesses you serve
               </h1>
             </div>
             <p className="type-lead max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-start-1 lg:pt-2">
@@ -213,15 +207,9 @@ export default function PartnerProgramPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href="#apply"
-                  className="w-full rounded-lg bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+                  className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto"
                 >
                   Apply
-                </a>
-                <a
-                  href={DEMO_URL}
-                  className="text-sm text-muted-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-foreground"
-                >
-                  {DEMO_LINK}
                 </a>
               </div>
             </div>
@@ -231,7 +219,7 @@ export default function PartnerProgramPage() {
             <VisualSlot
               label="V1 — hero"
               description="A workspace switcher for partner Tallgrass Studio listing three client workspaces, each with its own logo: Ledgerline Accounting and Advisory, Brandmages, Fieldstone Advisory. Behind it, Ledgerline's client experience at portal.ledgerline.com. Static. (Partner name Tallgrass Studio is pending Vivienne.)"
-              ratio="16 / 10"
+              ratio="16 / 7"
             />
           </div>
         </div>
@@ -246,8 +234,9 @@ export default function PartnerProgramPage() {
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
               <h2 className="type-h2 max-w-2xl text-balance">
-                Work you can sell{" "}
-                <span className="text-muted-foreground">to every client</span>
+                Work you can sell
+                <br />
+                to every client
               </h2>
               <p className="max-w-xl text-muted-foreground md:mt-2">
                 Branded client experiences, custom apps built with the AI app
@@ -281,10 +270,28 @@ export default function PartnerProgramPage() {
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
-              <h2 className="type-h2 max-w-2xl text-balance">
-                White-labeled for each client,{" "}
-                <span className="text-muted-foreground">then handed off</span>
-              </h2>
+              <div>
+                <h2 className="type-h2 max-w-2xl text-balance">
+                  White-labeled for each client, then handed off
+                </h2>
+                {/* Section CTA sits under the title. Support link held: the Web
+                    lead decides it before build. */}
+                <p className="mt-6 text-sm text-foreground">
+                  <Link
+                    href="/docs/getting-started/welcome"
+                    className="underline decoration-1 underline-offset-2 transition-colors hover:text-muted-foreground"
+                  >
+                    Docs
+                  </Link>
+                  {" · "}
+                  <Link
+                    href="/docs/api-reference/introduction"
+                    className="underline decoration-1 underline-offset-2 transition-colors hover:text-muted-foreground"
+                  >
+                    API reference
+                  </Link>
+                </p>
+              </div>
               <p className="max-w-xl text-muted-foreground md:mt-2">
                 Every client gets a client experience in their own brand, on
                 their own domain. Assembly stays in the background.
@@ -315,22 +322,6 @@ export default function PartnerProgramPage() {
                 ratio="4 / 3"
               />
             </div>
-            {/* Resources line. Support link held: the Web lead decides it before build. */}
-            <p className="mt-10 text-sm text-muted-foreground md:mt-12">
-              <Link
-                href="/docs/getting-started/welcome"
-                className="underline decoration-1 underline-offset-2 transition-colors hover:text-foreground"
-              >
-                Docs
-              </Link>
-              {" · "}
-              <Link
-                href="/docs/api-reference/introduction"
-                className="underline decoration-1 underline-offset-2 transition-colors hover:text-foreground"
-              >
-                API reference
-              </Link>
-            </p>
           </Reveal>
         </section>
         <GridDivider />
@@ -340,20 +331,29 @@ export default function PartnerProgramPage() {
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
               <h2 className="type-h2 max-w-2xl text-balance">
-                Charge for the work.{" "}
-                <span className="text-muted-foreground">Earn on top.</span>
+                Charge for the work.
+                <br />
+                Earn on top.
               </h2>
               <p className="max-w-xl text-muted-foreground md:mt-2">
                 You set the price for every build and every month of upkeep.
                 Assembly adds 20% of what each client pays us in their first
-                year.
+                year. Partners also get a free sandbox workspace and early
+                access to new features.
               </p>
             </div>
-            <div className="mt-12 grid gap-4 md:mt-14 md:gap-5 lg:grid-cols-3">
+            <div className="mt-12 md:mt-14">
+              <VisualSlot
+                label="V — earn"
+                description="A partner's billing view: the project and retainer prices the partner sets for a client, with Assembly's 20% first-year share shown as its own line. Static."
+                ratio="16 / 9"
+              />
+            </div>
+            <div className="mt-10 grid gap-x-8 gap-y-8 md:mt-12 lg:grid-cols-3">
               {EARN_CARDS.map((card) => (
                 <div
                   key={card.title}
-                  className="flex flex-col rounded-3xl bg-[var(--surface)] p-6 md:p-8"
+                  className="border-t border-border pt-6 [[data-theme=dark]_&]:border-white/15"
                 >
                   <h3 className="text-base leading-snug">{card.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -362,24 +362,6 @@ export default function PartnerProgramPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-8 text-sm text-muted-foreground">
-              Partners also get a free sandbox workspace and early access to new
-              features.
-            </p>
-          </Reveal>
-        </section>
-        <GridDivider />
-
-        {/* 5. Partner story (W9). Held empty: the Alto Buro story, name, logo,
-            and card need customer marketing's sign-off with Antonio's
-            permission. Build the empty card; copy follows the story. */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
-          <Reveal>
-            <VisualSlot
-              label="V4 — partner story"
-              description="Customer story card (no stat cards): 'How Alto Buro builds for financial professionals'. Held empty — pending customer marketing sign-off and Antonio's permission. Copy follows the story."
-              ratio="16 / 9"
-            />
           </Reveal>
         </section>
         <GridDivider />
@@ -391,28 +373,27 @@ export default function PartnerProgramPage() {
         {/* 6. Verified partners (W4 rail, V5). One card template, filled from the
             list. Alto Buro is held off until sign-off, so the rail shows the
             cleared partners. */}
-        <section className="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
+        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <div className="mx-auto max-w-[1200px]">
-              <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
-                <h2 className="type-h2 max-w-2xl text-balance">
-                  Verified partners{" "}
-                  <span className="text-muted-foreground">
-                    building on Assembly
-                  </span>
-                </h2>
+            <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
+              <h2 className="type-h2 max-w-2xl text-balance">
+                Verified partners building on Assembly
+              </h2>
                 <p className="max-w-xl text-muted-foreground md:mt-2">
                   Agencies and developers we&rsquo;ve reviewed, already setting
                   up and building Assembly for their clients.
                 </p>
               </div>
-            </div>
-            {partners.length > 0 ? (
-              <ul className="mt-12 grid gap-4 md:mt-14 md:gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {partners.map((partner) => (
+              {partners.length > 0 ? (
+              <ul className="mt-12 grid gap-y-8 md:mt-14 lg:grid-cols-3 lg:gap-y-0">
+                {partners.map((partner, i) => (
                   <li
                     key={partner.name}
-                    className="flex flex-col rounded-3xl bg-[var(--surface)] p-6"
+                    className={`flex flex-col border-t border-border pt-6 [[data-theme=dark]_&]:border-white/15 lg:px-8 lg:pt-8 lg:first:pl-0 lg:last:pr-0 ${
+                      i > 0
+                        ? "lg:border-l [[data-theme=dark]_&]:lg:border-l-white/15"
+                        : ""
+                    }`}
                   >
                     <span className="self-start rounded-full border border-foreground/15 px-2.5 py-1 text-xs text-muted-foreground">
                       Verified partner
@@ -423,7 +404,7 @@ export default function PartnerProgramPage() {
                         {partner.name}
                       </span>
                     </div>
-                    <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {partner.line}
                     </p>
                     {partner.website ? (
@@ -440,14 +421,14 @@ export default function PartnerProgramPage() {
                 ))}
               </ul>
             ) : null}
-            <p className="mt-10 text-sm text-muted-foreground md:mt-12">
+            <div className="mt-10 md:mt-12">
               <a
                 href={DEMO_URL}
-                className="underline decoration-1 underline-offset-2 transition-colors hover:text-foreground"
+                className="inline-block rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
               >
                 {DEMO_LINK}
               </a>
-            </p>
+            </div>
           </Reveal>
         </section>
         <GridDivider />
@@ -461,10 +442,7 @@ export default function PartnerProgramPage() {
           <div className="mx-auto max-w-[640px] px-6 py-16 md:py-24">
             <Reveal>
               <h2 className="type-h2 text-balance">
-                Apply to become{" "}
-                <span className="text-muted-foreground">
-                  an Assembly partner
-                </span>
+                Apply to become an Assembly partner
               </h2>
               <p className="mt-4 max-w-xl text-muted-foreground">
                 Tell us what you build. We reply within a week. You&rsquo;ll need
@@ -483,12 +461,7 @@ export default function PartnerProgramPage() {
         <GridRails />
         {/* 8. FAQ (W10 accordion). */}
         <FAQ
-          heading={
-            <>
-              What partners ask{" "}
-              <span className="text-muted-foreground">before applying</span>
-            </>
-          }
+          heading="What partners ask before applying"
           items={PARTNER_FAQS}
           variant="divided"
           dottedRules
