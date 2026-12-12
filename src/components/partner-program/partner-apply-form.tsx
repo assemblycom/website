@@ -71,7 +71,7 @@ export function PartnerApplyForm() {
       />
       <button
         type="submit"
-        className="mt-1 w-full rounded-lg bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90"
+        className="mt-1 w-full rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90"
       >
         Apply
       </button>
@@ -80,7 +80,7 @@ export function PartnerApplyForm() {
 }
 
 const FIELD_CLASS =
-  "w-full rounded-lg border border-foreground/15 bg-transparent px-3.5 py-2.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none";
+  "w-full rounded-lg border border-border bg-transparent px-3.5 py-2.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none [[data-theme=dark]_&]:border-white/15";
 
 function Label({
   htmlFor,
@@ -149,22 +149,39 @@ function Select({
   return (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor={name}>{label}</Label>
-      <select
-        id={name}
-        name={name}
-        defaultValue=""
-        aria-invalid={error || undefined}
-        className={FIELD_CLASS}
-      >
-        <option value="" disabled>
-          Select one
-        </option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
+      <div className="relative">
+        <select
+          id={name}
+          name={name}
+          defaultValue=""
+          required
+          aria-invalid={error || undefined}
+          className={`${FIELD_CLASS} cursor-pointer appearance-none pr-10 invalid:text-muted-foreground`}
+        >
+          <option value="" disabled>
+            Select one
           </option>
-        ))}
-      </select>
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
       {error ? <Required /> : null}
     </div>
   );

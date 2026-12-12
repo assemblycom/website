@@ -276,51 +276,48 @@ export default function PartnerProgramPage() {
                 </h2>
                 {/* Section CTA sits under the title. Support link held: the Web
                     lead decides it before build. */}
-                <p className="mt-6 text-sm text-foreground">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/docs/getting-started/welcome"
-                    className="underline decoration-1 underline-offset-2 transition-colors hover:text-muted-foreground"
+                    className="rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
                   >
                     Docs
                   </Link>
-                  {" · "}
                   <Link
                     href="/docs/api-reference/introduction"
-                    className="underline decoration-1 underline-offset-2 transition-colors hover:text-muted-foreground"
+                    className="rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
                   >
                     API reference
                   </Link>
-                </p>
+                </div>
               </div>
               <p className="max-w-xl text-muted-foreground md:mt-2">
                 Every client gets a client experience in their own brand, on
                 their own domain. Assembly stays in the background.
               </p>
             </div>
-            <div className="mt-12 grid gap-10 md:mt-14 md:grid-cols-2 md:items-start md:gap-12">
-              <ol className="flex flex-col">
-                {HOW_IT_WORKS.map((row, i) => (
+            <div className="mt-12 grid gap-10 rounded-2xl border border-border p-6 md:mt-14 md:grid-cols-2 md:items-stretch md:gap-0 md:p-8 [[data-theme=dark]_&]:border-white/15">
+              <ol className="flex flex-col md:pr-10">
+                {HOW_IT_WORKS.map((row) => (
                   <li
                     key={row.name}
-                    className="flex gap-4 border-t border-foreground/10 py-5 first:border-t-0 first:pt-0"
+                    className="border-t border-foreground/10 py-5 first:border-t-0 first:pt-0"
                   >
-                    <span className="mt-0.5 text-sm text-muted-foreground tabular-nums">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3 className="text-base leading-snug">{row.name}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                        {row.body}
-                      </p>
-                    </div>
+                    <h3 className="text-base leading-snug">{row.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                      {row.body}
+                    </p>
                   </li>
                 ))}
               </ol>
-              <VisualSlot
-                label="V3 — handoff"
-                description="A workspace settings row 'Owner: Tallgrass Studio' changing to 'Owner: Ledgerline Accounting and Advisory', with Tallgrass Studio listed below as a team member. Static."
-                ratio="4 / 3"
-              />
+              <div className="flex md:border-l md:border-border md:pl-10 [[data-theme=dark]_&]:md:border-white/15">
+                <VisualSlot
+                  label="V3 — handoff"
+                  description="A workspace settings row 'Owner: Tallgrass Studio' changing to 'Owner: Ledgerline Accounting and Advisory', with Tallgrass Studio listed below as a team member. Static."
+                  fill
+                  className="w-full"
+                />
+              </div>
             </div>
           </Reveal>
         </section>
@@ -376,59 +373,60 @@ export default function PartnerProgramPage() {
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
-              <h2 className="type-h2 max-w-2xl text-balance">
-                Verified partners building on Assembly
-              </h2>
-                <p className="max-w-xl text-muted-foreground md:mt-2">
-                  Agencies and developers we&rsquo;ve reviewed, already setting
-                  up and building Assembly for their clients.
-                </p>
+              <div>
+                <h2 className="type-h2 max-w-2xl text-balance">
+                  Verified partners building on Assembly
+                </h2>
+                <div className="mt-6">
+                  <a
+                    href={DEMO_URL}
+                    className="inline-block rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
+                  >
+                    {DEMO_LINK}
+                  </a>
+                </div>
               </div>
+              <p className="max-w-xl text-muted-foreground md:mt-2">
+                Agencies and developers we&rsquo;ve reviewed, already setting
+                up and building Assembly for their clients.
+              </p>
+            </div>
               {partners.length > 0 ? (
-              <ul className="mt-12 grid gap-y-8 md:mt-14 lg:grid-cols-3 lg:gap-y-0">
-                {partners.map((partner, i) => (
+              <ul className="mt-12 border-t border-border md:mt-14 [[data-theme=dark]_&]:border-white/15">
+                {partners.map((partner) => (
                   <li
                     key={partner.name}
-                    className={`flex flex-col border-t border-border pt-6 [[data-theme=dark]_&]:border-white/15 lg:px-8 lg:pt-8 lg:first:pl-0 lg:last:pr-0 ${
-                      i > 0
-                        ? "lg:border-l [[data-theme=dark]_&]:lg:border-l-white/15"
-                        : ""
-                    }`}
+                    className="grid grid-cols-1 gap-4 border-b border-border py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] md:items-center md:gap-8 [[data-theme=dark]_&]:border-white/15"
                   >
-                    <span className="self-start rounded-full border border-foreground/15 px-2.5 py-1 text-xs text-muted-foreground">
-                      Verified partner
-                    </span>
-                    {/* Fixed logo box; a missing logo shows the name as a wordmark. */}
-                    <div className="mt-5 flex h-16 w-40 items-center justify-start">
-                      <span className="text-base text-foreground">
-                        {partner.name}
-                      </span>
+                    {/* Logo placeholder + name. */}
+                    <div className="flex items-center gap-4">
+                      <span className="size-12 shrink-0 rounded-lg bg-muted [[data-theme=dark]_&]:bg-white/10" />
+                      <div className="min-w-0">
+                        <span className="block text-base text-foreground">
+                          {partner.name}
+                        </span>
+                        {partner.website ? (
+                          <a
+                            href={partner.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-block text-sm text-muted-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-foreground"
+                          >
+                            Visit website
+                          </a>
+                        ) : null}
+                      </div>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
                       {partner.line}
                     </p>
-                    {partner.website ? (
-                      <a
-                        href={partner.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-5 text-sm text-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-muted-foreground"
-                      >
-                        Visit website
-                      </a>
-                    ) : null}
+                    <span className="hidden items-center self-start justify-self-start rounded-full bg-muted px-3 py-1 text-xs whitespace-nowrap text-muted-foreground md:inline-flex md:justify-self-end [[data-theme=dark]_&]:bg-white/10">
+                      Verified partner
+                    </span>
                   </li>
                 ))}
               </ul>
             ) : null}
-            <div className="mt-10 md:mt-12">
-              <a
-                href={DEMO_URL}
-                className="inline-block rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
-              >
-                {DEMO_LINK}
-              </a>
-            </div>
           </Reveal>
         </section>
         <GridDivider />
