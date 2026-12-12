@@ -126,33 +126,13 @@ const SELL_BILL_CARDS = [
   {
     title: "Retainers",
     body: "Bill monthly retainers as subscriptions clients pay by card or ACH.",
-    // A recurring cycle: a swept arc with its billing periods marked.
+    // A recurring cycle: a ring with its billing periods marked.
     art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[150px]" aria-hidden>
-        <circle
-          cx="110"
-          cy="80"
-          r="46"
-          stroke="var(--muted-foreground)"
-          strokeOpacity="0.25"
-          strokeWidth="1"
-        />
-        <path
-          d="M110 34 A46 46 0 1 1 71 56"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M101 39 L110 33 L117 42"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="110" cy="34" r="3" fill="currentColor" />
-        <circle cx="150" cy="103" r="3" fill="currentColor" />
-        <circle cx="70" cy="103" r="3" fill="currentColor" />
+      <svg viewBox="0 0 220 160" fill="none" className="w-[260px]" aria-hidden>
+        <circle cx="110" cy="80" r="54" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="110" cy="26" r="3" fill="currentColor" />
+        <circle cx="157" cy="107" r="3" fill="currentColor" />
+        <circle cx="63" cy="107" r="3" fill="currentColor" />
       </svg>
     ),
   },
@@ -161,7 +141,7 @@ const SELL_BILL_CARDS = [
     body: "Send contracts clients sign online, with a full audit trail.",
     // A signature over a ruled line, with the countersign check.
     art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[190px]" aria-hidden>
+      <svg viewBox="0 0 220 160" fill="none" className="w-[266px]" aria-hidden>
         <line
           x1="48"
           y1="106"
@@ -195,7 +175,7 @@ const SELL_BILL_CARDS = [
     body: "Sell a strategy session or an audit package through your store.",
     // A parcel: one packaged offering a client can buy.
     art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[140px]" aria-hidden>
+      <svg viewBox="0 0 220 160" fill="none" className="w-[196px]" aria-hidden>
         <path
           d="M110 42 L160 60 L110 78 L60 60 Z"
           stroke="currentColor"
