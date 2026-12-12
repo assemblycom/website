@@ -192,6 +192,12 @@ export const PAGE_SEO = {
       "An app built for your firm, ready to open in your own workspace.",
     path: "/proposal",
   },
+  partnerProgram: {
+    title: "Assembly Partners",
+    description:
+      "For consultants, developers, and agencies who build Assembly for clients. Charge for the build and upkeep, and earn 20% from Assembly in year one.",
+    path: "/partner-program",
+  },
 } as const satisfies Record<string, PageSeo>;
 
 /**
