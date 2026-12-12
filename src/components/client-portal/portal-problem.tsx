@@ -278,6 +278,8 @@ export function PortalProblem({
   link,
   linkFirst = false,
   split = false,
+  afterScreens,
+  afterBackground,
 }: {
   /** A node, so a vertical page can set a two-tone (primary / muted) heading. */
   heading?: React.ReactNode;
@@ -322,6 +324,13 @@ export function PortalProblem({
    * quote sitting under the picture. See the wrapper in the markup.
    */
   split?: boolean;
+  /**
+   * A second tray in the split layout's right column, in place of the quote —
+   * the "after" to the picture's "before". Its own background, since the
+   * contrast is part of the point.
+   */
+  afterScreens?: React.ReactNode;
+  afterBackground?: string;
 } = {}) {
   // 1, the built app, because that is the half the section argues for; the
   // generic portal is the before. Only the default pair reads this — a page
@@ -624,10 +633,22 @@ export function PortalProblem({
               </div>
             ) : null}
           </div>
-          {/* Quote and jump link close the section, under the picture that is its
-            argument rather than above it. On /client-portal both are absent and
-            the section ends on the tray, which is why they are optional. */}
-          {quote ? (
+          {/* The "after" tray: the one branded portal that answers the pile of
+            logins beside it. Takes the right column in place of the quote; its
+            content is centred rather than running off the bottom. */}
+          {afterScreens ? (
+            <div className="relative h-full overflow-hidden rounded-2xl bg-[var(--surface)] md:rounded-3xl [[data-theme=dark]_&]:bg-[#F5F5F0] [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]">
+              {afterBackground ? (
+                <div
+                  className="absolute inset-0"
+                  style={{ backgroundImage: afterBackground }}
+                />
+              ) : null}
+              <div className="relative flex h-full min-h-[340px] items-center justify-center p-6 md:min-h-[480px] md:p-8">
+                {afterScreens}
+              </div>
+            </div>
+          ) : quote ? (
             <figure
               // A card of its own when it sits BESIDE the picture, plain text
               // when it sits under it. Beside, it is one of two objects on the

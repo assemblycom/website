@@ -91,6 +91,7 @@ export function PortalBuild({
   railLabel = "How building works",
   captionClassName,
   headingClassName,
+  alignLeftOnMobile = false,
 }: {
   /** A node, so a page can set its own line break. */
   heading?: React.ReactNode;
@@ -117,6 +118,8 @@ export function PortalBuild({
   railLabel?: string;
   /** Classes for each step's caption block; see RailCard's copyClassName. */
   captionClassName?: string;
+  /** Left-align the heading, body, and button row below md; centered from md up. */
+  alignLeftOnMobile?: boolean;
 } = {}) {
   return (
     <section
@@ -124,7 +127,7 @@ export function PortalBuild({
       className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24"
     >
       <Reveal>
-        <div className="text-center">
+        <div className={alignLeftOnMobile ? "text-left md:text-center" : "text-center"}>
           <h2 className={`type-h2 mx-auto max-w-3xl text-balance ${headingClassName ?? ""}`}>
             {heading}
           </h2>

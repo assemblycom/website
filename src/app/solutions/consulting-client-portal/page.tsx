@@ -7,6 +7,8 @@ import { QUIET_BUTTON } from "@/components/ui/quiet-button";
 import { VisualSlot } from "@/components/ui/visual-slot";
 import { ConsultingHeroVisual } from "@/components/solutions/consulting-hero-visual";
 import { ConsultingLoginsVisual } from "@/components/solutions/consulting-logins-visual";
+import { LoginsVisual } from "@/components/solutions/accounting-logins-visual";
+import { IconHome } from "@/components/home/mock-icons";
 import { PortalSocialProof } from "@/components/client-portal/portal-social-proof";
 import { PortalProblem } from "@/components/client-portal/portal-problem";
 import { PortalBuild } from "@/components/client-portal/portal-build";
@@ -25,7 +27,7 @@ import {
 } from "@/components/templates/template-icons";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { CTA } from "@/components/home/cta";
-import { PANEL_BG } from "@/components/comparison/brand-panel";
+import { PANEL_BG, GRAIN, PERIWINKLE } from "@/components/comparison/brand-panel";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -70,6 +72,14 @@ const BUILD_STEPS = [
 ];
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
+// The "after" card's wash: one brand hue fading to white, calm against the
+// scattered multi-colour logins on the "before" card beside it.
+const AFTER_BG = [
+  GRAIN,
+  `radial-gradient(75% 85% at 50% 12%, color-mix(in oklab, ${PERIWINKLE} 42%, white) 0%, transparent 78%)`,
+  `linear-gradient(170deg in oklab, color-mix(in oklab, ${PERIWINKLE} 20%, white), #ffffff)`,
+].join(", ");
+
 const CONSULTING_APPS = [
   {
     slug: "proposal-builder",
@@ -83,7 +93,9 @@ const CONSULTING_APPS = [
     title: "Project tracker",
     description: "Milestones and progress per engagement.",
     foundation: "Projects",
-    icon: <IconTemplateProjects className="w-[22px]" />,
+    // A tall glyph (145×184) whose solid card sits low-right: sized by height
+    // to match the square siblings, and nudged up to centre its mass.
+    icon: <IconTemplateProjects className="h-[30px] w-auto -translate-y-[1px]" />,
   },
   {
     slug: "new-client-intake",
@@ -108,22 +120,114 @@ const CONSULTING_APPS = [
   },
 ];
 
-/** Section 7's three cards: sell, sign, get paid, in the brief's order. */
+/** Section 7's three cards: sell, sign, get paid, in the brief's order. Each
+ *  carries a thin line-drawing in the technical, monochrome style. */
 const SELL_BILL_CARDS = [
   {
     title: "Retainers",
     body: "Bill monthly retainers as subscriptions clients pay by card or ACH.",
-    slot: "A subscription line: Monthly advisory retainer, paid by ACH.",
+    // A recurring cycle: a swept arc with its billing periods marked.
+    art: (
+      <svg viewBox="0 0 220 160" fill="none" className="w-[150px]" aria-hidden>
+        <circle
+          cx="110"
+          cy="80"
+          r="46"
+          stroke="var(--muted-foreground)"
+          strokeOpacity="0.25"
+          strokeWidth="1"
+        />
+        <path
+          d="M110 34 A46 46 0 1 1 71 56"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M101 39 L110 33 L117 42"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="110" cy="34" r="3" fill="currentColor" />
+        <circle cx="150" cy="103" r="3" fill="currentColor" />
+        <circle cx="70" cy="103" r="3" fill="currentColor" />
+      </svg>
+    ),
   },
   {
     title: "Statements of work",
     body: "Send contracts clients sign online, with a full audit trail.",
-    slot: "A contract: Statement of work, signed Jan 8, with a full audit trail.",
+    // A signature over a ruled line, with the countersign check.
+    art: (
+      <svg viewBox="0 0 220 160" fill="none" className="w-[190px]" aria-hidden>
+        <line
+          x1="48"
+          y1="106"
+          x2="172"
+          y2="106"
+          stroke="var(--muted-foreground)"
+          strokeOpacity="0.3"
+          strokeWidth="1"
+          strokeDasharray="2 5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M56 106 C66 72 76 70 84 94 C90 112 98 58 110 78 C118 92 128 98 150 88"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <circle cx="150" cy="88" r="3" fill="currentColor" />
+        <path
+          d="M150 58 l6 7 l12 -15"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
   },
   {
     title: "Packaged services",
     body: "Sell a strategy session or an audit package through your store.",
-    slot: "A store tile: Strategy session, 90 minutes, with a Buy button.",
+    // A parcel: one packaged offering a client can buy.
+    art: (
+      <svg viewBox="0 0 220 160" fill="none" className="w-[140px]" aria-hidden>
+        <path
+          d="M110 42 L160 60 L110 78 L60 60 Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M60 60 L60 106 L110 124 L110 78"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M160 60 L160 106 L110 124"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M110 78 L110 124"
+          stroke="var(--muted-foreground)"
+          strokeOpacity="0.3"
+          strokeWidth="1"
+        />
+        <path
+          d="M85 51 L135 69"
+          stroke="var(--muted-foreground)"
+          strokeOpacity="0.3"
+          strokeWidth="1"
+        />
+      </svg>
+    ),
   },
 ];
 
@@ -199,12 +303,8 @@ export default function ConsultingClientPortalPage() {
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
             <div className="lg:col-start-1 lg:row-start-1">
-              <p className="mb-4 text-sm text-muted-foreground">
-                Client portal for consultants
-              </p>
               <h1 className="type-display max-w-[30ch] text-balance">
-                Make working with your consultancy{" "}
-                <span className="text-muted-foreground">feel effortless</span>
+                Make working with your consultancy feel effortless
               </h1>
             </div>
             <p className={HERO_LEAD}>
@@ -215,13 +315,13 @@ export default function ConsultingClientPortalPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={SIGNUP_URL}
-                  className="w-full rounded-lg bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
                 >
                   Get started free
                 </a>
                 <a
                   href={DEMO_URL}
-                  className="w-full rounded-lg border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5"
                 >
                   Book a demo
                 </a>
@@ -248,13 +348,13 @@ export default function ConsultingClientPortalPage() {
         <GridRails />
         <GridDivider fullBleed />
 
-        {/* 3. Problem. The tool-tile pile, no quote card. */}
+        {/* 3. Problem. Before/after: the pile of tool logins, then the one
+            branded front door that replaces them. */}
         <PortalProblem
           split
           heading={
             <>
-              Stop running clients{" "}
-              <span className="text-muted-foreground">across five tools</span>
+              Stop running clients across five tools
             </>
           }
           body="Files in a shared drive, decisions in email, updates in Slack, invoices somewhere else. Busy clients won't log in to five tools, so they email you instead."
@@ -265,6 +365,18 @@ export default function ConsultingClientPortalPage() {
               <ConsultingLoginsVisual />
             </div>
           }
+          afterBackground={AFTER_BG}
+          afterScreens={
+            <LoginsVisual
+              tools={[
+                {
+                  name: "Fieldstone Advisory",
+                  host: "portal.fieldstoneadvisory.com",
+                  icon: <IconHome className="size-[16px]" />,
+                },
+              ]}
+            />
+          }
         />
         <GridDivider />
 
@@ -272,43 +384,37 @@ export default function ConsultingClientPortalPage() {
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
-              <h2 className="type-h2 max-w-2xl text-balance">
-                One place for each client,{" "}
-                <span className="text-muted-foreground">
-                  across every engagement
-                </span>
-              </h2>
+              <div>
+                <h2 className="type-h2 max-w-2xl text-balance">
+                  One place for each client, across every engagement
+                </h2>
+                <Link href="/partners" className={`mt-5 ${QUIET_BUTTON}`}>
+                  Become a partner
+                </Link>
+              </div>
               <div className="md:mt-2">
                 <p className="max-w-xl text-muted-foreground">
                   Each client signs in to one branded client experience for
                   onboarding, deliverables, milestones, and messages, project
                   after project. They can reply to messages straight from email.
                 </p>
-                <Link href="/partners" className={`mt-5 ${QUIET_BUTTON}`}>
-                  Building client experiences for your clients? Become a partner
-                </Link>
               </div>
             </div>
             <div className="mt-12 md:mt-14">
               <VisualSlot
                 label="V4 — one place per client"
                 description="Browser at portal.fieldstoneadvisory.com. Kestrel Logistics' client home listing two engagements, Operations review (active) and Q1 planning sprint (complete), each with its latest file and next milestone. A message thread preview shows a reply sent from email. Static."
-                ratio="16 / 10"
+                ratio="16 / 6"
               />
             </div>
           </Reveal>
         </section>
         <GridDivider />
 
-        {/* 5. Build. Three steps and three example chips. The shared cards run
-            in neutral branding; the consulting frames (V5) are the restyle. */}
+        {/* 5. Build. Three steps. The shared cards run in neutral branding;
+            the consulting frames (V5) are the restyle. */}
         <PortalBuild
-          heading={
-            <>
-              Build what makes{" "}
-              <span className="text-muted-foreground">your firm unique</span>
-            </>
-          }
+          heading="Build what makes your firm unique"
           body="Describe the tool your practice needs, answer a few questions, and approve the plan. It appears in your client experience with sign-in and your branding."
           steps={BUILD_STEPS.map((step, i) => ({
             ...step,
@@ -318,11 +424,7 @@ export default function ConsultingClientPortalPage() {
               <BuildCard key="b" />,
             ][i],
           }))}
-          chips={[
-            "Scoping intake that drafts your first assessment",
-            "Client KPI dashboard",
-            "Request and deliverable tracker",
-          ]}
+          alignLeftOnMobile
           railLabel="How building works"
           cta={{ label: "Get started free", href: SIGNUP_URL }}
           link={{
@@ -332,16 +434,13 @@ export default function ConsultingClientPortalPage() {
         />
         <GridDivider />
 
-        {/* 6. Stakeholders (V6 held). A CRM built around companies, with two
-            contacts' views of one account. */}
+        {/* 6. Stakeholders. A CRM built around companies: one account with its
+            people, each seeing their own slice. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
               <h2 className="type-h2 max-w-2xl text-balance">
-                A CRM for consultants,{" "}
-                <span className="text-muted-foreground">
-                  built around companies
-                </span>
+                A CRM for consultants, built around companies
               </h2>
               <p className="max-w-xl text-muted-foreground md:mt-2">
                 Add every contact at a client company. Each person sees only
@@ -352,8 +451,8 @@ export default function ConsultingClientPortalPage() {
             <div className="mt-12 md:mt-14">
               <VisualSlot
                 label="V6 — stakeholders"
-                description="Two tabs. Tab 1, Client CEO at Alder Ridge Capital: Home, Messages, Board updates, Invoices. Tab 2, Finance lead at the same company: Home, Messages, Invoices, Budget tracker. Static."
-                ratio="16 / 10"
+                description="A CRM built around companies: one client company with its contacts, each person seeing only the part of the account meant for them, and the team seeing the whole."
+                ratio="16 / 6"
               />
             </div>
           </Reveal>
@@ -365,27 +464,25 @@ export default function ConsultingClientPortalPage() {
           <Reveal>
             <div className="text-center">
               <h2 className="type-h2 mx-auto max-w-3xl text-balance">
-                Sell, sign, and get paid,{" "}
-                <span className="text-muted-foreground">in the same place</span>
+                Sell, sign, and get paid,
+                <br />
+                in the same place
               </h2>
             </div>
-            <div className="mt-12 grid gap-4 md:mt-14 md:gap-5 lg:grid-cols-3">
-              {SELL_BILL_CARDS.map((card) => (
-                <div
-                  key={card.title}
-                  className="flex flex-col rounded-3xl bg-[var(--surface)] p-6 md:p-8"
-                >
-                  <VisualSlot
-                    label={`V7 — ${card.title}`}
-                    description={card.slot}
-                    ratio="4 / 3"
-                  />
-                  <h3 className="mt-6 text-base leading-snug">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {card.body}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-12 overflow-hidden rounded-3xl ring-1 ring-[var(--border)] md:mt-14">
+              <div className="grid divide-y divide-[var(--border)] md:grid-cols-3 md:divide-x md:divide-y-0">
+                {SELL_BILL_CARDS.map((card) => (
+                  <div key={card.title} className="flex flex-col p-8 md:p-10">
+                    <div className="flex flex-1 items-center justify-center py-8 text-foreground">
+                      {card.art}
+                    </div>
+                    <h3 className="mt-6 text-base leading-snug">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {card.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </Reveal>
         </section>
@@ -395,10 +492,7 @@ export default function ConsultingClientPortalPage() {
         <PortalReadyMade
           heading={
             <>
-              Ready-made apps{" "}
-              <span className="text-muted-foreground">
-                for how consultants deliver
-              </span>
+              Ready-made apps for how consultants deliver
             </>
           }
           body="Start with 30+ apps and templates. Install one, then reshape it by describing the change."
@@ -410,32 +504,11 @@ export default function ConsultingClientPortalPage() {
 
       <div className="relative">
         <GridRails />
-
-        {/* 9. Proof (V9 held). The consulting customer story is undecided —
-            Customer marketing decides it before build — so the card is held
-            empty and its copy follows the story. */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
-          <Reveal>
-            <VisualSlot
-              label="V9 — proof"
-              description="Customer story card with stat cards. Undecided: Customer marketing decides the consulting story before build. Build the empty card; copy follows the story."
-              ratio="16 / 9"
-            />
-          </Reveal>
-        </section>
-        <GridDivider />
-      </div>
-
-      <div className="relative">
-        <GridRails />
         {/* 10. FAQ. */}
         <FAQ
           heading={
             <>
-              What consultants ask{" "}
-              <span className="text-muted-foreground">
-                before inviting clients
-              </span>
+              What consultants ask before inviting clients
             </>
           }
           items={CONSULTING_FAQS}
@@ -450,10 +523,9 @@ export default function ConsultingClientPortalPage() {
       <CTA
         heading={
           <>
-            Give your next client{" "}
-            <span className="text-muted-foreground">
-              one place to work with you
-            </span>
+            Give your next client
+            <br />
+            one place to work with you
           </>
         }
         subheading="Start free and set up your first client today."
