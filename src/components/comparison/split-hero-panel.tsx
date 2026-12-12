@@ -26,12 +26,18 @@ export function SplitHeroPanel({
   label,
   views,
   blurFoot = false,
+  background = PANEL_BG,
+  onDark = false,
 }: {
   /** What the switch chooses between, for screen readers. */
   label: string;
   /** Blurs the foot of the cropped window below lg. */
   blurFoot?: boolean;
   views: { label: string; content: ReactNode }[];
+  /** A CSS background for the panel, in place of the brand gradient. */
+  background?: string;
+  /** The background is dark, so the switch's unpicked label goes light. */
+  onDark?: boolean;
 }) {
   const [view, setView] = useState(0);
 
@@ -42,7 +48,7 @@ export function SplitHeroPanel({
         // toggle sits under this panel inside that wrapper, so the wrapper's
         // corners are no longer the panel's.
         className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-8 max-lg:justify-start max-lg:overflow-hidden max-lg:rounded-[28px] lg:py-14"
-        style={{ background: PANEL_BG }}
+        style={{ background }}
       >
         {/* A track around the pair, so the control reads as a switch with two
           positions rather than as one lit pill beside a loose word. The outline
@@ -70,7 +76,9 @@ export function SplitHeroPanel({
               className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-300 ${
                 i === view
                   ? "bg-background text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.08)]"
-                  : "text-foreground/70 hover:bg-white/30"
+                  : onDark
+                    ? "text-white/75 hover:bg-white/15"
+                    : "text-foreground/70 hover:bg-white/30"
               }`}
             >
               {v.label}

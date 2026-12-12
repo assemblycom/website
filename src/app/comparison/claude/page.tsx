@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
+import { CardRail, RailCard } from "@/components/ui/card-rail";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { CTA } from "@/components/home/cta";
-import { FeatureMatrix } from "@/components/comparison/feature-matrix";
-import type { ComparisonRow } from "@/lib/comparisons";
 import {
-  ArtifactMock,
+  CompareChecklist,
+  type ChecklistRow,
+} from "@/components/comparison/compare-checklist";
+import { SplitHero } from "@/components/comparison/vs-page";
+import { DeepDiveCard } from "@/components/comparison/deep-dive-cards";
+import {
   ClaudeHeroVisual,
-  ImportAppMock,
   ModelPlanVisual,
-  PromptMock,
-  TwoTone,
 } from "@/components/comparison/claude-visuals";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -25,12 +26,12 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
  * brought from Claude or built in Assembly with Claude models.
  *
  * Built from the Notion design-and-copy brief: seven sections, final copy,
- * reusing the Lovable comparison page's components (split hero, feature matrix,
+ * reusing the Lovable comparison page's components (the shared split hero, checklist,
  * plan mockup, FAQ, CTA band) with Claude-specific labels. Nothing is net new on
  * the product side. Claude is named only in text, never by its logo.
  *
- * Two-tone headings carry the brief's " / " convention (see TwoTone): the text
- * after the slash is the muted tone. The primary CTA is Get started free; the
+ * Every heading is one colour; the brief's " / " two-tone headings are not a
+ * site style (see CLAUDE.md). The primary CTA is Get started free; the
  * secondary is Book a demo.
  *
  * One claim is pending: the artifact embed path in "Bring it from Claude" card 2
@@ -39,12 +40,9 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
  * the page ships, with the table caption date updated to match.
  */
 
-// The hero's buttons, inline rather than from the CTA band's exported class so
-// the page carries no dependency on constants added elsewhere.
-const HERO_PRIMARY =
-  "w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5";
-const HERO_SECONDARY =
-  "w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5 [[data-theme=dark]_&]:border-white/25";
+// The pictures are blank screens until they are designed: a white window
+// that runs off its card's foot.
+const BLANK_SCREEN = "rounded-t-2xl bg-background";
 
 /** Section 2 — where each tool fits. Two cards, the brief's words. */
 const WHERE_EACH_FITS: { tool: string; body: string }[] = [
@@ -58,51 +56,49 @@ const WHERE_EACH_FITS: { tool: string; body: string }[] = [
   },
 ];
 
-/** Section 3 — bring it from Claude. Three feature cards with UI mockups. */
-const BRING_CARDS: { title: string; body: string; mock: React.ReactNode }[] = [
+/** Section 3 — bring it from Claude. Three rail cards; the pictures are blank screens for now. */
+const BRING_CARDS: { title: string; body: string }[] = [
   {
     title: "Import an app",
     body: "Built it in Claude Code? Bring it in, and Assembly rebuilds it on the platform.",
-    mock: <ImportAppMock />,
   },
   {
     title: "Rebuild an artifact",
     body: "Embed a Claude artifact, or rebuild it in the AI app builder before it touches client data.",
-    mock: <ArtifactMock />,
   },
   {
     title: "Workshop your idea",
     body: "Shape the prompt in Claude, then paste it into Assembly and build.",
-    mock: <PromptMock />,
   },
 ];
 
-/** Section 5 — the comparison table, Assembly against Claude artifacts. */
-const COMPARISON_ROWS: ComparisonRow[] = [
+/**
+ * Section 5 — the comparison, as the tick-and-cross checklist the other
+ * comparison pages run. Each row restates one of the brief's comparison lines
+ * as a yes or no, kept to the Lovable table's length so it holds on a phone. The Claude side was checked Dec 4, 2026; re-check it the week
+ * the page ships.
+ */
+const COMPARISON_CHECKLIST: ChecklistRow[] = [
+  { label: "Branded client sign-in", assembly: true, competitor: false },
   {
-    label: "Who can open it",
-    assembly: "Your clients, signed in to your brand",
-    competitor: "People in your organization, or anyone with a public link",
+    label: "Share live-data and AI apps",
+    assembly: true,
+    competitor: false,
   },
   {
-    label: "Apps that use live data or AI",
-    assembly: "Shared with clients behind sign-in",
-    competitor: "Can't be shared with anyone who has the link",
+    label: "Per-client data access",
+    assembly: true,
+    competitor: false,
   },
   {
-    label: "Data each viewer sees",
-    assembly: "Only their own company's",
-    competitor: "Each viewer uses their own app connections",
-  },
-  {
-    label: "Client records",
-    assembly: "A CRM of contacts and companies behind every app",
-    competitor: "Connect your own",
+    label: "Built-in client CRM",
+    assembly: true,
+    competitor: false,
   },
   {
     label: "Payments, contracts, and files",
-    assembly: "30+ ready-made apps",
-    competitor: "Build or connect your own",
+    assembly: { yes: true, note: "30+ apps" },
+    competitor: false,
   },
 ];
 
@@ -157,15 +153,32 @@ const FAQ_SCHEMA = {
   })),
 };
 
-/** The section header the custom sections share. */
-function SectionHead({ heading, body }: { heading: string; body?: string }) {
+/**
+ * The section header the custom sections share: /client-portal's split
+ * header, title left and copy right, one colour. `centered` is for a
+ * heading with no copy beside it.
+ */
+function SectionHead({
+  heading,
+  body,
+  centered = false,
+}: {
+  heading: string;
+  body?: string;
+  centered?: boolean;
+}) {
+  if (centered) {
+    return (
+      <h2 className="type-h2 mx-auto max-w-[18ch] text-balance text-center">
+        {heading}
+      </h2>
+    );
+  }
   return (
-    <div className="max-w-2xl">
-      <TwoTone>{heading}</TwoTone>
+    <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
+      <h2 className="type-h2 max-w-[18ch] text-balance">{heading}</h2>
       {body ? (
-        <p className="mt-4 max-w-2xl text-balance text-muted-foreground">
-          {body}
-        </p>
+        <p className="max-w-xl text-muted-foreground md:mt-2">{body}</p>
       ) : null}
     </div>
   );
@@ -179,39 +192,13 @@ export default function ClaudeComparisonPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
       />
 
-      {/* 1. Hero — split, copy left and the Claude-to-client view on the right. */}
-      <section className="pb-16 pt-24 md:pb-24 md:pt-32">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-x-16">
-            <div>
-              <p className="type-eyebrow text-muted-foreground">
-                Claude app builder vs. Assembly
-              </p>
-              <h1 className="type-display mt-4 max-w-[18ch] text-balance">
-                Building in Claude?{" "}
-                <span className="text-muted-foreground">
-                  Go live for clients in Assembly
-                </span>
-              </h1>
-              <p className="type-lead mt-6 max-w-[34rem] text-pretty text-muted-foreground">
-                Bring your Claude app into Assembly and present it securely to
-                clients. They sign in to your brand and see only their own data.
-              </p>
-              <div className="mt-8 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
-                <a href={SIGNUP_URL} className={HERO_PRIMARY}>
-                  Get started free
-                </a>
-                <a href={DEMO_URL} className={HERO_SECONDARY}>
-                  Book a demo
-                </a>
-              </div>
-            </div>
-            <div className="lg:h-full">
-              <ClaudeHeroVisual />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Hero — the comparison pages' shared split hero. */}
+      <SplitHero
+        h1="Build with Claude. Deliver with Assembly"
+        sub="Bring your Claude app into Assembly and present it securely to clients. They sign in to your brand and see only their own data."
+        primaryLabel="Get started free"
+        visual={<ClaudeHeroVisual />}
+      />
 
       <div className="relative">
         <GridRails />
@@ -220,49 +207,60 @@ export default function ClaudeComparisonPage() {
         {/* 2. Where each fits — two cards, the page's fairness up front. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <SectionHead heading="Two good tools, / two different jobs" />
-            <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <SectionHead heading="Two good tools, two different jobs" centered />
+            {/* The comparison pages' deep-dive card, two across. */}
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {WHERE_EACH_FITS.map((card) => (
-                <li
+                <DeepDiveCard
                   key={card.tool}
-                  className="rounded-xl border border-border bg-muted/30 p-6"
-                >
-                  <h3 className="text-[15px] font-medium text-foreground">
-                    {card.tool}
-                  </h3>
-                  <p className="mt-2 text-pretty text-muted-foreground">
-                    {card.body}
-                  </p>
-                </li>
+                  dive={{
+                    heading: card.tool,
+                    body: card.body,
+                    visual: {
+                      label: card.tool,
+                      description: `Where ${card.tool} fits`,
+                      art: (
+                        <div aria-hidden className={`h-full ${BLANK_SCREEN}`} />
+                      ),
+                    },
+                  }}
+                />
               ))}
-            </ul>
+            </div>
           </Reveal>
         </section>
         <GridDivider />
 
-        {/* 3. Bring it from Claude — three feature cards with UI mockups. */}
+        {/* 3. Bring it from Claude — the split header /client-portal runs,
+            over the site's card rail: a --surface panel per card with the
+            copy under it, the same shape the Lovable page's better-fit row
+            uses. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <SectionHead
               heading="Bring what you built in Claude"
               body="Start where you already work. Assembly rebuilds your app so it uses your clients' identity, permissions, and security."
             />
-            <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {BRING_CARDS.map((card) => (
-                <li
-                  key={card.title}
-                  className="flex flex-col rounded-xl border border-border bg-muted/30 p-5"
-                >
-                  <div className="rounded-xl bg-background p-4">{card.mock}</div>
-                  <h3 className="mt-5 text-[15px] font-medium text-foreground">
-                    {card.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-pretty text-muted-foreground">
-                    {card.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-12">
+              <CardRail label="Bring what you built in Claude">
+                {BRING_CARDS.map((card) => (
+                  <RailCard
+                    key={card.title}
+                    name={card.title}
+                    caption={card.body}
+                    short
+                  >
+                    {/* A blank screen for now, until the pictures are
+                        designed: pinned near the top and running off the
+                        panel's foot. */}
+                    <div
+                      aria-hidden
+                      className={`absolute inset-x-6 -bottom-px top-8 sm:inset-x-8 sm:top-10 ${BLANK_SCREEN}`}
+                    />
+                  </RailCard>
+                ))}
+              </CardRail>
+            </div>
           </Reveal>
         </section>
         <GridDivider />
@@ -271,7 +269,7 @@ export default function ClaudeComparisonPage() {
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <SectionHead
-              heading="Or start in Assembly, / with Claude models"
+              heading="Or start in Assembly with Claude models"
               body="Describe the app, approve the plan, and it ships inside your client experience. Choose the model that builds it, including Claude Opus 5.5 and Claude Sonnet 5.5."
             />
             <div className="mt-10">
@@ -285,16 +283,15 @@ export default function ClaudeComparisonPage() {
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <SectionHead
-              heading="What a client-facing app needs"
+              heading="What a client‑facing app needs"
               body="Claude shares artifacts inside your organization or by public link. Assembly gives each client their own sign-in."
             />
-            <div className="mt-10">
-              <FeatureMatrix
-                rows={COMPARISON_ROWS}
-                competitor="Claude artifacts"
-                caption="Claude details checked Dec 4, 2026."
-              />
-            </div>
+            <CompareChecklist
+              rows={COMPARISON_CHECKLIST}
+              competitor="Claude"
+              caption="Assembly compared with Claude artifacts"
+              fullWidth
+            />
           </Reveal>
         </section>
         <GridDivider />
@@ -317,8 +314,9 @@ export default function ClaudeComparisonPage() {
       <CTA
         heading={
           <>
-            Your Claude app,{" "}
-            <span className="text-muted-foreground">ready for your clients</span>
+            Your Claude app,
+            <br />
+            ready for your clients
           </>
         }
         subheading="Bring what you've built, or start fresh in Assembly."

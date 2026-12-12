@@ -1,6 +1,6 @@
 import { VisualSlot } from "@/components/ui/visual-slot";
 
-interface DeepDive {
+export interface DeepDive {
   heading: string;
   body: string;
   visual: { label: string; description: string; art?: React.ReactNode };
@@ -47,7 +47,8 @@ export function DeepDiveCards({ dives }: { dives: DeepDive[] }) {
 const CARD = "flex flex-col overflow-hidden rounded-3xl bg-[var(--surface)]";
 const CARD_PAD = "px-5 pt-6 sm:px-6 sm:pt-7 md:px-8 md:pt-8";
 
-function DeepDiveCard({
+/** One card of the bento, for a page that sets its own grid. */
+export function DeepDiveCard({
   dive,
   wide = false,
 }: {
@@ -103,7 +104,10 @@ function DeepDiveCard({
         className={`relative mt-6 overflow-hidden ${
           wide
             ? "min-h-[272px] flex-1 sm:h-[360px] sm:flex-none md:h-[420px]"
-            : "min-h-[240px] flex-1 sm:h-[260px] sm:flex-none md:h-[300px]"
+            : // A floor rather than a height, so a card whose copy is a line
+              // shorter than its neighbour's hands the spare room to the shot
+              // instead of leaving a band of grey under it.
+              "min-h-[240px] flex-1 sm:min-h-[260px] md:min-h-[300px]"
         }`}
       >
         {/* The frame's bottom corners need no un-rounding: they are past the

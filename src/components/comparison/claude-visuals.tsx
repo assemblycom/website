@@ -4,7 +4,6 @@ import { ClientApp } from "@/components/comparison/team-clients-hero-visual";
 import { PlanVisual } from "@/components/comparison/product-visuals";
 import {
   MOCK_BODY,
-  MOCK_PRIMARY,
   MOCK_PRIMARY_STACKED,
   MOCK_SECONDARY,
 } from "@/components/ui/mock-type";
@@ -12,37 +11,6 @@ import {
 // The comparison mocks' shared radii, so these frames read at the same scale as
 // the hero and the plan shot beside them.
 const FRAME = "rounded-[10px] border border-border dark-ui:border-white/15";
-const BUTTON = `inline-flex rounded-[4px] px-3 py-1.5 ${MOCK_PRIMARY}`;
-const BUTTON_SOLID = `${BUTTON} bg-foreground text-background`;
-const BUTTON_QUIET = `${BUTTON} border border-border text-foreground dark-ui:border-white/15`;
-
-/**
- * The brief's two-tone section headings: text before " / " is the primary tone,
- * text after it the muted tone, on one line. A heading with no " / " renders as
- * one tone. Kept local to the Claude page so it carries no dependency on the
- * enterprise page's parts.
- */
-export function TwoTone({
-  children,
-  className = "",
-}: {
-  children: string;
-  className?: string;
-}) {
-  const [primary, ...rest] = children.split(" / ");
-  const secondary = rest.join(" / ");
-  return (
-    <h2 className={`type-h2 text-balance ${className}`}>
-      {primary}
-      {secondary ? (
-        <>
-          {" "}
-          <span className="text-muted-foreground">{secondary}</span>
-        </>
-      ) : null}
-    </h2>
-  );
-}
 
 /**
  * V1, the hero. The left side is a plain chat frame labelled "Claude" in text
@@ -55,6 +23,8 @@ export function ClaudeHeroVisual() {
     <SplitHeroPanel
       label="Where the app lives"
       blurFoot
+      background="center / cover no-repeat url(/images/comparison/claude-hero-bg.webp) #111"
+      onDark
       views={[
         { label: "Build in Claude", content: <ClaudeChat /> },
         { label: "Live in Assembly", content: <ClientApp /> },
@@ -103,61 +73,18 @@ function ClaudeChat() {
 }
 
 /**
- * V2, the three "bring it from Claude" mockups. Each is the small UI the card
- * sits on: an import panel, an artifact card, and a prompt box. Static.
- */
-export function ImportAppMock() {
-  return (
-    <div aria-hidden className={`${FRAME} select-none p-4`}>
-      <p className={`${MOCK_SECONDARY} text-muted-foreground`}>Bring in an app</p>
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-[8px] bg-muted px-3 py-2.5 dark-ui:bg-white/[0.06]">
-        <span className={`${MOCK_BODY} text-foreground`}>onboarding-tracker</span>
-        <span className={`${MOCK_SECONDARY} text-muted-foreground`}>
-          Claude Code
-        </span>
-      </div>
-      <span className={`mt-3 ${BUTTON_SOLID}`}>Rebuild</span>
-    </div>
-  );
-}
-
-export function ArtifactMock() {
-  return (
-    <div aria-hidden className={`${FRAME} select-none p-4`}>
-      <p className={`${MOCK_SECONDARY} text-muted-foreground`}>Artifact</p>
-      <p className={`mt-3 ${MOCK_BODY} text-foreground`}>
-        Client onboarding tracker
-      </p>
-      <div className="mt-3 flex items-center gap-2">
-        <span className={BUTTON_QUIET}>Embed</span>
-        <span className={BUTTON_SOLID}>Rebuild</span>
-      </div>
-    </div>
-  );
-}
-
-export function PromptMock() {
-  return (
-    <div aria-hidden className={`${FRAME} select-none p-4`}>
-      <p className={`${MOCK_SECONDARY} text-muted-foreground`}>Describe the app</p>
-      <p className={`mt-3 ${MOCK_BODY} text-pretty text-foreground`}>
-        An onboarding tracker where each client sees their own steps.
-      </p>
-      <span className={`mt-3 ${BUTTON_SOLID}`}>Build</span>
-    </div>
-  );
-}
-
-/**
  * V3, build it in Assembly: the Lovable plan-approval mockup with a chip above
  * it naming the model that does the building (W18).
  */
 export function ModelPlanVisual() {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-[var(--surface)] [container-type:size]">
-      <span
-        className={`absolute left-5 top-5 z-10 inline-flex items-center rounded-full border border-border bg-background px-3 py-1 ${MOCK_SECONDARY} text-muted-foreground dark-ui:border-white/15`}
-      >
+    // Wide enough that the plan, which tops out at 620px, fills the panel's
+    // height on desktop instead of sitting under a band of empty grey.
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-[var(--surface)] [container-type:size] sm:aspect-[5/2]">
+      {/* Plain text in the page face, set in the corner the plan leaves free.
+          Hidden on a phone, where the plan runs the panel's full width and
+          the copy above already names the models. */}
+      <span className="absolute bottom-5 left-6 z-10 hidden text-sm text-muted-foreground sm:block">
         Model: Claude Opus 5.5
       </span>
       <PlanVisual />
