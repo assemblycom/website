@@ -1,4 +1,5 @@
 import { Glyph, type IconName } from "@/components/security/glyph";
+import { IconCard } from "@/components/enterprise/parts";
 
 /**
  * Section 3's first visual (V3/W15): the four things Assembly runs for you, as
@@ -31,21 +32,14 @@ const ITEMS: { icon: IconName; label: string; body: string }[] = [
 
 export function ManagedSecurityRow({ className = "" }: { className?: string }) {
   return (
-    <ul
-      className={`grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 ${className}`}
-    >
+    <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 ${className}`}>
       {ITEMS.map((item) => (
-        <li key={item.label}>
-          <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50 text-foreground">
-            <Glyph name={item.icon} />
-          </span>
-          <h3 className="mt-4 text-[15px] font-medium text-foreground">
-            {item.label}
-          </h3>
-          <p className="mt-1.5 text-sm text-pretty text-muted-foreground">
-            {item.body}
-          </p>
-        </li>
+        <IconCard
+          key={item.label}
+          icon={<Glyph name={item.icon} />}
+          title={item.label}
+          body={item.body}
+        />
       ))}
     </ul>
   );

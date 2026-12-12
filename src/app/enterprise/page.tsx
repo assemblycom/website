@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GridDivider, GridRails } from "@/components/ui/grid-lines";
+import { GRID_LINE, GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
 import {
-  TemplateRail,
-  type TemplateRailCard,
-} from "@/components/templates/template-rail";
-import {
-  IconTemplateAutomations,
-  IconTemplateDocuments,
-  IconTemplateLibrary,
-  IconTemplateOnboarding,
-} from "@/components/templates/template-icons";
-import { Testimonials, type CustomerStory } from "@/components/home/testimonials";
+  Testimonials,
+  type CustomerStory,
+} from "@/components/home/testimonials";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { CTA, PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta";
-import { TwoTone, ComplianceBadges } from "@/components/enterprise/parts";
+import { IconCard } from "@/components/enterprise/parts";
+import { Glyph } from "@/components/security/glyph";
 import { EnterpriseHeroVisual } from "@/components/enterprise/enterprise-hero-visual";
-import { BuildBuyMap } from "@/components/enterprise/build-buy-map";
+import { BuildBuyMap, Compass } from "@/components/enterprise/build-buy-map";
 import { ManagedSecurityRow } from "@/components/enterprise/managed-security-row";
-import { IntegrationsGrid } from "@/components/enterprise/integrations-grid";
+import { PortalStack } from "@/components/client-portal/portal-stack";
+import {
+  StackPicker,
+  type StackTool,
+} from "@/components/client-portal/stack-picker";
 import { PhiCoverageTable } from "@/components/enterprise/phi-coverage-table";
+import {
+  PROGRAM_DRAWINGS,
+  type ProgramDrawing,
+} from "@/components/enterprise/program-drawings";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL, TRUST_CENTER_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -36,70 +38,99 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.enterprise);
  * build-vs-buy org map, the managed-security icon row, the integrations grid,
  * and the single-column HIPAA table) under components/enterprise.
  *
- * Two-tone headings carry the brief's " / " convention: the text after the
- * slash is the muted tone (see TwoTone). The primary CTA is Book a demo
+ * Headings are one colour throughout. The primary CTA is Book a demo
  * throughout; the secondary is the Trust Center.
  */
 
 /** Section 2's three cards — the map's legend, in the brief's words. */
-const BUILD_BUY_CARDS: { title: string; body: string }[] = [
+const BUILD_BUY_CARDS: {
+  icon: React.ReactNode;
+  title: string;
+  body: string;
+}[] = [
   {
+    icon: <Glyph name="globe" />,
     title: "Your platform",
     body: "One client experience in your brand, powered by Assembly's foundation.",
   },
   {
+    icon: <Compass className="size-5" />,
     title: "Your solutions architect",
     body: "A forward-deployed teammate who scopes, builds, and ships with your input.",
   },
   {
+    icon: <Glyph name="target" />,
     title: "Custom applications for your business",
     body: "The workflows only your business runs, built on the platform.",
   },
 ];
 
-/** Section 3's template rail (cards 5–8). Every slug resolves in TEMPLATES. */
-const TEMPLATE_CARDS: TemplateRailCard[] = [
+/** Section 5's stack: the brief's seven, developer routes first. */
+const STACK_TOOLS: StackTool[] = [
   {
-    href: "/templates/client-onboarding-wizard",
-    title: "Client onboarding wizard",
-    description: "Multi-step onboarding flow with saved progress.",
-    icon: <IconTemplateOnboarding className="w-[26px]" />,
+    initials: "API",
+    name: "API",
+    does: "Your own systems, in code",
+    how: "Connect",
   },
   {
-    href: "/templates/document-collection",
-    title: "Document collector",
-    description: "Requested docs with upload checklist.",
-    icon: <IconTemplateDocuments className="w-[32px]" />,
+    initials: "MCP",
+    name: "MCP connector",
+    does: "Your AI tools, connected",
+    how: "Connect",
   },
   {
-    href: "/templates/data-room",
-    title: "Data room",
-    description: "Securely share sensitive documents.",
-    icon: <IconTemplateLibrary className="w-[26px]" />,
+    initials: "ZP",
+    name: "Zapier",
+    does: "Routing between tools",
+    how: "Automate",
+    logo: "zapier.svg",
   },
   {
-    href: "/templates/conditional-forms",
-    title: "Conditional forms",
-    description: "Smart forms that adapt to each answer.",
-    icon: <IconTemplateAutomations className="w-[26px]" />,
+    initials: "ST",
+    name: "Stripe",
+    does: "Payments and invoices",
+    how: "Connect",
+    logo: "stripe.svg",
+  },
+  {
+    initials: "QB",
+    name: "QuickBooks",
+    does: "Ledger and reconciliation",
+    how: "Connect",
+    logo: "quickbooks.png",
+  },
+  {
+    initials: "SL",
+    name: "Slack",
+    does: "Alerts and handoffs",
+    how: "Automate",
+    logo: "slack.png",
+  },
+  {
+    initials: "CL",
+    name: "Calendly",
+    does: "Scheduling and reminders",
+    how: "Embed",
+    logo: "calendly.png",
   },
 ];
 
 /** Section 4's three programs — what the client experience becomes per industry. */
-const PROGRAMS: { title: string; industry: string; body: string }[] = [
+const PROGRAMS: { title: string; drawing: ProgramDrawing; body: string }[] = [
   {
     title: "Client onboarding",
-    industry: "Financial services",
+    drawing: "onboarding",
     body: "A guided onboarding flow that collects documents, signatures, and approvals in the right order.",
   },
   {
     title: "Partner program",
-    industry: "Travel and hospitality",
+    drawing: "partner",
     body: "A partner review process with its own forms, status tracking, and support requests.",
   },
   {
     title: "Patient intake",
-    industry: "Healthcare",
+    drawing: "intake",
     body: "A patient intake flow and messaging experience designed around each visit.",
   },
 ];
@@ -109,13 +140,14 @@ const CAPITAL_ONE: CustomerStory = {
   quote:
     "What excites me is how our partner data collected in Assembly flows directly into our internal quality control processes.",
   name: "Phillip LaRue",
-  firm: "Sr. Director of Luxury Travel, Capital One",
+  firm: "Capital One",
   image: "/images/customers/capital-one-hero.jpg",
   stats: [
     { value: "1,100+", label: "hotel partners" },
     { value: "2x", label: "faster partner onboarding" },
     { value: "4 apps", label: "Messages, Forms, Contracts, Helpdesk" },
   ],
+  intro: "Ready-made apps plus custom development, for 1,100+ hotel partners.",
   href: "/customers/capital-one-luxury-travel",
   linkLabel: "Read the full story",
 };
@@ -192,18 +224,29 @@ const FAQ_SCHEMA = {
   })),
 };
 
-/** The section header the custom sections share. */
-function SectionHead({
+/**
+ * The bento sections' header: heading on the left, its line on the right, in
+ * one tone, the same split the hero opens with.
+ */
+function SplitHead({
   heading,
   body,
+  action,
 }: {
   heading: string;
   body: string;
+  /** A link set under the heading. */
+  action?: React.ReactNode;
 }) {
   return (
-    <div className="max-w-2xl">
-      <TwoTone>{heading}</TwoTone>
-      <p className="mt-4 max-w-2xl text-balance text-muted-foreground">{body}</p>
+    <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-x-16">
+      <div>
+        <h2 className="type-h2 max-w-[20ch] text-balance">{heading}</h2>
+        {action}
+      </div>
+      <p className="max-w-[34rem] text-pretty text-lg text-muted-foreground lg:pt-2">
+        {body}
+      </p>
     </div>
   );
 }
@@ -216,24 +259,18 @@ export default function EnterprisePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(FAQ_SCHEMA) }}
       />
 
-      {/* 1. Hero. Split header, with the compliance badge row under the CTAs. */}
+      {/* 1. Hero. The solutions pages' split header and hero tray. */}
       <section className="pb-16 pt-24 md:pb-24 md:pt-32">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-x-16">
-            <div className="lg:col-start-1">
-              <p className="type-eyebrow text-muted-foreground">
-                Enterprise client portal
-              </p>
-              <h1 className="type-display mt-4 max-w-[18ch] text-balance">
-                Every client relationship,{" "}
-                <span className="text-muted-foreground">on one platform</span>
-              </h1>
-            </div>
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
+            <h1 className="type-display max-w-[30ch] text-balance lg:col-start-1 lg:row-start-1">
+              Every client relationship, on one platform
+            </h1>
             <p className="type-lead max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-2">
-              Your clients get one branded place to work with you. Your solutions
-              architect builds it around your process.
+              Your clients get one branded place to work with you. Your
+              solutions architect builds it around your process.
             </p>
-            <div className="lg:col-start-1">
+            <div className="lg:col-start-1 lg:row-start-2">
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a href={DEMO_URL} className={PRIMARY_CTA}>
                   Book a demo
@@ -242,12 +279,17 @@ export default function EnterprisePage() {
                   Visit the Trust Center
                 </a>
               </div>
-              <ComplianceBadges className="mt-6" />
             </div>
           </div>
 
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-5 md:mt-16 md:p-10">
-            <EnterpriseHeroVisual />
+          {/* The solutions pages' tray at their height (304px, 439px from md):
+              the shot is anchored at the top and runs past the window's foot. */}
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
+            <div className="relative mx-auto h-[280px] max-w-[1040px] overflow-hidden rounded-t-xl md:h-[391px]">
+              <div className="absolute inset-x-0 top-0 md:h-[460px]">
+                <EnterpriseHeroVisual />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -259,119 +301,95 @@ export default function EnterprisePage() {
         {/* 2. Build vs. buy — the org map and its three-card legend. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <SectionHead
-              heading="Stop choosing / between build versus buy"
+            <SplitHead
+              heading="Stop choosing between build versus buy"
               body="The platform comes ready. Your solutions architect builds what's unique to your business."
             />
-            <div className="mt-10">
+            <div className="mt-10 rounded-3xl bg-[var(--surface)] p-4 md:p-10">
               <BuildBuyMap />
             </div>
-            <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {BUILD_BUY_CARDS.map((card) => (
-                <li
-                  key={card.title}
-                  className="rounded-xl border border-border bg-muted/30 p-5"
-                >
-                  <h3 className="text-[15px] font-medium text-foreground">
-                    {card.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-pretty text-muted-foreground">
-                    {card.body}
-                  </p>
-                </li>
+                <IconCard key={card.title} {...card} />
               ))}
             </ul>
           </Reveal>
         </section>
         <GridDivider />
 
-        {/* 3. Included as standard — managed security row, then template rail. */}
+        {/* 3. Included as standard — managed security cards. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <SectionHead
+            <SplitHead
               heading="Managed security and ready-made apps included"
               body="Sign-in, permissions, and hosting we run for you, plus templates for the standard work."
+              action={
+                <Link href="/templates" className={`mt-6 ${QUIET_BUTTON}`}>
+                  Browse all templates
+                </Link>
+              }
             />
             <ManagedSecurityRow className="mt-10" />
-            <div className="mt-14">
-              <TemplateRail cards={TEMPLATE_CARDS} />
-              <Link href="/templates" className={`mt-6 ${QUIET_BUTTON}`}>
-                Browse all templates
-              </Link>
-            </div>
           </Reveal>
         </section>
         <GridDivider />
 
         {/* 4. What you can customize — the three programs. */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
+        <section className="mx-auto max-w-[1200px] px-6 pt-16 md:px-10 md:pt-24">
           <Reveal>
-            <SectionHead
-              heading="Make the whole client experience / your own"
-              body="From onboarding to messaging, shape every step around how your clients work with you."
+            <SplitHead
+              heading="Make the whole client experience your own"
+              body="From onboarding to messaging, shape every step around how your clients work with you. Your solutions architect builds it with you. Your team keeps building with the AI app builder."
             />
-            <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {PROGRAMS.map((p) => (
-                <li
-                  key={p.title}
-                  className="rounded-xl border border-border bg-muted/30 p-5"
-                >
-                  <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
-                    {p.industry}
-                  </span>
-                  <h3 className="mt-2 text-[15px] font-medium text-foreground">
-                    {p.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-pretty text-muted-foreground">
-                    {p.body}
-                  </p>
-                </li>
-              ))}
+            {/* Open columns split by hairlines, a drawing over each program.
+                The row runs out to the rails and ends on the section's own
+                divider, so its rules meet the page grid. */}
+            <ul
+              className={`-mx-6 mt-10 grid grid-cols-1 border-t md:-mx-10 md:grid-cols-3 ${GRID_LINE}`}
+            >
+              {PROGRAMS.map((p) => {
+                const Drawing = PROGRAM_DRAWINGS[p.drawing];
+                return (
+                  <li
+                    key={p.title}
+                    className={`px-6 py-10 md:px-10 md:py-12 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0 ${GRID_LINE}`}
+                  >
+                    <div className="flex h-[140px] items-center justify-center">
+                      <Drawing />
+                    </div>
+                    <h3 className="mt-10 text-lg text-foreground">{p.title}</h3>
+                    <p className="mt-1.5 text-pretty text-muted-foreground">
+                      {p.body}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
-            <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-              Your solutions architect builds it with you. Your team keeps
-              building with the AI app builder.
-            </p>
           </Reveal>
         </section>
-        <GridDivider />
 
-        {/* 5. Integrations. */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
-          <Reveal>
-            <SectionHead
-              heading="Connect the systems / you already run"
-              body="Data flows securely into your systems via API or MCP."
-            />
-            <IntegrationsGrid className="mt-10" />
-          </Reveal>
-        </section>
-        <GridDivider />
+        {/* 5. Integrations — the site's stack section, with the brief's tools.
+            Its own band rules close the section above and open the one below. */}
+        <PortalStack
+          heading="Connect the systems you already run"
+          body="Data flows securely into your systems via API or MCP."
+          ways={[]}
+          visual={<StackPicker tools={STACK_TOOLS} />}
+        />
 
-        {/* 6. Customer proof — the Capital One story card. */}
-        <div className="mx-auto max-w-[1200px] px-6 pt-16 md:px-10 md:pt-24">
-          <Reveal>
-            <SectionHead
-              heading="How Capital One Luxury Travel / built and bought"
-              body="Ready-made apps plus custom development, for 1,100+ hotel partners."
-            />
-          </Reveal>
-        </div>
+        {/* 6. Customer proof — the site's featured-story block, as the other
+            pages run it, with the brief's line as its intro. */}
         <Testimonials story={CAPITAL_ONE} />
         <GridDivider />
 
         {/* 7. HIPAA — the single-column PHI coverage table. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <SectionHead
-              heading="Configure your client experience / for HIPAA compliance"
-              body="Get a signed BAA that also covers custom apps built in a dedicated sandbox."
+            <SplitHead
+              heading="Configure your client experience for HIPAA compliance"
+              body="Get a signed BAA that also covers custom apps built in a dedicated sandbox. We keep AI away from PHI. With our Enterprise plan, you build custom apps away from it too."
             />
-            <PhiCoverageTable className="mt-10" />
-            <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-              We keep AI away from PHI. With our Enterprise plan, you build custom
-              apps away from it too.
-            </p>
+            <PhiCoverageTable />
           </Reveal>
         </section>
         <GridDivider />
@@ -394,20 +412,24 @@ export default function EnterprisePage() {
       <CTA
         heading={
           <>
-            Meet the team{" "}
-            <span className="text-muted-foreground">that builds it with you</span>
+            Meet the team
+            <br />
+            that builds it with you
           </>
         }
-        subheading="A dedicated solutions architect, a sandbox workspace, and a direct line to our team."
-        chips={[
-          "Dedicated solutions architect",
-          "Sandbox workspace",
-          "Implementation service",
-        ]}
+        subheading={
+          <>
+            A dedicated solutions architect, a sandbox workspace,
+            <br className="hidden sm:inline" /> and a direct line to our team.
+          </>
+        }
         composer={false}
         planChips={false}
         primaryCta={{ label: "Book a demo", href: DEMO_URL }}
-        secondaryCta={{ label: "Visit the Trust Center", href: TRUST_CENTER_URL }}
+        secondaryCta={{
+          label: "Visit the Trust Center",
+          href: TRUST_CENTER_URL,
+        }}
       />
     </>
   );

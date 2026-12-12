@@ -28,7 +28,6 @@ export function CTA({
   promptPicker = true,
   composer = false,
   primaryCta,
-  chips,
   /**
    * Drops the section's own `bg-background`.
    *
@@ -81,13 +80,6 @@ export function CTA({
   composer?: boolean;
   /** The filled action, when `composer` is off. */
   primaryCta?: { label: string; href: string };
-  /**
-   * Short standing facts set under the body, above the buttons, as mono-caps
-   * pills — the band's own version of the plan chips the composer carries. For
-   * a page that closes on what comes with it (e.g. /enterprise names the
-   * solutions architect, sandbox, and implementation service). Button mode only.
-   */
-  chips?: string[];
 } = {}) {
   // Dark sheet flowing into the black footer below; the green wordmark panel is
   // revealed beneath (square top, footer rounds the bottom).
@@ -146,20 +138,6 @@ export function CTA({
             </>
           )}
         </p>
-        {!composer && chips?.length ? (
-          // The band's standing facts, under the body and above the buttons:
-          // mono-caps pills, the same treatment the composer's plan chips use.
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-1.5">
-            {chips.map((label) => (
-              <li
-                key={label}
-                className="rounded-md bg-muted px-2.5 py-1 font-mono text-[11px] uppercase leading-none tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]"
-              >
-                {label}
-              </li>
-            ))}
-          </ul>
-        ) : null}
         {!composer ? (
           // Two actions in one row, the same pair and the same classes the
           // page's hero opens with, so the top and bottom of the page close on

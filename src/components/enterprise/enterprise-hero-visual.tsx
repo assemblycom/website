@@ -73,7 +73,7 @@ function StatusPill({ tone, children }: { tone: string; children: string }) {
 
 export function EnterpriseHeroVisual() {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-[0.9fr_1.1fr]">
+    <div className="grid grid-cols-1 gap-4 md:h-full md:grid-cols-[0.9fr_1.1fr]">
       {/* LEFT — the CRM Companies list. */}
       <div className={`overflow-hidden rounded-xl border bg-background ${LINE}`}>
         <div className={`flex items-center justify-between border-b px-4 py-3 ${LINE}`}>
@@ -107,7 +107,7 @@ export function EnterpriseHeroVisual() {
       </div>
 
       {/* RIGHT — one client's branded portal. */}
-      <div className={`overflow-hidden rounded-xl border bg-background ${LINE}`}>
+      <div className={`flex flex-col overflow-hidden rounded-xl border bg-background ${LINE}`}>
         <div className={`flex items-center gap-3 border-b px-4 py-3 ${LINE}`}>
           <div className="flex gap-1.5" aria-hidden>
             <span className="size-2.5 rounded-full bg-foreground/10" />
@@ -120,7 +120,7 @@ export function EnterpriseHeroVisual() {
             {DEMO_HOST}
           </div>
         </div>
-        <div className="grid grid-cols-[auto_1fr]">
+        <div className="grid flex-1 grid-cols-[auto_1fr]">
           <nav className={`border-r px-3 py-4 ${LINE}`}>
             <ul className="space-y-2.5">
               {PORTAL_NAV.map((item, i) => (

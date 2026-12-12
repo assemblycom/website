@@ -20,7 +20,7 @@ const APP_CARDS = [
 ];
 
 /** A compass, no face — the architect's mark. */
-function Compass({ className = "" }: { className?: string }) {
+export function Compass({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -49,7 +49,7 @@ function AppCard({ label }: { label: string }) {
 export function BuildBuyMap({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-[var(--mock-line)] bg-[var(--surface)] ${className}`}
+      className={`overflow-hidden rounded-xl border border-[var(--mock-line)] bg-background ${className}`}
     >
       {/* Browser chrome: the platform's address and the three audiences one
           client experience serves. */}
@@ -60,7 +60,7 @@ export function BuildBuyMap({ className = "" }: { className?: string }) {
           <span className="size-2.5 rounded-full bg-foreground/10" />
         </div>
         <div
-          className={`flex-1 truncate rounded-md bg-background px-3 py-1.5 text-center ${MOCK_SECONDARY} text-muted-foreground`}
+          className={`flex-1 truncate rounded-md bg-muted/60 px-3 py-1.5 text-center ${MOCK_SECONDARY} text-muted-foreground`}
         >
           {DEMO_HOST}
         </div>

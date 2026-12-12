@@ -1,53 +1,24 @@
-import { SECURITY_STANDARDS } from "@/components/security/security-compliance";
-import { TRUST_CENTER_URL } from "@/lib/constants";
-
 /**
- * The brief's two-tone headings: the text before " / " is the primary tone, the
- * text after it the secondary (muted), on one line. Pass the whole string and
- * this splits it, so the page's section copy reads exactly as the brief writes
- * it. A heading with no " / " renders as one tone.
+ * The page's feature card: a grey tile with an icon at the top and its title
+ * and line below it, titles level across a row. The build-vs-buy and
+ * managed-security sections share it so the page draws one card, not two.
  */
-export function TwoTone({
-  children,
-  className = "",
+export function IconCard({
+  icon,
+  title,
+  body,
 }: {
-  children: string;
-  className?: string;
+  icon: React.ReactNode;
+  title: string;
+  body: string;
 }) {
-  const [primary, ...rest] = children.split(" / ");
-  const secondary = rest.join(" / ");
   return (
-    <h2 className={`type-h2 text-balance ${className}`}>
-      {primary}
-      {secondary ? (
-        <>
-          {" "}
-          <span className="text-muted-foreground">{secondary}</span>
-        </>
-      ) : null}
-    </h2>
-  );
-}
-
-/**
- * The hero's compliance row (V9/W8): the four standards as small pills, each
- * linking to the Trust Center. The full engraved seal band (SecurityCompliance)
- * is a section of its own and too tall to sit under the hero's buttons, so this
- * is the compact, inline cut — names only, which is what "badges only" asks for.
- */
-export function ComplianceBadges({ className = "" }: { className?: string }) {
-  return (
-    <ul className={`flex flex-wrap items-center gap-2 ${className}`}>
-      {SECURITY_STANDARDS.map((s) => (
-        <li key={s.title}>
-          <a
-            href={TRUST_CENTER_URL}
-            className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
-          >
-            {s.title}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <li className="flex flex-col rounded-3xl bg-[var(--surface)] p-6 md:p-7">
+      <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-foreground">
+        {icon}
+      </span>
+      <h3 className="mt-14 text-lg text-foreground">{title}</h3>
+      <p className="mt-1.5 text-pretty text-muted-foreground">{body}</p>
+    </li>
   );
 }
