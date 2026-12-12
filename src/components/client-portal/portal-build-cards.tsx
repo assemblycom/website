@@ -1358,7 +1358,10 @@ export function PlanCard({
   vertical = "default",
   doc = PLAN_DOC,
   tall = false,
+  background,
 }: SceneProps & {
+  /** The card's ground as a CSS `background`, for a page with its own picture. */
+  background?: string;
   /**
    * Draws the `plain` document 500px tall from `md` instead of 400.
    *
@@ -1431,6 +1434,8 @@ export function PlanCard({
               className="object-cover"
             />
           </div>
+        ) : background ? (
+          <div className="absolute -inset-px" style={{ background }} />
         ) : (
           <div
             className={`absolute -inset-px ${
@@ -2672,7 +2677,17 @@ export function BuildCard({
   closedRight = false,
   menuBar = false,
   titleBar = false,
+  background = PANEL_BG,
+  sidebar,
 }: SceneProps & {
+  /** The card's ground as a CSS `background`, for a page with its own picture. */
+  background?: string;
+  /**
+   * The sidebar's colour classes, to tune it to a page's own ground. The
+   * window then paints no white of its own under the sidebar, since that white
+   * shows through as a pale line where the two antialiased edges meet.
+   */
+  sidebar?: string;
   /** The screen's name as a top bar from sm too, where the sidebar shows. */
   titleBar?: boolean;
   /**
@@ -2779,7 +2794,7 @@ export function BuildCard({
         // grounds match theirs.
         <div
           className="absolute -inset-px"
-          style={{ backgroundImage: PANEL_BG }}
+          style={{ background }}
         />
       )}
       {/* fadeFrom 100 — the right-edge fade is OFF for this card. That ramp
@@ -2926,7 +2941,7 @@ export function BuildCard({
           // grey ground than the rule it replaced. Clipping the background to
           // the padding box leaves the border area genuinely empty, so the
           // card's own ground shows through and there is no line at all.
-          className={`flex shrink-0 ${plain ? "mock-edge" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${
+          className={`flex shrink-0 ${plain ? "mock-edge" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent" : ""} ${
             closedRight
               ? "border-r rounded-tr-[10px]"
               : "rounded-tr-none border-r-0 sm:rounded-tr-[10px] sm:border-r"
@@ -3021,7 +3036,7 @@ export function BuildCard({
             } shrink-0 flex-col px-2 py-2.5 ${
               ledgerline
                 ? "bg-[var(--ledgerline-clay)] text-white"
-                : BRAND_SIDEBAR
+                : (sidebar ?? BRAND_SIDEBAR)
             }`}
           >
             <span className="flex items-center gap-1.5 px-1.5 pb-3 pt-0.5">
@@ -3083,7 +3098,9 @@ export function BuildCard({
             className={`flex min-w-0 flex-1 flex-col ${
               sidebarOnly
                 ? "bg-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-transparent"
-                : ""
+                : sidebar
+                  ? "bg-[var(--mock-window)]"
+                  : ""
             }`}
           >
             {/* No title bar — FROM sm. It carried the app's name and nothing

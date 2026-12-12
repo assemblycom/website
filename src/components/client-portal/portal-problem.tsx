@@ -514,7 +514,7 @@ export function PortalProblem({
               --muted-foreground is light's own #6b7079 here, not the navy the
               hero needs: that card is a mid blue, this tray is near-white, so
               the grey tuned against white is correct again. */}
-            <div className="relative overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 [[data-theme=dark]_&]:bg-[#F5F5F0] [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]">
+            <div className={`relative overflow-hidden rounded-2xl px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 ${trayBackground || trayImage ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}>
               {/* THEIRS / OURS, inside the tray and above the screens — FROM md.
               On a phone it moves out from under the tray; see the copy below.
 
@@ -637,11 +637,13 @@ export function PortalProblem({
             logins beside it. Takes the right column in place of the quote; its
             content is centred rather than running off the bottom. */}
           {afterScreens ? (
-            <div className="relative h-full overflow-hidden rounded-2xl bg-[var(--surface)] md:rounded-3xl [[data-theme=dark]_&]:bg-[#F5F5F0] [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]">
+            // No fill of its own under a background: the two rounded edges
+            // antialias together and the fill shows as a pale rim at the corners.
+            <div className={`relative h-full overflow-hidden rounded-2xl md:rounded-3xl ${afterBackground ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}>
               {afterBackground ? (
                 <div
-                  className="absolute inset-0"
-                  style={{ backgroundImage: afterBackground }}
+                  className="absolute -inset-px"
+                  style={{ background: afterBackground }}
                 />
               ) : null}
               <div className="relative flex h-full min-h-[340px] items-center justify-center p-6 md:min-h-[480px] md:p-8">

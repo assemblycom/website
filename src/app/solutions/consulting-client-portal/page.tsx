@@ -27,7 +27,6 @@ import {
 } from "@/components/templates/template-icons";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { CTA } from "@/components/home/cta";
-import { PANEL_BG, GRAIN, PERIWINKLE } from "@/components/comparison/brand-panel";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -59,7 +58,7 @@ const HERO_LEAD =
 const BUILD_STEPS = [
   {
     name: "Describe it",
-    body: "Tell the AI what your practice needs.",
+    body: "Tell the AI what your practice needs, in your own words.",
   },
   {
     name: "Answer a few questions",
@@ -71,14 +70,15 @@ const BUILD_STEPS = [
   },
 ];
 
+/** Section 5's Plan and Build cards draw on their own artwork, not the shared grounds. */
+const PLAN_GROUND = "url(/images/solutions/consulting-plan-ground.webp) center / cover no-repeat";
+const BUILD_GROUND = "url(/images/solutions/consulting-build-ground.webp) center / cover no-repeat";
+/** A deep teal, so the portal's sidebar belongs to the teal ground behind it. */
+const BUILD_SIDEBAR = "bg-[#1B3432] text-white";
+
 /** Section 8. The brief's five, each named for the job it does in a portal. */
-// The "after" card's wash: one brand hue fading to white, calm against the
-// scattered multi-colour logins on the "before" card beside it.
-const AFTER_BG = [
-  GRAIN,
-  `radial-gradient(75% 85% at 50% 12%, color-mix(in oklab, ${PERIWINKLE} 42%, white) 0%, transparent 78%)`,
-  `linear-gradient(170deg in oklab, color-mix(in oklab, ${PERIWINKLE} 20%, white), #ffffff)`,
-].join(", ");
+// The "after" card draws on its own artwork, like the Plan and Build cards.
+const AFTER_BG = "url(/images/solutions/consulting-after-ground.webp) center / cover no-repeat";
 
 const CONSULTING_APPS = [
   {
@@ -139,34 +139,35 @@ const SELL_BILL_CARDS = [
   {
     title: "Statements of work",
     body: "Send contracts clients sign online, with a full audit trail.",
-    // A signature over a ruled line, with the countersign check.
+    // A scope branching into its deliverables, each with its own steps.
     art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[266px]" aria-hidden>
-        <line
-          x1="48"
-          y1="106"
-          x2="172"
-          y2="106"
-          stroke="var(--muted-foreground)"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-          strokeDasharray="2 5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M56 106 C66 72 76 70 84 94 C90 112 98 58 110 78 C118 92 128 98 150 88"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <circle cx="150" cy="88" r="3" fill="currentColor" />
-        <path
-          d="M150 58 l6 7 l12 -15"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 220 160" fill="none" className="w-[256px]" aria-hidden>
+        <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+          <path d="M68 136 L68 64 Q68 28 104 28 L142 28 Q178 28 178 64 L178 136" />
+          <path d="M42 100 Q42 64 68 64 Q94 64 94 100" />
+          <path d="M118 28 L118 136" />
+          <path d="M126 28 Q150 28 150 52 L150 100" />
+        </g>
+        <g fill="currentColor">
+          {[
+            [118, 28],
+            [68, 64],
+            [118, 64],
+            [150, 64],
+            [178, 64],
+            [42, 100],
+            [68, 100],
+            [94, 100],
+            [118, 100],
+            [150, 100],
+            [178, 100],
+            [68, 136],
+            [118, 136],
+            [178, 136],
+          ].map(([cx, cy]) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3" />
+          ))}
+        </g>
       </svg>
     ),
   },
@@ -175,7 +176,7 @@ const SELL_BILL_CARDS = [
     body: "Sell a strategy session or an audit package through your store.",
     // A parcel: one packaged offering a client can buy.
     art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[196px]" aria-hidden>
+      <svg viewBox="0 0 220 160" fill="none" className="w-[300px]" aria-hidden>
         <path
           d="M110 42 L160 60 L110 78 L60 60 Z"
           stroke="currentColor"
@@ -339,7 +340,7 @@ export default function ConsultingClientPortalPage() {
           }
           body="Files in a shared drive, decisions in email, updates in Slack, invoices somewhere else. Busy clients won't log in to five tools, so they email you instead."
           sides={[]}
-          trayBackground={PANEL_BG}
+          trayImage="/images/solutions/consulting-logins-ground.webp"
           screens={
             <div className="h-[340px] md:h-[480px]">
               <ConsultingLoginsVisual />
@@ -400,8 +401,8 @@ export default function ConsultingClientPortalPage() {
             ...step,
             visual: [
               <DescribeCard key="d" />,
-              <PlanCard key="p" />,
-              <BuildCard key="b" />,
+              <PlanCard key="p" background={PLAN_GROUND} />,
+              <BuildCard key="b" background={BUILD_GROUND} sidebar={BUILD_SIDEBAR} />,
             ][i],
           }))}
           alignLeftOnMobile
