@@ -38,6 +38,10 @@ const INK_FILL =
 const INK_LINE = "bg-foreground [[data-theme=dark]_&]:bg-white/60";
 const INK_BORDER = "border-foreground [[data-theme=dark]_&]:border-white/60";
 
+// Below lg the cards stack full width, where a 4:3 box grows taller than the
+// panels inside it; a fixed height keeps the three visuals compact there.
+const VISUAL_BOX = "h-[260px] lg:h-auto lg:aspect-[4/3]";
+
 const TINTS = [
   "bg-[var(--mock-avatar-a-bg)] text-[color:var(--mock-avatar-a-fg)]",
   "bg-[var(--mock-avatar-b-bg)] text-[color:var(--mock-avatar-b-fg)]",
@@ -68,10 +72,10 @@ function HoverList({
   return (
     <div
       aria-hidden
-      className="relative aspect-[4/3] select-none overflow-hidden"
+      className={`relative select-none overflow-hidden ${VISUAL_BOX}`}
     >
       <ul
-        className="absolute inset-x-1 top-1/2 -translate-y-1/2"
+        className="absolute inset-x-1 top-1/2 max-w-[420px] -translate-y-1/2"
         onMouseLeave={() => setHovered(null)}
       >
         {/* The pill sits behind the rows and slides to the active one. */}
@@ -174,7 +178,7 @@ export function FinancialClientsVisual() {
   );
 
   return (
-    <div aria-hidden className="relative aspect-[4/3] select-none">
+    <div aria-hidden className={`relative select-none ${VISUAL_BOX}`}>
       <div className="absolute inset-y-0 -right-6 left-0 md:-right-8">
         <div
           className={`absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-l-2xl bg-[var(--mock-window)] ring-1 ring-[var(--mock-line)] ${PANEL_SHADOW}`}
@@ -276,7 +280,7 @@ export function HealthcarePatientsVisual() {
     "transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none";
 
   return (
-    <div aria-hidden className="relative aspect-[4/3] select-none">
+    <div aria-hidden className={`relative select-none ${VISUAL_BOX}`}>
       <div className="absolute inset-y-0 -right-6 left-0 md:-right-8">
         <div
           className={`absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-l-2xl bg-[var(--mock-window)] ring-1 ring-[var(--mock-line)] ${PANEL_SHADOW}`}

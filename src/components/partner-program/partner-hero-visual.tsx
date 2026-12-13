@@ -6,12 +6,14 @@
 //
 // Decorative only (aria-hidden, pointer-events-none). Everything is sized in
 // container-query width units (cqw) off the frame, so the whole scene scales as
-// one picture at any width and holds its 16/7 proportion. Below sm the layered
+// one picture at any width and holds its 16/7 proportion. The portal window
+// sits inside the card and runs off its bottom edge. Below sm the layered
 // scene is too small to read, so the switcher card stands alone there — it is
 // the part that carries the claim.
 //
 // Colours come from the shared mock tokens (globals.css): --mock-window / line
-// for chrome, --mock-brand-slab for the client's own branded rail, the
+// for chrome (dark mode steps edges and fills one rung up the --mock-well scale,
+// since --mock-line nearly vanishes on its dark window), --mock-brand for the client's own rail, the
 // --mock-avatar-* identity tints so each client logo reads as a different firm,
 // and --mock-firm for the partner's own mark.
 // ─────────────────────────────────────────────────────────────────────────
@@ -24,7 +26,7 @@ import {
   IconCheck,
   IconChevronDown,
   IconDocuments,
-  IconGlobe,
+  IconHome,
   IconLedgerline,
   IconLock,
   IconPenNib,
@@ -58,7 +60,7 @@ const CLIENTS = [
 
 /** The client portal's own nav, in the firm's brand. */
 const PORTAL_NAV = [
-  { icon: <IconGlobe className="size-[1.3cqw]" />, label: "Home" },
+  { icon: <IconHome className="size-[1.3cqw]" />, label: "Home" },
   { icon: <IconDocuments className="size-[1.3cqw]" />, label: "Documents" },
   { icon: <IconChat className="size-[1.3cqw]" />, label: "Messages" },
   { icon: <IconCard className="size-[1.3cqw]" />, label: "Billing" },
@@ -81,14 +83,14 @@ function WorkspaceSwitcher({ floating = false }: { floating?: boolean }) {
   return (
     <div className="[container-type:inline-size]">
       <div
-        className={`overflow-hidden rounded-[2.75cqw] border border-[var(--mock-line)] bg-[var(--mock-window)] ${
+        className={`overflow-hidden rounded-[2.75cqw] border border-[var(--mock-line)] bg-[var(--mock-window)] [[data-theme=dark]_&]:border-[var(--mock-well-3)] [[data-theme=dark]_&]:bg-[var(--mock-well-soft)] ${
           floating
             ? "shadow-[0_4cqw_11.25cqw_-4cqw_rgba(16,24,40,0.32)] [[data-theme=dark]_&]:shadow-[0_4.5cqw_12.5cqw_-3.5cqw_rgba(0,0,0,0.65)]"
             : "shadow-[0_5cqw_15cqw_-5cqw_rgba(16,24,40,0.28)] [[data-theme=dark]_&]:shadow-[0_5cqw_15cqw_-4cqw_rgba(0,0,0,0.6)]"
         }`}
       >
         {/* Account header — the partner, Tallgrass Studio. */}
-        <div className="flex items-center gap-[2.75cqw] border-b border-[var(--mock-line)] px-[4cqw] py-[3.5cqw]">
+        <div className="flex items-center gap-[2.75cqw] border-b border-[var(--mock-line)] px-[4cqw] py-[3.5cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)]">
           <span className="flex size-[6cqw] shrink-0 items-center justify-center rounded-[1.5cqw] bg-[var(--mock-firm)] text-[color:var(--mock-firm-ink)]">
             <IconBrandMark className="size-[3.25cqw]" />
           </span>
@@ -122,7 +124,9 @@ function WorkspaceSwitcher({ floating = false }: { floating?: boolean }) {
               <div
                 key={c.name}
                 className={`flex items-center gap-[2.5cqw] rounded-[1.75cqw] px-[1.75cqw] py-[1.75cqw] ${
-                  c.active ? "bg-[var(--mock-well)]" : ""
+                  c.active
+                    ? "bg-[var(--mock-well)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]"
+                    : ""
                 }`}
               >
                 <span
@@ -156,7 +160,7 @@ function WorkspaceSwitcher({ floating = false }: { floating?: boolean }) {
 
           {/* Add another client. */}
           <div className="mt-[1cqw] flex items-center gap-[2.5cqw] rounded-[1.75cqw] px-[1.75cqw] py-[1.75cqw] text-muted-foreground">
-            <span className="flex size-[5.75cqw] shrink-0 items-center justify-center rounded-[1.5cqw] border border-dashed border-[var(--mock-line)]">
+            <span className="flex size-[5.75cqw] shrink-0 items-center justify-center rounded-[1.5cqw] border border-dashed border-[var(--mock-line)] [[data-theme=dark]_&]:border-[var(--mock-well-3)]">
               <IconPlus className="size-[2.75cqw]" />
             </span>
             <span
@@ -187,16 +191,18 @@ export function PartnerHeroVisual() {
 
       {/* ── sm and up: the full layered scene. ──────────────────────────── */}
       <div className="absolute inset-0 hidden sm:block">
-        {/* Back plane — the client experience at portal.ledgerline.com. */}
-        <div className="absolute inset-y-[6%] left-[3.5%] right-[3.5%] flex flex-col overflow-hidden rounded-[1.2cqw] border border-[var(--mock-line)] bg-[var(--mock-window)] shadow-[0_1cqw_3cqw_-1.4cqw_rgba(16,24,40,0.18)] [[data-theme=dark]_&]:shadow-[0_1.4cqw_4cqw_-1.4cqw_rgba(0,0,0,0.5)]">
+        {/* Back plane — the client experience at portal.ledgerline.com. Like
+            the site's other portal shots it sits inside the card with a margin
+            and runs off the bottom edge, open at the foot. */}
+        <div className="mock-edge absolute inset-x-[4%] bottom-0 top-[8%] flex flex-col overflow-hidden rounded-t-[1.2cqw] border border-b-0 border-[var(--mock-line)] bg-[var(--mock-window)]">
           {/* Browser chrome. */}
-          <div className="flex shrink-0 items-center gap-[1.2cqw] border-b border-[var(--mock-line)] px-[1.6cqw] py-[1.1cqw]">
+          <div className="flex shrink-0 items-center gap-[1.2cqw] border-b border-[var(--mock-line)] px-[1.6cqw] py-[1.1cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)]">
             <span className="flex gap-[0.7cqw]">
               <span className="size-[0.9cqw] rounded-full bg-[var(--mock-traffic-red)]" />
               <span className="size-[0.9cqw] rounded-full bg-[var(--mock-traffic-amber)]" />
               <span className="size-[0.9cqw] rounded-full bg-[var(--mock-traffic-green)]" />
             </span>
-            <span className="ml-[1cqw] flex items-center gap-[0.7cqw] rounded-full bg-[var(--mock-well)] px-[1.4cqw] py-[0.6cqw]">
+            <span className="ml-[1cqw] flex items-center gap-[0.7cqw] rounded-full bg-[var(--mock-well)] px-[1.4cqw] py-[0.6cqw] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]">
               <IconLock className="size-[0.9cqw] text-muted-foreground" />
               <span
                 className="leading-none text-muted-foreground"
@@ -212,11 +218,13 @@ export function PartnerHeroVisual() {
 
           {/* Portal body. */}
           <div className="flex min-h-0 flex-1">
-            {/* The client's own branded rail. */}
-            <div className="flex w-[26%] flex-col gap-[1.4cqw] bg-[var(--mock-brand-slab)] p-[1.6cqw] text-white">
-              <div className="flex items-center gap-[0.9cqw]">
-                <span className="flex size-[2.2cqw] shrink-0 items-center justify-center rounded-[0.55cqw] bg-white/15">
-                  <IconLedgerline className="size-[1.4cqw]" />
+            {/* The client's own rail, drawn like the site's other portal mocks
+                (BrandedPortalVisual): the --mock-brand slab, the firm's mark on
+                a white tile, and a quiet pill for the open row. */}
+            <div className="flex w-[19%] shrink-0 flex-col gap-[1cqw] bg-[var(--mock-brand)] p-[1.2cqw] text-white">
+              <div className="flex items-center gap-[0.8cqw] px-[0.7cqw] pb-[0.6cqw]">
+                <span className="flex size-[1.9cqw] shrink-0 items-center justify-center rounded-[0.5cqw] bg-white text-black">
+                  <IconLedgerline className="size-[1.2cqw]" />
                 </span>
                 <span
                   className="min-w-0 truncate leading-none text-white/95"
@@ -225,12 +233,14 @@ export function PartnerHeroVisual() {
                   Ledgerline
                 </span>
               </div>
-              <div className="mt-[0.4cqw] flex flex-col gap-[0.5cqw]">
+              <div className="flex flex-col gap-[0.2cqw]">
                 {PORTAL_NAV.map((n, i) => (
                   <div
                     key={n.label}
-                    className={`flex items-center gap-[0.9cqw] rounded-[0.6cqw] px-[0.8cqw] py-[0.7cqw] ${
-                      i === 1 ? "bg-white/15 text-white" : "text-white/70"
+                    className={`flex items-center gap-[0.8cqw] rounded-[0.5cqw] px-[0.7cqw] py-[0.5cqw] ${
+                      i === 1
+                        ? "bg-white/15 text-white [[data-theme=dark]_&]:bg-white/[0.09]"
+                        : "text-white/70"
                     }`}
                   >
                     <span className="shrink-0">{n.icon}</span>
@@ -265,9 +275,9 @@ export function PartnerHeroVisual() {
                 {PORTAL_CARDS.map((card) => (
                   <div
                     key={card.label}
-                    className="flex flex-col gap-[0.7cqw] rounded-[0.9cqw] border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-[1.4cqw]"
+                    className="flex flex-col gap-[0.7cqw] rounded-[0.9cqw] border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-well)]"
                   >
-                    <span className="flex size-[2.4cqw] items-center justify-center rounded-[0.6cqw] bg-[var(--mock-well-2)] text-muted-foreground">
+                    <span className="flex size-[2.4cqw] items-center justify-center rounded-[0.6cqw] bg-[var(--mock-well-2)] text-muted-foreground [[data-theme=dark]_&]:bg-[var(--mock-well-3)]">
                       <IconDocuments className="size-[1.4cqw]" />
                     </span>
                     <span
