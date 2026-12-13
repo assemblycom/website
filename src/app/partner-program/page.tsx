@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import { VisualSlot } from "@/components/ui/visual-slot";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
+import {
+  AccountantEngagementsVisual,
+  FinancialClientsVisual,
+  HealthcarePatientsVisual,
+} from "@/components/partner-program/build-card-visuals";
 import { PartnerApplyForm } from "@/components/partner-program/partner-apply-form";
+import { PartnerHeroVisual } from "@/components/partner-program/partner-hero-visual";
+import { PartnerEarnTour } from "@/components/partner-program/partner-earn-visuals";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -31,20 +40,24 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.partnerProgram);
 const DEMO_LINK = "Book a demo";
 
 /** Section 2 — three verticals, each a card with a UI mockup (V2). */
-const BUILD_CARDS = [
-  {
-    title: "Financial professionals",
-    body: "A client dashboard with stages, documents, and key dates.",
-  },
-  {
-    title: "Accountants",
-    body: "Onboarding and document collection built around each engagement.",
-  },
-  {
-    title: "Healthcare practices",
-    body: "Intake forms and secure messaging for every patient.",
-  },
-];
+const BUILD_CARDS: { title: string; body: string; Visual?: () => ReactNode }[] =
+  [
+    {
+      title: "Financial professionals",
+      Visual: FinancialClientsVisual,
+      body: "A client dashboard with stages, documents, and key dates.",
+    },
+    {
+      title: "Accountants",
+      Visual: AccountantEngagementsVisual,
+      body: "Onboarding and document collection built around each engagement.",
+    },
+    {
+      title: "Healthcare practices",
+      Visual: HealthcarePatientsVisual,
+      body: "Intake forms and secure messaging for every patient.",
+    },
+  ];
 
 /** Section 3 — the four steps, in the brief's wording. */
 const HOW_IT_WORKS = [
@@ -66,7 +79,7 @@ const HOW_IT_WORKS = [
   },
 ];
 
-/** Section 4 — what you earn. Text-only cards, then one supporting line. */
+/** Section 4 — what you earn. The legend under the cycling visual. */
 const EARN_CARDS = [
   {
     title: "Custom builds",
@@ -97,30 +110,39 @@ const PARTNERS: {
   name: string;
   line: string;
   website: string | null;
+  /** Square logo under /public; a muted tile stands in until one is supplied. */
+  logo: string | null;
+  /** A one-colour black logo, drawn light grey on the dark tile. */
+  logoMonochrome?: boolean;
   active: boolean;
 }[] = [
   {
     name: "Alto Buro",
     line: "Branded dashboards and custom apps for financial professionals, built and maintained on Assembly.",
     website: null,
+    logo: null,
     active: false,
   },
   {
     name: "G&H Automation",
     line: "Sets up and runs client experiences and automations for businesses.",
     website: null,
+    logo: "/images/partners/gh-automation-mark.png",
     active: true,
   },
   {
     name: "Copper City Marketing",
     line: "Digital marketing agency for SEO, search ads, and social media.",
     website: null,
+    logo: "/images/partners/copper-city.svg",
     active: true,
   },
   {
     name: "Outside",
     line: "Design and technology studio in Nepal that builds custom apps on Assembly.",
     website: null,
+    logo: "/images/partners/outside.svg",
+    logoMonochrome: true,
     active: true,
   },
 ];
@@ -216,11 +238,8 @@ export default function PartnerProgramPage() {
           </div>
 
           <div className="mt-12 md:mt-16">
-            <VisualSlot
-              label="V1 — hero"
-              description="A workspace switcher for partner Tallgrass Studio listing three client workspaces, each with its own logo: Ledgerline Accounting and Advisory, Brandmages, Fieldstone Advisory. Behind it, Ledgerline's client experience at portal.ledgerline.com. Static. (Partner name Tallgrass Studio is pending Vivienne.)"
-              ratio="16 / 7"
-            />
+            {/* Partner name Tallgrass Studio is pending Vivienne. */}
+            <PartnerHeroVisual />
           </div>
         </div>
       </section>
@@ -247,13 +266,17 @@ export default function PartnerProgramPage() {
               {BUILD_CARDS.map((card) => (
                 <div
                   key={card.title}
-                  className="flex flex-col rounded-3xl bg-[var(--surface)] p-6 md:p-8"
+                  className="group flex flex-col overflow-hidden rounded-3xl bg-[var(--surface)] p-6 md:p-8"
                 >
-                  <VisualSlot
-                    label={`V2 — ${card.title}`}
-                    description={`UI mockup for ${card.title.toLowerCase()}: ${card.body}`}
-                    ratio="4 / 3"
-                  />
+                  {card.Visual ? (
+                    <card.Visual />
+                  ) : (
+                    <VisualSlot
+                      label={`V2 — ${card.title}`}
+                      description={`UI mockup for ${card.title.toLowerCase()}: ${card.body}`}
+                      ratio="4 / 3"
+                    />
+                  )}
                   <h3 className="mt-6 text-base leading-snug">{card.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {card.body}
@@ -279,7 +302,7 @@ export default function PartnerProgramPage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/docs/getting-started/welcome"
-                    className="rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
+                    className="rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90"
                   >
                     Docs
                   </Link>
@@ -311,19 +334,29 @@ export default function PartnerProgramPage() {
                 ))}
               </ol>
               <div className="flex md:border-l md:border-border md:pl-10 [[data-theme=dark]_&]:md:border-white/15">
-                <VisualSlot
-                  label="V3 — handoff"
-                  description="A workspace settings row 'Owner: Tallgrass Studio' changing to 'Owner: Ledgerline Accounting and Advisory', with Tallgrass Studio listed below as a team member. Static."
-                  fill
-                  className="w-full"
-                />
+                {/* V3 — handoff. The ambient ground for the handoff shot; the
+                    owner-change mock goes on top of it. */}
+                <div
+                  aria-hidden
+                  className="relative h-full min-h-[240px] w-full overflow-hidden rounded-xl"
+                >
+                  <Image
+                    src="/images/partners/handoff-bg.webp"
+                    alt=""
+                    fill
+                    // Served as supplied: re-encoding flattened the grain
+                    // that keeps the gradient from reading as blur.
+                    unoptimized
+                    className="object-cover"
+                  />
+                </div>
               </div>
             </div>
           </Reveal>
         </section>
         <GridDivider />
 
-        {/* 4. What you earn (W13, text only). Three cards, then a supporting line. */}
+        {/* 4. What you earn (W13). One visual that cycles through the three cards. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
@@ -340,24 +373,7 @@ export default function PartnerProgramPage() {
               </p>
             </div>
             <div className="mt-12 md:mt-14">
-              <VisualSlot
-                label="V — earn"
-                description="A partner's billing view: the project and retainer prices the partner sets for a client, with Assembly's 20% first-year share shown as its own line. Static."
-                ratio="16 / 9"
-              />
-            </div>
-            <div className="mt-10 grid gap-x-8 gap-y-8 md:mt-12 lg:grid-cols-3">
-              {EARN_CARDS.map((card) => (
-                <div
-                  key={card.title}
-                  className="border-t border-border pt-6 [[data-theme=dark]_&]:border-white/15"
-                >
-                  <h3 className="text-base leading-snug">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {card.body}
-                  </p>
-                </div>
-              ))}
+              <PartnerEarnTour cards={EARN_CARDS} />
             </div>
           </Reveal>
         </section>
@@ -380,27 +396,45 @@ export default function PartnerProgramPage() {
                 <div className="mt-6">
                   <a
                     href={DEMO_URL}
-                    className="inline-block rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
+                    className="inline-block rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90"
                   >
                     {DEMO_LINK}
                   </a>
                 </div>
               </div>
               <p className="max-w-xl text-muted-foreground md:mt-2">
-                Agencies and developers we&rsquo;ve reviewed, already setting
-                up and building Assembly for their clients.
+                Agencies and developers we&rsquo;ve reviewed, already setting up
+                and building Assembly for their clients.
               </p>
             </div>
-              {partners.length > 0 ? (
+            {partners.length > 0 ? (
               <ul className="mt-12 border-t border-border md:mt-14 [[data-theme=dark]_&]:border-white/15">
                 {partners.map((partner) => (
                   <li
                     key={partner.name}
                     className="grid grid-cols-1 gap-4 border-b border-border py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] md:items-center md:gap-8 [[data-theme=dark]_&]:border-white/15"
                   >
-                    {/* Logo placeholder + name. */}
+                    {/* Logo (or its placeholder) + name. The tile is white in
+                        light mode and the placeholder's grey in dark, so logos
+                        are kept on transparent grounds. */}
                     <div className="flex items-center gap-4">
-                      <span className="size-12 shrink-0 rounded-lg bg-muted [[data-theme=dark]_&]:bg-white/10" />
+                      {partner.logo ? (
+                        <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06] [[data-theme=dark]_&]:bg-white/10 [[data-theme=dark]_&]:ring-white/10">
+                          <Image
+                            src={partner.logo}
+                            alt={`${partner.name} logo`}
+                            width={36}
+                            height={36}
+                            className={
+                              partner.logoMonochrome
+                                ? "[[data-theme=dark]_&]:opacity-85 [[data-theme=dark]_&]:invert"
+                                : undefined
+                            }
+                          />
+                        </span>
+                      ) : (
+                        <span className="size-12 shrink-0 rounded-lg bg-muted [[data-theme=dark]_&]:bg-white/10" />
+                      )}
                       <div className="min-w-0">
                         <span className="block text-base text-foreground">
                           {partner.name}
@@ -443,8 +477,8 @@ export default function PartnerProgramPage() {
                 Apply to become an Assembly partner
               </h2>
               <p className="mt-4 max-w-xl text-muted-foreground">
-                Tell us what you build. We reply within a week. You&rsquo;ll need
-                at least one business on Assembly to join.
+                Tell us what you build. We reply within a week. You&rsquo;ll
+                need at least one business on Assembly to join.
               </p>
               <div className="mt-10">
                 <PartnerApplyForm />

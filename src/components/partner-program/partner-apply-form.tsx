@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FIELD_CLS, SelectMenu } from "@/components/ui/select-menu";
 
 /**
  * Section 7 of /partner-program: the inline application form (N2 in the brief).
@@ -79,9 +80,6 @@ export function PartnerApplyForm() {
   );
 }
 
-const FIELD_CLASS =
-  "w-full rounded-lg border border-border bg-transparent px-3.5 py-2.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none [[data-theme=dark]_&]:border-white/15";
-
 function Label({
   htmlFor,
   children,
@@ -128,13 +126,16 @@ function Text({
         name={name}
         type={type}
         aria-invalid={error || undefined}
-        className={FIELD_CLASS}
+        className={FIELD_CLS}
       />
       {error ? <Required /> : null}
     </div>
   );
 }
 
+// The site's own dropdown rather than a native <select>, whose menu opens as an
+// OS overlay in the system font. Its error stays the form's muted "Required"
+// line, so every field flags a miss the same way.
 function Select({
   name,
   label,
@@ -146,42 +147,18 @@ function Select({
   options: string[];
   error?: boolean;
 }) {
+  const [value, setValue] = useState("");
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={name}>{label}</Label>
-      <div className="relative">
-        <select
-          id={name}
-          name={name}
-          defaultValue=""
-          required
-          aria-invalid={error || undefined}
-          className={`${FIELD_CLASS} cursor-pointer appearance-none pr-10 invalid:text-muted-foreground`}
-        >
-          <option value="" disabled>
-            Select one
-          </option>
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-        <svg
-          aria-hidden
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
+      <SelectMenu
+        id={name}
+        name={name}
+        label={label}
+        value={value}
+        onChange={setValue}
+        placeholder="Select one"
+        options={options.map((option) => ({ value: option, label: option }))}
+      />
       {error ? <Required /> : null}
     </div>
   );
