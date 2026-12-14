@@ -701,7 +701,7 @@ function YearlyLabel() {
     <span className="inline-flex items-center gap-1.5">
       Yearly
       <span className="rounded-full bg-[color-mix(in_srgb,currentColor_15%,transparent)] px-1.5 text-xs leading-5">
-        -{YEARLY_PCT_FLOOR}%
+        -{BEST_YEARLY_PCT}%
       </span>
     </span>
   );
@@ -798,9 +798,7 @@ export function PricingPlans() {
 // The plans with a monthly and a yearly price, i.e. the ones yearly changes.
 const YEARLY_PLANS = PLANS.filter((p) => p.priceMonthly > p.priceYearly);
 
+// The toggle's "-43%": the best yearly saving across plans (Starter, $39 vs $69).
 const BEST_YEARLY_PCT = Math.max(
   ...YEARLY_PLANS.map((p) => Math.round((1 - p.priceYearly / p.priceMonthly) * 100)),
 );
-
-// The toggle's "-40%": the best saving rounded down to a ten.
-const YEARLY_PCT_FLOOR = Math.floor(BEST_YEARLY_PCT / 10) * 10;
