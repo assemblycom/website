@@ -20,7 +20,35 @@ const COMMISSIONS = [
   { client: "Brightpath Coaching", plan: "Advanced plan", amount: "+$99.80" },
 ];
 const START_MS = 400;
-const STEP_MS = 900;
+const STEP_MS = 1100;
+const CARD_GAP_PX = 10;
+// A soft ease-out with no overshoot, so a card settles rather than bounces.
+const LAND_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+function CommissionCard({
+  client,
+  plan,
+  amount,
+}: (typeof COMMISSIONS)[number]) {
+  return (
+    <EarnPanel>
+      <div className="flex items-center gap-3 px-4 py-3.5">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[var(--mock-well-2)] text-sm tabular-nums text-muted-foreground">
+          $
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate leading-tight text-foreground">
+            Commission earned
+          </span>
+          <span className="mt-0.5 block truncate text-xs leading-tight text-muted-foreground">
+            {client}, {plan}
+          </span>
+        </span>
+        <span className="tabular-nums text-foreground">{amount}</span>
+      </div>
+    </EarnPanel>
+  );
+}
 
 /**
  * How many commissions are showing. They land one at a time the first time
@@ -97,37 +125,47 @@ export function AffiliateStepsVisual() {
         unoptimized
         className="object-cover"
       />
+      {/* Dark only: lifts the image's pure black to the raised surface gray so
+          the picture doesn't sink into the page; the purple is brighter than
+          that gray, so "lighten" leaves it untouched. */}
       <div
         aria-hidden
-        className="relative flex w-full max-w-[360px] flex-col gap-2.5"
-      >
-        {COMMISSIONS.map((c, i) => (
-          <div
-            key={c.client}
-            className={`transition-[opacity,transform] duration-500 ease-out ${
-              i < count
-                ? "translate-y-0 opacity-100"
-                : "translate-y-2 opacity-0"
-            }`}
-          >
-            <EarnPanel>
-              <div className="flex items-center gap-3 px-4 py-3.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--mock-positive-bg)] text-sm tabular-nums text-[color:var(--mock-positive-fg)]">
-                  $
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate leading-tight text-foreground">
-                    Commission earned
-                  </span>
-                  <span className="mt-0.5 block truncate text-xs leading-tight text-muted-foreground">
-                    {c.client}, {c.plan}
-                  </span>
-                </span>
-                <span className="tabular-nums text-foreground">{c.amount}</span>
-              </div>
-            </EarnPanel>
-          </div>
-        ))}
+        className="pointer-events-none absolute inset-0 hidden bg-[var(--surface-2)] mix-blend-lighten [[data-theme=dark]_&]:block"
+      />
+      <div aria-hidden className="relative w-full max-w-[360px]">
+        {/* Invisible copies hold the stack's full height, so the picture never
+            resizes while cards land over them. */}
+        <div className="invisible flex flex-col gap-2.5">
+          {COMMISSIONS.map((c) => (
+            <CommissionCard key={c.client} {...c} />
+          ))}
+        </div>
+        {COMMISSIONS.map((c, i) => {
+          const landed = i < count;
+          // Newest on top, pushing the earlier ones down, and the group kept
+          // centred as it grows. A card waiting to land sits just above the
+          // slot it will take.
+          const slot = landed
+            ? count - 1 - i + (COMMISSIONS.length - count) / 2
+            : (COMMISSIONS.length - (i + 1)) / 2 - 0.35;
+          return (
+            <div
+              key={c.client}
+              className="absolute inset-x-0 top-0"
+              style={{
+                transform: `translateY(calc(${slot} * (100% + ${CARD_GAP_PX}px))) scale(${landed ? 1 : 0.94})`,
+                opacity: landed ? 1 : 0,
+                filter: landed ? "blur(0)" : "blur(4px)",
+                // Reduced motion shows the finished stack without the cards moving.
+                transition: still
+                  ? "none"
+                  : `transform 700ms ${LAND_EASE}, opacity 350ms ease-out, filter 450ms ease-out`,
+              }}
+            >
+              <CommissionCard {...c} />
+            </div>
+          );
+        })}
       </div>
       {still ? null : (
         <PlayToggle playing={playing} onPlay={play} onStop={stop} />

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { GRAIN } from "@/components/comparison/brand-panel";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
@@ -127,6 +128,13 @@ export function ProgramPage({
                       sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
                       quality={90}
                       className="object-cover"
+                    />
+                    {/* The site's shared grain, kept faint, so photos from
+                        different shoots sit together as one set. */}
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 opacity-40 mix-blend-overlay"
+                      style={{ backgroundImage: GRAIN }}
                     />
                   </div>
                   <h3 className="mt-5 text-base leading-snug">
