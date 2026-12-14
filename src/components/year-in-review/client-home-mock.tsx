@@ -1,15 +1,14 @@
 import {
   IconChecks,
-  IconChevronDown,
   IconClipboard,
   IconPenFilled,
 } from "@/components/home/mock-icons";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
 import { cn } from "@/lib/utils";
 
-// 4:5, the shape of a month's featured launch card.
+// 5:4, the shape of a month's figure in the article column.
 const CANVAS_W = 640;
-const CANVAS_H = 800;
+const CANVAS_H = 512;
 
 const BANNER = "/year-in-review/client-home-banner.webp";
 
@@ -39,11 +38,7 @@ export function ClientHomeMock() {
   return (
     <MockCanvas width={CANVAS_W} height={CANVAS_H}>
       <div className="absolute left-[56px] top-[72px] h-[800px] w-[640px] rounded-[18px] bg-[var(--mock-window)] text-[color:var(--mock-ink)]">
-        <div className="flex items-center gap-1.5 px-6 pt-5 text-[15px] leading-none">
-          Client Home
-          <IconChevronDown className={cn("size-[11px]", MUTED)} />
-        </div>
-        <div className="mx-6 mt-4 flex w-fit rounded-[10px] bg-[var(--mock-well-2)] p-1 text-[13px] leading-none">
+        <div className="mx-6 mt-5 flex w-fit rounded-[10px] bg-[var(--mock-well-2)] p-1 text-[13px] leading-none">
           <span className="rounded-[7px] bg-[var(--mock-raise)] px-3 py-2">
             Editor
           </span>

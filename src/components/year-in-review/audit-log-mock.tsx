@@ -1,14 +1,10 @@
-import {
-  IconBolt,
-  IconChevronDown,
-  IconPerson,
-} from "@/components/home/mock-icons";
+import { IconChevronDown } from "@/components/home/mock-icons";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
 import { cn } from "@/lib/utils";
 
-// 4:5, the shape of a month's featured launch card.
+// 5:4, the shape of a month's figure in the article column.
 const CANVAS_W = 640;
-const CANVAS_H = 800;
+const CANVAS_H = 512;
 
 const MUTED = "text-[color:var(--mock-nav-rest)]";
 const COLUMNS = "grid grid-cols-[200px_76px_170px_140px] items-center gap-4";
@@ -30,6 +26,24 @@ const ROWS = [
   ip: `203.0.113.${[24, 61, 24, 108, 61, 24, 108, 61][i]}`,
 }));
 
+// The product's own filter glyphs for these two chips, filled with the text
+// colour so they follow light and dark.
+function IconCircleUser({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" className={className}>
+      <path d="M15.8789 15.6094C15.1328 13.7852 13.3398 12.5 11.25 12.5H8.75C6.66016 12.5 4.86719 13.7852 4.12109 15.6094C2.73047 14.1523 1.875 12.1758 1.875 10C1.875 5.51172 5.51172 1.875 10 1.875C14.4883 1.875 18.125 5.51172 18.125 10C18.125 12.1758 17.2695 14.1484 15.8789 15.6094ZM14.3125 16.8867C13.0625 17.6719 11.5859 18.125 10 18.125C8.41406 18.125 6.9375 17.6719 5.68359 16.8867C5.96875 15.4531 7.23438 14.375 8.75 14.375H11.25C12.7656 14.375 14.0312 15.4531 14.3164 16.8867H14.3125ZM10 20C12.6522 20 15.1957 18.9464 17.0711 17.0711C18.9464 15.1957 20 12.6522 20 10C20 7.34784 18.9464 4.8043 17.0711 2.92893C15.1957 1.05357 12.6522 0 10 0C7.34784 0 4.8043 1.05357 2.92893 2.92893C1.05357 4.8043 0 7.34784 0 10C0 12.6522 1.05357 15.1957 2.92893 17.0711C4.8043 18.9464 7.34784 20 10 20ZM10 9.375C9.5856 9.375 9.18817 9.21038 8.89515 8.91735C8.60212 8.62433 8.4375 8.2269 8.4375 7.8125C8.4375 7.3981 8.60212 7.00067 8.89515 6.70765C9.18817 6.41462 9.5856 6.25 10 6.25C10.4144 6.25 10.8118 6.41462 11.1049 6.70765C11.3979 7.00067 11.5625 7.3981 11.5625 7.8125C11.5625 8.2269 11.3979 8.62433 11.1049 8.91735C10.8118 9.21038 10.4144 9.375 10 9.375ZM6.5625 7.8125C6.5625 8.72418 6.92466 9.59852 7.56932 10.2432C8.21398 10.8878 9.08832 11.25 10 11.25C10.9117 11.25 11.786 10.8878 12.4307 10.2432C13.0753 9.59852 13.4375 8.72418 13.4375 7.8125C13.4375 6.90082 13.0753 6.02648 12.4307 5.38182C11.786 4.73716 10.9117 4.375 10 4.375C9.08832 4.375 8.21398 4.73716 7.56932 5.38182C6.92466 6.02648 6.5625 6.90082 6.5625 7.8125Z" />
+    </svg>
+  );
+}
+
+function IconBoltLightning({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 15 20" fill="currentColor" className={className}>
+      <path d="M3.01598 1.875L2.01598 9.375H8.13316C8.42223 9.375 8.69567 9.50781 8.87145 9.73438C9.04723 9.96094 9.11363 10.2578 9.04332 10.5391L8.14488 14.125L12.6175 7.49609H6.88316C6.57457 7.49609 6.28551 7.34375 6.10973 7.08984C5.93395 6.83594 5.89879 6.50781 6.00816 6.22266L7.69957 1.875H3.01598ZM1.19566 1.35547C1.29723 0.578125 1.96129 0 2.74254 0H8.1566C9.25426 0 10.0121 1.10547 9.61363 2.12891L8.25426 5.625H13.2074C14.4613 5.625 15.2035 7.02344 14.5043 8.0625L6.72301 19.5859C6.4691 19.9648 5.98082 20.1016 5.56285 19.918C5.14488 19.7344 4.92613 19.2773 5.03551 18.8359L6.93004 11.25H1.6566C0.715196 11.25 -0.0113665 10.418 0.113634 9.48047L1.19566 1.35547Z" />
+    </svg>
+  );
+}
+
 function Filter({
   icon: Icon,
   children,
@@ -38,7 +52,7 @@ function Filter({
   children: React.ReactNode;
 }) {
   return (
-    <span className="flex items-center gap-1.5 rounded-[8px] bg-[var(--mock-raise)] px-2.5 py-2 text-[13px] leading-none">
+    <span className="flex items-center gap-1.5 rounded-[8px] bg-[var(--mock-well-2)] px-2.5 py-2 text-[13px] leading-none">
       <Icon className="size-[13px]" />
       {children}
       <IconChevronDown className={cn("size-[9px]", MUTED)} />
@@ -59,8 +73,8 @@ export function AuditLogMock() {
           Track changes and activity from the past 12 months.
         </p>
         <div className="mt-6 flex gap-2 border-t border-[var(--mock-line)] pt-5">
-          <Filter icon={IconPerson}>User</Filter>
-          <Filter icon={IconBolt}>Event</Filter>
+          <Filter icon={IconCircleUser}>User</Filter>
+          <Filter icon={IconBoltLightning}>Event</Filter>
         </div>
 
         <div

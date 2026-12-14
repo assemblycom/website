@@ -13,23 +13,20 @@ import {
   FeatureSpotlight,
   type SpotlightFeature,
 } from "@/components/year-in-review/feature-spotlight";
-import { AppFoldersMock } from "@/components/year-in-review/app-folders-mock";
-import { ScheduledAutomationMock } from "@/components/year-in-review/scheduled-automation-mock";
 import { AuditLogMock } from "@/components/year-in-review/audit-log-mock";
-import { CrmActionsMock } from "@/components/year-in-review/crm-actions-mock";
-import { RefundsMock } from "@/components/year-in-review/refunds-mock";
 import { AssemblyMcpMock } from "@/components/year-in-review/assembly-mcp-mock";
+import { AppBuilderMock } from "@/components/year-in-review/app-builder-mock";
 import { ClientHomeMock } from "@/components/year-in-review/client-home-mock";
 import { AgentAppDataMock } from "@/components/year-in-review/agent-app-data-mock";
 import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
 import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
 import {
+  AppsGrowthDrawing,
   ConversationDrawing,
   CountriesDrawing,
   TemplatesDrawing,
 } from "@/components/year-in-review/numbers-graphics";
-import { NumbersLoop } from "@/components/year-in-review/numbers-loop";
 import {
   CustomerShoutouts,
   type Shoutout,
@@ -64,12 +61,10 @@ const MONTHS: CalendarMonth[] = [
       {
         name: "App folders",
         team: ["Aishik", "Arif", "Jordan"],
-        visual: <AppFoldersMock />,
       },
       {
         name: "Scheduled automations",
         team: ["Dovid", "Adam", "Brittany", "Ana"],
-        visual: <ScheduledAutomationMock />,
       },
     ],
   },
@@ -88,14 +83,8 @@ const MONTHS: CalendarMonth[] = [
         visual: <AuditLogMock />,
       },
       {
-        name: "Actions from the CRM",
-        team: ["Ana", "Véronique", "Adam"],
-        visual: <CrmActionsMock />,
-      },
-      {
         name: "Refunds",
         team: ["Jordan", "Kevin", "Aishik", "Dovid"],
-        visual: <RefundsMock />,
       },
     ],
   },
@@ -131,6 +120,7 @@ const MONTHS: CalendarMonth[] = [
       {
         name: "App builder",
         team: ["Marlon", "Vivienne", "Arif", "Dovid", "Ana"],
+        visual: <AppBuilderMock />,
       },
       {
         name: "Templates",
@@ -290,12 +280,7 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <NumbersLoop
-          className="mt-10"
-          from="A short description"
-          to="Running for clients"
-          total="6,700+ apps"
-        />
+        <AppsGrowthDrawing className="mt-10" />
 
         <div className={cn(PROSE, "mt-12")}>
           <p>

@@ -6,12 +6,13 @@ export interface Launch {
   // Who built it, by name, with the lead first. Empty until the credits are
   // confirmed.
   team: string[];
-  // A product picture for the card; launches without one keep the stand-in.
+  // A product picture; only a month's first launch shows one, so the
+  // timeline reads as an article with a figure rather than a gallery.
   visual?: React.ReactNode;
 }
 
 // The lead's name sits on the artwork as a chip; the rest of the team opens
-// under it when the reader hovers the image, so the card stays quiet.
+// under it when the reader hovers the image, so the figure stays quiet.
 function Credits({ team }: { team: string[] }) {
   const [lead, ...rest] = team;
   if (!lead) return null;
@@ -40,46 +41,31 @@ function Credits({ team }: { team: string[] }) {
 }
 
 /**
- * A month's launches as images, the first one featured at half the row and
- * the rest beside it as smaller portrait cards. Each carries only its name;
- * the month's paragraph above tells the story.
+ * A month's figure: the picture of its lead launch, captioned with the
+ * launch's name. The month's paragraph above names the rest.
  */
-export function LaunchList({
-  launches,
+export function LaunchFigure({
+  launch,
   className,
 }: {
-  launches: Launch[];
+  launch: Launch;
   className?: string;
 }) {
   return (
-    <ol
-      className={cn(
-        "grid gap-x-5 gap-y-8 sm:grid-cols-2 md:grid-cols-4",
-        className,
-      )}
-    >
-      {launches.map((launch, i) => (
-        <li
-          key={launch.name}
-          className={cn(i === 0 && "sm:col-span-2 md:row-span-2")}
-        >
-          <figure>
-            <div className="group/art relative">
-              {launch.visual ? (
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[var(--surface)]">
-                  {launch.visual}
-                </div>
-              ) : (
-                <ImagePlaceholder ratio="aspect-[4/5]" />
-              )}
-              <Credits team={launch.team} />
-            </div>
-            <figcaption className="type-caption mt-3 text-foreground">
-              {launch.name}
-            </figcaption>
-          </figure>
-        </li>
-      ))}
-    </ol>
+    <figure className={cn(className)}>
+      <div className="group/art relative">
+        {launch.visual ? (
+          <div className="relative aspect-[5/4] w-full overflow-hidden rounded-lg bg-[var(--surface)]">
+            {launch.visual}
+          </div>
+        ) : (
+          <ImagePlaceholder ratio="aspect-[5/4]" />
+        )}
+        <Credits team={launch.team} />
+      </div>
+      <figcaption className="type-caption mt-3 text-muted-foreground">
+        {launch.name}
+      </figcaption>
+    </figure>
   );
 }

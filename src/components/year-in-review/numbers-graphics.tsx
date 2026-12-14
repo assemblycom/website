@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { WORLD_DOTS } from "@/components/year-in-review/world-dots";
 
 // The year-in-numbers drawings, in the same hand as the numbers loop: thin
 // strokes on the gray card, dots for counts, dashed guides and mono labels.
@@ -80,107 +81,168 @@ function random(i: number, salt: number) {
   return (h >>> 0) / 4294967295;
 }
 
-/* Countries: one dot per country that signed up, filled where people also
-   built apps, with brackets measuring the two counts. */
+/* Apps built: the year's running total as one line, with the month the app
+   builder opened to everyone marked where the line turns steeper. Monthly
+   totals are placeholders that end on the published 6,700+ until the real
+   figures are in. */
+const APPS_BY_MONTH = [
+  120, 260, 450, 640, 860, 1100, 1400, 2300, 3400, 4500, 5600, 6700,
+];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+const OPENED_MONTH = 7;
+const G_VIEW: [number, number] = [960, 540];
+const G_LEFT = 52;
+const G_RIGHT = 848;
+const G_TOP = 110;
+const G_BOTTOM = 440;
+const G_MAX = 7000;
+const G_GRID = [0, 2000, 4000, 6000];
+// A step above the other drawings' labels: this chart is read for its
+// numbers, and at the column's width 13 came out near 9px.
+const G_TEXT = 16;
+// The axis numbers right-align on this edge so their digits line up.
+const G_AXIS_X = 900;
+const gx = (month: number) =>
+  G_LEFT + (month / (APPS_BY_MONTH.length - 1)) * (G_RIGHT - G_LEFT);
+const gy = (apps: number) => G_BOTTOM - (apps / G_MAX) * (G_BOTTOM - G_TOP);
+
+export function AppsGrowthDrawing({ className }: { className?: string }) {
+  const points = APPS_BY_MONTH.map((apps, m) => `${gx(m)},${gy(apps)}`);
+  const last = APPS_BY_MONTH.length - 1;
+  const total = APPS_BY_MONTH[last];
+
+  return (
+    <Panel
+      ratio="aspect-video"
+      view={G_VIEW}
+      label={`Apps built on Assembly grew through the year to ${total.toLocaleString("en-US")}+, climbing faster after the app builder opened to everyone in August`}
+      className={className}
+    >
+      {G_GRID.map((apps) => (
+        <g key={apps}>
+          <line
+            x1={G_LEFT}
+            x2={G_RIGHT}
+            y1={gy(apps)}
+            y2={gy(apps)}
+            stroke="var(--muted-foreground)"
+            strokeOpacity={apps === 0 ? 0.6 : 0.3}
+            strokeDasharray={apps === 0 ? undefined : "2 4"}
+          />
+          <Label x={G_AXIS_X} y={gy(apps) + 5} size={G_TEXT} anchor="end" muted>
+            {apps.toLocaleString("en-US")}
+          </Label>
+        </g>
+      ))}
+
+      {MONTHS.map((month, m) => (
+        <Label
+          key={month}
+          x={gx(m)}
+          y={G_BOTTOM + 34}
+          size={G_TEXT}
+          anchor="middle"
+          muted
+        >
+          {month}
+        </Label>
+      ))}
+
+      <polygon
+        points={[
+          `${gx(0)},${G_BOTTOM}`,
+          ...points,
+          `${gx(last)},${G_BOTTOM}`,
+        ].join(" ")}
+        fill="currentColor"
+        fillOpacity={0.05}
+        stroke="none"
+      />
+
+      {/* Where the app builder opened to everyone. */}
+      <line
+        x1={gx(OPENED_MONTH)}
+        x2={gx(OPENED_MONTH)}
+        y1={G_TOP - 24}
+        y2={G_BOTTOM}
+        stroke="var(--muted-foreground)"
+        strokeDasharray="2 4"
+      />
+      <Label
+        x={gx(OPENED_MONTH)}
+        y={G_TOP - 38}
+        size={G_TEXT}
+        anchor="middle"
+        muted
+      >
+        App builder opens
+      </Label>
+
+      <polyline points={points.join(" ")} />
+      <circle
+        cx={gx(last)}
+        cy={gy(total)}
+        r={4}
+        fill="currentColor"
+        stroke="none"
+      />
+      <Label x={gx(last) - 12} y={gy(total) - 16} size={G_TEXT} anchor="end">
+        {total.toLocaleString("en-US")}+ apps
+      </Label>
+    </Panel>
+  );
+}
+
+/* Countries: a dotted world map with the countries most signups came from
+   filled in; the paragraph above it carries the counts. */
 const SIGNUP_COUNTRIES = 161;
 const BUILDER_COUNTRIES = 121;
-const C_VIEW = 600;
-const C_COLS = 13;
-const C_GAP = 24;
-const C_LEFT = 156;
-const C_TOP = 150;
-const C_ROWS = Math.ceil(SIGNUP_COUNTRIES / C_COLS);
-const C_BOTTOM = C_TOP + (C_ROWS - 1) * C_GAP;
-const C_BUILT_BOTTOM =
-  C_TOP + (Math.ceil(BUILDER_COUNTRIES / C_COLS) - 1) * C_GAP;
+const M_VIEW: [number, number] = [960, 411];
+// The card is cut close to the map's own wide shape, so the map fills it with
+// an even margin all round instead of empty bands above and below.
+const M_PAD = 40;
+const M_GAP = (M_VIEW[0] - 2 * M_PAD) / (WORLD_DOTS[0].length - 1);
+const M_LEFT = (M_VIEW[0] - (WORLD_DOTS[0].length - 1) * M_GAP) / 2;
+const M_TOP = (M_VIEW[1] - (WORLD_DOTS.length - 1) * M_GAP) / 2;
+const M_DOT = 2.7;
 
 export function CountriesDrawing({ className }: { className?: string }) {
   return (
     <Panel
-      ratio="aspect-square"
-      view={[C_VIEW, C_VIEW]}
-      label="161 countries signed up for Assembly this year, and people in 121 of them built apps"
+      ratio="aspect-[21/9]"
+      view={M_VIEW}
+      label={`${SIGNUP_COUNTRIES} countries signed up for Assembly this year and people in ${BUILDER_COUNTRIES} of them built apps, most from the US, Canada, Australia and the UK`}
       className={className}
     >
-      {Array.from({ length: SIGNUP_COUNTRIES }, (_, i) => {
-        const cx = C_LEFT + (i % C_COLS) * C_GAP;
-        const cy = C_TOP + Math.floor(i / C_COLS) * C_GAP;
-        return i < BUILDER_COUNTRIES ? (
-          <circle
-            key={i}
-            cx={cx}
-            cy={cy}
-            r={5}
-            fill="currentColor"
-            stroke="none"
-          />
-        ) : (
-          <circle key={i} cx={cx} cy={cy} r={4.5} />
-        );
-      })}
-
-      {/* Right bracket: every country that joined. */}
-      <g stroke="var(--muted-foreground)">
-        <line x1={480} x2={480} y1={C_TOP} y2={C_BOTTOM} />
-        <line x1={474} x2={486} y1={C_TOP} y2={C_TOP} />
-        <line x1={474} x2={486} y1={C_BOTTOM} y2={C_BOTTOM} />
-        <line x1={466} x2={480} y1={C_TOP} y2={C_TOP} strokeDasharray="2 3" />
+      <g stroke="none">
+        {WORLD_DOTS.flatMap((row, r) =>
+          Array.from(row, (cell, c) =>
+            cell === "." ? null : (
+              <circle
+                key={`${r}-${c}`}
+                cx={M_LEFT + c * M_GAP}
+                cy={M_TOP + r * M_GAP}
+                r={M_DOT}
+                fill={cell === "x" ? "currentColor" : "var(--muted-foreground)"}
+                fillOpacity={cell === "x" ? 1 : 0.35}
+              />
+            ),
+          ),
+        )}
       </g>
-      <Label x={496} y={C_TOP + 4} size={13}>
-        161
-      </Label>
-      <Label x={496} y={C_TOP + 22} size={13} muted>
-        joined
-      </Label>
-
-      {/* Left bracket: the countries where people built apps. */}
-      <g stroke="var(--muted-foreground)">
-        <line x1={120} x2={120} y1={C_TOP} y2={C_BUILT_BOTTOM} />
-        <line x1={114} x2={126} y1={C_TOP} y2={C_TOP} />
-        <line x1={114} x2={126} y1={C_BUILT_BOTTOM} y2={C_BUILT_BOTTOM} />
-      </g>
-      <Label x={104} y={C_BUILT_BOTTOM - 14} size={13} anchor="end">
-        121
-      </Label>
-      <Label x={104} y={C_BUILT_BOTTOM + 4} size={13} anchor="end" muted>
-        built apps
-      </Label>
-
-      {/* A ring round the first dots, where most signups came from. */}
-      <circle
-        cx={C_LEFT + 1.5 * C_GAP}
-        cy={C_TOP}
-        r={44}
-        strokeDasharray="3 4"
-      />
-      <line
-        x1={C_LEFT + 1.5 * C_GAP}
-        x2={C_LEFT + 1.5 * C_GAP}
-        y1={C_TOP - 44}
-        y2={84}
-      />
-      <circle
-        cx={C_LEFT + 1.5 * C_GAP}
-        cy={84}
-        r={3}
-        fill="currentColor"
-        stroke="none"
-      />
-      <Label x={C_LEFT + 1.5 * C_GAP + 12} y={88} size={13}>
-        Most from US, CA, AU, GB
-      </Label>
-
-      <line x1={C_LEFT} x2={C_LEFT + (C_COLS - 1) * C_GAP} y1={500} y2={500} />
-      <line x1={C_LEFT} x2={C_LEFT} y1={494} y2={506} />
-      <line
-        x1={C_LEFT + (C_COLS - 1) * C_GAP}
-        x2={C_LEFT + (C_COLS - 1) * C_GAP}
-        y1={494}
-        y2={506}
-      />
-      <Label x={C_VIEW / 2} y={528} size={13} anchor="middle" muted>
-        One dot per country
-      </Label>
     </Panel>
   );
 }
