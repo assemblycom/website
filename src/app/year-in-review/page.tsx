@@ -21,6 +21,7 @@ import { AgentAppDataMock } from "@/components/year-in-review/agent-app-data-moc
 import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
 import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
+import { KeyMoment } from "@/components/year-in-review/key-moment";
 import {
   AppsGrowthDrawing,
   ConversationDrawing,
@@ -264,19 +265,22 @@ export default function YearInReviewPage() {
           <h2 id="more">A lookback at the year that got us here</h2>
           <p>
             The things we shipped in 2026 set up this launch. In March we
-            launched Assembly 2.0, in June the audit log and actions from the
-            CRM, in July the first Assembly MCP, and in August the AI app
-            builder opened to everyone. Here is the year, month by month.
+            launched <KeyMoment>Assembly 2.0</KeyMoment>, in June the{" "}
+            <KeyMoment>audit log</KeyMoment> and actions from the CRM, in July
+            the first <KeyMoment>Assembly MCP</KeyMoment>, and in August the{" "}
+            <KeyMoment>AI app builder opened to everyone</KeyMoment>. Here is
+            the year, month by month.
           </p>
         </div>
 
-        <YearCalendar className={cn(WIDER, "mt-14 md:mt-20")} months={MONTHS} />
+        <YearCalendar className={cn(WIDER, "mt-4")} months={MONTHS} />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="numbers">The year in numbers</h2>
           <p>
-            Businesses built 6,700+ apps on Assembly this year. Here is what
-            that added up to.
+            Businesses built <KeyMoment>6,700+ apps</KeyMoment> on Assembly this
+            year. The pace picked up in August, when the app builder opened to
+            everyone. Here is what that added up to.
           </p>
         </div>
 
@@ -284,9 +288,9 @@ export default function YearInReviewPage() {
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
-            Businesses from 160+ countries joined Assembly this year, and people
-            in 120+ countries built apps. Most came from the US, Canada,
-            Australia, and the UK.
+            Businesses from <KeyMoment>160+ countries</KeyMoment> joined
+            Assembly this year, and people in 120+ countries built apps. Most
+            came from the US, Canada, Australia, and the UK.
           </p>
         </div>
 
@@ -294,8 +298,8 @@ export default function YearInReviewPage() {
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
-            Onboarding was the most installed template, followed by Project
-            Tracker and Proposals.
+            <KeyMoment>Onboarding</KeyMoment> was the most installed template,
+            followed by Project Tracker and Proposals.
           </p>
         </div>
 
@@ -305,7 +309,7 @@ export default function YearInReviewPage() {
           <p>
             Since April, Monday and Tuesday have been the busiest days, almost
             tied at about 30,000 actions a day. The longest app builder
-            conversation ran to 1,086 messages.
+            conversation ran to <KeyMoment>1,086 messages</KeyMoment>.
           </p>
         </div>
 
