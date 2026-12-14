@@ -13,11 +13,22 @@ import {
   FeatureSpotlight,
   type SpotlightFeature,
 } from "@/components/year-in-review/feature-spotlight";
+import { AppFoldersMock } from "@/components/year-in-review/app-folders-mock";
+import { ScheduledAutomationMock } from "@/components/year-in-review/scheduled-automation-mock";
+import { AuditLogMock } from "@/components/year-in-review/audit-log-mock";
+import { CrmActionsMock } from "@/components/year-in-review/crm-actions-mock";
+import { RefundsMock } from "@/components/year-in-review/refunds-mock";
+import { AssemblyMcpMock } from "@/components/year-in-review/assembly-mcp-mock";
+import { ClientHomeMock } from "@/components/year-in-review/client-home-mock";
 import { AgentAppDataMock } from "@/components/year-in-review/agent-app-data-mock";
 import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
 import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
-import { ImagePlaceholder } from "@/components/year-in-review/placeholder";
+import {
+  ConversationDrawing,
+  CountriesDrawing,
+  TemplatesDrawing,
+} from "@/components/year-in-review/numbers-graphics";
 import { NumbersLoop } from "@/components/year-in-review/numbers-loop";
 import {
   CustomerShoutouts,
@@ -27,9 +38,9 @@ import {
 // Figures, credits and the earlier releases are placeholders until the final
 // numbers and names are in, so the layout can be reviewed first.
 export const metadata: Metadata = pageMetadata({
-  title: "Looking back on 2026",
+  title: "The final launch of 2026",
   description:
-    "What we shipped, the year in numbers, and the customers who built with us in 2026 at Assembly.",
+    "Our gift to you: three new features in Assembly to close out the year.",
   path: "/year-in-review",
 });
 
@@ -38,73 +49,100 @@ export const metadata: Metadata = pageMetadata({
 const MONTHS: CalendarMonth[] = [
   { month: "Jan", name: "January", launches: [] },
   { month: "Feb", name: "February", launches: [] },
-  { month: "Mar", name: "March", launches: [] },
   {
-    month: "Apr",
-    name: "April",
-    title: "App builder",
+    month: "Mar",
+    name: "March",
+    title: "Assembly 2.0",
     summary:
-      "In April the app builder left beta. It now builds from templates, so a firm starts from a working intake form or tracker instead of a blank page. Shape an app by describing the change, and the builder edits the running app and keeps the version that worked. When it is ready, publish it to the client portal in one step, with the permissions the rest of the workspace already uses.",
+      "We redesigned the client home page with variants that can be shown to different client segments based on their tags. Apps could be grouped into folders, tasks tied to a client without the client seeing them, and automations could now run on a schedule.",
     launches: [
       {
-        name: "Templates",
+        name: "Client home redesign",
         team: ["Marlon", "Vivienne", "Arif", "Dovid", "Ana"],
+        visual: <ClientHomeMock />,
       },
       {
-        name: "Chat edits",
+        name: "App folders",
         team: ["Aishik", "Arif", "Jordan"],
+        visual: <AppFoldersMock />,
       },
       {
-        name: "Publishing",
+        name: "Scheduled automations",
         team: ["Dovid", "Adam", "Brittany", "Ana"],
+        visual: <ScheduledAutomationMock />,
       },
     ],
   },
+  { month: "Apr", name: "April", launches: [] },
   { month: "May", name: "May", launches: [] },
   {
     month: "Jun",
     name: "June",
-    title: "Client portal",
+    title: "Audit log, CRM actions",
     summary:
-      "In June the client portal caught up. A new editor lets a firm rearrange the pages clients see without asking us, and themes carry the firm’s brand from the login screen to the emails clients receive. The mobile app lets clients upload a document or approve an invoice from their phone.",
+      "In June we shipped a release for teams with lots of clients and lots of files. The audit log records every important action in your workspace, with who did it and when. From a client’s page in the CRM you can send a form, a contract, or an invoice without leaving it, and the Payments app can refund a paid invoice in two clicks.",
     launches: [
       {
-        name: "Portal editor",
+        name: "Audit log",
         team: ["Vivienne", "Marlon", "Ana", "Jordan", "Sean", "Arif"],
+        visual: <AuditLogMock />,
       },
       {
-        name: "Themes",
+        name: "Actions from the CRM",
         team: ["Ana", "Véronique", "Adam"],
+        visual: <CrmActionsMock />,
       },
       {
-        name: "Mobile app",
+        name: "Refunds",
         team: ["Jordan", "Kevin", "Aishik", "Dovid"],
+        visual: <RefundsMock />,
       },
     ],
   },
-  { month: "Jul", name: "July", launches: [] },
-  { month: "Aug", name: "August", launches: [] },
   {
-    month: "Sep",
-    name: "September",
-    title: "CRM",
+    month: "Jul",
+    name: "July",
+    title: "Assembly MCP first launch",
     summary:
-      "In September we shipped the CRM. Every contact at a client sits in one place, with the company’s files, invoices and messages beside them. Relationships that have ended can be archived without losing their history, and custom views save the filters a team looks at every morning.",
+      "In July you could add Assembly to ChatGPT and Claude. Ask for a brief before a client call, find which clients brought up a topic, or send a message to every client on one tier, all from your AI assistant.",
     launches: [
       {
-        name: "Companies",
+        name: "Assembly MCP",
         team: ["Sean", "Brittany", "Marlon", "Adam", "Véronique"],
+        visual: <AssemblyMcpMock />,
       },
       {
-        name: "Archiving",
+        name: "Bulk actions",
         team: ["Brittany", "Ana", "Arif"],
       },
       {
-        name: "Custom views",
+        name: "Client search",
         team: ["Arif", "Jordan", "Kevin", "Vivienne"],
       },
     ],
   },
+  {
+    month: "Aug",
+    name: "August",
+    title: "AI app builder",
+    summary:
+      "In August the AI app builder opened to everyone. Describe an onboarding flow, a project tracker, or a client dashboard, and Assembly builds it into your client experience with your contacts, permissions, and branding already in place. We also shipped 20+ ready-made apps, and you can change any of them by describing what you want.",
+    launches: [
+      {
+        name: "App builder",
+        team: ["Marlon", "Vivienne", "Arif", "Dovid", "Ana"],
+      },
+      {
+        name: "Templates",
+        team: ["Aishik", "Arif", "Jordan"],
+      },
+      {
+        name: "Remix any app",
+        team: ["Dovid", "Adam", "Brittany", "Ana"],
+      },
+    ],
+  },
+  { month: "Sep", name: "September", launches: [] },
   { month: "Oct", name: "October", launches: [] },
   { month: "Nov", name: "November", launches: [] },
   { month: "Dec", name: "December", launches: [] },
@@ -115,21 +153,21 @@ const MONTHS: CalendarMonth[] = [
 // is made.
 const DECEMBER: SpotlightFeature[] = [
   {
-    name: "AI agents use your app data",
+    name: "Your AI agents can use your app data",
     description:
-      "Connect your AI agents to the apps you built on Assembly, and they can read and work with the data inside them.",
+      "With Assembly’s MCP, ChatGPT and Claude can look up, update and analyze the data in every app you've built.",
     visual: <AgentAppDataMock />,
   },
   {
-    name: "Apps that share data",
+    name: "Your custom apps can share data",
     description:
-      "An intake form can feed a project tracker, and the tracker can feed a client dashboard, without copying anything between them.",
+      "Ask the app builder to pull projects from your project tracker into your KPI goals app, and it links the two.",
     visual: <ShareDataMock />,
   },
   {
-    name: "App versioning",
+    name: "Restore previous version history",
     description:
-      "Every change to an app is saved as a version. Look back through its history and restore an earlier version in one step.",
+      "Every publish is saved as a version. Preview any earlier one and restore it in one step, without touching your app's data.",
     visual: <VersionHistoryMock />,
   },
 ];
@@ -193,19 +231,19 @@ export default function YearInReviewPage() {
             <p className="type-body text-muted-foreground">December 15, 2026</p>
           </div>
           <TileTitle
-            lines={["Looking back", "on 2026"]}
+            lines={["The final launch", "of 2026"]}
             className="type-display-xl mt-5 text-foreground max-sm:!text-[2.125rem]"
           />
           <p className="type-lead mx-auto mt-5 max-w-[34rem] text-balance text-muted-foreground md:text-lg">
-            What we shipped, the year in numbers, and the customers who built
-            with us.
+            Our last launch of the year: three new features for the apps you
+            build on Assembly.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="#shipped" className={PRIMARY_CTA}>
-              See what we shipped
+              Unwrap the launch
             </a>
             <a href="#numbers" className={SECONDARY_CTA}>
-              See the numbers
+              See the year in numbers
             </a>
           </div>
         </header>
@@ -214,33 +252,31 @@ export default function YearInReviewPage() {
       <div className="mx-auto mt-8 max-w-[40.5rem] md:mt-12">
         <div className={PROSE}>
           <p className="!mt-0">
-            This was the year firms started building on Assembly. They turned
-            the tools their practice needed into apps, shared them with clients,
-            and connected them to the rest of their work. Here is what we
-            shipped, what the year looked like in numbers, and a few of the
-            customers who made it.
+            We wanted to end the year with something for the people who built on
+            Assembly in 2026. So our final launch is three gifts for your apps:
+            your AI assistant can use app data, apps can share data with each
+            other, and you can restore previous versions of your apps.
           </p>
 
           <h2 id="shipped">What we shipped</h2>
           <p>
-            We closed the year with three launches in December, all about what
-            happens after an app exists. Your AI agents can now work with what
-            is inside your apps, apps can share data with each other, and every
-            app keeps its history.
+            Three gifts for your apps, all about how your apps can work for you.
+            This launch is about what happens after an app is built: AI agents
+            can look up and update the data inside it, it can share that data
+            with your other apps, and every publish is saved so an earlier
+            version is always one step away.
           </p>
         </div>
 
         <FeatureSpotlight className={cn(WIDER, "mt-12")} features={DECEMBER} />
 
         <div className={cn(PROSE, "mt-28 md:mt-40")}>
-          <h2 id="more">And there is more</h2>
+          <h2 id="more">A lookback at the year that got us here</h2>
           <p>
-            They build on the rest of the year. In April the app builder left
-            beta, so a firm could describe the tool it needed and have it
-            running for clients the same afternoon. Through the summer and fall
-            we made the rest of the platform ready for those apps: a client
-            portal firms can shape around their brand, and a CRM that keeps
-            every relationship in one place. Here is the year, month by month.
+            The things we shipped in 2026 set up this launch. In March we
+            launched Assembly 2.0, in June the audit log and actions from the
+            CRM, in July the first Assembly MCP, and in August the AI app
+            builder opened to everyone. Here is the year, month by month.
           </p>
         </div>
 
@@ -249,9 +285,8 @@ export default function YearInReviewPage() {
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="numbers">The year in numbers</h2>
           <p>
-            Firms built 38,620 apps on Assembly this year, and 12,400 of them
-            started from a template. Most began as a short description of a tool
-            a team needed, and many were running for clients the same day.
+            Businesses built 6,700+ apps on Assembly this year. Here is what
+            that added up to.
           </p>
         </div>
 
@@ -259,47 +294,42 @@ export default function YearInReviewPage() {
           className="mt-10"
           from="A short description"
           to="Running for clients"
-          total="38,620 apps"
+          total="6,700+ apps"
         />
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
-            Those apps came from firms in 64 countries, with most in North
-            America and Europe. The client onboarding wizard was the most
-            installed template, followed by the document collector and the
-            project tracker. Since April, when activity logs start, Tuesday has
-            been the busiest day of the week, and the longest app builder
-            conversation ran to 412 messages.
+            Businesses from 160+ countries joined Assembly this year, and people
+            in 120+ countries built apps. Most came from the US, Canada,
+            Australia, and the UK.
           </p>
         </div>
 
-        <ImagePlaceholder ratio="aspect-square" className="mt-10" />
+        <CountriesDrawing className="mt-10" />
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
-            Clients used those apps through the portal more than ever. They
-            signed in 2.1 million times this year, sent 640,000 messages and
-            paid 180,000 invoices without leaving the portal their firm set up.
+            Onboarding was the most installed template, followed by Project
+            Tracker and Proposals.
           </p>
         </div>
 
-        <ImagePlaceholder ratio="aspect-[16/9]" className="mt-10" />
+        <TemplatesDrawing className="mt-10" />
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
-            The CRM grew just as quickly after it launched in September. Firms
-            have added 96,000 companies and 410,000 contacts since then, and
-            most teams now open a saved view before anything else in the
-            morning.
+            Since April, Monday and Tuesday have been the busiest days, almost
+            tied at about 30,000 actions a day. The longest app builder
+            conversation ran to 1,086 messages.
           </p>
         </div>
 
-        <ImagePlaceholder ratio="aspect-[16/9]" className="mt-10" />
+        <ConversationDrawing className="mt-10" />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="customers">Customers who made our year</h2>
           <p>
-            A few of the firms who built the most with us this year. Some
+            A few of the businesses who built the most with us this year. Some
             replaced a stack of tools with apps of their own, some moved their
             whole client experience into one portal, and some simply kept
             building, week after week. Each award below is a small thank you for
@@ -322,18 +352,17 @@ export default function YearInReviewPage() {
         <PullQuote className={cn(WIDER, "mt-16")} {...CUSTOMER_QUOTE} />
 
         <div className={cn(PROSE, "mt-20")}>
-          <h2 id="ahead">See you in 2027</h2>
+          <h2 id="ahead">Happy holidays, see you in 2027</h2>
           <p>
-            Thank you to every firm who wrote in, joined a call, and put their
+            Thank you to everyone who wrote in, joined a call, and put their
             clients on Assembly this year. Most of what shipped started as a
-            message from one of you: a workaround you were tired of, a tool you
+            message from one of you: a workaround you were tired of, an app you
             wished you had, an app you built before we had a name for it.
           </p>
           <p>
-            Next year the CRM, the client portal and the app builder start
-            working as one, so the apps you build can see your clients, your
-            files and your billing without any setup. We&apos;ll keep sharing
-            what we ship as we go, and we can&apos;t wait to show you.
+            Next year, we&apos;re building things that keep making Assembly even
+            better for helping you work with clients. We&apos;ll keep sharing
+            what we ship as we go. Until then, go unwrap your gifts.
           </p>
         </div>
       </div>

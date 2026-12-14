@@ -6,6 +6,8 @@ export interface Launch {
   // Who built it, by name, with the lead first. Empty until the credits are
   // confirmed.
   team: string[];
+  // A product picture for the card; launches without one keep the stand-in.
+  visual?: React.ReactNode;
 }
 
 // The lead's name sits on the artwork as a chip; the rest of the team opens
@@ -63,7 +65,13 @@ export function LaunchList({
         >
           <figure>
             <div className="group/art relative">
-              <ImagePlaceholder ratio="aspect-[4/5]" />
+              {launch.visual ? (
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[var(--surface)]">
+                  {launch.visual}
+                </div>
+              ) : (
+                <ImagePlaceholder ratio="aspect-[4/5]" />
+              )}
               <Credits team={launch.team} />
             </div>
             <figcaption className="type-caption mt-3 text-foreground">
