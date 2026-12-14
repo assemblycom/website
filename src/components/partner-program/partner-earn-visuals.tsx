@@ -16,15 +16,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   IconBloomhouseMark,
+  IconBrandMark,
   IconCheck,
   IconLedgerline,
-  IconPenNib,
 } from "@/components/home/mock-icons";
 
 const MONO = { fontFamily: "var(--font-diatype-mono)" };
 
 /** One panel inside the frame. */
-function EarnPanel({ children }: { children: ReactNode }) {
+export function EarnPanel({ children }: { children: ReactNode }) {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-[var(--mock-line)] bg-[var(--mock-window)] text-sm shadow-[0_12px_32px_-14px_rgba(16,24,40,0.28)] [[data-theme=dark]_&]:shadow-[0_14px_36px_-12px_rgba(0,0,0,0.6)]">
       {children}
@@ -146,7 +146,7 @@ const SHARE_ROWS = [
   {
     name: "Brandmages",
     amount: "$432",
-    mark: <IconPenNib className="size-4" />,
+    mark: <IconBrandMark className="size-4" />,
     tint: "bg-[var(--mock-avatar-b-bg)] text-[color:var(--mock-avatar-b-fg)]",
   },
   {

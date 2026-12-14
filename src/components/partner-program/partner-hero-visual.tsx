@@ -19,106 +19,261 @@
 
 import { useState, type ReactNode } from "react";
 import {
-  IconAreaChart,
   IconBloomhouseMark,
+  IconBrandMark,
+  IconCalendar,
   IconCard,
+  IconChartScatter,
   IconChat,
+  IconChecks,
+  IconClipboard,
   IconDocuments,
   IconFolder,
   IconHome,
   IconLedgerline,
   IconPen,
-  IconPenNib,
 } from "@/components/home/mock-icons";
+
+type BannerPattern = "fan" | "converge" | "loops";
 
 type Client = {
   id: string;
   name: string;
   brand: string;
-  tint: string;
   mark: (className: string) => ReactNode;
+  /** The banner: a deep complement of the brand, and its lines a lighter
+   * step of the same hue, so it reads as one colour with a pattern in it. */
+  banner: { ground: string; lines: string; pattern: BannerPattern };
   user: string;
-  lede: string;
-  cards: { icon: ReactNode; label: string; sub: string }[];
+  /** The firm's apps in the portal sidebar, after Home. */
+  apps: NavItem[];
+  /** Pending count per action, in ACTIONS order. */
+  pending: [number, number, number, number];
 };
 
-const CARD_ICON = "size-4 sm:size-[1.4cqw]";
+const NAV_ICON = "size-3.5 sm:size-[1.3cqw]";
+
+type NavItem = { icon: ReactNode; label: string };
+
+// Home leads every portal; the apps after it are the ones each firm chose.
+const PORTAL_HOME: NavItem = {
+  icon: <IconHome className={NAV_ICON} />,
+  label: "Home",
+};
 
 const CLIENTS: Client[] = [
   {
     id: "ledgerline",
     name: "Ledgerline",
     brand: "#1f6f4a",
-    tint: "bg-[var(--mock-avatar-c-bg)] text-[color:var(--mock-avatar-c-fg)]",
+    banner: { ground: "#5e1f33", lines: "#8c3a56", pattern: "fan" },
     mark: (c) => <IconLedgerline className={c} />,
     user: "Dana",
-    lede: "Your year-end documents are ready to review.",
-    cards: [
-      {
-        icon: <IconDocuments className={CARD_ICON} />,
-        label: "Year-end documents",
-        sub: "4 ready to review",
-      },
-      {
-        icon: <IconCard className={CARD_ICON} />,
-        label: "Q4 invoice",
-        sub: "Due Jan 15",
-      },
+    apps: [
+      { icon: <IconDocuments className={NAV_ICON} />, label: "Documents" },
+      { icon: <IconCard className={NAV_ICON} />, label: "Billing" },
+      { icon: <IconChecks className={NAV_ICON} />, label: "Tasks" },
+      { icon: <IconChat className={NAV_ICON} />, label: "Messages" },
     ],
+    pending: [2, 1, 3, 1],
   },
   {
     id: "brandmages",
     name: "Brandmages",
     brand: "#5b3bbd",
-    tint: "bg-[var(--mock-avatar-b-bg)] text-[color:var(--mock-avatar-b-fg)]",
-    mark: (c) => <IconPenNib className={c} />,
+    banner: { ground: "#464a53", lines: "#62666f", pattern: "loops" },
+    mark: (c) => <IconBrandMark className={c} />,
     user: "Theo",
-    lede: "Your launch assets are ready for feedback.",
-    cards: [
-      {
-        icon: <IconFolder className={CARD_ICON} />,
-        label: "Launch assets",
-        sub: "12 files to review",
-      },
-      {
-        icon: <IconChat className={CARD_ICON} />,
-        label: "Brand guidelines v2",
-        sub: "2 new comments",
-      },
+    apps: [
+      { icon: <IconFolder className={NAV_ICON} />, label: "Projects" },
+      { icon: <IconChecks className={NAV_ICON} />, label: "Approvals" },
+      { icon: <IconChat className={NAV_ICON} />, label: "Messages" },
+      { icon: <IconCard className={NAV_ICON} />, label: "Billing" },
     ],
+    pending: [1, 1, 1, 1],
   },
   {
     id: "fieldstone",
     name: "Fieldstone",
     brand: "#2f5bc4",
-    tint: "bg-[var(--mock-avatar-a-bg)] text-[color:var(--mock-avatar-a-fg)]",
+    banner: {
+      ground: "#9a4c34",
+      lines: "rgba(255, 232, 222, 0.35)",
+      pattern: "converge",
+    },
     mark: (c) => <IconBloomhouseMark className={c} />,
     user: "Priya",
-    lede: "Your quarterly review is ready.",
-    cards: [
-      {
-        icon: <IconAreaChart className={CARD_ICON} />,
-        label: "Q3 portfolio review",
-        sub: "Shared Oct 2",
-      },
-      {
-        icon: <IconPen className={CARD_ICON} />,
-        label: "Engagement letter",
-        sub: "Ready to sign",
-      },
+    apps: [
+      { icon: <IconChartScatter className={NAV_ICON} />, label: "Portfolio" },
+      { icon: <IconCalendar className={NAV_ICON} />, label: "Meetings" },
+      { icon: <IconDocuments className={NAV_ICON} />, label: "Documents" },
+      { icon: <IconChat className={NAV_ICON} />, label: "Messages" },
     ],
+    pending: [1, 2, 1, 1],
   },
 ];
 
-const NAV_ICON = "size-3.5 sm:size-[1.3cqw]";
+const ACTION_ICON = "size-3.5 sm:size-[1.2cqw]";
 
-/** The client portal's own nav, the same for every firm. */
-const PORTAL_NAV = [
-  { icon: <IconHome className={NAV_ICON} />, label: "Home" },
-  { icon: <IconDocuments className={NAV_ICON} />, label: "Documents" },
-  { icon: <IconChat className={NAV_ICON} />, label: "Messages" },
-  { icon: <IconCard className={NAV_ICON} />, label: "Billing" },
+// The four glyphs come from different sets, each padded differently in its own
+// box, so each is scaled until its drawn shape fills the same ~70% of the slot.
+
+/** The client home's Your actions tiles: label, then the noun for its count. */
+const ACTIONS = [
+  {
+    icon: <IconCard className="size-full" />,
+    label: "Invoices",
+    unit: "invoice",
+  },
+  {
+    icon: <IconPen className="size-[71%]" />,
+    label: "Contracts",
+    unit: "contract",
+  },
+  {
+    icon: <IconChecks className="size-[114%] shrink-0" />,
+    label: "Tasks",
+    unit: "task",
+  },
+  {
+    icon: <IconClipboard className="size-full" />,
+    label: "Forms",
+    unit: "form",
+  },
 ];
+
+function IconArrowRight({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
+  );
+}
+
+// The banner's string-art lines: each joins a point on the top edge to the
+// point with the same index on the bottom edge. The points bunch up around a
+// different spot on each edge, so the lines stand upright at the ends and
+// sweep into a fan across the middle.
+const BANNER_LINE_COUNT = 90;
+
+function bunched(t: number, centre: number) {
+  const steps = 400;
+  const density = (u: number) =>
+    1 - 0.8 * Math.exp(-(((u - centre) / 0.17) ** 2));
+  let total = 0;
+  let upTo = 0;
+  for (let i = 0; i < steps; i++) {
+    const u = (i + 0.5) / steps;
+    total += density(u);
+    if (u < t) upTo += density(u);
+  }
+  return upTo / total;
+}
+
+const BANNER_LINES = Array.from({ length: BANNER_LINE_COUNT }, (_, i) => {
+  const t = i / (BANNER_LINE_COUNT - 1);
+  return { top: bunched(t, 0.66) * 100, bottom: bunched(t, 0.34) * 100 };
+});
+
+// Brandmages' loops: ellipses that all touch the same top and bottom line,
+// opening from a sliver into a full circle as they move right. The middle
+// ones lean over, the way a coil does when it is pulled out flat.
+const LOOP_BOX = { width: 540, height: 100 };
+const LOOP_COUNT = 26;
+const LOOP_RY = 40;
+
+const LOOPS = Array.from({ length: LOOP_COUNT }, (_, i) => {
+  const t = i / (LOOP_COUNT - 1);
+  // Opening runs over the first three quarters; the rest are full circles.
+  const u = Math.min(1, t / 0.75);
+  return {
+    cx: 30 + 460 * (1 - (1 - t) ** 1.15),
+    rx: Math.max(0.6, LOOP_RY * u ** 1.3),
+    lean: 50 * Math.sin(Math.PI * u) * (1 - u),
+  };
+});
+
+// Fieldstone's lines: evenly spaced along the top, all drawn down to one point
+// at the bottom centre. The outer ones barely lean; the middle ones gather in.
+const CONVERGE_LINES = BANNER_LINES.map((_, i) => {
+  const t = i / (BANNER_LINE_COUNT - 1);
+  const offset = t - 0.5;
+  return {
+    top: t * 100,
+    bottom: (0.5 + Math.sign(offset) * 2 * offset ** 2) * 100,
+  };
+});
+
+/** Stand-in for the banner image a firm uploads. */
+function Banner({
+  ground,
+  lines,
+  pattern,
+}: {
+  ground: string;
+  lines: string;
+  pattern: BannerPattern;
+}) {
+  const stroke = {
+    stroke: lines,
+    strokeWidth: 1,
+    fill: "none",
+    vectorEffect: "non-scaling-stroke" as const,
+  };
+  return (
+    <div
+      className="relative h-20 shrink-0 overflow-hidden rounded-lg sm:h-[13cqw] sm:rounded-[0.8cqw]"
+      style={{ backgroundColor: ground }}
+    >
+      {pattern === "fan" || pattern === "converge" ? (
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden
+        >
+          {(pattern === "fan" ? BANNER_LINES : CONVERGE_LINES).map((l, i) => (
+            <line
+              key={i}
+              x1={l.top}
+              y1={0}
+              x2={l.bottom}
+              y2={100}
+              {...stroke}
+            />
+          ))}
+        </svg>
+      ) : (
+        // Sliced rather than stretched, so the circles stay round.
+        <svg
+          viewBox={`0 0 ${LOOP_BOX.width} ${LOOP_BOX.height}`}
+          preserveAspectRatio="xMidYMid slice"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden
+        >
+          {LOOPS.map((l, i) => (
+            <ellipse
+              key={i}
+              rx={l.rx}
+              ry={LOOP_RY}
+              transform={`translate(${l.cx} ${LOOP_BOX.height / 2}) skewX(${l.lean})`}
+              {...stroke}
+            />
+          ))}
+        </svg>
+      )}
+    </div>
+  );
+}
 
 /** Type scales with the frame but never drops below a readable floor. */
 const fs = (cqw: number, minPx: number) => ({
@@ -130,7 +285,10 @@ export function PartnerHeroVisual() {
   const client = CLIENTS.find((c) => c.id === activeId) ?? CLIENTS[0];
 
   return (
-    <div className="relative flex aspect-[4/3] w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:aspect-[16/7] [[data-theme=dark]_&]:ring-white/[0.08]">
+    <div
+      style={{ fontFamily: "var(--font-inter)" }}
+      className="relative flex aspect-[4/3] w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:aspect-[16/7]"
+    >
       {/* Client workspace tabs. */}
       <div
         role="tablist"
@@ -148,12 +306,15 @@ export function PartnerHeroVisual() {
               onClick={() => setActiveId(c.id)}
               className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 py-2 text-[13px] transition-colors sm:py-2.5 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 ${
                 active
-                  ? "bg-[var(--mock-window)] text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.06)] ring-1 ring-black/[0.06] [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:ring-white/[0.08]"
+                  ? "bg-[var(--mock-window)] text-foreground ring-1 ring-black/[0.06] [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:ring-white/[0.08]"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
+              {/* Solid brand fill, not the pale tint: the tint washed out on
+                  the gray tab strip. */}
               <span
-                className={`hidden size-5 shrink-0 items-center justify-center rounded-full sm:flex ${c.tint}`}
+                className="hidden size-5 shrink-0 items-center justify-center rounded-[5px] text-white sm:flex"
+                style={{ backgroundColor: c.brand }}
               >
                 {c.mark("size-3")}
               </span>
@@ -192,7 +353,7 @@ export function PartnerHeroVisual() {
               </span>
             </div>
             <div className="flex flex-col gap-1 sm:gap-[0.2cqw]">
-              {PORTAL_NAV.map((n, i) => (
+              {[PORTAL_HOME, ...client.apps].map((n, i) => (
                 <div
                   key={n.label}
                   className={`flex items-center justify-center gap-[0.8cqw] rounded-md p-1.5 sm:justify-start sm:rounded-[0.5cqw] sm:px-[0.7cqw] sm:py-[0.5cqw] ${
@@ -211,45 +372,76 @@ export function PartnerHeroVisual() {
             </div>
           </div>
 
-          {/* What the client sees once they sign in. */}
-          <div className="flex min-w-0 flex-1 flex-col gap-3 p-3.5 sm:gap-[1.6cqw] sm:p-[2.2cqw]">
-            <div className="flex flex-col gap-1.5 sm:gap-[0.7cqw]">
+          {/* The client home as the product draws it: greeting, the firm's
+              banner, then what is waiting on the client. */}
+          <div className="flex min-w-0 flex-1 flex-col gap-3 overflow-hidden p-3.5 sm:gap-[1.5cqw] sm:p-[2.2cqw]">
+            <div className="flex flex-col gap-1.5 sm:gap-[0.6cqw]">
               <span
                 className="truncate leading-none text-foreground"
                 style={fs(1.5, 15)}
               >
-                Welcome back, {client.user}
+                Good morning, {client.user}
               </span>
               <span
                 className="leading-snug text-muted-foreground"
                 style={fs(0.95, 11)}
               >
-                {client.lede}
+                Here&apos;s what needs your attention today
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-[1.4cqw]">
-              {client.cards.map((card) => (
-                <div
-                  key={card.label}
-                  className="flex flex-col gap-1.5 rounded-lg border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-3 sm:gap-[0.7cqw] sm:rounded-[0.9cqw] sm:p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-well)]"
-                >
-                  <span className="flex size-7 items-center justify-center rounded-md bg-[var(--mock-well-2)] text-muted-foreground sm:size-[2.4cqw] sm:rounded-[0.6cqw] [[data-theme=dark]_&]:bg-[var(--mock-well-3)]">
-                    {card.icon}
-                  </span>
-                  <span
-                    className="mt-0.5 truncate leading-none text-foreground sm:mt-[0.3cqw]"
-                    style={fs(1, 12)}
-                  >
-                    {card.label}
-                  </span>
-                  <span
-                    className="truncate leading-none text-muted-foreground"
-                    style={fs(0.85, 11)}
-                  >
-                    {card.sub}
-                  </span>
-                </div>
-              ))}
+
+            <Banner {...client.banner} />
+
+            <div className="shrink-0 rounded-lg border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-3 sm:rounded-[0.9cqw] sm:p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-well)]">
+              <span
+                className="block leading-none text-foreground"
+                style={fs(1.1, 13)}
+              >
+                Your actions
+              </span>
+              <span
+                className="mt-1.5 block leading-none text-muted-foreground sm:mt-[0.6cqw]"
+                style={fs(0.85, 11)}
+              >
+                You have{" "}
+                <span className="text-foreground">
+                  {client.pending.reduce((a, b) => a + b, 0)}
+                </span>{" "}
+                pending items
+              </span>
+              <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-[1.1cqw] sm:grid-cols-4 sm:gap-[0.9cqw]">
+                {ACTIONS.map((a, i) => {
+                  const n = client.pending[i];
+                  return (
+                    <div
+                      key={a.label}
+                      className="flex flex-col gap-1.5 rounded-md border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 sm:gap-[0.7cqw] sm:rounded-[0.6cqw] sm:p-[1cqw]"
+                    >
+                      <div className="flex items-center gap-1.5 text-foreground sm:gap-[0.5cqw]">
+                        <span
+                          className={`flex shrink-0 items-center justify-center ${ACTION_ICON}`}
+                        >
+                          {a.icon}
+                        </span>
+                        <span
+                          className="min-w-0 flex-1 truncate leading-none"
+                          style={fs(0.85, 11)}
+                        >
+                          {a.label}
+                        </span>
+                        <IconArrowRight className="size-3 shrink-0 sm:size-[1cqw]" />
+                      </div>
+                      <span
+                        className="truncate leading-none text-muted-foreground"
+                        style={fs(0.8, 10)}
+                      >
+                        <span className="text-foreground">{n}</span> {a.unit}
+                        {n === 1 ? "" : "s"}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
