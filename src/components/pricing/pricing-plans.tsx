@@ -68,7 +68,7 @@ const PLANS: Plan[] = [
         items: [
           "5 active contacts",
           "1 internal user",
-          "3 apps",
+          "3 apps included",
           "50 build credits/mo",
         ],
       },
@@ -691,17 +691,18 @@ function PlanGrid({
   );
 }
 
-// The Yearly option's label: "Yearly" and the saving in a small pill. Used in
+// The Yearly option's label: "Yearly" and the saving in a small pill, which
+// drops under "Yearly" on phones too narrow for one line. Used in
 // both copies of the label (the base buttons and the thumb's mirror strip), so
 // the two stay the same width and the thumb's reveal lines up. The pill is
 // tinted from the text colour, so it reads on the plain track and on the
 // inverted thumb alike.
 function YearlyLabel() {
   return (
-    <span className="inline-flex items-center gap-1.5">
+    <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
       Yearly
       <span className="rounded-full bg-[color-mix(in_srgb,currentColor_15%,transparent)] px-1.5 text-xs leading-5">
-        -{BEST_YEARLY_PCT}%
+        Save up to {BEST_YEARLY_PCT}%
       </span>
     </span>
   );
@@ -738,10 +739,10 @@ export function PricingPlans() {
                 billing === "yearly" ? "-translate-x-1/2" : ""
               }`}
             >
-              <span className="flex items-center justify-center">
+              <span className="flex items-center justify-center px-2">
                 Monthly
               </span>
-              <span className="flex items-center justify-center">
+              <span className="flex items-center justify-center px-2">
                 <YearlyLabel />
               </span>
             </span>
@@ -750,7 +751,7 @@ export function PricingPlans() {
             role="radio"
             aria-checked={billing === "monthly"}
             onClick={() => setBilling("monthly")}
-            className="relative rounded-md px-5 py-1.5 text-center text-muted-foreground transition-colors hover:text-foreground md:px-3 md:py-1"
+            className="relative rounded-md px-2 py-1.5 text-center text-muted-foreground transition-colors hover:text-foreground md:px-3 md:py-1"
           >
             Monthly
           </button>
@@ -758,7 +759,7 @@ export function PricingPlans() {
             role="radio"
             aria-checked={billing === "yearly"}
             onClick={() => setBilling("yearly")}
-            className="relative rounded-md px-5 py-1.5 text-center text-muted-foreground transition-colors hover:text-foreground md:px-3 md:py-1"
+            className="relative rounded-md px-2 py-1.5 text-center text-muted-foreground transition-colors hover:text-foreground md:px-3 md:py-1"
           >
             <YearlyLabel />
           </button>
@@ -798,7 +799,7 @@ export function PricingPlans() {
 // The plans with a monthly and a yearly price, i.e. the ones yearly changes.
 const YEARLY_PLANS = PLANS.filter((p) => p.priceMonthly > p.priceYearly);
 
-// The toggle's "-43%": the best yearly saving across plans (Starter, $39 vs $69).
+// The toggle's "Save up to 43%": the best yearly saving across plans (Starter, $39 vs $69).
 const BEST_YEARLY_PCT = Math.max(
   ...YEARLY_PLANS.map((p) => Math.round((1 - p.priceYearly / p.priceMonthly) * 100)),
 );
