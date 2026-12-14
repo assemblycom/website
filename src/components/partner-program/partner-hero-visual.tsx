@@ -130,7 +130,7 @@ export function PartnerHeroVisual() {
   const client = CLIENTS.find((c) => c.id === activeId) ?? CLIENTS[0];
 
   return (
-    <div className="relative flex aspect-[4/3] w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface-2)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:aspect-[16/7] [[data-theme=dark]_&]:ring-white/[0.08]">
+    <div className="relative flex aspect-[4/3] w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:aspect-[16/7] [[data-theme=dark]_&]:ring-white/[0.08]">
       {/* Client workspace tabs. */}
       <div
         role="tablist"
@@ -146,16 +146,16 @@ export function PartnerHeroVisual() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveId(c.id)}
-              className={`flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-2 py-3 text-[13px] transition-colors sm:py-4 sm:text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 ${
+              className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 py-2 text-[13px] transition-colors sm:py-2.5 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 ${
                 active
                   ? "bg-[var(--mock-window)] text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.06)] ring-1 ring-black/[0.06] [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:ring-white/[0.08]"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <span
-                className={`hidden size-6 shrink-0 items-center justify-center rounded-md sm:flex ${c.tint}`}
+                className={`hidden size-5 shrink-0 items-center justify-center rounded-full sm:flex ${c.tint}`}
               >
-                {c.mark("size-3.5")}
+                {c.mark("size-3")}
               </span>
               <span>{c.name}</span>
             </button>
@@ -166,7 +166,7 @@ export function PartnerHeroVisual() {
       {/* The active client's portal, running off the bottom edge. */}
       <div
         aria-hidden
-        className="pointer-events-none relative min-h-0 flex-1 rounded-t-xl border border-b-0 border-black/[0.05] bg-[var(--surface)] [[data-theme=dark]_&]:border-white/[0.06]"
+        className="pointer-events-none relative min-h-0 flex-1 rounded-t-xl border border-b-0 border-black/[0.05] bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
       >
         <div
           key={client.id}
