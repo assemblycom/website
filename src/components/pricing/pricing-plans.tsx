@@ -324,7 +324,7 @@ function PlanLine({ item, billing }: { item: PlanItem; billing: Billing }) {
     <span className="group relative">
       <span
         tabIndex={0}
-        className="cursor-help underline decoration-muted-foreground/60 decoration-dotted underline-offset-4 outline-none"
+        className="cursor-default underline decoration-muted-foreground/60 decoration-dotted underline-offset-4 outline-none"
       >
         {item.text}
       </span>
