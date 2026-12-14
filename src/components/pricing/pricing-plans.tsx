@@ -67,9 +67,9 @@ const PLANS: Plan[] = [
         label: "Fundamentals",
         items: [
           "5 active contacts",
-          "1 teammate",
+          "1 internal user",
           "3 apps included",
-          "50 build credits a month",
+          "50 build credits/mo",
         ],
       },
       {
@@ -104,9 +104,9 @@ const PLANS: Plan[] = [
         label: "Fundamentals",
         items: [
           "50 active contacts",
-          "1 teammate",
+          "1 internal user",
           { text: "5 apps included", fee: "Extra apps: +$8/app" },
-          "200 build credits a month",
+          "200 build credits/mo",
         ],
       },
       {
@@ -116,7 +116,7 @@ const PLANS: Plan[] = [
           "ChatGPT and Claude apps",
           "API and MCP access",
           "Reduced payment fees",
-          "Credit packs",
+          "Build credit packs",
         ],
       },
       {
@@ -139,14 +139,14 @@ const PLANS: Plan[] = [
         items: [
           "500 active contacts",
           {
-            text: "3 teammates included",
+            text: "3 internal users included",
             fee: {
-              yearly: "Extra teammates: +$39 each",
-              monthly: "Extra teammates: +$49 each",
+              yearly: "Extra users: +$39/user",
+              monthly: "Extra users: +$49/user",
             },
           },
           { text: "10 apps included", fee: "Extra apps: +$8/app" },
-          "500 build credits a month",
+          "500 build credits/mo",
         ],
       },
       {
@@ -184,16 +184,16 @@ const PLANS: Plan[] = [
         items: [
           "Unlimited active contacts",
           {
-            text: "5 teammates included",
+            text: "5 internal users included",
             fee: {
-              yearly: "Extra teammates: +$59 each",
-              monthly: "Extra teammates: +$79 each",
+              yearly: "Extra users: +$59/user",
+              monthly: "Extra users: +$79/user",
             },
           },
           "Unlimited apps",
           {
-            yearly: "Unlimited build credits",
-            monthly: "500 build credits a month",
+            yearly: "Unlimited building",
+            monthly: "500 build credits/mo",
           },
         ],
       },
@@ -221,7 +221,7 @@ const PLANS: Plan[] = [
     ctaHref: SIGNUP_URL,
     secondaryDemo: true,
     highlighted: false,
-    yearlyPerks: ["Unlimited build credits", "White-glove onboarding"],
+    yearlyPerks: ["Unlimited building", "White-glove onboarding"],
   },
   {
     name: "Enterprise",
@@ -233,9 +233,9 @@ const PLANS: Plan[] = [
         label: "Fundamentals",
         items: [
           "Unlimited active contacts",
-          "Unlimited teammates",
+          "Unlimited internal users",
           "Unlimited apps",
-          "Unlimited build credits",
+          "Unlimited building",
         ],
       },
       {
@@ -312,7 +312,7 @@ function itemText(item: PlanItem, billing: Billing): string {
 }
 
 /**
- * A plan line. One with an extra fee ("3 teammates included") wears the
+ * A plan line. One with an extra fee ("3 internal users included") wears the
  * site's dotted underline and shows the fee on hover or focus, so the card
  * reads as what you get and the price of more is one hover away.
  */

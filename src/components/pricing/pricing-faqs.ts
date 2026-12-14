@@ -6,12 +6,12 @@ export const PRICING_FAQS: FAQEntry[] = [
   {
     question: "Is there really a free plan?",
     answer:
-      "Yes, there is a free plan. You get 5 active contacts, 1 teammate, 50 build credits a month, and 3 apps. The apps you publish are real, live apps your clients can use. Upgrade only when your firm outgrows the limits.",
+      "Yes, there is a free plan. You get 5 active contacts, 1 internal user, 50 build credits a month, and 3 apps. The apps you publish are real, live apps your clients can use. Upgrade only when your firm outgrows the limits.",
   },
   {
     question: "What happens after the 14-day trial?",
     answer:
-      "Every new workspace gets 14 days of Professional, with no card required. On day 14 you select a plan, and we recommend one based on how you used the trial. If you don't pick a paid plan, you move to Free and keep your work. Apps beyond Free's 3 are hidden from clients, not deleted, and come back when you upgrade.",
+      "Every new workspace gets 14 days of Professional, with no card required. On day 14 you choose a plan, and we recommend one based on how you used the trial. If you don't pick a paid plan, you move to Free and keep your work. Apps beyond Free's 3 are hidden from clients, not deleted, and come back when you upgrade.",
   },
   {
     question: "What are build credits?",
@@ -26,17 +26,17 @@ export const PRICING_FAQS: FAQEntry[] = [
   {
     question: "What happens if I run out of build credits?",
     answer:
-      "Running out of build credits does not break your apps. Your live apps keep running for you and your clients. On any paid plan you can add more build credits anytime, up to 10,000 a month. On Free, your build credits refresh next month. To keep building now, upgrade.",
+      "Running out of credits does not break your apps. Your live apps keep running for you and your clients. On any paid plan you can add more build credits anytime, up to 10,000 a month. On the Free plan, your credits refresh next month, or upgrade to keep building now.",
   },
   {
     question: "How much do extra build credits cost?",
     answer:
-      "Extra build credits cost $0.60 each, the same flat rate on every paid plan. Adjust your monthly build credits anytime from your plan settings: increases apply immediately, decreases at the end of your current billing cycle. On Advanced yearly, build credits are unlimited, subject to fair use.",
+      "Extra credits cost $0.60 per credit, the same flat rate on every paid plan. Adjust your monthly credit amount anytime from your plan settings: increases apply immediately, decreases at your next renewal. On Advanced billed yearly, building is unlimited, subject to fair use.",
   },
   {
     question: "Do unused build credits roll over?",
     answer:
-      "Yes, unused build credits roll over for one billing cycle before they expire. If you're planning a heavy build month, you can adjust extra build credits month to month on any paid plan.",
+      "Yes, unused build credits roll over for one additional month before they expire. If you're planning a heavy build month, add-on credits can be adjusted month to month on any paid plan.",
   },
   {
     question: "How many apps can I have?",
@@ -51,17 +51,17 @@ export const PRICING_FAQS: FAQEntry[] = [
   {
     question: "What counts as an active contact?",
     answer:
-      "Active contacts are the client records in your CRM (the people who can sign in to your portal). Teammates are counted separately.",
+      "Active contacts are the client records in your CRM (the people who can sign into your client experience). Your team members are internal users and counted separately.",
   },
   {
     question: "Can I upgrade, downgrade, or cancel anytime?",
     answer:
-      "Yes, plan changes are self-serve. Upgrades take effect immediately, so you get the new limits right away; downgrades and cancellations take effect at the end of your current billing cycle. No contracts on self-serve plans, no cancellation fees.",
+      "Yes, plan changes are self-serve. Upgrades take effect immediately, so you get the new limits right away; downgrades and cancellations take effect at the end of your current billing period. No contracts on self-serve plans, no cancellation fees.",
   },
   {
-    question: "How does yearly billing work?",
+    question: "How does annual billing work?",
     answer:
-      "Yearly billing discounts the subscription. For example, Starter is $39/month billed yearly vs. $69 billed monthly, a saving of $360 a year. Extra teammates also cost less on yearly. Two extras are yearly-only: unlimited build credits on Advanced, and onboarding on Professional and Advanced. Build credits are granted monthly on both billing frequencies, and extra apps and extra build credits are billed at the same rates either way.",
+      "Yearly billing discounts the subscription. For example, Starter is $39/month billed annually vs. $69 billed monthly, a saving of $360 a year. Extra users also cost less on yearly. Two extras are yearly-only: unlimited building on Advanced, and onboarding on Professional and Advanced. Build credits are granted monthly on both billing frequencies, and extra apps and add-on credits are billed at the same rates either way.",
   },
   {
     question: "Are there any other fees I should know about?",
