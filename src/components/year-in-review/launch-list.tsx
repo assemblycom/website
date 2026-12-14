@@ -48,6 +48,15 @@ export interface Launch {
   // Who built it, by name, with the lead first. Empty until the credits are
   // confirmed.
   team: string[];
+  // A launch the whole team built with no single lead: credited to the team,
+  // with no list of names.
+  wholeTeam?: boolean;
+  // Everyone on a whole-team launch, when more people built it than are
+  // named in `team`; the count after the faces makes up the difference.
+  teamSize?: number;
+  // A partner team credited by name of the team rather than its people,
+  // closing the "With …" line.
+  partner?: string;
   // A product picture; only a month's first launch shows one, so the
   // timeline reads as an article with a figure rather than a gallery.
   visual?: React.ReactNode;
@@ -55,20 +64,45 @@ export interface Launch {
 
 // The lead's name sits on the artwork as a chip; the rest of the team opens
 // under it when the reader hovers the image, so the figure stays quiet.
-function Credits({ team }: { team: string[] }) {
+// Long teams stop at this many faces, and the hover line at this many
+// names, with the rest as a count so the chip stays short.
+const MAX_FACES = 5;
+const MAX_NAMES = 4;
+
+function Credits({
+  team,
+  wholeTeam = false,
+  teamSize = team.length,
+  partner,
+}: {
+  team: string[];
+  wholeTeam?: boolean;
+  teamSize?: number;
+  partner?: string;
+}) {
   const [lead, ...rest] = team;
   if (!lead) return null;
 
+  // Without a lead, faces with photos go first so the stack doesn't open on
+  // a row of initials.
+  const faces = wholeTeam
+    ? [...team].sort((a, b) => Number(!photoFor(a)) - Number(!photoFor(b)))
+    : team;
+  const shown = faces.slice(0, MAX_FACES);
+  const more = Math.max(teamSize, faces.length) - shown.length;
+  // A whole-team credit stays one line; listing everyone runs too long.
+  const others = wholeTeam ? [] : rest;
+
   return (
     <div
-      tabIndex={rest.length > 0 ? 0 : undefined}
+      tabIndex={others.length > 0 ? 0 : undefined}
       className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-md bg-background px-2 py-1 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-foreground"
     >
-      {/* The whole team as one stack of faces, lead first, then the
-          credit; the other names open on a line of their own on hover. */}
+      {/* The team as one stack of faces, lead first, then the credit; the
+          other names open on a line of their own on hover. */}
       <div className="flex items-center gap-1.5">
-        <span aria-hidden className="flex shrink-0 -space-x-1">
-          {team.map((name) => (
+        <span aria-hidden className="flex shrink-0 items-center -space-x-1">
+          {shown.map((name) => (
             <Avatar
               key={name}
               name={name}
@@ -76,11 +110,20 @@ function Credits({ team }: { team: string[] }) {
             />
           ))}
         </span>
-        <p>Led by {lead}</p>
+        {more > 0 && (
+          <span aria-hidden className="-ml-0.5 text-muted-foreground">
+            +{more}
+          </span>
+        )}
+        <p>{wholeTeam ? "Built by the whole team" : `Led by ${lead}`}</p>
       </div>
-      {rest.length > 0 && (
-        <p className="sr-only group-hover/art:not-sr-only group-focus-within/art:not-sr-only group-hover/art:mt-1 group-focus-within/art:mt-1 group-hover/art:text-muted-foreground group-focus-within/art:text-muted-foreground">
-          With {rest.join(", ")}
+      {others.length > 0 && (
+        // Opens only from the sm breakpoint up: on a phone a tap would
+        // otherwise unfold it over the picture.
+        <p className="sr-only sm:group-hover/art:not-sr-only sm:group-focus-within/art:not-sr-only sm:group-hover/art:mt-1 sm:group-focus-within/art:mt-1 sm:group-hover/art:text-muted-foreground sm:group-focus-within/art:text-muted-foreground">
+          With {others.slice(0, MAX_NAMES).join(", ")}
+          {others.length > MAX_NAMES && ` +${others.length - MAX_NAMES}`}
+          {partner && ` and ${partner}`}
         </p>
       )}
     </div>
@@ -108,7 +151,12 @@ export function LaunchFigure({
         ) : (
           <ImagePlaceholder ratio="aspect-[5/4]" />
         )}
-        <Credits team={launch.team} />
+        <Credits
+          team={launch.team}
+          wholeTeam={launch.wholeTeam}
+          teamSize={launch.teamSize}
+          partner={launch.partner}
+        />
       </div>
       <figcaption className="type-caption mt-3 text-muted-foreground">
         {launch.name}

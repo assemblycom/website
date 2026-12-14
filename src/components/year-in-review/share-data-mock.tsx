@@ -121,7 +121,7 @@ export function ShareDataMock() {
 
   return (
     <>
-      <MockCanvas width={CANVAS_W} height={CANVAS_H}>
+      <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={1.6}>
         <style>{SHIMMER_CSS}</style>
         <div
           ref={ref}

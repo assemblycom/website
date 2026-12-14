@@ -48,7 +48,7 @@ function GroupLabel({ children }: { children: React.ReactNode }) {
  */
 export function VersionHistoryMock() {
   return (
-    <MockCanvas width={CANVAS_W} height={CANVAS_H}>
+    <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={1.3}>
       <div
         className="absolute left-1/2 top-1/2 w-[360px] -translate-x-1/2 -translate-y-1/2 bg-[var(--mock-raise)] text-[color:var(--mock-ink)]"
         style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD }}
@@ -65,10 +65,15 @@ export function VersionHistoryMock() {
 
         <GroupLabel>Published versions</GroupLabel>
         <div className="mt-2 flex flex-col gap-1.5">
-          {VERSIONS.map((v) => (
+          {/* On a phone the panel is drawn larger, so it drops the oldest
+              version to keep some room above and below it. */}
+          {VERSIONS.map((v, i) => (
             <div
               key={v.title}
-              className="flex items-start gap-2 bg-[var(--mock-well)] px-3.5 py-3"
+              className={cn(
+                "flex items-start gap-2 bg-[var(--mock-well)] px-3.5 py-3",
+                i === VERSIONS.length - 1 && "max-sm:hidden",
+              )}
               style={{ borderRadius: ROW_RADIUS }}
             >
               <div className="min-w-0 flex-1">

@@ -6,6 +6,10 @@ const CANVAS_W = 640;
 const CANVAS_H = 512;
 
 const BANNER = "/year-in-review/client-home-banner.webp";
+// Fine noise from an SVG turbulence filter, tiled over the banner.
+const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>',
+)}")`;
 
 const MUTED = "text-[color:var(--mock-nav-rest)]";
 
@@ -50,10 +54,25 @@ export function ClientHomeMock() {
           <p className={cn("mt-3 text-[14px] leading-none", MUTED)}>
             Here&apos;s what needs your attention today
           </p>
-          <div
-            className="mt-6 h-[150px] rounded-[10px] bg-[var(--mock-well-3)] bg-cover bg-center"
-            style={{ backgroundImage: `url(${BANNER})` }}
-          />
+          {/* The banner art, softened with a slight blur and lower
+              contrast, under a fine grain so its gradient reads as print
+              rather than a hard render. */}
+          <div className="relative mt-6 h-[150px] overflow-hidden rounded-[10px] bg-[var(--mock-well-3)]">
+            <div
+              className="absolute -inset-2 bg-cover bg-center"
+              style={{
+                backgroundImage: `url(${BANNER})`,
+                filter: "blur(3px) contrast(0.88) saturate(0.9)",
+              }}
+            />
+            {/* Lifts the black to a soft charcoal; "lighten" leaves the
+                brighter blue as it is. */}
+            <div className="absolute inset-0 bg-[#2f2f2f] mix-blend-lighten" />
+            <div
+              className="absolute inset-0 opacity-[0.22] mix-blend-overlay"
+              style={{ backgroundImage: GRAIN, backgroundSize: "100px" }}
+            />
+          </div>
           <div className="mt-5 rounded-[12px] bg-[var(--mock-raise)] p-4">
             <p className="text-[14px] leading-none">Your actions</p>
             <div className="mt-4 flex flex-col gap-2">

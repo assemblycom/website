@@ -31,32 +31,60 @@ const NEUTRAL_GRAYS = [
  * card's width, so it crops the same way at every width instead of reflowing
  * into a different picture on a phone.
  */
+// Below this card width a picture with a narrowZoom is drawn larger.
+const NARROW_CARD = 520;
+
+interface Fit {
+  scale: number;
+  x: number;
+  y: number;
+}
+
 export function MockCanvas({
   width,
   height,
+  narrowZoom = 1,
   className,
   children,
 }: {
   width: number;
   height: number;
+  // How much larger to draw the picture on a phone-width card, zoomed on its
+  // center. For pictures whose UI sits small in the middle of a wide canvas,
+  // which would otherwise be too small to read on a phone.
+  narrowZoom?: number;
   className?: string;
   children: React.ReactNode;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   // Unknown until the card is measured; the picture stays hidden until then,
   // so it never paints at its drawn size and then jumps to fit.
-  const [scale, setScale] = useState<number | null>(null);
+  const [fit, setFit] = useState<Fit | null>(null);
 
   useLayoutEffect(() => {
     const box = boxRef.current;
     if (!box) return;
-    setScale(box.getBoundingClientRect().width / width);
+    const measure = (w: number, h: number) => {
+      const base = w / width;
+      if (w >= NARROW_CARD || narrowZoom === 1) {
+        setFit({ scale: base, x: 0, y: 0 });
+        return;
+      }
+      const scale = base * narrowZoom;
+      setFit({
+        scale,
+        x: (w - width * scale) / 2,
+        y: (h - height * scale) / 2,
+      });
+    };
+    const rect = box.getBoundingClientRect();
+    measure(rect.width, rect.height);
     const observer = new ResizeObserver(([entry]) => {
-      setScale(entry.contentRect.width / width);
+      measure(entry.contentRect.width, entry.contentRect.height);
     });
     observer.observe(box);
     return () => observer.disconnect();
-  }, [width]);
+  }, [width, height, narrowZoom]);
 
   return (
     <div
@@ -74,8 +102,10 @@ export function MockCanvas({
         style={{
           width,
           height,
-          transform: `scale(${scale ?? 1})`,
-          visibility: scale === null ? "hidden" : undefined,
+          transform: fit
+            ? `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})`
+            : undefined,
+          visibility: fit === null ? "hidden" : undefined,
         }}
       >
         {children}

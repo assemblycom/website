@@ -57,7 +57,8 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Client home redesign",
-        team: ["Rojan", "Arpan", "Adam", "Anit", "Ana"],
+        team: ["Adam", "Ana", "Dovid", "Marlon", "Vivienne"],
+        partner: "Outside",
         visual: <ClientHomeMock />,
       },
       {
@@ -121,7 +122,23 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "App builder",
-        team: ["Ellie", "Amelia", "Neil", "Tom", "Sal", "Usama"],
+        team: [
+          "Ellie",
+          "Amelia",
+          "Neil",
+          "Tom",
+          "Sal",
+          "Kevin",
+          "Usama",
+          "Ari",
+          "Aymen",
+          "Usman",
+          "Marlon",
+          "Vivienne",
+          "Ana",
+        ],
+        wholeTeam: true,
+        teamSize: 19,
         visual: <AppBuilderMock />,
       },
       {
@@ -226,10 +243,6 @@ export default function YearInReviewPage() {
             lines={["The final launch", "of 2026"]}
             className="type-display-xl mt-5 text-foreground max-sm:!text-[2.125rem]"
           />
-          <p className="type-lead mx-auto mt-5 max-w-[34rem] text-balance text-muted-foreground md:text-lg">
-            Our last launch of the year: three new features for the apps you
-            build on Assembly.
-          </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="#shipped" className={PRIMARY_CTA}>
               Unwrap the launch

@@ -1,4 +1,3 @@
-import { IconChevronDown } from "@/components/home/mock-icons";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
 import { cn } from "@/lib/utils";
 
@@ -7,6 +6,14 @@ const CANVAS_W = 640;
 const CANVAS_H = 512;
 
 const MUTED = "text-[color:var(--mock-nav-rest)]";
+
+// Initials avatars in the product's own fallback tones (the design system's
+// Avatar palette), one per person so the same actor keeps the same color.
+const AVATAR_TONES: Record<string, React.CSSProperties> = {
+  PN: { backgroundColor: "#eaf5f4", color: "#2b9188" }, // teal
+  ML: { backgroundColor: "#f0eaff", color: "#7f69b5" }, // violet
+  DW: { backgroundColor: "#f7f1e4", color: "#a4751f" }, // amber
+};
 const COLUMNS = "grid grid-cols-[200px_76px_170px_140px] items-center gap-4";
 
 // The team from the other pictures, at a made-up firm; the addresses come from
@@ -53,9 +60,8 @@ function Filter({
 }) {
   return (
     <span className="flex items-center gap-1.5 rounded-[8px] bg-[var(--mock-well-2)] px-2.5 py-2 text-[13px] leading-none">
-      <Icon className="size-[13px]" />
+      <Icon className={cn("size-[13px]", MUTED)} />
       {children}
-      <IconChevronDown className={cn("size-[9px]", MUTED)} />
     </span>
   );
 }
@@ -98,7 +104,10 @@ export function AuditLogMock() {
             )}
           >
             <span className="flex items-center gap-3">
-              <span className="flex size-[32px] shrink-0 items-center justify-center rounded-full bg-[var(--mock-well-3)] text-[11px]">
+              <span
+                className="flex size-[32px] shrink-0 items-center justify-center rounded-full text-[11px]"
+                style={AVATAR_TONES[row.initials]}
+              >
                 {row.initials}
               </span>
               <span className="min-w-0">

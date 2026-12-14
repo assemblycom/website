@@ -7,9 +7,9 @@ import {
 
 // The year-in-numbers graphics: plain bar charts in the site's own type, and
 // a dotted world map drawn in SVG on the same gray card.
-// Every graphic sits in the same outlined frame: a hairline in the site's
-// border color instead of a filled card.
-const FRAME = "rounded-lg border border-border";
+// Every graphic sits on the same gray card as the spotlight pictures, with no
+// outline.
+const FRAME = "rounded-lg bg-[var(--surface)]";
 const MONO_FONT = "var(--font-diatype-mono), ui-monospace, monospace";
 const STROKE = 1.25;
 
@@ -238,10 +238,11 @@ export function CountriesDrawing({ className }: { className?: string }) {
   );
 }
 
-/* Templates: a plain pie. Each slice's angle is its share of the top five's
-   installs, Onboarding in black and the rest in gray. The install count sits
-   inside each slice and the name outside on a leader line. Counts, not shares, since the pie only
-   splits these five. */
+/* Templates: a ring split into the top five templates' shares of installs,
+   each segment a rounded block with a gap around it. Onboarding is black and
+   the rest step down through grays by size. Each segment's install count sits
+   outside on an underlined leader line, and a legend under the ring names
+   them. Counts, not shares, since the ring only splits these five. */
 const TEMPLATES = [
   { name: "Onboarding", value: 561 },
   { name: "Project Tracker", value: 468 },
@@ -251,51 +252,80 @@ const TEMPLATES = [
 ];
 const P_VIEW: [number, number] = [960, 540];
 const P_CX = 480;
-const P_CY = 270;
-const P_R = 205;
-// Counts sit a little past the middle of each slice, where it is wide enough.
-const P_COUNT_R = P_R * 0.62;
-const P_LEADER = 28;
-const P_ELBOW = 22;
-const P_TEXT = 20;
-const P_DOTS_ID = "templates-pie-dots";
-const P_LINE = "var(--muted-foreground)";
-const P_LINE_OPACITY = 0.5;
-// The pale slices' tints, largest slice darkest.
-const P_TINTS = [0.1, 0.075, 0.055, 0.04];
-const P_DOT_GAP = 9;
-const P_DOT_R = 1;
+const P_CY = 262;
+const P_R_OUT = 150;
+const P_R_IN = 128;
+// Space between segments, measured along the ring's middle.
+const P_GAP = 10;
+// Corner rounding: each segment is drawn this much inside its true edge and
+// then stroked back out with round joins.
+const P_CORNER = 3;
+// Leader lines leave the ring, bend, then run out to the number's underline.
+const P_LEADER = 26;
+const P_LINE_END = 280;
+const P_NUMBER = 24;
+const P_LEGEND_Y = 500;
+const P_LEGEND_TEXT = 15;
+const P_LEGEND_DOT = 5;
+// Fill per segment, largest first: black for the leader, then lighter grays.
+const P_TONES = [1, 0.42, 0.3, 0.2, 0.12];
 const SANS_FONT = "var(--font-pp-mori), system-ui, sans-serif";
+// Solid mixes of ink into the card gray, so a segment's rounding stroke and
+// its fill don't stack into a darker edge the way two translucent layers do.
+const toneColor = (tone: number) =>
+  `color-mix(in srgb, var(--foreground) ${tone * 100}%, var(--surface))`;
 
 const polar = (angle: number, radius: number) => ({
   x: P_CX + radius * Math.sin(angle),
   y: P_CY - radius * Math.cos(angle),
 });
 
-function wedge(start: number, end: number) {
-  const from = polar(start, P_R);
-  const to = polar(end, P_R);
+function ringSegment(start: number, end: number) {
+  const out = P_R_OUT - P_CORNER;
+  const inn = P_R_IN + P_CORNER;
   const large = end - start > Math.PI ? 1 : 0;
-  return `M${P_CX} ${P_CY} L${from.x} ${from.y} A${P_R} ${P_R} 0 ${large} 1 ${to.x} ${to.y} Z`;
+  const a = polar(start, out);
+  const b = polar(end, out);
+  const c = polar(end, inn);
+  const d = polar(start, inn);
+  return `M${a.x} ${a.y} A${out} ${out} 0 ${large} 1 ${b.x} ${b.y} L${c.x} ${c.y} A${inn} ${inn} 0 ${large} 0 ${d.x} ${d.y} Z`;
 }
 
 const TEMPLATES_TOTAL = TEMPLATES.reduce((sum, t) => sum + t.value, 0);
-// Slices run clockwise from twelve o'clock, so each starts where the last ended.
+const P_GAP_ANGLE = (P_GAP + 2 * P_CORNER) / ((P_R_OUT + P_R_IN) / 2);
+// Segments run clockwise from twelve o'clock, so each starts where the last
+// ended.
 let start = 0;
-const TEMPLATE_SLICES = TEMPLATES.map((t) => {
+const TEMPLATE_SLICES = TEMPLATES.map((t, i) => {
   const end = start + (t.value / TEMPLATES_TOTAL) * 2 * Math.PI;
   const mid = (start + end) / 2;
+  const right = Math.sin(mid) >= 0;
+  const edge = polar(mid, (P_R_OUT + P_R_IN) / 2);
+  const elbow = polar(mid, P_R_OUT + P_LEADER);
   const slice = {
     ...t,
-    start,
-    path: wedge(start, end),
-    count: polar(mid, P_COUNT_R),
-    edge: polar(mid, P_R),
-    elbow: polar(mid, P_R + P_LEADER),
-    right: Math.sin(mid) >= 0,
+    tone: P_TONES[i],
+    path: ringSegment(start + P_GAP_ANGLE / 2, end - P_GAP_ANGLE / 2),
+    edge,
+    elbow,
+    right,
+    lineEnd: P_CX + (right ? P_LINE_END : -P_LINE_END),
   };
   start = end;
   return slice;
+});
+// The legend's items, spaced by their names' rough widths so the row centers.
+const P_LEGEND_GAP = 28;
+const legendWidth = (name: string) =>
+  P_LEGEND_DOT * 2 + 10 + name.length * P_LEGEND_TEXT * 0.5;
+const P_LEGEND_TOTAL =
+  TEMPLATES.reduce((sum, t) => sum + legendWidth(t.name), 0) +
+  P_LEGEND_GAP * (TEMPLATES.length - 1);
+let legendX = P_CX - P_LEGEND_TOTAL / 2;
+const P_LEGEND = TEMPLATE_SLICES.map((s) => {
+  const item = { name: s.name, tone: s.tone, x: legendX };
+  legendX += legendWidth(s.name) + P_LEGEND_GAP;
+  return item;
 });
 
 export function TemplatesDrawing({ className }: { className?: string }) {
@@ -306,84 +336,53 @@ export function TemplatesDrawing({ className }: { className?: string }) {
       label="Most installed templates: Onboarding 561, Project Tracker 468, Proposals 348, Documents 302, Intake 279"
       className={className}
     >
-      {/* A sparser, fainter halftone than the apps chart's, since the
-          slices are much larger areas. */}
-      <defs>
-        <pattern
-          id={P_DOTS_ID}
-          width={P_DOT_GAP}
-          height={P_DOT_GAP}
-          patternUnits="userSpaceOnUse"
-        >
-          <circle
-            cx={P_DOT_GAP / 2}
-            cy={P_DOT_GAP / 2}
-            r={P_DOT_R}
-            fill="currentColor"
-            fillOpacity={0.22}
-            stroke="none"
-          />
-        </pattern>
-      </defs>
-      {/* No outlines: each pale slice is a step lighter than the one
-          before it, so neighbours separate by tone, with a thin gap in the
-          background color between them. */}
-      {TEMPLATE_SLICES.map((s, i) => (
-        <g
-          key={`${s.name}-fill`}
-          stroke="var(--background)"
-          strokeWidth={2}
+      {TEMPLATE_SLICES.map((s) => (
+        <path
+          key={`${s.name}-segment`}
+          d={s.path}
+          style={{ fill: toneColor(s.tone), stroke: toneColor(s.tone) }}
+          strokeWidth={P_CORNER * 2}
           strokeLinejoin="round"
-        >
-          {i > 0 && (
-            <path d={s.path} fill="currentColor" fillOpacity={P_TINTS[i - 1]} />
-          )}
-          {/* Dots on every other pale slice, so neighbours differ by
-              texture as well as tone. */}
-          {(i === 0 || i % 2 === 1) && (
-            <path
-              d={s.path}
-              fill={i === 0 ? "currentColor" : `url(#${P_DOTS_ID})`}
-            />
-          )}
-        </g>
+        />
       ))}
-      {TEMPLATE_SLICES.map((s, i) => {
-        const lead = i === 0;
-        const endX = s.elbow.x + (s.right ? P_ELBOW : -P_ELBOW);
-        return (
-          <g key={s.name}>
-            <text
-              x={s.count.x}
-              y={s.count.y + P_TEXT / 3}
-              textAnchor="middle"
-              fontSize={P_TEXT}
-              fontFamily={SANS_FONT}
-              stroke="none"
-              fill={lead ? "var(--background)" : "var(--muted-foreground)"}
-            >
-              {s.value}
-            </text>
-            <polyline
-              points={`${s.edge.x},${s.edge.y} ${s.elbow.x},${s.elbow.y} ${endX},${s.elbow.y}`}
-              stroke={P_LINE}
-              strokeOpacity={P_LINE_OPACITY}
-              strokeWidth={1}
+      <g stroke="var(--muted-foreground)" strokeOpacity={0.6} strokeWidth={1}>
+        {TEMPLATE_SLICES.map((s) => (
+          <polyline
+            key={`${s.name}-leader`}
+            points={`${s.edge.x},${s.edge.y} ${s.elbow.x},${s.elbow.y} ${s.lineEnd},${s.elbow.y}`}
+          />
+        ))}
+      </g>
+      <g stroke="none" fill="currentColor" fontFamily={SANS_FONT}>
+        {TEMPLATE_SLICES.map((s) => (
+          <text
+            key={`${s.name}-count`}
+            x={s.lineEnd}
+            y={s.elbow.y - 9}
+            textAnchor={s.right ? "end" : "start"}
+            fontSize={P_NUMBER}
+          >
+            {s.value}
+          </text>
+        ))}
+        {P_LEGEND.map((l) => (
+          <g key={`${l.name}-legend`}>
+            <circle
+              cx={l.x + P_LEGEND_DOT}
+              cy={P_LEGEND_Y}
+              r={P_LEGEND_DOT}
+              style={{ fill: toneColor(l.tone) }}
             />
             <text
-              x={endX + (s.right ? 10 : -10)}
-              y={s.elbow.y + P_TEXT / 3}
-              textAnchor={s.right ? "start" : "end"}
-              fontSize={P_TEXT}
-              fontFamily={SANS_FONT}
-              stroke="none"
-              fill="var(--muted-foreground)"
+              x={l.x + P_LEGEND_DOT * 2 + 10}
+              y={P_LEGEND_Y + P_LEGEND_TEXT / 3}
+              fontSize={P_LEGEND_TEXT}
             >
-              {s.name}
+              {l.name}
             </text>
           </g>
-        );
-      })}
+        ))}
+      </g>
     </Panel>
   );
 }
@@ -393,8 +392,8 @@ export function TemplatesDrawing({ className }: { className?: string }) {
    strip is rounded to whole columns so both end on a clean edge; the exact
    counts sit beside them. */
 const CONVERSATIONS = [
-  { name: "Longest", value: 1086 },
-  { name: "Runner-up", value: 911 },
+  { name: "Longest chat", value: 1086 },
+  { name: "Second longest", value: 911 },
 ];
 const MESSAGES_PER_DOT = 10;
 const DOT_ROWS = 3;
@@ -404,6 +403,9 @@ const DOT_COLS = CONVERSATIONS.map((c) =>
   Math.round(c.value / MESSAGES_PER_DOT / DOT_ROWS),
 );
 const DOT_COLS_MAX = Math.max(...DOT_COLS);
+// The longest strip's share of its row, leaving room for "1,086 messages"
+// so neither strip gets squeezed out of proportion.
+const DOT_STRIP_MAX = 75;
 
 export function ConversationDrawing({ className }: { className?: string }) {
   return (
@@ -431,8 +433,11 @@ export function ConversationDrawing({ className }: { className?: string }) {
                   as a share of the longest keep the dots the same size. */}
               <svg
                 viewBox={`0 0 ${cols * DOT_GAP} ${DOT_ROWS * DOT_GAP}`}
-                style={{ width: `${(cols / DOT_COLS_MAX) * 90}%` }}
-                className={i === 0 ? "text-foreground" : "text-foreground/25"}
+                style={{ width: `${(cols / DOT_COLS_MAX) * DOT_STRIP_MAX}%` }}
+                className={cn(
+                  "shrink-0",
+                  i === 0 ? "text-foreground" : "text-foreground/25",
+                )}
               >
                 {Array.from({ length: cols * DOT_ROWS }, (_, d) => (
                   <circle
@@ -445,7 +450,7 @@ export function ConversationDrawing({ className }: { className?: string }) {
                 ))}
               </svg>
               <span className="text-[11px] text-muted-foreground">
-                {c.value.toLocaleString("en-US")}
+                {c.value.toLocaleString("en-US")} messages
               </span>
             </div>
           </Fragment>

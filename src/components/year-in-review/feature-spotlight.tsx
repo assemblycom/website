@@ -19,33 +19,35 @@ const LAYOUTS: {
   pointer: Pointer;
 }[] = [
   {
-    image: "md:col-span-12",
+    image: "lg:col-span-12",
     ratio: "aspect-[16/9]",
-    caption: "md:col-span-3 md:col-start-7",
+    caption: "lg:col-span-3 lg:col-start-7",
     pointer: "up",
   },
   {
-    image: "md:col-span-9",
+    image: "lg:col-span-9",
     ratio: "aspect-[4/3]",
-    caption: "md:col-span-3 md:self-end",
+    caption: "lg:col-span-3 lg:self-end",
     pointer: "left",
   },
   {
-    image: "md:col-span-9 md:col-start-4",
+    image: "lg:col-span-9 lg:col-start-4",
     ratio: "aspect-[4/3]",
-    caption: "md:col-span-3 md:col-start-1 md:row-start-1 md:self-end",
+    caption: "lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:self-end",
     pointer: "right",
   },
 ];
 
 const POINTER_ROTATION: Record<Pointer, string> = {
   up: "",
-  left: "md:-rotate-90",
-  right: "md:rotate-90",
+  left: "lg:-rotate-90",
+  right: "lg:rotate-90",
 };
 
 // A thin arrow in the stroke style of the site's pager chevrons, drawn
-// pointing up and turned toward the image on wider screens.
+// pointing up and turned toward the image on wide screens. Below lg the
+// captions sit under their pictures, since a three-column caption beside a
+// picture is too narrow to read on a tablet.
 function PointerArrow({ pointer }: { pointer: Pointer }) {
   return (
     <svg
@@ -81,7 +83,7 @@ export function FeatureSpotlight({
         return (
           <figure
             key={name}
-            className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-x-6 md:gap-y-5"
+            className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-5"
           >
             {/* The pictures hide themselves from assistive tech; a control
                 inside one, like a replay button, stays reachable. */}
@@ -99,7 +101,7 @@ export function FeatureSpotlight({
                 "type-caption flex max-w-[18rem] flex-col gap-2 text-pretty",
                 layout.caption,
                 layout.pointer === "right" &&
-                  "md:ml-auto md:items-end md:text-right",
+                  "lg:ml-auto lg:items-end lg:text-right",
               )}
             >
               <PointerArrow pointer={layout.pointer} />
