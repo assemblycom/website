@@ -48,7 +48,7 @@ function GroupLabel({ children }: { children: React.ReactNode }) {
  */
 export function VersionHistoryMock() {
   return (
-    <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={1.3}>
+    <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={1.9}>
       <div
         className="absolute left-1/2 top-1/2 w-[360px] -translate-x-1/2 -translate-y-1/2 bg-[var(--mock-raise)] text-[color:var(--mock-ink)]"
         style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD }}

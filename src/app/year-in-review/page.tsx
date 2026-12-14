@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import { PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta";
 import { CustomersCta } from "@/components/customers/customers-cta";
-import { TileTitle } from "@/components/year-in-review/tile-title";
 import {
   YearCalendar,
   type CalendarMonth,
@@ -24,9 +22,7 @@ import { PullQuote } from "@/components/year-in-review/pull-quote";
 import { KeyMoment } from "@/components/year-in-review/key-moment";
 import {
   AppsGrowthDrawing,
-  ConversationDrawing,
-  CountriesDrawing,
-  TemplatesDrawing,
+  WeekdaysDrawing,
 } from "@/components/year-in-review/numbers-graphics";
 import {
   CustomerShoutouts,
@@ -181,44 +177,42 @@ const DECEMBER: SpotlightFeature[] = [
   },
 ];
 
+// Quotes are placeholders until each customer's line is in; Advertai and
+// Collective can fall back to their case-study quotes.
+// Lorem ipsum at the one to two sentences a real quote will run to, so the
+// rows show their true length until the quotes come in.
+const QUOTE_PLACEHOLDER =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation.";
 const SHOUTOUTS: Shoutout[] = [
   {
-    slug: "capital-one-luxury-travel",
-    award: "Most apps built",
-    stat: "Placeholder stat, like 48 apps live in their portal.",
-  },
-  {
-    slug: "metta-health",
-    award: "Busiest client portal",
-    stat: "Placeholder stat, like 12,000 client logins this year.",
-  },
-  {
-    slug: "heritage-law-partners",
-    award: "Biggest template fan",
-    stat: "Placeholder stat, like 9 templates installed.",
-  },
-  {
-    slug: "orca-accounting",
-    award: "Longest build streak",
-    stat: "Placeholder stat, like building every week since April.",
-  },
-  {
-    slug: "ditto-by-dbc",
-    award: "Newcomer of the year",
-    stat: "Placeholder stat, like 20 apps in their first month.",
-  },
-  {
+    company: "Advertai Marketing",
+    name: "Garrett Leonard",
+    quote: QUOTE_PLACEHOLDER,
     slug: "advertai-marketing",
-    award: "Fastest builder",
-    stat: "Placeholder stat, like five tools replaced with five apps.",
+  },
+  {
+    company: "Collective CPA & Advisors",
+    name: "Kyle Pearson",
+    quote: QUOTE_PLACEHOLDER,
+    slug: "collective-cpa",
+  },
+  {
+    company: "Alto Buro",
+    name: "Antonio Armendariz",
+    quote: QUOTE_PLACEHOLDER,
+  },
+  {
+    company: "Fractional Video",
+    name: "Brandan Baki",
+    quote: QUOTE_PLACEHOLDER,
   },
 ];
 
-// The first sentence of Advertai's case-study quote, so it reads at a glance.
+// Shanna's quote, trimmed for length so it reads at a glance.
 const CUSTOMER_QUOTE = {
-  text: "We’ve been able to build out apps in just a few weeks that I don’t know if we could have done within five to ten years before Assembly.",
-  name: "Garrett Leonard",
-  role: "Founder, Advertai Marketing",
+  text: "Assembly is the backbone of Sagebridge Financial Consulting, and the reason we grew from 40 to 87 clients this year.",
+  name: "Shanna Martin",
+  role: "Sagebridge Financial",
 };
 
 // The calendar and the customer row break out of the reading column to one
@@ -229,9 +223,9 @@ const PROSE = "post-body [&_:is(p,blockquote)]:text-pretty [&_h2]:text-balance";
 export default function YearInReviewPage() {
   return (
     <article className="px-6 pb-24 pt-4 md:px-10 md:pb-32 md:pt-6">
-      {/* The hero: a centred stack of date, title and deck. The title's slow
-          smear is the artwork, so there is no cover image. */}
-      <section className="relative mx-auto max-w-[80rem] py-24 md:py-36">
+      {/* The hero: a centred stack of date and title, with no cover image. On
+          a phone it keeps the blog announcements' spacing under the nav. */}
+      <section className="relative mx-auto max-w-[80rem] pt-8 md:py-36">
         <header className="relative mx-auto max-w-[64rem] text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="rounded-sm bg-muted px-2.5 py-1 text-xs uppercase leading-none tracking-[0.06em] text-muted-foreground [font-family:var(--font-diatype-mono),ui-monospace,monospace] [[data-theme=dark]_&]:bg-white/[0.06]">
@@ -239,22 +233,15 @@ export default function YearInReviewPage() {
             </span>
             <p className="type-body text-muted-foreground">December 15, 2026</p>
           </div>
-          <TileTitle
-            lines={["The final launch", "of 2026"]}
-            className="type-display-xl mt-5 text-foreground max-sm:!text-[2.125rem]"
-          />
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#shipped" className={PRIMARY_CTA}>
-              Unwrap the launch
-            </a>
-            <a href="#numbers" className={SECONDARY_CTA}>
-              See the year in numbers
-            </a>
-          </div>
+          <h1 className="type-display-xl mt-5 text-balance text-foreground max-sm:!text-[2.125rem]">
+            The final launch
+            <br />
+            of 2026
+          </h1>
         </header>
       </section>
 
-      <div className="mx-auto mt-8 max-w-[40.5rem] md:mt-12">
+      <div className="mx-auto mt-16 max-w-[40.5rem] md:mt-12">
         <div className={PROSE}>
           <p className="!mt-0">
             We wanted to end the year with something for the people who built on
@@ -308,26 +295,17 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <CountriesDrawing className="mt-10" />
-
         <div className={cn(PROSE, "mt-12")}>
           <p>
             <KeyMoment>Onboarding</KeyMoment> was the most installed template,
-            followed by Project Tracker and Proposals.
+            followed by Project Tracker and Proposals. Since April, Monday and
+            Tuesday have been the busiest days, almost tied at about 30,000
+            actions a day. The longest app builder conversation ran to{" "}
+            <KeyMoment>1,086 messages</KeyMoment>.
           </p>
         </div>
 
-        <TemplatesDrawing className="mt-10" />
-
-        <div className={cn(PROSE, "mt-12")}>
-          <p>
-            Since April, Monday and Tuesday have been the busiest days, almost
-            tied at about 30,000 actions a day. The longest app builder
-            conversation ran to <KeyMoment>1,086 messages</KeyMoment>.
-          </p>
-        </div>
-
-        <ConversationDrawing className="mt-10" />
+        <WeekdaysDrawing className="mt-10" />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="customers">Customers who made our year</h2>

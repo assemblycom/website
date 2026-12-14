@@ -27,7 +27,7 @@ export function PullQuote({
   return (
     <figure
       className={cn(
-        "flex flex-col items-center border-y border-border px-6 py-16 text-center md:py-24",
+        "flex flex-col items-center border-y border-border py-16 md:px-6 text-center md:py-24",
         className,
       )}
     >
@@ -43,7 +43,7 @@ export function PullQuote({
       <blockquote
         className={cn(
           quoteSerif.className,
-          "mt-4 max-w-[48rem] text-balance text-[2rem] leading-[1.15] tracking-[-0.02em] text-foreground md:text-[2.75rem]",
+          "mt-4 max-w-[48rem] text-pretty text-[1.625rem] leading-[1.2] md:text-balance md:leading-[1.15] tracking-[-0.02em] text-foreground md:text-[2.75rem]",
         )}
       >
         {text}

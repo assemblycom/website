@@ -212,7 +212,7 @@ function ChatPanel({
 }) {
   return (
     <>
-      <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={1.6}>
+      <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={2.6}>
         <style>{THINK_CSS}</style>
         <div
           ref={panelRef}

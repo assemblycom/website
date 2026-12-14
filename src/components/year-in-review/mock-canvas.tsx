@@ -98,7 +98,8 @@ export function MockCanvas({
       )}
     >
       <div
-        className="relative origin-top-left"
+        data-narrow={fit && fit.x !== 0 ? "" : undefined}
+        className="group/canvas relative origin-top-left"
         style={{
           width,
           height,

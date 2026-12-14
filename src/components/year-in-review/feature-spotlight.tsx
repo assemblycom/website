@@ -11,7 +11,8 @@ type Pointer = "up" | "left" | "right";
 
 // Each feature takes a different seat in a 12-column grid, so the three read
 // as a staggered sequence: full width, pushed left, pushed right. The caption
-// sits on the open side and its arrow points at the image.
+// sits on the open side and its arrow points at the image. Phone-width cards
+// go square, so the zoomed-in product UI has the height to stay readable.
 const LAYOUTS: {
   image: string;
   ratio: string;
@@ -20,19 +21,19 @@ const LAYOUTS: {
 }[] = [
   {
     image: "lg:col-span-12",
-    ratio: "aspect-[16/9]",
+    ratio: "aspect-square @[520px]:aspect-[16/9]",
     caption: "lg:col-span-3 lg:col-start-7",
     pointer: "up",
   },
   {
     image: "lg:col-span-9",
-    ratio: "aspect-[4/3]",
+    ratio: "aspect-square @[520px]:aspect-[4/3]",
     caption: "lg:col-span-3 lg:self-end",
     pointer: "left",
   },
   {
     image: "lg:col-span-9 lg:col-start-4",
-    ratio: "aspect-[4/3]",
+    ratio: "aspect-square @[520px]:aspect-[4/3]",
     caption: "lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:self-end",
     pointer: "right",
   },
@@ -83,7 +84,7 @@ export function FeatureSpotlight({
         return (
           <figure
             key={name}
-            className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-5"
+            className="@container grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-5"
           >
             {/* The pictures hide themselves from assistive tech; a control
                 inside one, like a replay button, stays reachable. */}

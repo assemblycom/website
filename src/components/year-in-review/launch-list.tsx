@@ -146,7 +146,9 @@ export function LaunchFigure({
       <div className="group/art relative">
         {launch.visual ? (
           <div className="relative aspect-[5/4] w-full overflow-hidden rounded-lg bg-[var(--surface)]">
-            {launch.visual}
+            {/* On a phone the picture is small enough that its UI would sit
+                under the credit chip, so it starts below the chip instead. */}
+            <div className="absolute inset-0 max-sm:top-8">{launch.visual}</div>
           </div>
         ) : (
           <ImagePlaceholder ratio="aspect-[5/4]" />

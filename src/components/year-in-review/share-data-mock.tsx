@@ -121,11 +121,11 @@ export function ShareDataMock() {
 
   return (
     <>
-      <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={1.6}>
+      <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={2.1}>
         <style>{SHIMMER_CSS}</style>
         <div
           ref={ref}
-          className="absolute left-1/2 top-1/2 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-[18px] bg-[var(--mock-window)] px-5 pb-4 pt-5 text-[color:var(--mock-ink)]"
+          className="absolute left-1/2 top-1/2 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-[18px] bg-[var(--mock-window)] group-data-[narrow]/canvas:w-[380px] px-5 pb-4 pt-5 text-[color:var(--mock-ink)]"
         >
           <p className="min-h-[64px] text-[16px] leading-[1.5]">
             {SEGMENTS.map((segment, i) => {
