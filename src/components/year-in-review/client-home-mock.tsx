@@ -1,8 +1,3 @@
-import {
-  IconChecks,
-  IconClipboard,
-  IconPenFilled,
-} from "@/components/home/mock-icons";
 import { MockCanvas } from "@/components/year-in-review/mock-canvas";
 import { cn } from "@/lib/utils";
 
@@ -15,15 +10,18 @@ const BANNER = "/year-in-review/client-home-banner.webp";
 const MUTED = "text-[color:var(--mock-nav-rest)]";
 
 const ACTIONS = [
-  { icon: IconClipboard, verb: "Submit", noun: "forms" },
-  { icon: IconPenFilled, verb: "Sign", noun: "contracts" },
-  { icon: IconChecks, verb: "Complete", noun: "tasks" },
+  { verb: "Submit", noun: "forms" },
+  { verb: "Sign", noun: "contracts" },
+  { verb: "Complete", noun: "tasks" },
 ];
 
-/** A dynamic field as the editor draws it: its tag in a quiet chip. */
+/** A dynamic field as the editor draws it: its tag in a quiet chip. The
+    chip is a faint tint of the ink rather than white, so it reads on any of
+    the grays behind it, and its padding is in em so it stays balanced at
+    the welcome's size and the rows'. */
 function Field({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-[6px] bg-[var(--mock-raise)] px-1.5 py-0.5 text-[color:var(--mock-nav-rest)]">
+    <span className="mx-0.5 inline-block rounded-[6px] border border-[var(--mock-ink)]/[0.07] bg-[var(--mock-ink)]/[0.04] px-[0.3em] py-[0.22em] text-[color:var(--mock-nav-rest)]">
       {children}
     </span>
   );
@@ -59,14 +57,13 @@ export function ClientHomeMock() {
           <div className="mt-5 rounded-[12px] bg-[var(--mock-raise)] p-4">
             <p className="text-[14px] leading-none">Your actions</p>
             <div className="mt-4 flex flex-col gap-2">
-              {ACTIONS.map(({ icon: Icon, verb, noun }) => (
-                <div
+              {ACTIONS.map(({ verb, noun }) => (
+                <p
                   key={noun}
-                  className="flex items-center gap-2.5 rounded-[8px] bg-[var(--mock-well)] px-3.5 py-3 text-[14px] leading-none"
+                  className="rounded-[8px] bg-[var(--mock-well)] px-3.5 py-3 text-[14px] leading-none"
                 >
-                  <Icon className={cn("size-[16px]", MUTED)} />
                   {verb} <Field>{"{{N}}"}</Field> {noun}
-                </div>
+                </p>
               ))}
             </div>
           </div>

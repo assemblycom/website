@@ -42,8 +42,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/year-in-review",
 });
 
-// Credits are stand-ins to judge the layout; swap in the confirmed teams,
-// lead first, before this ships.
+// Credits come from each launch's Linear project (lead first, then by issues
+// and merged PRs). Bulk actions, Client search and Remix had no project of
+// their own, so theirs are inferred and worth confirming before this ships.
 const MONTHS: CalendarMonth[] = [
   { month: "Jan", name: "January", launches: [] },
   { month: "Feb", name: "February", launches: [] },
@@ -56,16 +57,16 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Client home redesign",
-        team: ["Marlon", "Vivienne", "Arif", "Dovid", "Ana"],
+        team: ["Rojan", "Arpan", "Adam", "Anit", "Ana"],
         visual: <ClientHomeMock />,
       },
       {
         name: "App folders",
-        team: ["Aishik", "Arif", "Jordan"],
+        team: ["Ellie", "Tom", "Amelia"],
       },
       {
         name: "Scheduled automations",
-        team: ["Dovid", "Adam", "Brittany", "Ana"],
+        team: ["Ari", "Usama", "Adam"],
       },
     ],
   },
@@ -80,12 +81,12 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Audit log",
-        team: ["Vivienne", "Marlon", "Ana", "Jordan", "Sean", "Arif"],
+        team: ["Usama", "Ari", "Tom"],
         visual: <AuditLogMock />,
       },
       {
         name: "Refunds",
-        team: ["Jordan", "Kevin", "Aishik", "Dovid"],
+        team: ["Sal"],
       },
     ],
   },
@@ -98,16 +99,16 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Assembly MCP",
-        team: ["Sean", "Brittany", "Marlon", "Adam", "Véronique"],
+        team: ["Kevin", "Amelia", "Usama", "Ari", "Ellie"],
         visual: <AssemblyMcpMock />,
       },
       {
         name: "Bulk actions",
-        team: ["Brittany", "Ana", "Arif"],
+        team: ["Ari", "Sal"],
       },
       {
         name: "Client search",
-        team: ["Arif", "Jordan", "Kevin", "Vivienne"],
+        team: ["Kevin", "Amelia", "Adam"],
       },
     ],
   },
@@ -120,16 +121,16 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "App builder",
-        team: ["Marlon", "Vivienne", "Arif", "Dovid", "Ana"],
+        team: ["Ellie", "Amelia", "Neil", "Tom", "Sal", "Usama"],
         visual: <AppBuilderMock />,
       },
       {
         name: "Templates",
-        team: ["Aishik", "Arif", "Jordan"],
+        team: ["Tom", "Aymen", "Ellie", "Usman", "Kevin"],
       },
       {
         name: "Remix any app",
-        team: ["Dovid", "Adam", "Brittany", "Ana"],
+        team: ["Tom", "Usman", "Aymen"],
       },
     ],
   },

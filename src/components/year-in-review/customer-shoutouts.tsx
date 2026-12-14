@@ -27,7 +27,7 @@ export function CustomerShoutouts({
   return (
     <ol className={cn("border-t border-border", className)}>
       {entries.map(({ slug, award, stat, company }) => (
-        <li key={slug} className="border-b border-border">
+        <li key={slug} className="border-b border-border last:border-b-0">
           <Link
             href={`/customers/${slug}`}
             className="group grid gap-1 py-5 md:grid-cols-[1fr_1fr_1.6fr] md:gap-6"

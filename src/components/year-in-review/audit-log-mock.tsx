@@ -72,7 +72,7 @@ export function AuditLogMock() {
         <p className={cn("mt-3 text-[14px] leading-none", MUTED)}>
           Track changes and activity from the past 12 months.
         </p>
-        <div className="mt-6 flex gap-2 border-t border-[var(--mock-line)] pt-5">
+        <div className="mt-6 flex gap-2">
           <Filter icon={IconCircleUser}>User</Filter>
           <Filter icon={IconBoltLightning}>Event</Filter>
         </div>
