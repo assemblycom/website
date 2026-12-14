@@ -238,7 +238,6 @@ export default function PartnerProgramPage() {
           </div>
 
           <div className="mt-12 md:mt-16">
-            {/* Partner name Tallgrass Studio is pending Vivienne. */}
             <PartnerHeroVisual />
           </div>
         </div>

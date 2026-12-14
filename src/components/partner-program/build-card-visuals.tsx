@@ -11,12 +11,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 import { useState, type ComponentType, type ReactNode } from "react";
-import {
-  IconCalendarDays,
-  IconCheck,
-  IconDocuments,
-  IconForm,
-} from "@/components/home/mock-icons";
+import { IconCheck, IconDocuments } from "@/components/home/mock-icons";
 
 // Rows are a fixed height so the pill can move by index alone.
 const ROW_PX = 44;
@@ -138,9 +133,9 @@ const STAGES = ["Onboarding", "Plan review", "Implementation"];
 
 /**
  * Financial professionals — a close crop of one client's dashboard: who the
- * client is, the stage track, and the next key date, running off the card's
- * edge. Hovering the card moves the client a stage on: the track fills to the
- * next stage, the current one is checked off, and the key date turns over.
+ * client is and the stage track, running off the card's edge. Hovering the
+ * card moves the client a stage on: the track fills to the next stage and the
+ * current one is checked off.
  *
  * Driven by the card's `group` hover, in CSS only. The panel bleeds through the
  * card's right padding (the negative inset matches it) so the card's own edge
@@ -194,7 +189,7 @@ export function FinancialClientsVisual() {
           </div>
 
           {/* Stage track. */}
-          <div className="relative px-5 pt-5">
+          <div className="relative px-5 pb-6 pt-5">
             {/* One segment between each pair of markers, stopping short of
                 both so the line never runs under a circle. The first is done;
                 the second fills as the client moves on. */}
@@ -235,19 +230,6 @@ export function FinancialClientsVisual() {
               ))}
             </div>
           </div>
-
-          {/* Next key date. Both share one cell, so the swap is a crossfade. */}
-          <div className="mx-5 mb-5 mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--mock-well)] px-3 py-1.5 text-xs text-muted-foreground">
-            <IconCalendarDays className="size-3.5" />
-            <span className="grid">
-              <span className="col-start-1 row-start-1 transition-opacity duration-500 group-hover:opacity-0 motion-reduce:transition-none">
-                Plan review, Mar 4
-              </span>
-              <span className="col-start-1 row-start-1 opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none">
-                Implementation, Apr 1
-              </span>
-            </span>
-          </div>
         </div>
       </div>
     </div>
@@ -260,99 +242,44 @@ export function AccountantEngagementsVisual() {
     <HoverList
       Icon={IconDocuments}
       rows={[
-        { name: "Henderson Family", status: "Onboarding" },
+        { name: "Henderson Family", status: "New" },
         { name: "Northgate Dental", status: "6 of 6 docs" },
         { name: "Ridgeway Builders", status: "4 of 6 docs" },
-        { name: "Mara Lin", status: "Onboarding" },
+        { name: "Mara Lin", status: "New" },
       ]}
     />
   );
 }
 
 /**
- * Healthcare practices — a close crop of one patient's panel: the intake form
- * and the patient's thread, running off the card's edge like the financial one.
- * Hovering the card finishes the intake and brings in the practice's reply.
- * CSS only, on the card's `group` hover.
+ * Healthcare practices — just the patient's thread, straight on the card: their
+ * question and the practice typing back.
  */
 export function HealthcarePatientsVisual() {
-  const fade =
-    "transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none";
-
   return (
-    <div aria-hidden className={`relative select-none ${VISUAL_BOX}`}>
-      <div className="absolute inset-y-0 -right-6 left-0 md:-right-8">
-        <div
-          className={`absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-l-2xl bg-[var(--mock-window)] ring-1 ring-[var(--mock-line)] ${PANEL_SHADOW}`}
+    <div
+      aria-hidden
+      className={`flex select-none items-center justify-center px-6 md:px-8 ${VISUAL_BOX}`}
+    >
+      {/* Capped so the two sides read as one conversation on a wide card. */}
+      <div className="flex w-full max-w-[300px] flex-col gap-2 text-[13px]">
+        {/* The patient's bubble sits straight on the gray card, so it takes a
+            hairline and a soft shadow to hold its edge. */}
+        <span className="self-start whitespace-nowrap rounded-2xl rounded-bl-md bg-[var(--mock-window)] px-3 py-2 text-foreground shadow-[0_1px_3px_rgba(16,24,40,0.08)] ring-1 ring-black/[0.08] [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:ring-white/[0.08]">
+          Do I need to bring anything?
+        </span>
+        {/* The practice is replying. */}
+        <span
+          className={`flex items-center gap-1 self-end rounded-2xl rounded-br-md px-3.5 py-3 ${INK_FILL}`}
         >
-          {/* Patient. */}
-          <div className="flex items-center gap-2.5 border-b border-[var(--mock-line)] px-5 py-3.5">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--mock-avatar-c-bg)] text-[11px] text-[color:var(--mock-avatar-c-fg)]">
-              GK
-            </span>
-            <span className="whitespace-nowrap text-sm text-foreground">
-              Grace Kim
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-3 px-5 pb-5 pt-4">
-            {/* Intake form, finished on hover. The same pill as the financial
-                card's key date, so the two pictures read as one set. */}
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-[var(--mock-well)] px-3 py-1.5 text-xs text-muted-foreground">
-              <span className="grid size-3.5 place-items-center">
-                <IconForm
-                  className={`col-start-1 row-start-1 size-3.5 ${fade} group-hover:opacity-0`}
-                />
-                <span
-                  className={`col-start-1 row-start-1 flex size-3.5 items-center justify-center rounded-full bg-[var(--mock-positive-fg)] text-white [[data-theme=dark]_&]:text-background opacity-0 ${fade} group-hover:opacity-100`}
-                >
-                  <IconCheck className="size-2.5" />
-                </span>
-              </span>
-              <span className="grid">
-                <span
-                  className={`col-start-1 row-start-1 whitespace-nowrap ${fade} group-hover:opacity-0`}
-                >
-                  Intake form, 3 of 5
-                </span>
-                <span
-                  className={`col-start-1 row-start-1 whitespace-nowrap opacity-0 ${fade} group-hover:opacity-100`}
-                >
-                  Intake form complete
-                </span>
-              </span>
-            </span>
-
-            {/* The thread: the patient on the left, the practice on the right.
-                The panel's right edge is the card's, so pr-5 keeps the reply
-                clear of the crop. */}
-            <div className="flex flex-col gap-2 text-[13px]">
-              <span className="self-start whitespace-nowrap rounded-2xl rounded-bl-md bg-[var(--mock-well-2)] px-3 py-2 text-foreground">
-                Do I need to bring anything?
-              </span>
-              {/* Typing at rest, the reply on hover: one cell, crossfaded, so
-                  the thread never jumps. */}
-              <span className="grid justify-items-end self-end">
-                <span
-                  className={`col-start-1 row-start-1 flex items-center gap-1 rounded-2xl rounded-br-md px-3 py-2.5 ${INK_FILL} ${fade} group-hover:opacity-0`}
-                >
-                  {[0, 1, 2].map((dot) => (
-                    <span
-                      key={dot}
-                      className="size-1 animate-pulse rounded-full bg-current motion-reduce:animate-none"
-                      style={{ animationDelay: `${dot * 200}ms` }}
-                    />
-                  ))}
-                </span>
-                <span
-                  className={`col-start-1 row-start-1 translate-y-1 whitespace-nowrap rounded-2xl rounded-br-md px-3 py-2 opacity-0 ${INK_FILL} ${fade} group-hover:translate-y-0 group-hover:opacity-100`}
-                >
-                  Just your ID. See you Thursday
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
+          {[0, 1, 2].map((dot) => (
+            <span
+              key={dot}
+              className="size-1.5 animate-[typing-dot_1.2s_ease-in-out_infinite] rounded-full bg-current motion-reduce:animate-none"
+              style={{ animationDelay: `${dot * 150}ms` }}
+            />
+          ))}
+        </span>
       </div>
     </div>
   );
