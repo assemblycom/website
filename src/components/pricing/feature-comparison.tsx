@@ -36,31 +36,31 @@ interface FeatureGroup {
 
 const GROUPS: FeatureGroup[] = [
   {
-    label: "Internal users and contacts",
+    label: "Teammates and active contacts",
     rows: [
       {
         label: "Active contacts",
-        tooltip: "The client records in your CRM — the people who can sign into your client experience.",
+        tooltip: "The client records in your CRM — the people who can sign in to your portal.",
         values: ["5", "50", "500", "Unlimited", "Unlimited"],
       },
       {
-        label: "Internal users included",
-        tooltip: "Teammates with access to your workspace.",
+        label: "Teammates included",
+        tooltip: "People on your team with access to your workspace.",
         values: ["1", "1", "3", "5", "Unlimited"],
       },
       {
-        label: "Cost per additional internal user",
+        label: "Extra teammate",
         plain: true,
         values: [false, false, "+$39 yr / $49 mo", "+$59 yr / $79 mo", false],
       },
     ],
   },
   {
-    label: "App Builder",
+    label: "App builder",
     rows: [
       {
-        label: "Build credits / month",
-        tooltip: "Credits used when the builder creates or edits an app. Using your live apps never consumes credits.",
+        label: "Build credits a month",
+        tooltip: "Build credits are used when the app builder creates or edits an app. Using your live apps never uses build credits.",
         values: ["50", "200", "500", "500", "Unlimited"],
       },
       {
@@ -78,13 +78,13 @@ const GROUPS: FeatureGroup[] = [
         values: [false, "$8/mo each", "$8/mo each", "Unlimited", "Unlimited"],
       },
       {
-        label: "Build credit packs",
+        label: "Credit packs",
         values: [false, true, true, true, true],
       },
     ],
   },
   {
-    label: "Core Features",
+    label: "Core features",
     rows: [
       { label: "CRM", values: [true, true, true, true, true] },
       { label: "Client portal", values: [true, true, true, true, true] },
@@ -110,7 +110,7 @@ const GROUPS: FeatureGroup[] = [
         values: [true, true, true, true, true],
       },
       {
-        label: "API, MCP, Zapier & Make",
+        label: "API, MCP, Zapier and Make",
         values: [false, true, true, true, true],
       },
       {
@@ -118,8 +118,8 @@ const GROUPS: FeatureGroup[] = [
         values: [false, true, true, true, true],
       },
       {
-        label: "Custom domain for client experience",
-        tooltip: "Serve the client experience from your own domain.",
+        label: "Custom domain for your portal",
+        tooltip: "Serve your portal from your own domain.",
         values: [false, false, true, true, true],
       },
       {
@@ -139,7 +139,7 @@ const GROUPS: FeatureGroup[] = [
         values: [false, false, true, true, true],
       },
       {
-        label: "Multi-company contacts",
+        label: "Multi-company clients",
         values: [false, false, true, true, true],
       },
       { label: "Audit log", values: [false, false, false, true, true] },
@@ -147,7 +147,7 @@ const GROUPS: FeatureGroup[] = [
         label: "Client access permissions",
         values: [false, false, false, true, true],
       },
-      { label: "Enforce MFA", values: [false, false, false, true, true] },
+      { label: "Enforced MFA", values: [false, false, false, true, true] },
       {
         label: "Advanced security controls",
         values: [false, false, false, false, true],
@@ -165,7 +165,7 @@ const GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    label: "Payment Processing Fees",
+    label: "Payment processing fees",
     rows: [
       {
         label: "Credit card fee",

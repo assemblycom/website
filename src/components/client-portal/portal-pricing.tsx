@@ -55,7 +55,7 @@ const TIERS: Tier[] = [
     price: "$149",
     cadence: "per month",
     perksLabel: "Everything in Starter, plus:",
-    perks: ["Custom domain", "Automation builder", "3 internal users"],
+    perks: ["Custom domain", "Automation builder", "3 teammates"],
     cta: "Get started",
     href: SIGNUP_URL,
     recommended: true,
@@ -82,7 +82,7 @@ const TIERS: Tier[] = [
  */
 export function PortalPricing({
   heading = "Start free. Build as you grow.",
-  body = "The free plan never expires and includes real, publishable apps. Paid plans add your own domain, more clients, and more apps. Monthly prices shown are billed annually.",
+  body = "The free plan never expires and includes real, publishable apps. Paid plans add your own domain, more clients, and more apps. Monthly prices shown are billed yearly.",
   link = { label: "See full pricing", href: "/pricing" },
   tiers = TIERS,
   aside,
