@@ -90,9 +90,9 @@ const PLAN_GROUND =
 const DESCRIBE_PHOTO = "/images/solutions/consulting-describe-tee.webp";
 const BUILD_GROUND =
   "var(--ground-build) center / cover no-repeat";
-/** A deep rust: the complement of the ground's teal, muted enough to carry
- *  white text and to sit with the page's warm Fieldstone brown. */
-const BUILD_SIDEBAR = "bg-[#4E302B] text-white";
+/** A quiet plum-grey: a hint of the teal's complement, held close to neutral
+ *  so it sets the ground off without a strong colour of its own. */
+const BUILD_SIDEBAR = "bg-[#36303B] text-white";
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
 const CONSULTING_APPS = [
