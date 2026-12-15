@@ -69,17 +69,21 @@ const BUILD_STEPS = [
 ];
 
 /** Section 5's Plan and Build cards draw on their own artwork, not the shared grounds. */
-const PLAN_GROUND = "url(/images/solutions/consulting-plan-ground.webp) center / cover no-repeat";
+const PLAN_GROUND =
+  "url(/images/solutions/consulting-plan-ground.webp) center / cover no-repeat";
 /** Section 5's Describe card: its own photograph in place of the shared phone shot. */
 const DESCRIBE_PHOTO = "/images/solutions/consulting-describe-tee.webp";
-const BUILD_GROUND = "url(/images/solutions/consulting-build-ground.webp) center / cover no-repeat";
+const BUILD_GROUND =
+  "url(/images/solutions/consulting-build-ground.webp) center / cover no-repeat";
 /** A deep teal, so the portal's sidebar belongs to the teal ground behind it. */
 const BUILD_SIDEBAR = "bg-[#1B3432] text-white";
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
 // The "after" card draws on its own artwork, like the Plan and Build cards.
-const LOGINS_BG = "url(/images/solutions/consulting-logins-ground.webp) center / cover no-repeat";
-const AFTER_BG = "url(/images/solutions/consulting-after-ground.webp) center / cover no-repeat";
+const LOGINS_BG =
+  "url(/images/solutions/consulting-logins-ground.webp) center / cover no-repeat";
+const AFTER_BG =
+  "url(/images/solutions/consulting-after-ground.webp) center / cover no-repeat";
 
 const CONSULTING_APPS = [
   {
@@ -97,7 +101,9 @@ const CONSULTING_APPS = [
     // A tall glyph (145×184) whose solid card sits low-right, under a pale pen
     // that barely reads on the tile: sized by height to match the square
     // siblings, and shifted so the dark card (what the eye sees) is centred.
-    icon: <IconTemplateProjects className="h-[30px] w-auto -translate-x-[2.5px] -translate-y-[2px]" />,
+    icon: (
+      <IconTemplateProjects className="h-[30px] w-auto -translate-x-[2.5px] -translate-y-[2px]" />
+    ),
   },
   {
     slug: "new-client-intake",
@@ -131,7 +137,13 @@ const SELL_BILL_CARDS = [
     // A recurring cycle: a ring with its billing periods marked.
     art: (
       <svg viewBox="0 0 220 160" fill="none" className="w-[260px]" aria-hidden>
-        <circle cx="110" cy="80" r="54" stroke="currentColor" strokeWidth="1.5" />
+        <circle
+          cx="110"
+          cy="80"
+          r="54"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
         <circle cx="110" cy="26" r="3" fill="currentColor" />
         <circle cx="157" cy="107" r="3" fill="currentColor" />
         <circle cx="63" cy="107" r="3" fill="currentColor" />
@@ -318,7 +330,9 @@ export default function ConsultingClientPortalPage() {
               marketing-agency and accounting heroes run. */}
           <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
             <HeroDevice>
-              <ConsultingHeroVisual />
+              <div className="contents font-ui">
+                <ConsultingHeroVisual />
+              </div>
             </HeroDevice>
           </div>
 
@@ -380,7 +394,7 @@ export default function ConsultingClientPortalPage() {
             <div className="mt-12 md:mt-14">
               {/* V4. Fieldstone's own sign-in, in the same frame as V6. */}
               <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
-                <div className="mx-auto h-[300px] max-w-[1040px] md:h-[400px]">
+                <div className="mx-auto h-[300px] max-w-[1040px] font-ui md:h-[400px]">
                   <ConsultingSignInVisual />
                 </div>
               </div>
@@ -396,34 +410,45 @@ export default function ConsultingClientPortalPage() {
           body="Describe the tool your practice needs and approve the plan. It shows up in your branded client experience."
           steps={BUILD_STEPS.map((step, i) => ({
             ...step,
-            visual: [
-              <DescribeCard
-                key="d"
-                photo={DESCRIBE_PHOTO}
-                photoClassName="object-[8%_50%] origin-bottom scale-[1.3]"
-                photoUnoptimized
-                photoGrain
-                phonePrompt="Add a project tracker for each client."
-                phoneNarrow
-                showAuto
-              />,
-              <PlanCard
-                key="p"
-                background={PLAN_GROUND}
-                scene={
-                  <QuestionWindow
-                    question="Who should see each project?"
-                    options={[
-                      "Only the client it's for",
-                      "Every client",
-                      "Just your team",
-                    ]}
-                    picked={0}
-                  />
+            visual: (
+              <div className="contents font-ui">
+                {
+                  [
+                    <DescribeCard
+                      key="d"
+                      photo={DESCRIBE_PHOTO}
+                      photoClassName="object-[8%_50%] origin-bottom scale-[1.3]"
+                      photoUnoptimized
+                      photoGrain
+                      phonePrompt="Add a project tracker for each client."
+                      phoneNarrow
+                      showAuto
+                    />,
+                    <PlanCard
+                      key="p"
+                      background={PLAN_GROUND}
+                      scene={
+                        <QuestionWindow
+                          question="Who should see each project?"
+                          options={[
+                            "Only the client it's for",
+                            "Every client",
+                            "Just your team",
+                          ]}
+                          picked={0}
+                        />
+                      }
+                    />,
+                    <BuildCard
+                      key="b"
+                      background={BUILD_GROUND}
+                      sidebar={BUILD_SIDEBAR}
+                      soften
+                    />,
+                  ][i]
                 }
-              />,
-              <BuildCard key="b" background={BUILD_GROUND} sidebar={BUILD_SIDEBAR} soften />,
-            ][i],
+              </div>
+            ),
           }))}
           alignLeftOnMobile
           railLabel="How building works"
@@ -453,7 +478,7 @@ export default function ConsultingClientPortalPage() {
               {/* V6. Fieldstone's CRM, in the hero's frame: a grey tray with
                   the window running off its foot. */}
               <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
-                <div className="mx-auto h-[300px] max-w-[1040px] md:h-[400px]">
+                <div className="mx-auto h-[300px] max-w-[1040px] font-ui md:h-[400px]">
                   <ConsultingCrmVisual />
                 </div>
               </div>
@@ -479,7 +504,9 @@ export default function ConsultingClientPortalPage() {
                     <div className="flex flex-1 items-center justify-center py-8 text-foreground">
                       {card.art}
                     </div>
-                    <h3 className="mt-6 text-base leading-snug">{card.title}</h3>
+                    <h3 className="mt-6 text-base leading-snug">
+                      {card.title}
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {card.body}
                     </p>
@@ -493,11 +520,7 @@ export default function ConsultingClientPortalPage() {
 
         {/* 8. Templates. */}
         <PortalReadyMade
-          heading={
-            <>
-              Ready-made apps for how consultants deliver
-            </>
-          }
+          heading={<>Ready-made apps for how consultants deliver</>}
           body="Start with 30+ apps and templates. Install one, then reshape it by describing the change."
           picks={CONSULTING_APPS}
           link={{ label: "Browse all templates", href: "/templates" }}
@@ -510,11 +533,7 @@ export default function ConsultingClientPortalPage() {
         <GridRails />
         {/* 10. FAQ. */}
         <FAQ
-          heading={
-            <>
-              What consultants ask before inviting clients
-            </>
-          }
+          heading={<>What consultants ask before inviting clients</>}
           items={CONSULTING_FAQS}
           variant="divided"
           dottedRules

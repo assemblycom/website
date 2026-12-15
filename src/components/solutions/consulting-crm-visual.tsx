@@ -311,7 +311,7 @@ export function ConsultingCrmVisual() {
             <span className={COL.name}>Name</span>
             <span className={COL.company}>Company</span>
             <span className={COL.status}>Status</span>
-            <span className={COL.created}>Creation date ↓</span>
+            <span className={COL.created}>Creation date</span>
             <span className={COL.interests}>Interests</span>
             <span className={COL.more} />
           </div>

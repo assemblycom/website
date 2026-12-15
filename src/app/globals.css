@@ -930,6 +930,8 @@
   /* The site has one monospace — ABC Diatype Mono. (Was pointing at an
      undefined --font-geist-mono, so `font-mono` fell back to the OS mono.) */
   --font-mono: var(--font-diatype-mono);
+  /* Inter, for mock product UI. Loaded in layout.tsx. */
+  --font-ui: var(--font-inter), system-ui, sans-serif;
 }
 
 @theme {
