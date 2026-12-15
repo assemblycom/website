@@ -128,105 +128,22 @@ const CONSULTING_APPS = [
   },
 ];
 
-/** Section 7's three cards: sell, sign, get paid, in the brief's order. Each
- *  carries a thin line-drawing in the technical, monochrome style. */
+/** Section 7's three cards: sell, sign, get paid, in the brief's order. Text only. */
 const SELL_BILL_CARDS = [
   {
     title: "Retainers",
     body: "Bill monthly retainers as subscriptions clients pay by card or ACH.",
-    // A recurring cycle: a ring with its billing periods marked.
-    art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[260px]" aria-hidden>
-        <circle
-          cx="110"
-          cy="80"
-          r="54"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <circle cx="110" cy="26" r="3" fill="currentColor" />
-        <circle cx="157" cy="107" r="3" fill="currentColor" />
-        <circle cx="63" cy="107" r="3" fill="currentColor" />
-      </svg>
-    ),
   },
   {
     title: "Statements of work",
     body: "Send contracts clients sign online, with a full audit trail.",
-    // A scope branching into its deliverables, each with its own steps.
-    art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[256px]" aria-hidden>
-        <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-          <path d="M68 136 L68 64 Q68 28 104 28 L142 28 Q178 28 178 64 L178 136" />
-          <path d="M42 100 Q42 64 68 64 Q94 64 94 100" />
-          <path d="M118 28 L118 136" />
-          <path d="M126 28 Q150 28 150 52 L150 100" />
-        </g>
-        <g fill="currentColor">
-          {[
-            [118, 28],
-            [68, 64],
-            [118, 64],
-            [150, 64],
-            [178, 64],
-            [42, 100],
-            [68, 100],
-            [94, 100],
-            [118, 100],
-            [150, 100],
-            [178, 100],
-            [68, 136],
-            [118, 136],
-            [178, 136],
-          ].map(([cx, cy]) => (
-            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3" />
-          ))}
-        </g>
-      </svg>
-    ),
   },
   {
     title: "Packaged services",
     body: "Sell a strategy session or an audit package through your store.",
-    // A parcel: one packaged offering a client can buy.
-    art: (
-      <svg viewBox="0 0 220 160" fill="none" className="w-[300px]" aria-hidden>
-        <path
-          d="M110 42 L160 60 L110 78 L60 60 Z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M60 60 L60 106 L110 124 L110 78"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M160 60 L160 106 L110 124"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M110 78 L110 124"
-          stroke="var(--muted-foreground)"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-        />
-        <path
-          d="M85 51 L135 69"
-          stroke="var(--muted-foreground)"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-        />
-      </svg>
-    ),
   },
 ];
 
-/** Section 10. Eight questions, in the brief's order and wording. */
 const CONSULTING_FAQS: FAQEntry[] = [
   {
     question: "What is a consulting client portal?",
@@ -501,10 +418,7 @@ export default function ConsultingClientPortalPage() {
               <div className="grid divide-y divide-[var(--border)] md:grid-cols-3 md:divide-x md:divide-y-0">
                 {SELL_BILL_CARDS.map((card) => (
                   <div key={card.title} className="flex flex-col p-8 md:p-10">
-                    <div className="flex flex-1 items-center justify-center py-8 text-foreground">
-                      {card.art}
-                    </div>
-                    <h3 className="mt-6 text-base leading-snug">
+                    <h3 className="text-base leading-snug">
                       {card.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
