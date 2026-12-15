@@ -163,7 +163,7 @@ function ToolCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex h-[460px] flex-col overflow-hidden rounded-3xl md:h-[540px]">
+    <div className="relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl md:min-h-[540px]">
       <div className="absolute inset-0" style={{ background }} />
       {/* The picture, in the card's upper part. */}
       <div className="relative flex flex-1 items-center justify-center px-6 pt-8 md:px-10">
@@ -171,7 +171,7 @@ function ToolCard({
       </div>
       {/* Title and copy at the foot, over a soft shade so white type holds on
           any part of the ground. */}
-      <div className="relative bg-gradient-to-t from-black/45 to-transparent px-6 pb-6 pt-10 md:px-8 md:pb-8">
+      <div className="relative bg-gradient-to-t from-black/45 to-transparent px-6 pb-8 pt-10 md:px-8 md:pb-10">
         <h3 className="type-h4 text-white">{title}</h3>
         <p className="type-body mt-2 max-w-[40ch] text-white/75">{body}</p>
       </div>
