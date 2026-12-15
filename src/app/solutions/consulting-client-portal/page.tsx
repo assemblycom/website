@@ -17,6 +17,11 @@ import {
 } from "@/components/client-portal/portal-build-cards";
 import { PortalReadyMade } from "@/components/client-portal/portal-ready-made";
 import {
+  IconApp,
+  IconCreditCard,
+  IconPen,
+} from "@/components/home/mock-icons";
+import {
   IconTemplateApprovals,
   IconTemplateDocuments,
   IconTemplateOnboarding,
@@ -143,14 +148,22 @@ const CONSULTING_APPS = [
 /** Section 7's three cards: sell, sign, get paid, in the brief's order. Text only. */
 const SELL_BILL_CARDS = [
   {
+    icon: IconCreditCard,
+    // The glyphs carry different padding in their boxes, so each takes its
+    // own size to land at the same optical weight in the tile.
+    iconSize: "size-6",
     title: "Retainers",
     body: "Bill monthly retainers as subscriptions clients pay by card or ACH.",
   },
   {
+    icon: IconPen,
+    iconSize: "size-4",
     title: "Statements of work",
     body: "Send contracts clients sign online, with a full audit trail.",
   },
   {
+    icon: IconApp,
+    iconSize: "size-6",
     title: "Packaged services",
     body: "Sell a strategy session or an audit package through your store.",
   },
@@ -422,29 +435,31 @@ export default function ConsultingClientPortalPage() {
         </section>
         <GridDivider />
 
-        {/* 7. Sell and bill (V7 held). Three feature cards with UI mockups. */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
+        {/* 7. Sell and bill. Split heading, then three open columns on the
+            section's own hairlines, each with a small icon tile. */}
+        <section className="mx-auto max-w-[1200px]">
           <Reveal>
-            <div className="text-center">
-              <h2 className="type-h2 mx-auto max-w-3xl text-balance">
-                Sell, sign, and get paid,
-                <br />
-                in the same place
+            <div className="grid gap-6 px-6 py-16 md:grid-cols-2 md:items-start md:gap-12 md:px-10 md:pb-16 md:pt-24">
+              <h2 className="type-h2 max-w-2xl text-balance">
+                Sell, sign, and get paid, in the same place
               </h2>
+              <p className="max-w-xl text-muted-foreground md:mt-2">
+                Bill retainers, send statements of work, and sell packaged
+                services from the portal your clients already use.
+              </p>
             </div>
-            <div className="mt-12 overflow-hidden rounded-3xl ring-1 ring-[var(--border)] md:mt-14">
-              <div className="grid divide-y divide-[var(--border)] md:grid-cols-3 md:divide-x md:divide-y-0">
-                {SELL_BILL_CARDS.map((card) => (
-                  <div key={card.title} className="flex flex-col p-8 md:p-10">
-                    <h3 className="text-base leading-snug">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {card.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid divide-y divide-[var(--border)] border-t border-[var(--border)] md:grid-cols-3 md:divide-x md:divide-y-0">
+              {SELL_BILL_CARDS.map(({ icon: Icon, iconSize, title, body }) => (
+                <div key={title} className="flex flex-col px-6 py-10 md:px-10 md:py-12">
+                  <span className="flex size-10 items-center justify-center rounded-[10px] border border-[var(--border)] bg-background text-foreground">
+                    <Icon className={iconSize} />
+                  </span>
+                  <h3 className="mt-8 text-base leading-snug">{title}</h3>
+                  <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-muted-foreground">
+                    {body}
+                  </p>
+                </div>
+              ))}
             </div>
           </Reveal>
         </section>
