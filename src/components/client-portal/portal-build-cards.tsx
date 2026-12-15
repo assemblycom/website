@@ -1002,7 +1002,7 @@ export function DescribeCard({
                     // over artwork reads as a glow around the box.
                     "[--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e]"
                   : ""
-              } ${plain ? `${R_PANEL} gap-[26px]` : R_CHROME} border bg-[var(--mock-window)] text-[color:var(--mock-ink)] ${LINE} ${
+              } ${plain ? `${R_PANEL} gap-[26px]` : R_WINDOW} border bg-[var(--mock-window)] text-[color:var(--mock-ink)] ${LINE} ${
                 plain
                   ? // py-6 against the rail's p-4. The box is sized by its content
                     // and at p-4 it measured 92px — a sentence and a control row
@@ -1319,7 +1319,7 @@ export function QuestionWindow({
     // WINDOW without its hairline: on the dark ground the white card holds
     // its own edge, and the line read as a second frame around it.
     <div
-      className={`flex flex-col overflow-hidden ${R_CHROME} bg-[var(--mock-window)] text-[color:var(--mock-ink)] ${className}`}
+      className={`flex flex-col overflow-hidden ${R_WINDOW} bg-[var(--mock-window)] text-[color:var(--mock-ink)] ${className}`}
     >
       <div className="flex flex-col gap-1.5 px-4 pb-3 pt-3.5">
         <span className={`pb-1 text-[color:var(--mock-ink)] ${UI_PRIMARY}`}>
