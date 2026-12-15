@@ -50,7 +50,7 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.consultingClientPortal);
 
 /** Both hero leads share this measure, so they cannot drift apart. */
 const HERO_LEAD =
-  "type-lead max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-start-1 lg:pt-2";
+  "type-lead max-w-[34rem] text-muted-foreground md:text-pretty lg:col-start-2 lg:row-start-1 lg:pt-2";
 
 /** Section 5's rail. Three steps, in the brief's wording. */
 const BUILD_STEPS = [

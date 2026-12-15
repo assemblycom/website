@@ -132,7 +132,7 @@ export function PortalBuild({
             {heading}
           </h2>
           {body ? (
-            <p className="mx-auto mt-4 max-w-2xl text-balance text-muted-foreground">
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-balance">
               {body}
             </p>
           ) : null}
