@@ -1322,6 +1322,9 @@ export function QuestionWindow({
    */
   framed?: boolean;
 }) {
+  // Live, like the rail's other mocks: options light on hover and a click
+  // moves the pick, so the step reads as a question you can answer.
+  const [choice, setChoice] = useState(picked);
   const body = (
     // WINDOW without its hairline: on the dark ground the white card holds
     // its own edge, and the line read as a second frame around it.
@@ -1337,14 +1340,15 @@ export function QuestionWindow({
           {question}
         </span>
         {options.map((option, i) => {
-          const on = i === picked;
+          const on = i === choice;
           return (
             <div
               key={option}
-              className={`flex items-center gap-2.5 ${R_CHROME} border px-2.5 py-[7px] ${
+              onClick={() => setChoice(i)}
+              className={`flex cursor-pointer items-center gap-2.5 ${R_CHROME} border px-2.5 py-[7px] transition-colors duration-150 ${
                 on
                   ? `border-[var(--mock-line)] bg-[var(--mock-well)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]`
-                  : LINE
+                  : `${LINE} hover:bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] [&:hover>span:last-child]:text-[color:var(--mock-ink)]`
               }`}
             >
               {/* Same marks as the plan checklist: filled with a check
@@ -1359,7 +1363,7 @@ export function QuestionWindow({
                 )}
               </span>
               <span
-                className={`min-w-0 flex-1 truncate ${UI_PRIMARY} ${
+                className={`min-w-0 flex-1 truncate transition-colors duration-150 ${UI_PRIMARY} ${
                   on
                     ? "text-[color:var(--mock-ink)]"
                     : "text-[color:var(--mock-ink-soft)]"
@@ -1372,7 +1376,7 @@ export function QuestionWindow({
         })}
         <div className="flex justify-end pt-1">
           <span
-            className={`${R_CHROME} bg-[var(--mock-ink)] px-2.5 py-[5px] text-[color:var(--mock-window)] ${UI_SECONDARY}`}
+            className={`cursor-pointer ${R_CHROME} bg-[var(--mock-ink)] px-2.5 py-[5px] text-[color:var(--mock-window)] transition-opacity hover:opacity-85 ${UI_SECONDARY}`}
           >
             Next
           </span>

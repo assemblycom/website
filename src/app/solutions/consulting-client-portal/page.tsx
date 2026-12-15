@@ -85,8 +85,10 @@ const PLAN_GROUND =
 const DESCRIBE_PHOTO = "/images/solutions/consulting-describe-tee.webp";
 const BUILD_GROUND =
   "var(--ground-build) center / cover no-repeat";
-/** A deep teal, so the portal's sidebar belongs to the teal ground behind it. */
-const BUILD_SIDEBAR = "bg-[#1B3432] text-white";
+/** A deep indigo: the teal is the ground's own gradient, so the sidebar takes
+ *  the blue from the step before it and stands off the teal instead of
+ *  repeating it. */
+const BUILD_SIDEBAR = "bg-[#2A2F57] text-white";
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
 // The "after" card draws on its own artwork, like the Plan and Build cards.
