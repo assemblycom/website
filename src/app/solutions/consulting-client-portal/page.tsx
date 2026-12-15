@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FootBlur } from "@/components/ui/foot-blur";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
-import { VisualSlot } from "@/components/ui/visual-slot";
+import { ConsultingCrmVisual } from "@/components/solutions/consulting-crm-visual";
 import { ConsultingHeroVisual } from "@/components/solutions/consulting-hero-visual";
-import { ConsultingLoginsVisual } from "@/components/solutions/consulting-logins-visual";
-import { LoginsVisual } from "@/components/solutions/accounting-logins-visual";
-import { IconHome } from "@/components/home/mock-icons";
+import { ConsultingToolsCards } from "@/components/solutions/consulting-tools-cards";
+import { HeroDevice } from "@/components/solutions/hero-device";
+import { ConsultingSignInVisual } from "@/components/solutions/consulting-signin-visual";
 import { PortalSocialProof } from "@/components/client-portal/portal-social-proof";
-import { PortalProblem } from "@/components/client-portal/portal-problem";
 import { PortalBuild } from "@/components/client-portal/portal-build";
 import {
   BuildCard,
   DescribeCard,
   PlanCard,
+  QuestionWindow,
 } from "@/components/client-portal/portal-build-cards";
 import { PortalReadyMade } from "@/components/client-portal/portal-ready-made";
 import {
@@ -72,12 +71,15 @@ const BUILD_STEPS = [
 
 /** Section 5's Plan and Build cards draw on their own artwork, not the shared grounds. */
 const PLAN_GROUND = "url(/images/solutions/consulting-plan-ground.webp) center / cover no-repeat";
+/** Section 5's Describe card: its own photograph in place of the shared phone shot. */
+const DESCRIBE_PHOTO = "/images/solutions/consulting-describe-tee.webp";
 const BUILD_GROUND = "url(/images/solutions/consulting-build-ground.webp) center / cover no-repeat";
 /** A deep teal, so the portal's sidebar belongs to the teal ground behind it. */
 const BUILD_SIDEBAR = "bg-[#1B3432] text-white";
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
 // The "after" card draws on its own artwork, like the Plan and Build cards.
+const LOGINS_BG = "url(/images/solutions/consulting-logins-ground.webp) center / cover no-repeat";
 const AFTER_BG = "url(/images/solutions/consulting-after-ground.webp) center / cover no-repeat";
 
 const CONSULTING_APPS = [
@@ -93,9 +95,10 @@ const CONSULTING_APPS = [
     title: "Project tracker",
     description: "Milestones and progress per engagement.",
     foundation: "Projects",
-    // A tall glyph (145×184) whose solid card sits low-right: sized by height
-    // to match the square siblings, and nudged up to centre its mass.
-    icon: <IconTemplateProjects className="h-[30px] w-auto -translate-y-[1px]" />,
+    // A tall glyph (145×184) whose solid card sits low-right, under a pale pen
+    // that barely reads on the tile: sized by height to match the square
+    // siblings, and shifted so the dark card (what the eye sees) is centred.
+    icon: <IconTemplateProjects className="h-[30px] w-auto -translate-x-[2.5px] -translate-y-[2px]" />,
   },
   {
     slug: "new-client-intake",
@@ -221,6 +224,7 @@ const CONSULTING_FAQS: FAQEntry[] = [
   },
   {
     question: "Will my clients see my brand or Assembly's?",
+    shortQuestion: "Do clients see my brand?",
     answer:
       "Yours. Your logo and colors come on every plan, and your own domain with the Assembly badge removed starts on Professional.",
   },
@@ -237,6 +241,7 @@ const CONSULTING_FAQS: FAQEntry[] = [
   },
   {
     question: "Can I build tools specific to my practice?",
+    shortQuestion: "Can I build my own tools?",
     answer:
       "Yes. Describe the tool, approve the plan, and it appears in your client experience with sign-in and your branding.",
   },
@@ -310,15 +315,12 @@ export default function ConsultingClientPortalPage() {
             </div>
           </div>
 
-          {/* V1 — Fieldstone Advisory's branded client home, the same tray the
+          {/* V1 — Fieldstone's branded client experience, onboarding open; the same tray the
               marketing-agency and accounting heroes run. */}
           <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
-            <div className="relative mx-auto h-[280px] max-w-[1040px] overflow-hidden rounded-t-xl md:h-[391px]">
-              <div className="absolute inset-x-0 top-0 h-[520px] md:h-[560px]">
-                <ConsultingHeroVisual />
-              </div>
-              <FootBlur className="sm:hidden" />
-            </div>
+            <HeroDevice>
+              <ConsultingHeroVisual />
+            </HeroDevice>
           </div>
 
           <PortalSocialProof />
@@ -331,34 +333,26 @@ export default function ConsultingClientPortalPage() {
 
         {/* 3. Problem. Before/after: the pile of tool logins, then the one
             branded front door that replaces them. */}
-        <PortalProblem
-          split
-          heading={
-            <>
-              Stop running clients across five tools
-            </>
-          }
-          body="Files in a shared drive, decisions in email, updates in Slack, invoices somewhere else. Busy clients won't log in to five tools, so they email you instead."
-          sides={[]}
-          trayImage="/images/solutions/consulting-logins-ground.webp"
-          screens={
-            <div className="h-[340px] md:h-[480px]">
-              <ConsultingLoginsVisual />
+        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
+          <Reveal>
+            <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
+              <h2 className="type-h2 max-w-2xl text-balance">
+                Stop running clients across five tools
+              </h2>
+              <p className="max-w-xl text-muted-foreground md:mt-2">
+                Files in a shared drive, decisions in email, updates in Slack,
+                invoices somewhere else. Busy clients won&apos;t log in to five
+                tools, so they email you instead.
+              </p>
             </div>
-          }
-          afterBackground={AFTER_BG}
-          afterScreens={
-            <LoginsVisual
-              tools={[
-                {
-                  name: "Fieldstone Advisory",
-                  host: "portal.fieldstoneadvisory.com",
-                  icon: <IconHome className="size-[16px]" />,
-                },
-              ]}
-            />
-          }
-        />
+            <div className="mt-10 md:mt-12">
+              <ConsultingToolsCards
+                beforeBackground={LOGINS_BG}
+                afterBackground={AFTER_BG}
+              />
+            </div>
+          </Reveal>
+        </section>
         <GridDivider />
 
         {/* 4. One place per client (V4 held). Split header, picture below. */}
@@ -382,11 +376,12 @@ export default function ConsultingClientPortalPage() {
               </div>
             </div>
             <div className="mt-12 md:mt-14">
-              <VisualSlot
-                label="V4 — one place per client"
-                description="Browser at portal.fieldstoneadvisory.com. Kestrel Logistics' client home listing two engagements, Operations review (active) and Q1 planning sprint (complete), each with its latest file and next milestone. A message thread preview shows a reply sent from email. Static."
-                ratio="16 / 6"
-              />
+              {/* V4. Fieldstone's own sign-in, in the same frame as V6. */}
+              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
+                <div className="mx-auto h-[300px] max-w-[1040px] md:h-[400px]">
+                  <ConsultingSignInVisual />
+                </div>
+              </div>
             </div>
           </Reveal>
         </section>
@@ -396,20 +391,43 @@ export default function ConsultingClientPortalPage() {
             the consulting frames (V5) are the restyle. */}
         <PortalBuild
           heading="Build what makes your firm unique"
-          body="Describe the tool your practice needs, answer a few questions, and approve the plan. It appears in your client experience with sign-in and your branding."
+          body="Describe the tool your practice needs and approve the plan. It shows up in your branded client experience."
           steps={BUILD_STEPS.map((step, i) => ({
             ...step,
             visual: [
-              <DescribeCard key="d" />,
-              <PlanCard key="p" background={PLAN_GROUND} />,
-              <BuildCard key="b" background={BUILD_GROUND} sidebar={BUILD_SIDEBAR} />,
+              <DescribeCard
+                key="d"
+                photo={DESCRIBE_PHOTO}
+                photoClassName="object-[8%_50%] origin-bottom scale-[1.3]"
+                photoUnoptimized
+                photoGrain
+                phonePrompt="Add a project tracker for each client."
+                phoneNarrow
+                showAuto
+              />,
+              <PlanCard
+                key="p"
+                background={PLAN_GROUND}
+                scene={
+                  <QuestionWindow
+                    question="Who should see each project?"
+                    options={[
+                      "Only the client it's for",
+                      "Every client",
+                      "Just your team",
+                    ]}
+                    picked={0}
+                  />
+                }
+              />,
+              <BuildCard key="b" background={BUILD_GROUND} sidebar={BUILD_SIDEBAR} soften />,
             ][i],
           }))}
           alignLeftOnMobile
           railLabel="How building works"
           cta={{ label: "Get started free", href: SIGNUP_URL }}
           link={{
-            label: "See how the app builder works",
+            label: "How it works",
             href: "/ai-app-builder",
           }}
         />
@@ -430,11 +448,13 @@ export default function ConsultingClientPortalPage() {
               </p>
             </div>
             <div className="mt-12 md:mt-14">
-              <VisualSlot
-                label="V6 — stakeholders"
-                description="A CRM built around companies: one client company with its contacts, each person seeing only the part of the account meant for them, and the team seeing the whole."
-                ratio="16 / 6"
-              />
+              {/* V6. Fieldstone's CRM, in the hero's frame: a grey tray with
+                  the window running off its foot. */}
+              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
+                <div className="mx-auto h-[300px] max-w-[1040px] md:h-[400px]">
+                  <ConsultingCrmVisual />
+                </div>
+              </div>
             </div>
           </Reveal>
         </section>
@@ -479,6 +499,7 @@ export default function ConsultingClientPortalPage() {
           body="Start with 30+ apps and templates. Install one, then reshape it by describing the change."
           picks={CONSULTING_APPS}
           link={{ label: "Browse all templates", href: "/templates" }}
+          primaryLink
         />
         <GridDivider />
       </div>

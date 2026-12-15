@@ -392,7 +392,7 @@ export function BrandedPortalVisual({
             not the claim on /ai-app-builder — what is being shown is WHERE the
             app lands — and anything busier pulls the eye off the nav beside
             it. A caller that IS about the app passes its own screen. */}
-        <div className="flex min-h-0 flex-1 flex-col gap-3.5 px-5 py-4">
+        <div className="flex min-h-0 flex-1 flex-col gap-3.5 px-5 py-4 max-md:gap-3 max-md:px-3.5 max-md:py-3">
           {children ??
             [
               "Last year's return",

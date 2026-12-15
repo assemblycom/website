@@ -5,7 +5,6 @@ import {
 import {
   IconBloomhouseMark,
   IconCalendarDays,
-  IconChevronDown,
   IconFilter,
   IconMegaphone,
   IconPenNib,
@@ -133,6 +132,12 @@ const PROJECTS = [
 /** A bordered control in the toolbar: Search, Filters, the view group. */
 const CONTROL = `flex h-[26px] items-center rounded-[4px] border bg-[var(--mock-window)] ${LINE}`;
 
+/** Where a bar starts on a phone: its own week, or 3px inside the scrolled
+    view's left edge if it began before it. */
+function phoneStart(from: number) {
+  return from < PHONE_SCROLL ? PHONE_SCROLL * WEEK + 3 : from * WEEK;
+}
+
 function TrackerScreen() {
   return (
     <>
@@ -146,9 +151,8 @@ function TrackerScreen() {
           Search
         </span>
         <span
-          // Icon-only on a phone, as the product collapses it, so Search
-          // can take the row.
-          className={`${CONTROL} shrink-0 gap-1.5 px-2 text-[color:var(--mock-ink)] max-sm:w-[26px] max-sm:justify-center max-sm:px-0 ${MOCK_SECONDARY}`}
+          // Gone on a phone, so Search can take the row.
+          className={`${CONTROL} shrink-0 gap-1.5 px-2 text-[color:var(--mock-ink)] max-sm:hidden ${MOCK_SECONDARY}`}
         >
           <IconFilter className="size-[12px]" />
           <span className="max-sm:hidden">Filters</span>
@@ -187,6 +191,9 @@ function TrackerScreen() {
           running out. */}
       <div
         className={`relative min-h-0 flex-1 overflow-hidden rounded-[6px] border ${LINE}`}
+        // A size container, so a bar on a phone can end 3px inside the
+        // table's right border (100cqw) with its rounded end showing.
+        style={{ containerType: "inline-size" }}
       >
         {/* The scroll edge: a slight blur just inside the right border, the
             cue that the table carries on. A blur rather than a fade to the
@@ -246,24 +253,25 @@ function TrackerScreen() {
 
             <div className="relative pt-4 flex flex-col gap-[7px]">
               {PROJECTS.map(({ name, owner, from, weeks, tone }) => (
-                // On a phone the scale is scrolled PHONE_SCROLL weeks on, so a
-                // bar that began earlier would carry its name off the left
-                // edge. --clip pads it back into view, the way a Gantt keeps
-                // a scrolled bar's label pinned to the visible start.
                 <span
                   key={name}
-                  className={`flex h-[22px] items-center gap-1.5 rounded-[4px] pl-1 pr-2 max-sm:pl-[var(--clip)] ${TONE[tone]}`}
+                  // On a phone a bar never runs under the table's border:
+                  // one that started before the scrolled view starts 3px
+                  // inside the left edge, one that runs on ends 3px inside
+                  // the right, so every bar keeps its rounded ends.
+                  className={`ml-[var(--ml)] flex h-[22px] w-[var(--w)] items-center gap-1.5 rounded-[4px] pl-[2px] pr-2 max-sm:ml-[var(--ml-p)] max-sm:w-[var(--w-p)] ${TONE[tone]}`}
                   style={
                     {
-                      marginLeft: from * WEEK,
-                      width: weeks * WEEK,
-                      "--clip": `${Math.max(0, (PHONE_SCROLL - from) * WEEK) + 4}px`,
+                      "--ml": `${from * WEEK}px`,
+                      "--w": `${weeks * WEEK}px`,
+                      "--ml-p": `${phoneStart(from)}px`,
+                      "--w-p": `calc(min(${(from + weeks) * WEEK}px, ${PHONE_SCROLL * WEEK}px + 100cqw - 3px) - ${phoneStart(from)}px)`,
                     } as React.CSSProperties
                   }
                 >
                   {/* Optically centred, as in ProgressMock: two capitals sit
                       high in a box-centred disc. */}
-                  <span className="flex size-[14px] shrink-0 items-center justify-center rounded-full bg-white text-[7px] font-medium leading-none text-[color:#101114]">
+                  <span className={`flex size-[18px] shrink-0 items-center justify-center rounded-full bg-white font-medium text-[color:#101114] ${MOCK_MICRO}`}>
                     <span className="block translate-y-[0.1em]">{owner}</span>
                   </span>
                   <span
@@ -291,11 +299,8 @@ export function AgencyHeroVisual() {
         // The nav row's name, so the two agree, and a step under the shared
         // title size: beside a toolbar and a dated scale, 13.5px read as a
         // page heading rather than an app's title bar.
-        <span
-          className={`flex items-center gap-1.5 whitespace-nowrap ${MOCK_BODY}`}
-        >
+        <span className={`block min-w-0 truncate ${MOCK_BODY}`}>
           Project tracker
-          <IconChevronDown className="size-[9px] text-[color:var(--mock-ink-soft)]" />
         </span>
       }
       headerAction={

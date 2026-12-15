@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { FootBlur } from "@/components/ui/foot-blur";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { AgencyHeroVisual } from "@/components/solutions/agency-hero-visual";
+import { HeroDevice } from "@/components/solutions/hero-device";
 import { AgencyLoginsVisual } from "@/components/solutions/agency-logins-visual";
 import { AgencyViewsVisual } from "@/components/solutions/agency-views-visual";
 import {
@@ -203,7 +203,7 @@ export default function MarketingAgencyClientPortalPage() {
                 Alternatives kept for a quick swap: "Your marketing agency,
                 rebuilt for the AI era" and "Run every client relationship
                 from one branded place". */}
-            <h1 className="type-display max-w-[30ch] text-balance lg:col-start-1">
+            <h1 className="type-display max-w-[30ch] text-balance max-sm:text-wrap lg:col-start-1">
               Make working with your marketing agency feel effortless
             </h1>
             {/* Two leads, one measure — the pair the accounting page already
@@ -278,14 +278,9 @@ export default function MarketingAgencyClientPortalPage() {
                 tray is content-sized and so drifts a little between these two
                 widths, where this one is fixed — they are matched at the two
                 breakpoints the page actually declares, not at every width. */}
-            <div className="relative mx-auto h-[280px] max-w-[1040px] overflow-hidden rounded-t-xl md:h-[391px]">
-              <div className="absolute inset-x-0 top-0 h-[860px]">
-                <AgencyHeroVisual />
-              </div>
-              {/* On a phone the crop is the window's foot, so it softens there
-                  rather than at the timeline's right edge. */}
-              <FootBlur className="sm:hidden" />
-            </div>
+            <HeroDevice windowInner="h-[860px]">
+              <AgencyHeroVisual />
+            </HeroDevice>
           </div>
 
           <PortalSocialProof />
