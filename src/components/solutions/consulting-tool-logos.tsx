@@ -1,8 +1,8 @@
-// The five tools a client is asked to log in to, as cards on a slowly turning
-// wheel. The wheel's centre sits well below the frame, so only the top of its
-// arc shows: the cards rise in from the left, crest, and fall away right, and
-// the frame's edges fade them out. The five repeat round the wheel so the arc
-// is always full. Reduced motion holds the wheel still.
+// The five tools a client is asked to log in to, as tiles laid on an
+// isometric floor: the floor is tilted back and turned 45 degrees, each tile
+// lifts off it on its own beat, and a soft shadow stays on the floor below.
+// The floor carries a faint grid that fades out at its edges. Reduced motion
+// holds the tiles still.
 
 function DriveLogo() {
   return (
@@ -60,36 +60,53 @@ const TOOLS = [
   },
 ];
 
-/** The five, four times round: 20 cards, 18 degrees apart. */
-const CARDS = Array.from({ length: 4 }, () => TOOLS).flat();
-const STEP = 360 / CARDS.length;
+/** Where each tile sits on the floor, in px from its centre. */
+const SPOTS: [number, number][] = [
+  [-150, -40],
+  [-10, -150],
+  [10, 10],
+  [150, -60],
+  [-60, 140],
+];
 
 export function ConsultingToolLogos() {
   return (
     <div
       role="img"
       aria-label={TOOLS.map((t) => t.name).join(", ")}
-      className="relative h-[230px] w-full overflow-hidden [--r:430px] [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] md:h-[300px] md:[--r:640px]"
+      className="relative h-[260px] w-full overflow-hidden sm:h-[340px] md:h-[460px]"
     >
-      {/* The wheel: a zero-size point at the circle's centre, below the
-          frame, that turns. Each card hangs off it at its own angle. */}
-      <div className="absolute left-1/2 top-[calc(var(--r)+80px)] size-0 motion-safe:animate-[spin_90s_linear_infinite] md:top-[calc(var(--r)+100px)]">
-        {CARDS.map((tool, i) => (
-          <div
-            key={i}
-            className="absolute left-0 top-0"
-            style={{
-              transform: `rotate(${i * STEP}deg) translateY(calc(var(--r) * -1))`,
-            }}
-          >
-            <div className="flex h-[104px] w-[80px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-between rounded-[14px] border border-[#eeeff1] bg-[var(--surface)] px-2 pb-2.5 pt-6 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.25)] md:h-[136px] md:w-[104px] md:rounded-[16px] md:pt-8 [[data-theme=dark]_&]:border-[#262626] [[data-theme=dark]_&]:bg-[#141414] [[data-theme=dark]_&]:shadow-[0_14px_36px_-14px_rgba(0,0,0,0.8)]">
-              <span className="size-8 md:size-10">{tool.logo}</span>
-              <span className="text-[10px] text-muted-foreground md:text-xs">
-                {tool.name}
-              </span>
-            </div>
-          </div>
-        ))}
+      <div className="absolute left-1/2 top-1/2 size-0 scale-[0.72] [transform-style:preserve-3d] sm:scale-90 md:scale-100">
+        <div
+          className="absolute left-0 top-0 [transform-style:preserve-3d]"
+          style={{ transform: "rotateX(55deg) rotateZ(-45deg)" }}
+        >
+          {/* The floor's grid, fading out from the middle. */}
+          <div className="absolute -left-[320px] -top-[320px] size-[640px] bg-[linear-gradient(to_right,#e9eaed_1px,transparent_1px),linear-gradient(to_bottom,#e9eaed_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(closest-side,black,transparent)] [[data-theme=dark]_&]:bg-[linear-gradient(to_right,#202020_1px,transparent_1px),linear-gradient(to_bottom,#202020_1px,transparent_1px)]" />
+          {TOOLS.map((tool, i) => {
+            const [x, y] = SPOTS[i];
+            return (
+              <div
+                key={tool.name}
+                className="absolute [transform-style:preserve-3d]"
+                style={{ left: x - 56, top: y - 56 }}
+              >
+                {/* Shadow on the floor. */}
+                <div className="absolute inset-0 rounded-[22px] bg-black/[0.06] blur-md [[data-theme=dark]_&]:bg-black/60" />
+                <div
+                  className="relative flex size-[112px] items-center justify-center rounded-[22px] border border-[#eeeff1] bg-white p-7 [transform:translateZ(28px)] motion-safe:animate-[iso-float_7s_ease-in-out_infinite] [[data-theme=dark]_&]:border-[#2a2a2a] [[data-theme=dark]_&]:bg-[#161616]"
+                  style={{ animationDelay: `${i * -1.4}s` }}
+                >
+                  {/* Logos turn back against the floor's 45 degrees so they
+                      read upright-ish on the tile. */}
+                  <span className="block size-full [transform:rotateZ(45deg)]">
+                    {tool.logo}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

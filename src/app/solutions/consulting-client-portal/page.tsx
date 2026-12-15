@@ -279,15 +279,22 @@ export default function ConsultingClientPortalPage() {
         <GridRails />
         <GridDivider fullBleed />
 
-        {/* 3. Problem: the five tools a client is asked to log in to, rising
-            in one by one, over the section's title. */}
-        <section className="mx-auto max-w-[1200px] overflow-hidden px-6 py-20 md:px-10 md:py-32">
+        {/* 3. Problem. Text on the left; on the right, the five tools a
+            client is asked to log in to, as tiles on an isometric floor. */}
+        <section className="mx-auto max-w-[1200px] overflow-hidden px-6 py-16 md:px-10 md:py-20">
           <Reveal>
-            <div className="flex flex-col items-center text-center">
+            <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <h2 className="type-h2 max-w-xl md:text-balance">
+                  Stop running clients across five tools
+                </h2>
+                <p className="mt-5 max-w-md text-muted-foreground">
+                  Files in a shared drive, decisions in email, updates in
+                  Slack, invoices somewhere else. Busy clients won&apos;t log
+                  in to five tools, so they email you instead.
+                </p>
+              </div>
               <ConsultingToolLogos />
-              <h2 className="type-h2 mt-6 max-w-2xl md:mt-8 md:text-balance">
-                Stop running clients across five tools
-              </h2>
             </div>
           </Reveal>
         </section>
