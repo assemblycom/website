@@ -30,8 +30,6 @@ import {
   type Shoutout,
 } from "@/components/year-in-review/customer-shoutouts";
 
-// Figures, credits and the earlier releases are placeholders until the final
-// numbers and names are in, so the layout can be reviewed first.
 export const metadata: Metadata = pageMetadata({
   title: "The final Assembly launch of 2026",
   description:
@@ -54,7 +52,7 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Client home redesign",
-        team: ["Adam", "Ana", "Dovid", "Marlon", "Vivienne"],
+        team: ["Ana", "Dovid", "Marlon", "Vivienne"],
         partner: "Outside",
         visual: <ClientHomeMock />,
       },
@@ -102,11 +100,11 @@ const MONTHS: CalendarMonth[] = [
       },
       {
         name: "Bulk actions",
-        team: ["Ari", "Sal"],
+        team: ["Sal"],
       },
       {
         name: "Client search",
-        team: ["Kevin", "Amelia", "Adam"],
+        team: ["Kevin", "Amelia"],
       },
     ],
   },
@@ -160,27 +158,23 @@ const DECEMBER: SpotlightFeature[] = [
   {
     name: "Your AI agents can use your app data",
     description:
-      "With Assembly’s MCP, ChatGPT and Claude can now work in every app in your workspace: look up and update its data, take actions, and run analysis.",
+      "AI agents like ChatGPT and Claude can now access and take actions for every app in your workspace, thanks to Assembly’s MCP and updated custom connector. Assembly’s MCP allows Claude and ChatGPT to access and update the data in the custom apps you’ve built with AI, take actions, and do analysis.",
     visual: <AgentAppDataMock />,
   },
   {
     name: "Your custom apps can share data",
     description:
-      "Ask the app builder to connect two apps. A client-facing project tracker can feed your KPI goals app, deadlines can show up in your calendar app, and meeting notes can update a customer wiki.",
+      "Ask the app builder to let two apps talk to each other and share data. Your client-facing project tracker can share projects into an internal KPI goals app, project deadlines can also show up on your calendar app, and meeting notes can be used to update an internal customer wiki.",
     visual: <ShareDataMock />,
   },
   {
     name: "Restore previous version history",
     description:
-      "Each publish is saved as a version with a short name for what changed. Preview any compatible version and restore it in one step. Your app's data stays as it is.",
+      "Every time you publish an app, Assembly saves that version with a short name for what changed. See all versions in a historical log, then preview and restore any compatible version in one step. Your app’s database stays as it is.",
     visual: <VersionHistoryMock />,
   },
 ];
 
-// Fractional Video's quote hasn't come in yet; the lorem ipsum holds its row
-// at the length a real quote will run to.
-const QUOTE_PLACEHOLDER =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation.";
 const SHOUTOUTS: Shoutout[] = [
   {
     company: "Advertai Marketing",
@@ -207,7 +201,8 @@ const SHOUTOUTS: Shoutout[] = [
     company: "Fractional Video",
     logo: "fractional-video",
     name: "Brandan Baki",
-    quote: QUOTE_PLACEHOLDER,
+    quote:
+      "Assembly has helped us evolve beyond a traditional video production studio by making it incredibly easy to build custom tools and technology around what our clients actually need.",
   },
 ];
 
