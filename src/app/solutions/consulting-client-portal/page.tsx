@@ -377,6 +377,7 @@ export default function ConsultingClientPortalPage() {
                       key="b"
                       background={BUILD_GROUND}
                       sidebar={BUILD_SIDEBAR}
+                      footBlur={false}
                       soften
                     />,
                   ][i]

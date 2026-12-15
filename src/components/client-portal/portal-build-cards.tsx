@@ -2829,7 +2829,10 @@ export function BuildCard({
   background = PANEL_BG,
   sidebar,
   soften = false,
+  footBlur = true,
 }: SceneProps & {
+  /** The phone foot blur in the rail. Off for a page that wants a clean cut. */
+  footBlur?: boolean;
   /**
    * Blurs the ground slightly and lays a finer grain over it. For a page whose
    * picture carries a coarse baked-in grain that reads as noise at card size.
@@ -3394,7 +3397,7 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
           foot, and a hard cut there read as the screen stopping. The shared
           progressive blur softens it into the edge, as the comparison pages'
           phone windows do. */}
-      {!plain && <FootBlur className="sm:hidden" />}
+      {!plain && footBlur && <FootBlur className="sm:hidden" />}
     </>
   );
 }
