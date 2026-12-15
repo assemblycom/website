@@ -5,7 +5,6 @@ import {
   IconTrackerSliders,
 } from "@/components/home/mock-icons";
 import {
-  MOCK_MICRO,
   MOCK_PRIMARY,
   MOCK_SECONDARY,
   MOCK_TITLE,
@@ -245,7 +244,7 @@ function Interests({ tags }: { tags?: string[] }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className={`truncate rounded-[4px] px-1.5 py-[3px] ${TAG_TINT[tag] ?? "bg-[var(--mock-well-2)] text-[color:var(--mock-ink)]"} ${MOCK_MICRO}`}
+          className={`inline-flex items-center truncate rounded-full px-2 py-[4px] ${TAG_TINT[tag] ?? "bg-[var(--mock-well-2)] text-[color:var(--mock-ink)]"} ${MOCK_SECONDARY}`}
         >
           {tag}
         </span>
