@@ -24,6 +24,9 @@ const STONE = "#3D3530";
     the art and the stone button read as a pair rather than one brown block. */
 const SLATE = "#2F3F4A";
 
+/** Tileable grey noise, the same grain the build cards use. */
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
 /**
  * The panel's texture: a field of horizontal bars in columns, each bar's
  * thickness set by a slow wave plus a little noise, so it reads as a coarse
@@ -101,9 +104,20 @@ export function ConsultingSignInVisual() {
         {/* The practice's panel. */}
         <div
           className="relative flex w-1/2 shrink-0 items-center overflow-hidden justify-center text-white max-md:hidden"
-          style={{ backgroundColor: SLATE }}
+          style={{
+            backgroundColor: SLATE,
+            // A soft light from the top left over a slightly deeper slate,
+            // so the panel has some depth instead of one flat fill.
+            backgroundImage:
+              "radial-gradient(120% 90% at 15% 10%, rgba(140,185,210,0.32), transparent 60%), radial-gradient(90% 70% at 90% 95%, rgba(20,28,34,0.55), transparent 70%)",
+          }}
         >
           <BarField />
+          {/* Grain over everything, so it reads as a surface, not a flat vector. */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
+            style={{ backgroundImage: GRAIN, backgroundSize: "160px 160px" }}
+          />
         </div>
 
         {/* The sign-in. */}
