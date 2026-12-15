@@ -1,8 +1,8 @@
 // The five tools a client is asked to log in to, as tiles laid on an
 // isometric floor: the floor is tilted back and turned 45 degrees, each tile
-// lifts off it on its own beat, and a soft shadow stays on the floor below.
-// The floor carries a faint grid that fades out at its edges. Reduced motion
-// holds the tiles still.
+// stands just off it, and a soft shadow sits on the floor below.
+// The floor carries a faint grid that fades out at its edges. Still: no
+// motion.
 
 function DriveLogo() {
   return (
@@ -94,8 +94,7 @@ export function ConsultingToolLogos() {
                 {/* Shadow on the floor. */}
                 <div className="absolute inset-0 rounded-[22px] bg-black/[0.06] blur-md [[data-theme=dark]_&]:bg-black/60" />
                 <div
-                  className="relative flex size-[112px] items-center justify-center rounded-[22px] border border-[#eeeff1] bg-white p-7 [transform:translateZ(28px)] motion-safe:animate-[iso-float_7s_ease-in-out_infinite] [[data-theme=dark]_&]:border-[#2a2a2a] [[data-theme=dark]_&]:bg-[#161616]"
-                  style={{ animationDelay: `${i * -1.4}s` }}
+                  className="relative flex size-[112px] items-center justify-center rounded-[22px] border border-[#eeeff1] bg-white p-7 [transform:translateZ(28px)] [[data-theme=dark]_&]:border-[#2a2a2a] [[data-theme=dark]_&]:bg-[#161616]"
                 >
                   {/* Logos turn back against the floor's 45 degrees so they
                       read upright-ish on the tile. */}

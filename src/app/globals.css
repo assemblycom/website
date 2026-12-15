@@ -1116,17 +1116,6 @@ textarea:-webkit-autofill:focus {
   }
 }
 
-/* Tiles lifting off an isometric floor (consulting problem section). */
-@keyframes iso-float {
-  0%,
-  100% {
-    transform: translateZ(24px);
-  }
-  50% {
-    transform: translateZ(40px);
-  }
-}
-
 /* Gentle idle float for the customers hero cards. */
 @keyframes float {
   0%,
