@@ -4,7 +4,6 @@ import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import { ConsultingCrmVisual } from "@/components/solutions/consulting-crm-visual";
 import { ConsultingHeroVisual } from "@/components/solutions/consulting-hero-visual";
-import { ConsultingToolsCards } from "@/components/solutions/consulting-tools-cards";
 import { HeroDevice } from "@/components/solutions/hero-device";
 import { ConsultingSignInVisual } from "@/components/solutions/consulting-signin-visual";
 import { PortalSocialProof } from "@/components/client-portal/portal-social-proof";
@@ -81,8 +80,8 @@ const BUILD_STEPS = [
  * keep them apart without drawing an outline.
  */
 const GROUNDS =
-  "[--ground-plan:url(/images/solutions/consulting-plan-ground.webp)] [--ground-build:url(/images/solutions/consulting-build-ground.webp)] [--ground-logins:url(/images/solutions/consulting-logins-ground.webp)] [--ground-after:url(/images/solutions/consulting-after-ground.webp)] " +
-  "[[data-theme=dark]_&]:[--ground-plan:url(/images/solutions/consulting-plan-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-build:url(/images/solutions/consulting-build-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-logins:url(/images/solutions/consulting-logins-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-after:url(/images/solutions/consulting-after-ground-dark.webp)]";
+  "[--ground-plan:url(/images/solutions/consulting-plan-ground.webp)] [--ground-build:url(/images/solutions/consulting-build-ground.webp)] " +
+  "[[data-theme=dark]_&]:[--ground-plan:url(/images/solutions/consulting-plan-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-build:url(/images/solutions/consulting-build-ground-dark.webp)]";
 
 const PLAN_GROUND =
   "var(--ground-plan) center / cover no-repeat";
@@ -96,12 +95,6 @@ const BUILD_GROUND =
 const BUILD_SIDEBAR = "bg-[#2A2F57] text-white";
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
-// The "after" card draws on its own artwork, like the Plan and Build cards.
-const LOGINS_BG =
-  "var(--ground-logins) center / cover no-repeat";
-const AFTER_BG =
-  "var(--ground-after) center / cover no-repeat";
-
 const CONSULTING_APPS = [
   {
     slug: "proposal-builder",
@@ -286,25 +279,25 @@ export default function ConsultingClientPortalPage() {
         <GridRails />
         <GridDivider fullBleed />
 
-        {/* 3. Problem. Before/after: the pile of tool logins, then the one
-            branded front door that replaces them. */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
+        {/* 3. Problem, as one stat: a huge faded figure with the line that
+            explains it set over its foot. */}
+        <section className="mx-auto max-w-[1200px] overflow-hidden px-6 py-20 md:px-10 md:py-32">
           <Reveal>
-            <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
-              <h2 className="type-h2 max-w-2xl text-balance">
-                Stop running clients across five tools
+            <div className="flex flex-col items-center text-center">
+              <span
+                aria-hidden
+                className="select-none whitespace-nowrap bg-gradient-to-b from-foreground/[0.09] to-foreground/[0.02] bg-clip-text text-[clamp(140px,26vw,320px)] leading-[0.85] tracking-[-0.04em] text-transparent"
+              >
+                5 → 1
+              </span>
+              <h2 className="type-h2 relative -mt-[0.9em] max-w-xl md:-mt-[1.1em] md:text-balance">
+                Five client logins become one sign&#8209;in under your name
               </h2>
-              <p className="max-w-xl text-muted-foreground md:mt-2">
-                Files in a shared drive, decisions in email, updates in Slack,
-                invoices somewhere else. Busy clients won&apos;t log in to five
-                tools, so they email you instead.
+              <p className="mt-5 max-w-lg text-muted-foreground md:text-pretty">
+                Busy clients won&apos;t log in to Drive, Slack, and billing
+                separately, so they email you. One portal puts it all in one
+                place.
               </p>
-            </div>
-            <div className="mt-10 md:mt-12">
-              <ConsultingToolsCards
-                beforeBackground={LOGINS_BG}
-                afterBackground={AFTER_BG}
-              />
             </div>
           </Reveal>
         </section>
@@ -448,10 +441,10 @@ export default function ConsultingClientPortalPage() {
                 services from the portal your clients already use.
               </p>
             </div>
-            <div className="grid divide-y divide-[var(--border)] border-t border-[var(--border)] md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="grid divide-y divide-[#eeeff1] border-t border-[#eeeff1] md:grid-cols-3 md:divide-x md:divide-y-0 [[data-theme=dark]_&]:divide-[#262626] [[data-theme=dark]_&]:border-[#262626]">
               {SELL_BILL_CARDS.map(({ icon: Icon, iconSize, title, body }) => (
                 <div key={title} className="flex flex-col px-6 py-10 md:px-10 md:py-12">
-                  <span className="flex size-10 items-center justify-center rounded-[10px] border border-[var(--border)] bg-background text-foreground">
+                  <span className="flex size-10 items-center justify-center rounded-[10px] border border-[#eeeff1] bg-[var(--surface)] text-muted-foreground [[data-theme=dark]_&]:border-[#262626] [[data-theme=dark]_&]:bg-[#141414]">
                     <Icon className={iconSize} />
                   </span>
                   <h3 className="mt-8 text-base leading-snug">{title}</h3>
