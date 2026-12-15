@@ -33,20 +33,20 @@ export type LandingCard = {
 function Card({ badge, title, detail, trailing }: Omit<LandingCard, "key">) {
   return (
     <EarnPanel outline={false}>
-      <div className="flex items-center gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3.5">
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--mock-well-2)] text-xs [[data-theme=dark]_&]:bg-[var(--mock-well-3)] tabular-nums text-muted-foreground sm:size-8 sm:text-sm">
+      <div className="flex items-center gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-3.5 sm:py-3">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--mock-well-2)] text-xs [[data-theme=dark]_&]:bg-[var(--mock-well-2)] tabular-nums text-muted-foreground sm:size-7 sm:text-xs">
           {badge}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm leading-tight text-foreground sm:text-base">
+          <span className="block truncate text-sm leading-tight text-foreground">
             {title}
           </span>
-          <span className="mt-0.5 block truncate text-[11px] leading-tight text-muted-foreground sm:text-xs">
+          <span className="mt-0.5 block truncate text-[11px] leading-tight text-muted-foreground sm:text-[11.5px]">
             {detail}
           </span>
         </span>
         {trailing ? (
-          <span className="text-sm tabular-nums text-foreground sm:text-base">
+          <span className="text-sm tabular-nums text-foreground">
             {trailing}
           </span>
         ) : null}
@@ -178,7 +178,7 @@ export function LandingCards({
       />
       <div
         aria-hidden
-        className="relative w-full max-w-[280px] transition-opacity ease-out sm:max-w-[360px]"
+        className="relative w-full max-w-[280px] transition-opacity ease-out sm:max-w-[320px]"
         style={{
           opacity: clearing ? 0 : 1,
           transitionDuration: `${CLEAR_MS}ms`,

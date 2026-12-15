@@ -11,7 +11,7 @@ import {
   type LandingCard,
 } from "@/components/programs/landing-cards";
 
-const GLYPH = "size-4 opacity-70";
+const GLYPH = "size-3.5 opacity-70";
 const CLIENT = "Northwind Studio";
 
 // One client carried through the four steps beside it, in the same order.

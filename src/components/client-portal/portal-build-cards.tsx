@@ -20,7 +20,7 @@ import Image from "next/image";
 import { MockFit } from "@/components/templates/mock-fit";
 import { fadeMask } from "@/components/ui/fade-mask";
 import { FootBlur } from "@/components/ui/foot-blur";
-import { PANEL_BG } from "@/components/comparison/brand-panel";
+import { GRAIN, PANEL_BG } from "@/components/comparison/brand-panel";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import {
   IconApp,
@@ -2662,6 +2662,13 @@ function ProjectCard({
   );
 }
 
+const AGENCY_BUILD_GROUND = "/images/solutions/agency-build-ground-arm.png";
+/** Everything but a thin foot from the screen's left edge, `--sill`. */
+const SILL_MASK =
+  "linear-gradient(to top, transparent 4px, black 4px), linear-gradient(to right, black var(--sill), transparent var(--sill))";
+/** The screen's left edge as a share of the card, which it scales with. */
+const SILL_EDGE = "[--sill:15.7%] min-[480px]:[--sill:10.1%] lg:[--sill:11.9%]";
+
 export function BuildCard({
   plain = false,
   vertical = "default",
@@ -2774,14 +2781,44 @@ export function BuildCard({
           and reads as a pale hairline drawn under the card. Over-covering by a
           pixel removes it; the parent is overflow-hidden, so the extra is
           clipped and the radius is unaffected. */}
-      {!plain && (
+      {bloomhouse ? (
+        <>
+          {/* The agency page has its own ground: a teal light study, served
+              unoptimized so its grain survives. Cropped to one clean arm of
+              the X and left-anchored, so the strips of ground around the
+              screen run teal to blue with no dark mud.
+
+              The mask cuts it out of the last few pixels under the screen: both end
+              on the card's rounded edge, and its antialiasing let the bright
+              picture through as a hairline under the screen. */}
+          <div
+            className={`absolute -inset-px ${SILL_EDGE}`}
+            style={{ maskImage: SILL_MASK, WebkitMaskImage: SILL_MASK }}
+          >
+            <Image
+              src={AGENCY_BUILD_GROUND}
+              alt=""
+              fill
+              unoptimized
+              // Softened and scaled past the blur's edge: the crop is drawn
+              // about three times its size, which made its own grain coarse,
+              // so the site's fine grain goes on top instead.
+              className="scale-110 object-cover object-left blur-[6px]"
+            />
+            <div
+              className="absolute inset-0"
+              style={{ backgroundImage: GRAIN }}
+            />
+          </div>
+        </>
+      ) : !plain ? (
         // The comparison pages' grained brand panel, so the rail's picture
         // grounds match theirs.
         <div
           className="absolute -inset-px"
           style={{ backgroundImage: PANEL_BG }}
         />
-      )}
+      ) : null}
       {/* fadeFrom 100 — the right-edge fade is OFF for this card. That ramp
           exists to dissolve art that overruns the card, and nothing overruns it
           any more: the window is drawn at exactly the width the card shows.
@@ -3124,9 +3161,7 @@ export function BuildCard({
               >
                 {/* The board's own primary size, as the workspace name and
                     column heads: a larger title read as a second type scale. */}
-                <span className={`truncate ${UI_PRIMARY}`}>
-                  {screenName}
-                </span>
+                <span className={`truncate ${UI_PRIMARY}`}>{screenName}</span>
               </div>
             ) : null}
             {sidebarOnly ? null : plain && !tracker ? (

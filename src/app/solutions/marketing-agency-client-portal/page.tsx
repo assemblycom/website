@@ -27,7 +27,6 @@ import {
 import { Testimonials } from "@/components/home/testimonials";
 import { CTA } from "@/components/home/cta";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
-import { PANEL_BG } from "@/components/comparison/brand-panel";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -257,7 +256,9 @@ export default function MarketingAgencyClientPortalPage() {
               sides of the screen rather than hugging it as a 16px border —
               with 24px of padding and no bottom at all it was an outline drawn
               on the shot rather than the ground the shot sits on. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
+          {/* Dark sets the tray a step under the window, darkest at the back
+              like the partner page's hero, so the window lifts off it. */}
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0 [[data-theme=dark]_&]:bg-[var(--card)]">
             {/* Narrower than the tray and centred in it, running to the tray's
                 bottom edge: the grey is the ground on three sides and the
                 screen gives out on the fourth.
@@ -311,11 +312,9 @@ export default function MarketingAgencyClientPortalPage() {
             logoSlug: "advertai-marketing",
           }}
           // The accounting page's picture, with the agency's own tools: a
-          // stack of sign-ins, same component and the same heights. On the
-          // build rail's own ramp rather than a photograph — the photograph
-          // moved to the Plan card. PANEL_BG is the comparison pages' grained
-          // brand panel.
-          trayBackground={PANEL_BG}
+          // stack of sign-ins, same component and the same heights, on a green
+          // light study that holds up against the dark sign-in cards.
+          trayImage="/images/solutions/agency-logins-ground.webp"
           screens={
             <div className="h-[340px] md:h-[480px]">
               <AgencyLoginsVisual />

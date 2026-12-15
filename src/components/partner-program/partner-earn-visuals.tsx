@@ -29,13 +29,13 @@ export function EarnPanel({
   outline = true,
 }: {
   children: ReactNode;
-  /** Off over a photograph; in dark the panel there also steps up a gray so
-      it doesn't sink into it. */
+  /** Off over a photograph; in dark the panel there also takes the mock's
+      lightest gray so it stands off the picture. */
   outline?: boolean;
 }) {
   return (
     <div
-      className={`w-full overflow-hidden rounded-xl bg-[var(--mock-window)] text-sm ${outline ? "border border-[var(--mock-line)]" : "[[data-theme=dark]_&]:bg-[var(--mock-well-2)]"}`}
+      className={`w-full overflow-hidden rounded-xl bg-[var(--mock-window)] text-sm ${outline ? "border border-[var(--mock-line)]" : "[[data-theme=dark]_&]:bg-[var(--mock-well-3)]"}`}
     >
       {children}
     </div>

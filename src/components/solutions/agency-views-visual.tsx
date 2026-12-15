@@ -474,13 +474,12 @@ export function AgencyViewsVisual() {
           label="Which client's portal to show"
         />
       </div>
-      {/* The accounting page's tray, class for class, including its dark
-          branch: paper in dark, with the five page tokens its subtree reads
-          re-pointed so the toggle is not white on white. */}
-      <div className="relative h-[420px] overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-6 md:h-[470px] md:rounded-3xl md:px-6 md:pb-0 md:pt-4 [[data-theme=dark]_&]:bg-[#F5F5F0] [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]">
+      {/* The accounting page's tray, except in dark: there it takes the
+          darkest step, as this page's hero tray does, so the dark window
+          lifts off it instead of sitting on off-white paper. */}
+      <div className="relative h-[420px] overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-6 md:h-[470px] md:rounded-3xl md:px-6 md:pb-0 md:pt-4 [[data-theme=dark]_&]:bg-[var(--card)]">
         <div className="hidden justify-end md:mb-3 md:flex">
           <ViewToggle
-            onPaper
             options={names}
             view={selected}
             onSelect={setSelected}

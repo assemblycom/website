@@ -17,6 +17,7 @@
 // read as the same firm.
 // ─────────────────────────────────────────────────────────────────────────
 
+import { MOCK_PRIMARY } from "@/components/ui/mock-type";
 import { useState, type ReactNode } from "react";
 import {
   IconBloomhouseMark,
@@ -53,7 +54,7 @@ type Client = {
   pending: [number, number, number, number];
 };
 
-const NAV_ICON = "size-3.5 sm:size-[1.3cqw]";
+const NAV_ICON = "size-3.5 sm:size-[1cqw]";
 
 type NavItem = { icon: ReactNode; label: string };
 
@@ -266,7 +267,8 @@ function Banner({
   );
 }
 
-/** Type scales with the frame but never drops below a readable floor. */
+/** Type scales with the frame but never drops below a readable floor. The
+    factors put it on the solution pages' hero scale at desktop width. */
 const fs = (cqw: number, minPx: number) => ({
   fontSize: `max(${minPx}px, ${cqw}cqw)`,
 });
@@ -284,13 +286,13 @@ export function PartnerHeroVisual() {
       <div className="flex shrink-0 flex-col gap-1.5 sm:gap-[0.6cqw]">
         <span
           className="truncate leading-tight text-foreground"
-          style={fs(1.5, 15)}
+          style={fs(1.15, 15)}
         >
           Good morning, {client.user}
         </span>
         <span
           className="leading-snug text-muted-foreground"
-          style={fs(0.95, 11)}
+          style={fs(0.83, 11)}
         >
           {inPhone ? (
             "Here's your day"
@@ -302,16 +304,16 @@ export function PartnerHeroVisual() {
 
       <Banner {...client.banner} sparse={inPhone} />
 
-      <div className="shrink-0 rounded-lg border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-3 sm:rounded-[0.9cqw] sm:p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-well)]">
+      <div className="shrink-0 rounded-lg border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-3 sm:rounded-[0.9cqw] sm:p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-3)] [[data-theme=dark]_&]:bg-[var(--mock-well)]">
         <span
           className="block leading-none text-foreground"
-          style={fs(1.1, 13)}
+          style={fs(0.95, 13)}
         >
           Your actions
         </span>
         <span
           className="mt-1.5 block leading-none text-muted-foreground sm:mt-[0.6cqw]"
-          style={fs(0.85, 11)}
+          style={fs(0.8, 11)}
         >
           You have{" "}
           <span className="text-foreground">
@@ -327,7 +329,7 @@ export function PartnerHeroVisual() {
             return (
               <div
                 key={a.label}
-                className="flex flex-col gap-1.5 rounded-md border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 sm:gap-[0.7cqw] sm:rounded-[0.6cqw] sm:p-[1cqw]"
+                className="flex flex-col gap-1.5 rounded-md border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 sm:gap-[0.7cqw] sm:rounded-[0.6cqw] sm:p-[1cqw] [[data-theme=dark]_&]:border-[var(--mock-well-3)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]"
               >
                 <div className="flex items-center gap-2 text-foreground sm:gap-[0.7cqw]">
                   {/* A square gray tile behind each glyph, one well step
@@ -341,14 +343,14 @@ export function PartnerHeroVisual() {
                   </span>
                   <span
                     className="min-w-0 flex-1 truncate leading-none"
-                    style={fs(0.85, 11)}
+                    style={fs(0.8, 11)}
                   >
                     {a.label}
                   </span>
                 </div>
                 <span
                   className="truncate leading-none text-muted-foreground"
-                  style={fs(0.8, 10)}
+                  style={fs(0.76, 10)}
                 >
                   <span className="text-foreground">{n}</span> {a.unit}
                   {n === 1 ? "" : "s"}
@@ -361,52 +363,47 @@ export function PartnerHeroVisual() {
     </div>
   );
 
-  // The firm's rail, in its own brand.
+  // The firm's rail, in its own brand. Fixed pixels, not cqw, and class for
+  // class the solution pages' branded rail (branded-portal-visual's), so the
+  // two heroes draw one sidebar.
   const rail = (
     <div
-      className="flex shrink-0 flex-col gap-3 p-2.5 text-white sm:w-[max(19%,160px)] sm:gap-[1cqw] sm:p-[1.2cqw]"
-      style={{ backgroundColor: client.brand }}
+      // Toned down in dark, where the full brand colour was the brightest
+      // patch in the shot: mixed toward black so it still reads as the firm's.
+      className="flex w-[160px] shrink-0 flex-col gap-[2px] bg-[var(--rail)] px-2.5 py-3 text-white [[data-theme=dark]_&]:bg-[color-mix(in_oklab,var(--rail)_60%,black)]"
+      style={{ "--rail": client.brand } as React.CSSProperties}
     >
-      <div className="flex items-center gap-[0.8cqw] sm:px-[0.7cqw] sm:pb-[0.6cqw]">
+      <span className="flex items-center gap-2 px-2 pb-3">
         <span
-          className="flex size-6 shrink-0 items-center justify-center rounded-md bg-white sm:size-[1.9cqw] sm:rounded-[0.5cqw]"
+          className="flex size-[18px] shrink-0 items-center justify-center rounded-[4px] bg-white"
           style={{ color: client.brand }}
         >
-          {client.mark("size-4 sm:size-[1.2cqw]")}
+          {client.mark("size-[12px]")}
         </span>
-        <span
-          className="hidden min-w-0 truncate leading-none text-white/95 sm:block"
-          style={fs(1, 12)}
-        >
+        <span className={`truncate text-white ${MOCK_PRIMARY}`}>
           {client.name}
         </span>
-      </div>
-      <div className="flex flex-col gap-1 sm:gap-[0.2cqw]">
-        {[PORTAL_HOME, ...client.apps].map((n, i) => (
-          <div
-            key={n.label}
-            className={`flex items-center justify-center gap-[0.8cqw] rounded-md p-1.5 sm:justify-start sm:rounded-[0.5cqw] sm:px-[0.7cqw] sm:py-[0.5cqw] ${
-              i === 0 ? "bg-white/15 text-white" : "text-white/70"
-            }`}
-          >
-            <span className="shrink-0">{n.icon}</span>
-            <span
-              className="hidden leading-none sm:inline"
-              style={fs(0.92, 11)}
-            >
-              {n.label}
-            </span>
-          </div>
-        ))}
-      </div>
+      </span>
+      {[PORTAL_HOME, ...client.apps].map((n, i) => (
+        <span
+          key={n.label}
+          className={`flex items-center gap-2 rounded-[4px] px-2 py-[6px] ${MOCK_PRIMARY} ${
+            i === 0
+              ? "bg-white/15 text-white [[data-theme=dark]_&]:bg-white/[0.09]"
+              : "text-white/70"
+          }`}
+        >
+          <span className="flex shrink-0 items-center [&>svg]:size-[12px]">
+            {n.icon}
+          </span>
+          <span className="truncate">{n.label}</span>
+        </span>
+      ))}
     </div>
   );
 
   return (
-    <div
-      style={{ fontFamily: "var(--font-inter)" }}
-      className="relative flex w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:h-auto sm:aspect-[16/7]"
-    >
+    <div className="relative flex w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:h-auto sm:aspect-[16/7]">
       {/* Client workspace tabs: under the phone on phones, above the window
           from sm. */}
       <div
@@ -445,10 +442,12 @@ export function PartnerHeroVisual() {
 
       {/* The active client's portal, running off the bottom edge: in a phone
           on phones, as the client portal page shows it, and in a desktop
-          window from sm. */}
+          window from sm. Dark stacks darkest at the back and a step lighter
+          per layer (well, window, card, tiles), with hairline edges, so the
+          layers separate instead of muddying together. */}
       <div
         aria-hidden
-        className="pointer-events-none relative mx-1.5 mt-1.5 min-h-0 flex-1 rounded-lg border border-black/[0.05] sm:mx-0 sm:mt-0 sm:rounded-xl sm:rounded-b-none sm:border-b-0 bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
+        className="pointer-events-none relative mx-1.5 mt-1.5 min-h-0 flex-1 rounded-lg border border-black/[0.05] sm:mx-0 sm:mt-0 sm:rounded-xl sm:rounded-b-none sm:border-b-0 bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06] [[data-theme=dark]_&]:bg-[var(--card)]"
       >
         {/* The phone sets the height and runs past the well's bottom edge, so
             it bleeds off the frame with no gap or foot line under it. */}
@@ -481,7 +480,7 @@ export function PartnerHeroVisual() {
               rounded corners. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-[7px] bg-gradient-to-t from-[var(--mock-well-soft)] to-transparent backdrop-blur-[2px] [mask-image:linear-gradient(to_top,black_30%,transparent)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-[7px] bg-gradient-to-t from-[var(--mock-well-soft)] to-transparent [[data-theme=dark]_&]:from-[var(--card)] backdrop-blur-[2px] [mask-image:linear-gradient(to_top,black_30%,transparent)]"
           />
         </div>
         <div
