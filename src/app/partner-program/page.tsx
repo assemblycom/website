@@ -14,6 +14,7 @@ import {
 import { PartnerApplyForm } from "@/components/partner-program/partner-apply-form";
 import { PartnerHeroVisual } from "@/components/partner-program/partner-hero-visual";
 import { PartnerEarnTour } from "@/components/partner-program/partner-earn-visuals";
+import { PartnerStepsVisual } from "@/components/partner-program/partner-steps-visual";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -217,7 +218,7 @@ export default function PartnerProgramPage() {
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
             <div className="lg:col-start-1 lg:row-start-1">
               <h1 className="type-display max-w-[30ch] text-balance">
-                Build client experiences for the businesses you serve
+                Build for the businesses you serve
               </h1>
             </div>
             <p className="type-lead max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-start-1 lg:pt-2">
@@ -265,21 +266,31 @@ export default function PartnerProgramPage() {
               {BUILD_CARDS.map((card) => (
                 <div
                   key={card.title}
-                  className="group flex flex-col overflow-hidden rounded-3xl bg-[var(--surface)] p-6 md:p-8"
+                  // One column until lg, where a full-width card would stretch
+                  // the mock past the size it's drawn for; from md the text
+                  // sits beside it, with the picture on the right so mocks
+                  // that bleed still run off the card's edge.
+                  className="group flex flex-col overflow-hidden rounded-3xl bg-[var(--surface)] p-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-center md:gap-10 md:p-8 lg:flex lg:items-stretch lg:gap-0"
                 >
-                  {card.Visual ? (
-                    <card.Visual />
-                  ) : (
-                    <VisualSlot
-                      label={`V2 — ${card.title}`}
-                      description={`UI mockup for ${card.title.toLowerCase()}: ${card.body}`}
-                      ratio="4 / 3"
-                    />
-                  )}
-                  <h3 className="mt-6 text-base leading-snug">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {card.body}
-                  </p>
+                  <div className="min-w-0 md:order-2 lg:order-none">
+                    {card.Visual ? (
+                      <card.Visual />
+                    ) : (
+                      <VisualSlot
+                        label={`V2 — ${card.title}`}
+                        description={`UI mockup for ${card.title.toLowerCase()}: ${card.body}`}
+                        ratio="4 / 3"
+                      />
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="mt-6 text-base leading-snug md:mt-0 lg:mt-6">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {card.body}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -318,12 +329,12 @@ export default function PartnerProgramPage() {
                 their own domain. Assembly stays in the background.
               </p>
             </div>
-            <div className="mt-12 grid gap-10 rounded-2xl border border-border p-6 md:mt-14 md:grid-cols-2 md:items-stretch md:gap-0 md:p-8 [[data-theme=dark]_&]:border-white/15">
-              <ol className="flex flex-col md:pr-10">
+            <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-2xl border border-border md:mt-14 md:grid-cols-2 md:items-stretch [[data-theme=dark]_&]:border-white/15">
+              <ol className="flex flex-col p-6 md:p-8 md:pr-10">
                 {HOW_IT_WORKS.map((row) => (
                   <li
                     key={row.name}
-                    className="border-t border-foreground/10 py-5 first:border-t-0 first:pt-0"
+                    className="border-t border-foreground/10 py-5 first:border-t-0 first:pt-0 last:pb-0"
                   >
                     <h3 className="text-base leading-snug">{row.name}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -332,23 +343,9 @@ export default function PartnerProgramPage() {
                   </li>
                 ))}
               </ol>
-              <div className="flex md:border-l md:border-border md:pl-10 [[data-theme=dark]_&]:md:border-white/15">
-                {/* V3 — handoff. The ambient ground for the handoff shot; the
-                    owner-change mock goes on top of it. */}
-                <div
-                  aria-hidden
-                  className="relative h-full min-h-[240px] w-full overflow-hidden rounded-xl"
-                >
-                  <Image
-                    src="/images/partners/handoff-bg.webp"
-                    alt=""
-                    fill
-                    // Served as supplied: re-encoding flattened the grain
-                    // that keeps the gradient from reading as blur.
-                    unoptimized
-                    className="object-cover"
-                  />
-                </div>
+              {/* Picture first on phones, beside the steps from md. */}
+              <div className="order-first flex md:order-none">
+                <PartnerStepsVisual />
               </div>
             </div>
           </Reveal>
@@ -360,9 +357,9 @@ export default function PartnerProgramPage() {
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
               <h2 className="type-h2 max-w-2xl text-balance">
-                Charge for the work.
+                Charge for the work,
                 <br />
-                Earn on top.
+                earn on top
               </h2>
               <p className="max-w-xl text-muted-foreground md:mt-2">
                 You set the price for every build and every month of upkeep.
@@ -497,6 +494,10 @@ export default function PartnerProgramPage() {
           variant="divided"
           dottedRules
           compactQuestions
+          // A phone has no hover, so the rows drop the inset that gives the
+          // hover plate its air: questions run the full width and line up
+          // with the heading.
+          listClassName="max-sm:[&_button]:gap-4 max-sm:[&_button]:px-0 max-sm:[&_.pl-3]:px-0"
         />
         <GridDivider fullBleed />
       </div>

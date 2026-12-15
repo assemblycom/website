@@ -33,6 +33,7 @@ import {
   IconLedgerline,
   IconPen,
 } from "@/components/home/mock-icons";
+import { PhoneShell } from "@/components/home/phone-shell";
 
 type BannerPattern = "fan" | "converge" | "loops";
 
@@ -141,23 +142,6 @@ const ACTIONS = [
     unit: "form",
   },
 ];
-
-function IconArrowRight({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.25}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden
-    >
-      <path d="M3 8h10M9 4l4 4-4 4" />
-    </svg>
-  );
-}
 
 // The banner's string-art lines: each joins a point on the top edge to the
 // point with the same index on the bottom edge. The points bunch up around a
@@ -284,10 +268,133 @@ export function PartnerHeroVisual() {
   const [activeId, setActiveId] = useState(CLIENTS[0].id);
   const client = CLIENTS.find((c) => c.id === activeId) ?? CLIENTS[0];
 
+  // The client home as the product draws it: greeting, the firm's banner,
+  // then what is waiting on the client.
+  // In the phone the action tiles stack: two across a phone screen cut
+  // their labels short.
+  const home = (inPhone: boolean) => (
+    <div className="flex min-w-0 flex-1 flex-col gap-3 overflow-hidden p-3.5 sm:gap-[1.5cqw] sm:p-[2.2cqw]">
+      <div className="flex shrink-0 flex-col gap-1.5 sm:gap-[0.6cqw]">
+        <span
+          className="truncate leading-tight text-foreground"
+          style={fs(1.5, 15)}
+        >
+          Good morning, {client.user}
+        </span>
+        <span
+          className="leading-snug text-muted-foreground"
+          style={fs(0.95, 11)}
+        >
+          Here&apos;s what needs your attention today
+        </span>
+      </div>
+
+      <Banner {...client.banner} />
+
+      <div className="shrink-0 rounded-lg border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-3 sm:rounded-[0.9cqw] sm:p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-well)]">
+        <span
+          className="block leading-none text-foreground"
+          style={fs(1.1, 13)}
+        >
+          Your actions
+        </span>
+        <span
+          className="mt-1.5 block leading-none text-muted-foreground sm:mt-[0.6cqw]"
+          style={fs(0.85, 11)}
+        >
+          You have{" "}
+          <span className="text-foreground">
+            {client.pending.reduce((a, b) => a + b, 0)}
+          </span>{" "}
+          pending items
+        </span>
+        <div
+          className={`mt-2.5 grid gap-1.5 sm:mt-[1.1cqw] sm:gap-[0.9cqw] ${inPhone ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-4"}`}
+        >
+          {ACTIONS.map((a, i) => {
+            const n = client.pending[i];
+            return (
+              <div
+                key={a.label}
+                className="flex flex-col gap-1.5 rounded-md border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 sm:gap-[0.7cqw] sm:rounded-[0.6cqw] sm:p-[1cqw]"
+              >
+                <div className="flex items-center gap-2 text-foreground sm:gap-[0.7cqw]">
+                  {/* A square gray tile behind each glyph, one well step
+                          darker than the tile so it reads against it. */}
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-[5px] bg-[var(--mock-well-3)] sm:size-[2.1cqw] sm:rounded-[0.5cqw]">
+                    <span
+                      className={`flex items-center justify-center text-muted-foreground ${ACTION_ICON}`}
+                    >
+                      {a.icon}
+                    </span>
+                  </span>
+                  <span
+                    className="min-w-0 flex-1 truncate leading-none"
+                    style={fs(0.85, 11)}
+                  >
+                    {a.label}
+                  </span>
+                </div>
+                <span
+                  className="truncate leading-none text-muted-foreground"
+                  style={fs(0.8, 10)}
+                >
+                  <span className="text-foreground">{n}</span> {a.unit}
+                  {n === 1 ? "" : "s"}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+
+  // The firm's rail, in its own brand.
+  const rail = (
+    <div
+      className="flex shrink-0 flex-col gap-3 p-2.5 text-white sm:w-[max(19%,160px)] sm:gap-[1cqw] sm:p-[1.2cqw]"
+      style={{ backgroundColor: client.brand }}
+    >
+      <div className="flex items-center gap-[0.8cqw] sm:px-[0.7cqw] sm:pb-[0.6cqw]">
+        <span
+          className="flex size-6 shrink-0 items-center justify-center rounded-md bg-white sm:size-[1.9cqw] sm:rounded-[0.5cqw]"
+          style={{ color: client.brand }}
+        >
+          {client.mark("size-4 sm:size-[1.2cqw]")}
+        </span>
+        <span
+          className="hidden min-w-0 truncate leading-none text-white/95 sm:block"
+          style={fs(1, 12)}
+        >
+          {client.name}
+        </span>
+      </div>
+      <div className="flex flex-col gap-1 sm:gap-[0.2cqw]">
+        {[PORTAL_HOME, ...client.apps].map((n, i) => (
+          <div
+            key={n.label}
+            className={`flex items-center justify-center gap-[0.8cqw] rounded-md p-1.5 sm:justify-start sm:rounded-[0.5cqw] sm:px-[0.7cqw] sm:py-[0.5cqw] ${
+              i === 0 ? "bg-white/15 text-white" : "text-white/70"
+            }`}
+          >
+            <span className="shrink-0">{n.icon}</span>
+            <span
+              className="hidden leading-none sm:inline"
+              style={fs(0.92, 11)}
+            >
+              {n.label}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <div
       style={{ fontFamily: "var(--font-inter)" }}
-      className="relative flex aspect-[4/3] w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:aspect-[16/7]"
+      className="relative flex w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:h-auto sm:aspect-[16/7]"
     >
       {/* Client workspace tabs. */}
       <div
@@ -304,7 +411,7 @@ export function PartnerHeroVisual() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveId(c.id)}
-              className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 py-2 text-[13px] transition-colors sm:py-2.5 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 ${
+              className={`flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1.5 py-2 text-xs transition-colors sm:gap-2 sm:px-2 sm:py-2.5 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 ${
                 active
                   ? "bg-[var(--mock-window)] text-foreground ring-1 ring-black/[0.06] [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:ring-white/[0.08]"
                   : "text-muted-foreground hover:text-foreground"
@@ -313,137 +420,45 @@ export function PartnerHeroVisual() {
               {/* Solid brand fill, not the pale tint: the tint washed out on
                   the gray tab strip. */}
               <span
-                className="hidden size-5 shrink-0 items-center justify-center rounded-[5px] text-white sm:flex"
+                className="flex size-4 shrink-0 items-center justify-center rounded-[4px] text-white sm:size-5 sm:rounded-[5px]"
                 style={{ backgroundColor: c.brand }}
               >
-                {c.mark("size-3")}
+                {c.mark("size-2.5 sm:size-3")}
               </span>
-              <span>{c.name}</span>
+              <span className="truncate">{c.name}</span>
             </button>
           );
         })}
       </div>
 
-      {/* The active client's portal, running off the bottom edge. */}
+      {/* The active client's portal, running off the bottom edge: in a phone
+          on phones, as the client portal page shows it, and in a desktop
+          window from sm. */}
       <div
         aria-hidden
         className="pointer-events-none relative min-h-0 flex-1 rounded-t-xl border border-b-0 border-black/[0.05] bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
       >
+        <div className="relative h-[360px] overflow-hidden px-6 pt-6 sm:hidden">
+          <div
+            key={client.id}
+            className="mx-auto w-full max-w-[260px] animate-fade-in motion-reduce:animate-none"
+          >
+            <PhoneShell
+              melt={false}
+              sideButtons={false}
+              squareFoot
+              screenBg="bg-[var(--mock-window)]"
+            >
+              {home(true)}
+            </PhoneShell>
+          </div>
+        </div>
         <div
           key={client.id}
-          className="mock-edge absolute inset-x-[4%] bottom-0 top-[6%] flex animate-fade-in overflow-hidden rounded-t-[1.2cqw] border border-b-0 border-[var(--mock-line)] bg-[var(--mock-window)] motion-reduce:animate-none"
+          className="mock-edge absolute inset-x-[4%] bottom-0 top-[6%] hidden animate-fade-in overflow-hidden rounded-t-[1.2cqw] border border-b-0 border-[var(--mock-line)] bg-[var(--mock-window)] motion-reduce:animate-none sm:flex"
         >
-          {/* The firm's rail, in its own brand. */}
-          <div
-            className="flex shrink-0 flex-col gap-3 p-2.5 text-white sm:w-[max(19%,160px)] sm:gap-[1cqw] sm:p-[1.2cqw]"
-            style={{ backgroundColor: client.brand }}
-          >
-            <div className="flex items-center gap-[0.8cqw] sm:px-[0.7cqw] sm:pb-[0.6cqw]">
-              <span
-                className="flex size-6 shrink-0 items-center justify-center rounded-md bg-white sm:size-[1.9cqw] sm:rounded-[0.5cqw]"
-                style={{ color: client.brand }}
-              >
-                {client.mark("size-4 sm:size-[1.2cqw]")}
-              </span>
-              <span
-                className="hidden min-w-0 truncate leading-none text-white/95 sm:block"
-                style={fs(1, 12)}
-              >
-                {client.name}
-              </span>
-            </div>
-            <div className="flex flex-col gap-1 sm:gap-[0.2cqw]">
-              {[PORTAL_HOME, ...client.apps].map((n, i) => (
-                <div
-                  key={n.label}
-                  className={`flex items-center justify-center gap-[0.8cqw] rounded-md p-1.5 sm:justify-start sm:rounded-[0.5cqw] sm:px-[0.7cqw] sm:py-[0.5cqw] ${
-                    i === 0 ? "bg-white/15 text-white" : "text-white/70"
-                  }`}
-                >
-                  <span className="shrink-0">{n.icon}</span>
-                  <span
-                    className="hidden leading-none sm:inline"
-                    style={fs(0.92, 11)}
-                  >
-                    {n.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* The client home as the product draws it: greeting, the firm's
-              banner, then what is waiting on the client. */}
-          <div className="flex min-w-0 flex-1 flex-col gap-3 overflow-hidden p-3.5 sm:gap-[1.5cqw] sm:p-[2.2cqw]">
-            <div className="flex flex-col gap-1.5 sm:gap-[0.6cqw]">
-              <span
-                className="truncate leading-none text-foreground"
-                style={fs(1.5, 15)}
-              >
-                Good morning, {client.user}
-              </span>
-              <span
-                className="leading-snug text-muted-foreground"
-                style={fs(0.95, 11)}
-              >
-                Here&apos;s what needs your attention today
-              </span>
-            </div>
-
-            <Banner {...client.banner} />
-
-            <div className="shrink-0 rounded-lg border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-3 sm:rounded-[0.9cqw] sm:p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-well)]">
-              <span
-                className="block leading-none text-foreground"
-                style={fs(1.1, 13)}
-              >
-                Your actions
-              </span>
-              <span
-                className="mt-1.5 block leading-none text-muted-foreground sm:mt-[0.6cqw]"
-                style={fs(0.85, 11)}
-              >
-                You have{" "}
-                <span className="text-foreground">
-                  {client.pending.reduce((a, b) => a + b, 0)}
-                </span>{" "}
-                pending items
-              </span>
-              <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-[1.1cqw] sm:grid-cols-4 sm:gap-[0.9cqw]">
-                {ACTIONS.map((a, i) => {
-                  const n = client.pending[i];
-                  return (
-                    <div
-                      key={a.label}
-                      className="flex flex-col gap-1.5 rounded-md border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 sm:gap-[0.7cqw] sm:rounded-[0.6cqw] sm:p-[1cqw]"
-                    >
-                      <div className="flex items-center gap-1.5 text-foreground sm:gap-[0.5cqw]">
-                        <span
-                          className={`flex shrink-0 items-center justify-center ${ACTION_ICON}`}
-                        >
-                          {a.icon}
-                        </span>
-                        <span
-                          className="min-w-0 flex-1 truncate leading-none"
-                          style={fs(0.85, 11)}
-                        >
-                          {a.label}
-                        </span>
-                        <IconArrowRight className="size-3 shrink-0 sm:size-[1cqw]" />
-                      </div>
-                      <span
-                        className="truncate leading-none text-muted-foreground"
-                        style={fs(0.8, 10)}
-                      >
-                        <span className="text-foreground">{n}</span> {a.unit}
-                        {n === 1 ? "" : "s"}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+          {rail}
+          {home(false)}
         </div>
       </div>
     </div>

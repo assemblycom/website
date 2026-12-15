@@ -17,7 +17,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   IconBloomhouseMark,
   IconBrandMark,
-  IconCheck,
   IconLedgerline,
 } from "@/components/home/mock-icons";
 
@@ -46,9 +45,19 @@ const LEDGERLINE_TINT =
   "bg-[var(--mock-avatar-c-bg)] text-[color:var(--mock-avatar-c-fg)]";
 
 /** Card header: the client the shot is about, and what the document is. */
-function ClientHeader({ title, sub }: { title: string; sub: string }) {
+function ClientHeader({
+  title,
+  sub,
+  divider = true,
+}: {
+  title: string;
+  sub: string;
+  divider?: boolean;
+}) {
   return (
-    <div className="flex items-center gap-2.5 border-b border-[var(--mock-line)] px-4 py-3">
+    <div
+      className={`flex items-center gap-2.5 px-4 py-3 ${divider ? "border-b border-[var(--mock-line)]" : ""}`}
+    >
       <ClientMark tint={LEDGERLINE_TINT}>
         <IconLedgerline className="size-4" />
       </ClientMark>
@@ -100,37 +109,38 @@ const RETAINER_MONTHS = [
   { month: "Jul", paid: false },
 ];
 
-/** Monthly retainers — the same fee, paid month after month. */
+/** Monthly retainers — the same fee, paid month after month. One bar per
+    month, in the same track as the stage cards above. */
 function EarnRetainerPanel() {
   return (
     <EarnPanel>
-      <ClientHeader title="Upkeep and new requests" sub="Monthly retainer" />
-      <div className="px-4 py-3.5">
+      <ClientHeader
+        title="Upkeep and new requests"
+        sub="Monthly retainer"
+        divider={false}
+      />
+      <div className="px-4 pb-4 pt-1">
         <div className="flex items-baseline gap-1.5">
           <span className="text-[22px] leading-none tabular-nums text-foreground">
             $750
           </span>
           <span className="text-muted-foreground">/ month</span>
         </div>
-        <div className="mt-4 grid grid-cols-6 gap-1.5">
+        <div className="mt-4 flex gap-1">
           {RETAINER_MONTHS.map((m) => (
-            <div key={m.month} className="flex flex-col items-center gap-1.5">
-              {m.paid ? (
-                <span className="flex size-5 items-center justify-center rounded-full bg-[var(--mock-positive-fg)] text-white [[data-theme=dark]_&]:text-background">
-                  <IconCheck className="size-3" />
-                </span>
-              ) : (
-                <span className="size-5 rounded-full bg-[var(--mock-well-2)]" />
-              )}
+            <div key={m.month} className="flex min-w-0 flex-1 flex-col gap-2">
+              <span
+                className={`h-1.5 rounded-full ${m.paid ? "bg-[var(--mock-positive-fg)]" : "bg-foreground/[0.16]"}`}
+              />
               <span className="text-[11px] leading-none text-muted-foreground">
                 {m.month}
               </span>
             </div>
           ))}
         </div>
-      </div>
-      <div className="border-t border-[var(--mock-line)] bg-[var(--mock-well-soft)] px-4 py-3 text-xs text-muted-foreground">
-        Next invoice Jul 1
+        <p className="mt-4 text-xs leading-none text-muted-foreground">
+          Next invoice Jul 1
+        </p>
       </div>
     </EarnPanel>
   );

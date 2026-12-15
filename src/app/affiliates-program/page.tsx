@@ -97,8 +97,14 @@ export default function AffiliatesProgramPage() {
       stepsLede="Apply in a few minutes and hear back within a week. Then share your link wherever your audience is, and earn 20% of every payment from the businesses that sign up through you for a full year."
       steps={STEPS}
       stepsVisual={<AffiliateStepsVisual />}
-      closingHeading="Start earning"
-      closingLede="Apply in a few minutes. We reply within a week."
+      closingHeading="Grow with Assembly"
+      closingLede={
+        <>
+          Join our partner program and earn by
+          <br />
+          introducing businesses to Assembly.
+        </>
+      }
       closingSecondary={{ label: "Partner program", href: "/partner-program" }}
       faqHeading="What affiliates ask"
       faqs={FAQS}

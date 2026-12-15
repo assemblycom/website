@@ -78,8 +78,9 @@ export function ProgramPage({
   stepsLede?: string;
   steps: ProgramStep[];
   stepsVisual?: ReactNode;
-  closingHeading: string;
-  closingLede: string;
+  /** Pass a fragment with a <br /> to set the break. */
+  closingHeading: ReactNode;
+  closingLede: ReactNode;
   /** The outline action beside Apply in the close. */
   closingSecondary?: { label: string; href: string };
   faqHeading?: string;
@@ -112,7 +113,7 @@ export function ProgramPage({
                 {categoriesHeading}
               </h2>
               {categoriesLede ? (
-                <p className="max-w-xl text-muted-foreground md:mt-2">
+                <p className="text-muted-foreground md:mt-2 md:max-w-xl">
                   {categoriesLede}
                 </p>
               ) : null}
@@ -140,7 +141,10 @@ export function ProgramPage({
                   <h3 className="mt-5 text-base leading-snug">
                     {category.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {/* Capped and balanced where cards sit side by side, so every
+                      description sets as two even lines and the row stays
+                      level; a phone's single column runs full width. */}
+                  <p className="mt-2 text-sm sm:max-w-[29ch] sm:text-balance leading-relaxed text-muted-foreground">
                     {category.description}
                   </p>
                 </div>
@@ -157,12 +161,12 @@ export function ProgramPage({
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
               <h2 className="type-h2 max-w-2xl text-balance">{stepsHeading}</h2>
               {stepsLede ? (
-                <p className="max-w-xl text-muted-foreground md:mt-2">
+                <p className="text-muted-foreground md:mt-2 md:max-w-xl">
                   {stepsLede}
                 </p>
               ) : null}
             </div>
-            <div className="mt-12 grid overflow-hidden rounded-2xl border border-border md:mt-14 md:grid-cols-2 md:items-stretch [[data-theme=dark]_&]:border-white/15">
+            <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-2xl border border-border md:mt-14 md:grid-cols-2 md:items-stretch [[data-theme=dark]_&]:border-white/15">
               <ol className="flex flex-col p-6 md:p-8 md:pr-10">
                 {steps.map((step) => (
                   <li
@@ -176,7 +180,12 @@ export function ProgramPage({
                   </li>
                 ))}
               </ol>
-              {stepsVisual ? <div className="flex">{stepsVisual}</div> : null}
+              {/* Picture first on phones, beside the steps from md. */}
+              {stepsVisual ? (
+                <div className="order-first flex md:order-none">
+                  {stepsVisual}
+                </div>
+              ) : null}
             </div>
           </Reveal>
         </section>
@@ -191,25 +200,27 @@ export function ProgramPage({
           variant="divided"
           dottedRules
           compactQuestions
+          // A phone has no hover, so the rows drop the inset that gives the
+          // hover plate its air: questions run the full width and line up
+          // with the heading.
+          listClassName="max-sm:[&_button]:gap-4 max-sm:[&_button]:px-0 max-sm:[&_.pl-3]:px-0"
         />
         <GridDivider />
         {/* The close, centred. Built here rather than with the shared CTA so
             the heading, line and buttons sit as one tight group. */}
         <section className="px-6 py-16 text-center md:py-24">
-          <Reveal>
-            <h2 className="type-h2 text-balance">{closingHeading}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-pretty text-muted-foreground">
-              {closingLede}
-            </p>
-            <div className="mx-auto mt-8 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-              <ActionLink action={action} />
-              {closingSecondary ? (
-                <a href={closingSecondary.href} className={SECONDARY_BUTTON}>
-                  {closingSecondary.label}
-                </a>
-              ) : null}
-            </div>
-          </Reveal>
+          <h2 className="type-h2 text-balance">{closingHeading}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-balance text-muted-foreground">
+            {closingLede}
+          </p>
+          <div className="mx-auto mt-8 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+            <ActionLink action={action} />
+            {closingSecondary ? (
+              <a href={closingSecondary.href} className={SECONDARY_BUTTON}>
+                {closingSecondary.label}
+              </a>
+            ) : null}
+          </div>
         </section>
         <GridDivider fullBleed />
       </div>

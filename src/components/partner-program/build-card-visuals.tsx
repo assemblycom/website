@@ -10,8 +10,8 @@
 // Colours come from the shared mock tokens in globals.css.
 // ─────────────────────────────────────────────────────────────────────────
 
-import { useState, type ComponentType, type ReactNode } from "react";
-import { IconCheck, IconDocuments } from "@/components/home/mock-icons";
+import { useState, type ComponentType } from "react";
+import { IconDocuments } from "@/components/home/mock-icons";
 
 // Rows are a fixed height so the pill can move by index alone.
 const ROW_PX = 44;
@@ -19,19 +19,10 @@ const ROW_PX = 44;
 // client mid-way through.
 const DEFAULT_ROW = 2;
 
-// One soft shadow for every floating piece, short enough to finish inside the
-// card's padding. The panels are not clipped by their box (the card crops the
-// bleed), so the shadow fades out rather than ending on a line.
-const PANEL_SHADOW =
-  "shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_-12px_rgba(16,24,40,0.2)] [[data-theme=dark]_&]:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_10px_28px_-12px_rgba(0,0,0,0.6)]";
-
-// The dark accents (icon buttons, the practice's bubbles, the stage track) are
-// foreground-coloured, which flips to near-white in dark mode. There they step
-// down to neutral greys: a raised fill with light text, and a softer line.
+// The dark icon buttons are foreground-coloured, which flips to near-white in
+// dark mode. There they step down to a raised gray fill with light text.
 const INK_FILL =
   "bg-foreground text-background [[data-theme=dark]_&]:bg-white/[0.14] [[data-theme=dark]_&]:text-white/85";
-const INK_LINE = "bg-foreground [[data-theme=dark]_&]:bg-white/60";
-const INK_BORDER = "border-foreground [[data-theme=dark]_&]:border-white/60";
 
 // Below lg the cards stack full width, where a 4:3 box grows taller than the
 // panels inside it; a fixed height keeps the three visuals compact there.
@@ -75,7 +66,7 @@ function HoverList({
       >
         {/* The pill sits behind the rows and slides to the active one. */}
         <li
-          className={`pointer-events-none absolute inset-x-0 rounded-full bg-[var(--mock-window)] ${PANEL_SHADOW} ring-1 ring-[var(--mock-line)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`}
+          className={`pointer-events-none absolute inset-x-0 rounded-full bg-[var(--mock-window)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`}
           style={{
             height: ROW_PX,
             transform: `translateY(${active * ROW_PX}px)`,
@@ -121,14 +112,6 @@ function HoverList({
   );
 }
 
-// Stage columns are a fixed width so the segments between markers can be
-// placed by arithmetic.
-const STAGE_PX = 112;
-// The track's left padding, the marker size, and the space a segment leaves
-// either side of a marker.
-const TRACK_INSET = 20;
-const NODE_PX = 20;
-const SEG_GAP_PX = 6;
 const STAGES = ["Onboarding", "Plan review", "Implementation"];
 
 /**
@@ -142,94 +125,47 @@ const STAGES = ["Onboarding", "Plan review", "Implementation"];
  * is what crops it; the box itself keeps the other cards' 4/3 height.
  */
 export function FinancialClientsVisual() {
-  const fade =
-    "absolute inset-0 flex items-center justify-center transition-opacity duration-500 motion-reduce:transition-none";
-  const done = (
-    <span className="flex size-5 items-center justify-center rounded-full bg-[var(--mock-positive-fg)] text-white [[data-theme=dark]_&]:text-background">
-      <IconCheck className="size-3" />
+  // One bar per stage: done is full, the current one is half way, the next is
+  // empty. Hovering moves the client on a stage. The fill grows in width, not
+  // scale, so its round end stays round all the way.
+  const bar = (fill: string) => (
+    <span className="relative block h-1.5 flex-1 overflow-hidden rounded-full bg-foreground/[0.16]">
+      <span
+        className={`absolute inset-y-0 left-0 rounded-full bg-[var(--mock-positive-fg)] transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${fill}`}
+      />
     </span>
   );
-  // All three markers share the done check's 20px circle, so the track reads
-  // as one even row: a ring with a dot for current, an empty ring for next.
-  const current = (
-    <span
-      className={`flex size-5 items-center justify-center rounded-full border-2 ${INK_BORDER}`}
-    >
-      <span className={`size-1.5 rounded-full ${INK_LINE}`} />
-    </span>
-  );
-  const upcoming = (
-    <span className="size-5 rounded-full border-2 border-[var(--mock-well-3)]" />
-  );
-  const fill = `absolute inset-0 origin-left rounded-full ${INK_LINE} transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`;
-  // Each node is two states stacked, crossfaded on hover.
-  const node = (rest: ReactNode, hover: ReactNode) => (
-    <span className="relative size-5 shrink-0">
-      <span className={`${fade} group-hover:opacity-0`}>{rest}</span>
-      <span className={`${fade} opacity-0 group-hover:opacity-100`}>
+  // Text that changes with the hover: both states share one cell, so the
+  // line never reflows as they crossfade.
+  const swap = (rest: string, hover: string) => (
+    <span className="inline-grid">
+      <span className="col-start-1 row-start-1 transition-opacity duration-500 group-hover:opacity-0 motion-reduce:transition-none">
+        {rest}
+      </span>
+      <span className="col-start-1 row-start-1 opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none">
         {hover}
       </span>
     </span>
   );
 
   return (
-    <div aria-hidden className={`relative select-none ${VISUAL_BOX}`}>
-      <div className="absolute inset-y-0 -right-6 left-0 md:-right-8">
-        <div
-          className={`absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-l-2xl bg-[var(--mock-window)] ring-1 ring-[var(--mock-line)] ${PANEL_SHADOW}`}
-        >
-          {/* Client. */}
-          <div className="flex items-center gap-2.5 border-b border-[var(--mock-line)] px-5 py-3.5">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--mock-avatar-a-bg)] text-[11px] text-[color:var(--mock-avatar-a-fg)]">
-              EH
-            </span>
-            <span className="whitespace-nowrap text-sm text-foreground">
-              Ellison Household
-            </span>
-          </div>
-
-          {/* Stage track. */}
-          <div className="relative px-5 pb-6 pt-5">
-            {/* One segment between each pair of markers, stopping short of
-                both so the line never runs under a circle. The first is done;
-                the second fills as the client moves on. */}
-            {[0, 1].map((seg) => (
-              <span
-                key={seg}
-                className="absolute top-[29px] h-0.5 overflow-hidden rounded-full bg-[var(--mock-well-2)]"
-                style={{
-                  left: TRACK_INSET + seg * STAGE_PX + NODE_PX + SEG_GAP_PX,
-                  width: STAGE_PX - NODE_PX - SEG_GAP_PX * 2,
-                }}
-              >
-                <span
-                  className={`${fill} ${seg === 0 ? "" : "scale-x-0 group-hover:scale-x-100"}`}
-                />
-              </span>
-            ))}
-            <div className="relative flex">
-              {STAGES.map((stage, i) => (
-                <div
-                  key={stage}
-                  className="flex shrink-0 flex-col gap-2.5"
-                  style={{ width: STAGE_PX }}
-                >
-                  {i === 0 && node(done, done)}
-                  {i === 1 && node(current, done)}
-                  {i === 2 && node(upcoming, current)}
-                  <span
-                    className={`whitespace-nowrap text-[13px] transition-colors duration-500 ${
-                      i === 2
-                        ? "text-muted-foreground group-hover:text-foreground"
-                        : "text-foreground"
-                    }`}
-                  >
-                    {stage}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+    <div
+      aria-hidden
+      className={`flex select-none items-center justify-center ${VISUAL_BOX}`}
+    >
+      {/* Just the plan, whole and centred on the card. */}
+      <div className="w-full max-w-[280px] rounded-2xl bg-[var(--mock-window)] p-5">
+        {/* The stage the client is in, how far along, then the track. */}
+        <div className="flex items-baseline justify-between gap-3 text-[13px]">
+          <span className="text-foreground">{swap(STAGES[1], STAGES[2])}</span>
+          <span className="tabular-nums text-muted-foreground">
+            {swap(`2 of ${STAGES.length}`, `3 of ${STAGES.length}`)}
+          </span>
+        </div>
+        <div className="mt-2.5 flex gap-1">
+          {bar("w-full")}
+          {bar("w-1/2 group-hover:w-full")}
+          {bar("w-0 group-hover:w-1/2")}
         </div>
       </div>
     </div>
@@ -242,10 +178,10 @@ export function AccountantEngagementsVisual() {
     <HoverList
       Icon={IconDocuments}
       rows={[
-        { name: "Henderson Family", status: "New" },
-        { name: "Northgate Dental", status: "6 of 6 docs" },
-        { name: "Ridgeway Builders", status: "4 of 6 docs" },
-        { name: "Mara Lin", status: "New" },
+        { name: "Henderson Family", status: "Invite sent" },
+        { name: "Northgate Dental", status: "All docs in" },
+        { name: "Ridgeway Co", status: "2 docs missing" },
+        { name: "Mara Lin", status: "Onboarding" },
       ]}
     />
   );
@@ -262,20 +198,17 @@ export function HealthcarePatientsVisual() {
       className={`flex select-none items-center justify-center px-6 md:px-8 ${VISUAL_BOX}`}
     >
       {/* Capped so the two sides read as one conversation on a wide card. */}
-      <div className="flex w-full max-w-[300px] flex-col gap-2 text-[13px]">
-        {/* The patient's bubble sits straight on the gray card, so it takes a
-            hairline and a soft shadow to hold its edge. */}
-        <span className="self-start whitespace-nowrap rounded-2xl rounded-bl-md bg-[var(--mock-window)] px-3 py-2 text-foreground shadow-[0_1px_3px_rgba(16,24,40,0.08)] ring-1 ring-black/[0.08] [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:ring-white/[0.08]">
+      <div className="flex w-full max-w-[320px] flex-col gap-2.5 text-[15px]">
+        {/* The patient's bubble: white on the gray card, no outline. */}
+        <span className="self-start whitespace-nowrap rounded-2xl bg-[var(--mock-window)] px-4 py-2.5 text-foreground [[data-theme=dark]_&]:bg-[var(--mock-well-2)]">
           Do I need to bring anything?
         </span>
         {/* The practice is replying. */}
-        <span
-          className={`flex items-center gap-1 self-end rounded-2xl rounded-br-md px-3.5 py-3 ${INK_FILL}`}
-        >
+        <span className="flex items-center gap-1.5 self-end rounded-2xl bg-[var(--mock-well-3)] px-4 py-3.5 text-muted-foreground">
           {[0, 1, 2].map((dot) => (
             <span
               key={dot}
-              className="size-1.5 animate-[typing-dot_1.2s_ease-in-out_infinite] rounded-full bg-current motion-reduce:animate-none"
+              className="size-2 animate-[typing-dot_1.2s_ease-in-out_infinite] rounded-full bg-current motion-reduce:animate-none"
               style={{ animationDelay: `${dot * 150}ms` }}
             />
           ))}
