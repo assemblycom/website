@@ -3115,7 +3115,7 @@ export function BuildCard({
           // grey ground than the rule it replaced. Clipping the background to
           // the padding box leaves the border area genuinely empty, so the
           // card's own ground shows through and there is no line at all.
-className={`flex shrink-0 ${plain ? "mock-edge" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent" : ""} ${
+className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
             closedRight
               ? "border-r rounded-tr-[10px]"
               : "rounded-tr-none border-r-0 sm:rounded-tr-[10px] sm:border-r"
