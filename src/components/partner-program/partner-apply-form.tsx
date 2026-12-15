@@ -46,7 +46,14 @@ export function PartnerApplyForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+    // The shared field style is 50px tall on a phone (its 16px text stops iOS
+    // zooming) and the select 46px, so this form evens them out at a slimmer
+    // 44px there without changing the field style other forms use.
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-4 sm:gap-5 max-sm:[&_[aria-haspopup]]:h-11 max-sm:[&_[aria-haspopup]]:py-0 max-sm:[&_input]:h-11 max-sm:[&_input]:py-0"
+    >
       <Text name="name" label="Name" error={errors.name} />
       <Text name="email" type="email" label="Work email" error={errors.email} />
       <Text name="website" label="Website" optional />

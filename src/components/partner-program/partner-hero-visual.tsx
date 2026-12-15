@@ -31,6 +31,7 @@ import {
   IconFolder,
   IconHome,
   IconLedgerline,
+  IconMenu,
   IconPen,
 } from "@/components/home/mock-icons";
 import { PhoneShell } from "@/components/home/phone-shell";
@@ -285,7 +286,11 @@ export function PartnerHeroVisual() {
           className="leading-snug text-muted-foreground"
           style={fs(0.95, 11)}
         >
-          Here&apos;s what needs your attention today
+          {inPhone ? (
+            "Here's your day"
+          ) : (
+            <>Here&apos;s what needs your attention today</>
+          )}
         </span>
       </div>
 
@@ -396,11 +401,12 @@ export function PartnerHeroVisual() {
       style={{ fontFamily: "var(--font-inter)" }}
       className="relative flex w-full select-none flex-col overflow-hidden rounded-xl bg-[var(--surface)] ring-1 ring-black/[0.05] [container-type:inline-size] sm:h-auto sm:aspect-[16/7]"
     >
-      {/* Client workspace tabs. */}
+      {/* Client workspace tabs: under the phone on phones, above the window
+          from sm. */}
       <div
         role="tablist"
         aria-label="Client workspaces"
-        className="grid shrink-0 grid-cols-3 gap-1 p-1.5 sm:p-2"
+        className="order-last grid shrink-0 grid-cols-3 gap-1 p-1.5 sm:order-none sm:p-2"
       >
         {CLIENTS.map((c) => {
           const active = c.id === client.id;
@@ -436,7 +442,7 @@ export function PartnerHeroVisual() {
           window from sm. */}
       <div
         aria-hidden
-        className="pointer-events-none relative min-h-0 flex-1 rounded-t-xl border border-b-0 border-black/[0.05] bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
+        className="pointer-events-none relative min-h-0 flex-1 rounded-xl border border-black/[0.05] sm:rounded-b-none sm:border-b-0 bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
       >
         {/* The phone sets the height and runs past the well's bottom edge, so
             it bleeds off the frame with no gap or foot line under it. */}
@@ -451,6 +457,14 @@ export function PartnerHeroVisual() {
               squareFoot
               screenBg="bg-[var(--mock-window)]"
             >
+              {/* The portal's phone bar, as on the home page's phone: the
+                  side menu folds into a button, with the page's name. */}
+              <div className="flex shrink-0 items-center gap-2.5 border-b border-[var(--mock-line)] px-3.5 py-2">
+                <span className="flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border border-[var(--mock-line)] text-foreground">
+                  <IconMenu className="size-[11px]" />
+                </span>
+                <span className="text-[13px] text-foreground">Home</span>
+              </div>
               {home(true)}
             </PhoneShell>
           </div>
