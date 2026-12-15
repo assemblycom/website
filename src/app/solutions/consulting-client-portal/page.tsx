@@ -366,9 +366,10 @@ export default function ConsultingClientPortalPage() {
                           ]}
                           picked={0}
                           framed
-                          // Narrower on phones, where the scene is scaled up
-                          // to the card and the panel ran nearly edge to edge.
-                          className="max-[479px]:mx-3"
+                          // Narrower on phones, where the panel ran nearly
+                          // edge to edge: inset on small ones, capped and
+                          // centred on wider ones.
+                          className="max-[479px]:mx-3 min-[480px]:max-md:mx-auto min-[480px]:max-md:w-full min-[480px]:max-md:max-w-[300px]"
                         />
                       }
                     />,
