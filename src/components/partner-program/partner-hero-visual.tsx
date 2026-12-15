@@ -438,10 +438,12 @@ export function PartnerHeroVisual() {
         aria-hidden
         className="pointer-events-none relative min-h-0 flex-1 rounded-t-xl border border-b-0 border-black/[0.05] bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
       >
-        <div className="relative h-[360px] overflow-hidden px-6 pt-6 sm:hidden">
+        {/* The phone sets the height and runs past the well's bottom edge, so
+            it bleeds off the frame with no gap or foot line under it. */}
+        <div className="relative overflow-hidden px-6 pt-6 sm:hidden">
           <div
             key={client.id}
-            className="mx-auto w-full max-w-[260px] animate-fade-in motion-reduce:animate-none"
+            className="mx-auto -mb-4 w-full max-w-[260px] animate-fade-in motion-reduce:animate-none"
           >
             <PhoneShell
               melt={false}
