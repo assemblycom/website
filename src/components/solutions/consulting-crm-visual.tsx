@@ -229,6 +229,15 @@ function StatusPill({ status }: { status: Row["status"] }) {
   );
 }
 
+/** Each interest wears a soft tint of its own, so the tags read as labels
+ *  rather than as buttons. Blue and purple only: green and amber are the
+ *  Status column's Active and Inactive. Tokens, so both themes are covered. */
+const TAG_TINT: Record<string, string> = {
+  "Ops review": "bg-[var(--mock-info-bg)] text-[color:var(--mock-info-fg)]",
+  Pricing: "bg-[var(--mock-avatar-b-bg)] text-[color:var(--mock-avatar-b-fg)]",
+  Strategy: "bg-[var(--mock-info-bg)] text-[color:var(--mock-info-fg)]",
+};
+
 function Interests({ tags }: { tags?: string[] }) {
   if (!tags) return <span className={`${SOFT} ${MOCK_PRIMARY}`}>—</span>;
   return (
@@ -236,7 +245,7 @@ function Interests({ tags }: { tags?: string[] }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className={`truncate rounded-[4px] border bg-[var(--mock-window)] px-1.5 py-[3px] ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_MICRO}`}
+          className={`truncate rounded-[4px] px-1.5 py-[3px] ${TAG_TINT[tag] ?? "bg-[var(--mock-well-2)] text-[color:var(--mock-ink)]"} ${MOCK_MICRO}`}
         >
           {tag}
         </span>
