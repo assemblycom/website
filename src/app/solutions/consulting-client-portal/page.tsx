@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
-import { QUIET_BUTTON } from "@/components/ui/quiet-button";
 import { ConsultingCrmVisual } from "@/components/solutions/consulting-crm-visual";
 import { ConsultingHeroVisual } from "@/components/solutions/consulting-hero-visual";
 import { ConsultingToolsCards } from "@/components/solutions/consulting-tools-cards";
@@ -363,7 +362,10 @@ export default function ConsultingClientPortalPage() {
                 <h2 className="type-h2 max-w-2xl text-balance">
                   One place for each client, across every engagement
                 </h2>
-                <Link href="/partners" className={`mt-5 ${QUIET_BUTTON}`}>
+                <Link
+                  href="/partners"
+                  className="mt-5 block w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:inline-block sm:w-auto sm:py-1.5 sm:text-left"
+                >
                   Become a partner
                 </Link>
               </div>
