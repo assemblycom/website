@@ -124,7 +124,7 @@ export function ConsultingSignInVisual() {
             </span>
 
             <span
-              className={`flex h-[32px] items-center justify-center gap-2 rounded-[4px] border ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_PRIMARY}`}
+              className={`flex h-[32px] items-center justify-center gap-2 rounded-[4px] border ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_PRIMARY} [[data-theme=dark]_&]:bg-[var(--mock-well)]`}
             >
               <GoogleIcon className="size-[12px]" />
               Continue with Google
