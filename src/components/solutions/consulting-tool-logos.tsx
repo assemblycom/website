@@ -1,6 +1,6 @@
 // The five tools a client is asked to log in to, as tiles laid on an
 // isometric floor: the floor is tilted back and turned 45 degrees, each tile
-// stands just off it, and a soft shadow sits on the floor below.
+// stands just off it. No shadows.
 // The floor carries a faint grid that fades out at its edges. Still: no
 // motion.
 
@@ -91,8 +91,6 @@ export function ConsultingToolLogos() {
                 className="absolute [transform-style:preserve-3d]"
                 style={{ left: x - 56, top: y - 56 }}
               >
-                {/* Shadow on the floor. */}
-                <div className="absolute inset-0 rounded-[22px] bg-black/[0.06] blur-md [[data-theme=dark]_&]:bg-black/60" />
                 <div
                   className="relative flex size-[112px] items-center justify-center rounded-[22px] border border-[#eeeff1] bg-white p-7 [transform:translateZ(28px)] [[data-theme=dark]_&]:border-[#2a2a2a] [[data-theme=dark]_&]:bg-[#161616]"
                 >
