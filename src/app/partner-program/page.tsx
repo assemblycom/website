@@ -404,11 +404,13 @@ export default function PartnerProgramPage() {
               </p>
             </div>
             {partners.length > 0 ? (
-              <ul className="mt-12 border-t border-border md:mt-14 [[data-theme=dark]_&]:border-white/15">
+              // A box on phones, like the steps above it; open rows between
+              // rules from md.
+              <ul className="mt-12 rounded-2xl border border-border md:mt-14 md:rounded-none md:border-x-0 md:border-b-0 [[data-theme=dark]_&]:border-white/15">
                 {partners.map((partner) => (
                   <li
                     key={partner.name}
-                    className="grid grid-cols-1 gap-4 border-b border-border py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] md:items-center md:gap-8 [[data-theme=dark]_&]:border-white/15"
+                    className="grid grid-cols-1 gap-4 border-b border-border px-5 py-6 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] md:px-0 md:last:border-b md:items-center md:gap-8 [[data-theme=dark]_&]:border-white/15"
                   >
                     {/* Logo (or its placeholder) + name. The tile is white in
                         light mode and the placeholder's grey in dark, so logos

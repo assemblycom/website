@@ -203,10 +203,14 @@ function Banner({
   ground,
   lines,
   pattern,
+  sparse = false,
 }: {
   ground: string;
   lines: string;
   pattern: BannerPattern;
+  /** Every other line, for the phone's narrow banner where all of them
+      pack into a solid sheet. */
+  sparse?: boolean;
 }) {
   const stroke = {
     stroke: lines,
@@ -226,16 +230,18 @@ function Banner({
           className="absolute inset-0 h-full w-full"
           aria-hidden
         >
-          {(pattern === "fan" ? BANNER_LINES : CONVERGE_LINES).map((l, i) => (
-            <line
-              key={i}
-              x1={l.top}
-              y1={0}
-              x2={l.bottom}
-              y2={100}
-              {...stroke}
-            />
-          ))}
+          {(pattern === "fan" ? BANNER_LINES : CONVERGE_LINES)
+            .filter((_, i) => !sparse || i % 2 === 0)
+            .map((l, i) => (
+              <line
+                key={i}
+                x1={l.top}
+                y1={0}
+                x2={l.bottom}
+                y2={100}
+                {...stroke}
+              />
+            ))}
         </svg>
       ) : (
         // Sliced rather than stretched, so the circles stay round.
@@ -294,7 +300,7 @@ export function PartnerHeroVisual() {
         </span>
       </div>
 
-      <Banner {...client.banner} />
+      <Banner {...client.banner} sparse={inPhone} />
 
       <div className="shrink-0 rounded-lg border border-[var(--mock-line)] bg-[var(--mock-well-soft)] p-3 sm:rounded-[0.9cqw] sm:p-[1.4cqw] [[data-theme=dark]_&]:border-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-well)]">
         <span
@@ -442,11 +448,11 @@ export function PartnerHeroVisual() {
           window from sm. */}
       <div
         aria-hidden
-        className="pointer-events-none relative min-h-0 flex-1 rounded-xl border border-black/[0.05] sm:rounded-b-none sm:border-b-0 bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
+        className="pointer-events-none relative mx-1.5 mt-1.5 min-h-0 flex-1 rounded-lg border border-black/[0.05] sm:mx-0 sm:mt-0 sm:rounded-xl sm:rounded-b-none sm:border-b-0 bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:border-white/[0.06]"
       >
         {/* The phone sets the height and runs past the well's bottom edge, so
             it bleeds off the frame with no gap or foot line under it. */}
-        <div className="relative overflow-hidden px-6 pt-6 sm:hidden">
+        <div className="relative overflow-hidden rounded-b-[7px] px-6 pt-6 sm:hidden">
           <div
             key={client.id}
             className="mx-auto -mb-4 w-full max-w-[260px] animate-fade-in motion-reduce:animate-none"
@@ -468,6 +474,15 @@ export function PartnerHeroVisual() {
               {home(true)}
             </PhoneShell>
           </div>
+          {/* Softens the cut at the well's edge: a light blur that fades in,
+              under a wash of the well's own color. The block is rounded to
+              the well's inner corner (8px less its 1px border), and so is
+              the wash itself: browsers don't clip a backdrop blur to a parent's
+              rounded corners. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-[7px] bg-gradient-to-t from-[var(--mock-well-soft)] to-transparent backdrop-blur-[2px] [mask-image:linear-gradient(to_top,black_30%,transparent)]"
+          />
         </div>
         <div
           key={client.id}

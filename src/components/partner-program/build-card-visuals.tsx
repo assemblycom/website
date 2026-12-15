@@ -126,12 +126,13 @@ const STAGES = ["Onboarding", "Plan review", "Implementation"];
  */
 export function FinancialClientsVisual() {
   // One bar per stage: done is full, the current one is half way, the next is
-  // empty. Hovering moves the client on a stage. The fill grows in width, not
-  // scale, so its round end stays round all the way.
+  // empty, and hovering moves the client on a stage. The fill grows in width,
+  // not scale, so its round end stays round. Dark keeps light's deep green:
+  // its own mint glowed as a solid bar.
   const bar = (fill: string) => (
     <span className="relative block h-1.5 flex-1 overflow-hidden rounded-full bg-foreground/[0.16]">
       <span
-        className={`absolute inset-y-0 left-0 rounded-full bg-[var(--mock-positive-fg)] transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${fill}`}
+        className={`absolute inset-y-0 left-0 rounded-full bg-[var(--mock-positive-fg)] [[data-theme=dark]_&]:bg-[#1d7f45] transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${fill}`}
       />
     </span>
   );
@@ -180,7 +181,7 @@ export function AccountantEngagementsVisual() {
       rows={[
         { name: "Henderson Family", status: "Invite sent" },
         { name: "Northgate Dental", status: "All docs in" },
-        { name: "Ridgeway Co", status: "2 docs missing" },
+        { name: "Ridgeway Co", status: "2 missing" },
         { name: "Mara Lin", status: "Onboarding" },
       ]}
     />
@@ -201,7 +202,7 @@ export function HealthcarePatientsVisual() {
       <div className="flex w-full max-w-[320px] flex-col gap-2.5 text-[15px]">
         {/* The patient's bubble: white on the gray card, no outline. */}
         <span className="self-start whitespace-nowrap rounded-2xl bg-[var(--mock-window)] px-4 py-2.5 text-foreground [[data-theme=dark]_&]:bg-[var(--mock-well-2)]">
-          Do I need to bring anything?
+          Hi, I just sent my intake form
         </span>
         {/* The practice is replying. */}
         <span className="flex items-center gap-1.5 self-end rounded-2xl bg-[var(--mock-well-3)] px-4 py-3.5 text-muted-foreground">

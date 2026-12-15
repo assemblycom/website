@@ -15,6 +15,7 @@ import { PlayToggle } from "@/components/programs/play-toggle";
 
 const START_MS = 400;
 const STEP_MS = 1100;
+const CLEAR_MS = 250;
 const CARD_GAP_PX = 10;
 // A soft ease-out with no overshoot, so a card settles rather than bounces.
 const LAND_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -31,9 +32,9 @@ export type LandingCard = {
 
 function Card({ badge, title, detail, trailing }: Omit<LandingCard, "key">) {
   return (
-    <EarnPanel>
+    <EarnPanel outline={false}>
       <div className="flex items-center gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3.5">
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--mock-well-2)] text-xs tabular-nums text-muted-foreground sm:size-8 sm:text-sm">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--mock-well-2)] text-xs [[data-theme=dark]_&]:bg-[var(--mock-well-3)] tabular-nums text-muted-foreground sm:size-8 sm:text-sm">
           {badge}
         </span>
         <span className="min-w-0 flex-1">
@@ -65,6 +66,12 @@ function useLanded(total: number) {
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [still, setStill] = useState(false);
+  // Replay fades the finished stack out and resets it unseen; letting the
+  // cards transition back to their start played the landing in reverse.
+  const [clearing, setClearing] = useState(false);
+  const [instant, setInstant] = useState(false);
+  const replayTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(replayTimer.current), []);
 
   useEffect(() => {
     const el = ref.current;
@@ -99,12 +106,28 @@ function useLanded(total: number) {
     ref,
     count: still ? total : count,
     still,
-    playing,
+    playing: playing || clearing,
+    clearing,
+    instant,
     play: () => {
-      setCount(0);
-      setPlaying(true);
+      setClearing(true);
+      replayTimer.current = setTimeout(() => {
+        setInstant(true);
+        setCount(0);
+        setClearing(false);
+        // Two frames so the reset paints before transitions come back on.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            setInstant(false);
+            setPlaying(true);
+          }),
+        );
+      }, CLEAR_MS);
     },
     stop: () => {
+      clearTimeout(replayTimer.current);
+      setClearing(false);
+      setInstant(false);
       setPlaying(false);
       setCount(total);
     },
@@ -122,7 +145,8 @@ export function LandingCards({
   grain?: boolean;
 }) {
   const total = cards.length;
-  const { ref, count, still, playing, play, stop } = useLanded(total);
+  const { ref, count, still, playing, clearing, instant, play, stop } =
+    useLanded(total);
 
   return (
     <div
@@ -154,7 +178,11 @@ export function LandingCards({
       />
       <div
         aria-hidden
-        className="relative w-full max-w-[280px] sm:max-w-[360px]"
+        className="relative w-full max-w-[280px] transition-opacity ease-out sm:max-w-[360px]"
+        style={{
+          opacity: clearing ? 0 : 1,
+          transitionDuration: `${CLEAR_MS}ms`,
+        }}
       >
         {/* Invisible copies hold the stack's full height, so the picture never
             resizes while cards land over them. */}
@@ -186,9 +214,10 @@ export function LandingCards({
                 opacity: landed ? 1 : 0,
                 filter: landed ? "blur(0)" : "blur(4px)",
                 // Reduced motion shows the finished stack without the cards moving.
-                transition: still
-                  ? "none"
-                  : `transform 700ms ${LAND_EASE}, opacity 350ms ease-out, filter 450ms ease-out`,
+                transition:
+                  still || instant
+                    ? "none"
+                    : `transform 700ms ${LAND_EASE}, opacity 350ms ease-out, filter 450ms ease-out`,
               }}
             >
               <Card

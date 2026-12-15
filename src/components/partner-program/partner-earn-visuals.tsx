@@ -22,10 +22,21 @@ import {
 
 const MONO = { fontFamily: "var(--font-diatype-mono)" };
 
-/** One panel inside the frame. */
-export function EarnPanel({ children }: { children: ReactNode }) {
+/** One panel inside the frame: no shadow, an outline unless it sits over a
+    photograph. */
+export function EarnPanel({
+  children,
+  outline = true,
+}: {
+  children: ReactNode;
+  /** Off over a photograph; in dark the panel there also steps up a gray so
+      it doesn't sink into it. */
+  outline?: boolean;
+}) {
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-[var(--mock-line)] bg-[var(--mock-window)] text-sm shadow-[0_12px_32px_-14px_rgba(16,24,40,0.28)] [[data-theme=dark]_&]:shadow-[0_14px_36px_-12px_rgba(0,0,0,0.6)]">
+    <div
+      className={`w-full overflow-hidden rounded-xl bg-[var(--mock-window)] text-sm ${outline ? "border border-[var(--mock-line)]" : "[[data-theme=dark]_&]:bg-[var(--mock-well-2)]"}`}
+    >
       {children}
     </div>
   );
@@ -45,19 +56,9 @@ const LEDGERLINE_TINT =
   "bg-[var(--mock-avatar-c-bg)] text-[color:var(--mock-avatar-c-fg)]";
 
 /** Card header: the client the shot is about, and what the document is. */
-function ClientHeader({
-  title,
-  sub,
-  divider = true,
-}: {
-  title: string;
-  sub: string;
-  divider?: boolean;
-}) {
+function ClientHeader({ title, sub }: { title: string; sub: string }) {
   return (
-    <div
-      className={`flex items-center gap-2.5 px-4 py-3 ${divider ? "border-b border-[var(--mock-line)]" : ""}`}
-    >
+    <div className="flex items-center gap-2.5 border-b border-[var(--mock-line)] px-4 py-3">
       <ClientMark tint={LEDGERLINE_TINT}>
         <IconLedgerline className="size-4" />
       </ClientMark>
@@ -100,47 +101,35 @@ function EarnBuildsPanel() {
   );
 }
 
-const RETAINER_MONTHS = [
-  { month: "Feb", paid: true },
-  { month: "Mar", paid: true },
-  { month: "Apr", paid: true },
-  { month: "May", paid: true },
-  { month: "Jun", paid: true },
-  { month: "Jul", paid: false },
+// What the retainer paid for this month: the requests the partner handled.
+const RETAINER_REQUESTS = [
+  { label: "Tax documents page", date: "Jun 4" },
+  { label: "New intake form", date: "Jun 12" },
+  { label: "Invoice reminders", date: "Jun 20" },
 ];
 
-/** Monthly retainers — the same fee, paid month after month. One bar per
-    month, in the same track as the stage cards above. */
+/** Monthly retainers — a set fee for upkeep and new requests. Laid out like
+    the build quote beside it: header, rows, a total. */
 function EarnRetainerPanel() {
   return (
     <EarnPanel>
       <ClientHeader
         title="Upkeep and new requests"
-        sub="Monthly retainer"
-        divider={false}
+        sub="Retainer for Ledgerline"
       />
-      <div className="px-4 pb-4 pt-1">
-        <div className="flex items-baseline gap-1.5">
-          <span className="text-[22px] leading-none tabular-nums text-foreground">
-            $750
-          </span>
-          <span className="text-muted-foreground">/ month</span>
-        </div>
-        <div className="mt-4 flex gap-1">
-          {RETAINER_MONTHS.map((m) => (
-            <div key={m.month} className="flex min-w-0 flex-1 flex-col gap-2">
-              <span
-                className={`h-1.5 rounded-full ${m.paid ? "bg-[var(--mock-positive-fg)]" : "bg-foreground/[0.16]"}`}
-              />
-              <span className="text-[11px] leading-none text-muted-foreground">
-                {m.month}
-              </span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs leading-none text-muted-foreground">
-          Next invoice Jul 1
-        </p>
+      <div className="flex flex-col gap-2.5 px-4 py-3.5">
+        {RETAINER_REQUESTS.map((req) => (
+          <div key={req.label} className="flex items-center justify-between">
+            <span className="text-muted-foreground">{req.label}</span>
+            <span className="tabular-nums text-muted-foreground">
+              {req.date}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-between border-t border-[var(--mock-line)] bg-[var(--mock-well-soft)] px-4 py-3">
+        <span className="text-foreground">June retainer</span>
+        <span className="text-[15px] tabular-nums text-foreground">$750</span>
       </div>
     </EarnPanel>
   );
