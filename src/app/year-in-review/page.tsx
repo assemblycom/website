@@ -346,7 +346,14 @@ export default function YearInReviewPage() {
           <p>
             Next year, we&apos;re building things that keep making Assembly even
             better for helping you work with clients. We&apos;ll keep sharing
-            what we ship as we go. Until then, go unwrap your gifts.
+            what we ship as we go. Until then, go unwrap your gifts, and{" "}
+            <Link
+              href="/waitlist"
+              className="!text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:!text-foreground"
+            >
+              here&apos;s a hint of what&apos;s next
+            </Link>
+            .
           </p>
         </div>
       </div>
