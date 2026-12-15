@@ -9,11 +9,25 @@ const MUTED = "text-[color:var(--mock-nav-rest)]";
 
 // Initials avatars in the product's own fallback tones (the design system's
 // Avatar palette), one per person so the same actor keeps the same color.
+// In dark the pale fills glare, so the same hues become a deep tinted fill
+// with brighter initials.
 const AVATAR_TONES: Record<string, React.CSSProperties> = {
-  PN: { backgroundColor: "#eaf5f4", color: "#2b9188" }, // teal
-  ML: { backgroundColor: "#f0eaff", color: "#7f69b5" }, // violet
-  DW: { backgroundColor: "#f7f1e4", color: "#a4751f" }, // amber
+  // teal
+  PN: tone("#eaf5f4", "#2b9188", "#1d3f3c", "#6fd1c6"),
+  // violet
+  ML: tone("#f0eaff", "#7f69b5", "#332a4d", "#b8a6f0"),
+  // amber
+  DW: tone("#f7f1e4", "#a4751f", "#40331a", "#e0b25c"),
 };
+
+function tone(bg: string, fg: string, darkBg: string, darkFg: string) {
+  return {
+    "--av-bg": bg,
+    "--av-fg": fg,
+    "--av-bg-dark": darkBg,
+    "--av-fg-dark": darkFg,
+  } as React.CSSProperties;
+}
 const COLUMNS = "grid grid-cols-[200px_76px_170px_140px] items-center gap-4";
 
 // The team from the other pictures, at a made-up firm; the addresses come from
@@ -105,7 +119,7 @@ export function AuditLogMock() {
           >
             <span className="flex items-center gap-3">
               <span
-                className="flex size-[32px] shrink-0 items-center justify-center rounded-full text-[11px]"
+                className="flex size-[32px] shrink-0 items-center justify-center rounded-full bg-[var(--av-bg)] text-[11px] text-[color:var(--av-fg)] dark-ui:bg-[var(--av-bg-dark)] dark-ui:text-[color:var(--av-fg-dark)]"
                 style={AVATAR_TONES[row.initials]}
               >
                 {row.initials}
