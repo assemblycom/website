@@ -1308,18 +1308,29 @@ export function QuestionWindow({
   options,
   picked,
   className = "",
+  framed = false,
 }: {
   question: string;
   options: string[];
   /** Zero-based index of the chosen option. */
   picked: number;
   className?: string;
+  /**
+   * The composer's frame: an outer hairline, a thin band, then the window
+   * with the lit .mock-edge border, so it reads as the same object as the
+   * Describe box beside it.
+   */
+  framed?: boolean;
 }) {
-  return (
+  const body = (
     // WINDOW without its hairline: on the dark ground the white card holds
     // its own edge, and the line read as a second frame around it.
     <div
-      className={`flex flex-col overflow-hidden ${R_WINDOW} bg-[var(--mock-window)] text-[color:var(--mock-ink)] ${className}`}
+      className={`flex flex-col overflow-hidden ${R_WINDOW} bg-[var(--mock-window)] text-[color:var(--mock-ink)] ${
+        framed
+          ? `mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] border ${LINE}`
+          : className
+      }`}
     >
       <div className="flex flex-col gap-1.5 px-4 pb-3 pt-3.5">
         <span className={`pb-1 text-[color:var(--mock-ink)] ${UI_PRIMARY}`}>
@@ -1367,6 +1378,14 @@ export function QuestionWindow({
           </span>
         </div>
       </div>
+    </div>
+  );
+  if (!framed) return body;
+  // Radii step out with the layers: 8 on the window, +3 for the band, +1 for
+  // the hairline, so the three curves stay concentric.
+  return (
+    <div className={`rounded-[12px] bg-[var(--mock-line)] p-px ${className}`}>
+      <div className="rounded-[11px] bg-[var(--mock-well)] p-[3px]">{body}</div>
     </div>
   );
 }

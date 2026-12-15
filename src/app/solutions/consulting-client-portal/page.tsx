@@ -353,6 +353,10 @@ export default function ConsultingClientPortalPage() {
                             "Just your team",
                           ]}
                           picked={0}
+                          framed
+                          // Narrower on phones, where the scene is scaled up
+                          // to the card and the panel ran nearly edge to edge.
+                          className="max-[479px]:mx-3"
                         />
                       }
                     />,

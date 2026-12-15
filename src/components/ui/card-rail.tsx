@@ -1000,7 +1000,10 @@ export function RailCard({
           with the copy UNDER the card, a 483px picture on a tablet pushed its
           own caption most of a screen down the page. */}
       <div
-        className={`relative w-full select-none overflow-hidden rounded-3xl bg-[var(--surface)] lg:aspect-[3/4] ${
+        // In dark, a faint inner edge: a picture that runs dark at its
+        // corners otherwise melts into the near-black page and the card
+        // loses its shape.
+        className={`relative w-full select-none overflow-hidden rounded-3xl bg-[var(--surface)] lg:aspect-[3/4] [[data-theme=dark]_&]:after:pointer-events-none [[data-theme=dark]_&]:after:absolute [[data-theme=dark]_&]:after:inset-0 [[data-theme=dark]_&]:after:z-10 [[data-theme=dark]_&]:after:rounded-3xl [[data-theme=dark]_&]:after:ring-1 [[data-theme=dark]_&]:after:ring-inset [[data-theme=dark]_&]:after:ring-white/12 [[data-theme=dark]_&]:after:content-[''] ${
           copyClassName ? "z-[1]" : ""
         } ${
           // The 4:5 card also tells the scenes inside it how tall to draw
