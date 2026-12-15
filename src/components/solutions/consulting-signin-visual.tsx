@@ -104,13 +104,7 @@ export function ConsultingSignInVisual() {
         {/* The practice's panel. */}
         <div
           className="relative flex w-1/2 shrink-0 items-center overflow-hidden justify-center text-white max-md:hidden"
-          style={{
-            backgroundColor: SLATE,
-            // A soft light from the top left over a slightly deeper slate,
-            // so the panel has some depth instead of one flat fill.
-            backgroundImage:
-              "radial-gradient(120% 90% at 15% 10%, rgba(140,185,210,0.32), transparent 60%), radial-gradient(90% 70% at 90% 95%, rgba(20,28,34,0.55), transparent 70%)",
-          }}
+          style={{ backgroundColor: SLATE }}
         >
           <BarField />
           {/* Grain over everything, so it reads as a surface, not a flat vector. */}
