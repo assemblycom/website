@@ -355,6 +355,7 @@ export default function ConsultingClientPortalPage() {
                       phonePrompt="Add a project tracker for each client."
                       phoneNarrow
                       showAuto
+                      framed
                     />,
                     <PlanCard
                       key="p"

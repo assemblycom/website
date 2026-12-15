@@ -653,7 +653,15 @@ export function DescribeCard({
   showAuto = false,
   typing = false,
   ring = true,
+  framed = false,
 }: SceneProps & {
+  /**
+   * The rail box's double outline in light too, matching QuestionWindow's
+   * `framed`: a hairline, a 3px band of --mock-well, the box's own edge.
+   * Off by default, where the box sits on a photo and the band can read as
+   * one fat border.
+   */
+  framed?: boolean;
   /**
    * The lime-to-blue ring around the composer, and the band of ground inside
    * it. On by default.
@@ -1057,7 +1065,11 @@ export function DescribeCard({
                     // below it moves. The sentence rises 8px and the control
                     // row drops 8px, which is the whole change.
                     "px-4 py-4"
-                  : "overflow-hidden p-4 [[data-theme=dark]_&]:shadow-[0_0_0_3px_var(--surface),0_0_0_4px_var(--mock-line)]"
+                  : `overflow-hidden p-4 ${
+                      framed
+                        ? "shadow-[0_0_0_3px_var(--mock-well),0_0_0_4px_var(--mock-line)]"
+                        : "[[data-theme=dark]_&]:shadow-[0_0_0_3px_var(--surface),0_0_0_4px_var(--mock-line)]"
+                    }`
               } ${phoneNarrow ? "max-sm:mx-auto max-sm:w-[82%]" : ""}`}
             >
               <p

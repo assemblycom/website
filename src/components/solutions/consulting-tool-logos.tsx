@@ -60,43 +60,60 @@ const TOOLS = [
   },
 ];
 
-/** Where each tile sits on the floor, in px from its centre. */
+/** A tidy plus on the floor: one tile in the middle, one at each point.
+ *  Seen from the corner, that reads as a diamond of five. */
+const GAP = 136;
 const SPOTS: [number, number][] = [
-  [-150, -40],
-  [-10, -150],
-  [10, 10],
-  [150, -60],
-  [-60, 140],
+  [-GAP, -GAP],
+  [GAP, -GAP],
+  [0, 0],
+  [-GAP, GAP],
+  [GAP, GAP],
 ];
+const TILE = 120;
+/** The floor's tilt. Logos are stretched back by 1/cos of it so they stand
+ *  upright on their tiles instead of reading squashed. */
+const TILT = 55;
+const UNSQUASH = 1 / Math.cos((TILT * Math.PI) / 180);
 
 export function ConsultingToolLogos() {
   return (
     <div
       role="img"
       aria-label={TOOLS.map((t) => t.name).join(", ")}
-      className="relative h-[260px] w-full overflow-hidden sm:h-[300px] md:h-[340px]"
+      className="relative h-[280px] w-full overflow-hidden sm:h-[320px] md:h-[360px]"
     >
-      <div className="absolute left-1/2 top-1/2 size-0 scale-[0.72] [transform-style:preserve-3d] sm:scale-90 md:scale-100">
+      <div className="absolute left-1/2 top-1/2 size-0 scale-[0.6] [transform-style:preserve-3d] sm:scale-[0.72] md:scale-[0.8]">
         <div
           className="absolute left-0 top-0 [transform-style:preserve-3d]"
-          style={{ transform: "rotateX(55deg) rotateZ(-45deg)" }}
+          style={{ transform: `rotateX(${TILT}deg) rotateZ(-45deg)` }}
         >
-          {/* The floor's grid, fading out from the middle. */}
-          <div className="absolute -left-[320px] -top-[320px] size-[640px] bg-[linear-gradient(to_right,#e9eaed_1px,transparent_1px),linear-gradient(to_bottom,#e9eaed_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(closest-side,black,transparent)] [[data-theme=dark]_&]:bg-[linear-gradient(to_right,#202020_1px,transparent_1px),linear-gradient(to_bottom,#202020_1px,transparent_1px)]" />
+          {/* The floor's grid, lined up with the tiles' edges and fading out
+              from the middle. */}
+          <div className="absolute -left-[380px] -top-[380px] size-[760px] bg-[linear-gradient(to_right,#ececef_1px,transparent_1px),linear-gradient(to_bottom,#ececef_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(closest-side,black_35%,transparent)] [[data-theme=dark]_&]:bg-[linear-gradient(to_right,#1f1f1f_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f_1px,transparent_1px)]" />
           {TOOLS.map((tool, i) => {
             const [x, y] = SPOTS[i];
             return (
               <div
                 key={tool.name}
                 className="absolute [transform-style:preserve-3d]"
-                style={{ left: x - 56, top: y - 56 }}
+                style={{
+                  left: x - TILE / 2,
+                  top: y - TILE / 2,
+                  width: TILE,
+                  height: TILE,
+                }}
               >
-                <div
-                  className="relative flex size-[112px] items-center justify-center rounded-[22px] border border-[#eeeff1] bg-white p-7 [transform:translateZ(28px)] [[data-theme=dark]_&]:border-[#2a2a2a] [[data-theme=dark]_&]:bg-[#161616]"
-                >
-                  {/* Logos turn back against the floor's 45 degrees so they
-                      read upright-ish on the tile. */}
-                  <span className="block size-full [transform:rotateZ(45deg)]">
+                {/* The tile's edge: a slab one step darker, under the face,
+                    so each tile has a little thickness. */}
+                <div className="absolute inset-0 rounded-[24px] bg-[#e7e8eb] [transform:translateZ(8px)] [[data-theme=dark]_&]:bg-[#0f0f0f]" />
+                <div className="absolute inset-0 flex items-center justify-center rounded-[24px] border border-[#e7e8eb] bg-white [transform:translateZ(16px)] [[data-theme=dark]_&]:border-[#262626] [[data-theme=dark]_&]:bg-[#171717]">
+                  <span
+                    className="block size-11"
+                    style={{
+                      transform: `rotateZ(45deg) scaleY(${UNSQUASH})`,
+                    }}
+                  >
                     {tool.logo}
                   </span>
                 </div>
