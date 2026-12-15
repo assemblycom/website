@@ -69,21 +69,31 @@ const BUILD_STEPS = [
 ];
 
 /** Section 5's Plan and Build cards draw on their own artwork, not the shared grounds. */
+/**
+ * The four artwork grounds, as vars so dark mode can swap in copies with the
+ * blacks lifted a little. On the near-black page the originals' dark corners
+ * melted into the page and the cards lost their shape; the lifted copies
+ * keep them apart without drawing an outline.
+ */
+const GROUNDS =
+  "[--ground-plan:url(/images/solutions/consulting-plan-ground.webp)] [--ground-build:url(/images/solutions/consulting-build-ground.webp)] [--ground-logins:url(/images/solutions/consulting-logins-ground.webp)] [--ground-after:url(/images/solutions/consulting-after-ground.webp)] " +
+  "[[data-theme=dark]_&]:[--ground-plan:url(/images/solutions/consulting-plan-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-build:url(/images/solutions/consulting-build-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-logins:url(/images/solutions/consulting-logins-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-after:url(/images/solutions/consulting-after-ground-dark.webp)]";
+
 const PLAN_GROUND =
-  "url(/images/solutions/consulting-plan-ground.webp) center / cover no-repeat";
+  "var(--ground-plan) center / cover no-repeat";
 /** Section 5's Describe card: its own photograph in place of the shared phone shot. */
 const DESCRIBE_PHOTO = "/images/solutions/consulting-describe-tee.webp";
 const BUILD_GROUND =
-  "url(/images/solutions/consulting-build-ground.webp) center / cover no-repeat";
+  "var(--ground-build) center / cover no-repeat";
 /** A deep teal, so the portal's sidebar belongs to the teal ground behind it. */
 const BUILD_SIDEBAR = "bg-[#1B3432] text-white";
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
 // The "after" card draws on its own artwork, like the Plan and Build cards.
 const LOGINS_BG =
-  "url(/images/solutions/consulting-logins-ground.webp) center / cover no-repeat";
+  "var(--ground-logins) center / cover no-repeat";
 const AFTER_BG =
-  "url(/images/solutions/consulting-after-ground.webp) center / cover no-repeat";
+  "var(--ground-after) center / cover no-repeat";
 
 const CONSULTING_APPS = [
   {
@@ -205,7 +215,7 @@ const FAQ_SCHEMA = {
 
 export default function ConsultingClientPortalPage() {
   return (
-    <>
+    <div className={GROUNDS}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(FAQ_SCHEMA) }}
@@ -475,6 +485,6 @@ export default function ConsultingClientPortalPage() {
         primaryCta={{ label: "Get started free", href: SIGNUP_URL }}
         secondaryCta={{ label: "Book a demo", href: DEMO_URL }}
       />
-    </>
+    </div>
   );
 }

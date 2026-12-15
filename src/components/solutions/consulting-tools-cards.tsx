@@ -142,7 +142,7 @@ function ToolCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl md:min-h-[540px] [[data-theme=dark]_&]:after:pointer-events-none [[data-theme=dark]_&]:after:absolute [[data-theme=dark]_&]:after:inset-0 [[data-theme=dark]_&]:after:rounded-3xl [[data-theme=dark]_&]:after:ring-1 [[data-theme=dark]_&]:after:ring-inset [[data-theme=dark]_&]:after:ring-white/12 [[data-theme=dark]_&]:after:content-['']">
+    <div className="relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl md:min-h-[540px]">
       <div className="absolute inset-0" style={{ background }} />
       {/* The picture, in the card's upper part. */}
       <div className="relative flex flex-1 items-center justify-center px-6 pt-8 md:px-10">
