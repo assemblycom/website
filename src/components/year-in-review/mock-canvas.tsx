@@ -26,6 +26,28 @@ const NEUTRAL_GRAYS = [
   "light-ui:[--color-muted:#f6f6f6]",
 ];
 
+// Dark's mock grays sit within a few steps of the card, so the pictures read
+// as one flat slab. Lifted the way Linear's dark UI is: the window clearly
+// brighter than its card, recesses brighter again, visible row lines and
+// secondary text light enough to read.
+const DARK_LIFT = [
+  "dark-ui:[--mock-window:#222222]",
+  "dark-ui:[--mock-well-soft:#252525]",
+  "dark-ui:[--mock-well:#262626]",
+  "dark-ui:[--mock-well-2:#282828]",
+  "dark-ui:[--mock-well-3:#2e2e2e]",
+  "dark-ui:[--mock-raise:#313131]",
+  "dark-ui:[--mock-line:#333333]",
+  "dark-ui:[--mock-nav-rest:#9a9a9a]",
+  "dark-ui:[--mock-ink-soft:#ababab]",
+  "dark-ui:[--mock-ink:#f2f2f2]",
+  // One narrow band of dark grays across every picture, so none looks brighter
+  // than the rest; the hairline edges, not lightness, separate the layers.
+  "dark-ui:[&_[class*='bg-[var(--mock-window)]']]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]",
+  "dark-ui:[&_[class*='bg-[var(--mock-well-2)]']]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
+  "dark-ui:[&_[class*='bg-[var(--mock-raise)]']]:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_0_0_1px_rgba(255,255,255,0.08)]",
+];
+
 /**
  * Draws a product picture once on a fixed canvas and scales it to fill the
  * card's width, so it crops the same way at every width instead of reflowing
@@ -93,6 +115,7 @@ export function MockCanvas({
       className={cn(
         inter.className,
         NEUTRAL_GRAYS,
+        DARK_LIFT,
         "absolute inset-0 select-none overflow-hidden",
         className,
       )}

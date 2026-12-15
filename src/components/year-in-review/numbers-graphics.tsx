@@ -47,7 +47,12 @@ function ColumnChart({
               {c.value.toLocaleString("en-US")}
             </span>
             <div
-              className="w-full rounded-[2px]"
+              className={cn(
+                "w-full rounded-[2px]",
+                // A pastel mixed into near-black turns muddy, so in dark mode
+                // the quieter bars go neutral gray and only the accent has hue.
+                !c.strong && "[[data-theme=dark]_&]:!bg-white/[0.14]",
+              )}
               style={{
                 height: `${(c.value / scale) * 100}%`,
                 backgroundColor: c.strong ? color : tint,

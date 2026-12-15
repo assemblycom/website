@@ -38,10 +38,6 @@ const VERSIONS = [
   },
 ];
 
-function GroupLabel({ children }: { children: React.ReactNode }) {
-  return <p className={cn("mt-5 px-3.5", MUTED, SMALL)}>{children}</p>;
-}
-
 /**
  * The App versioning picture: just the version history panel, floated on the
  * card like the chat pictures above it, with the live version on top.
@@ -55,25 +51,12 @@ export function VersionHistoryMock() {
       >
         <p className={cn("px-3.5 pt-3", TEXT)}>Version history</p>
 
-        <GroupLabel>Unpublished changes</GroupLabel>
-        <div
-          className="mt-2 bg-[var(--mock-well-2)] px-3.5 py-3.5"
-          style={{ borderRadius: ROW_RADIUS }}
-        >
-          <span className={TEXT}>Draft</span>
-        </div>
-
-        <GroupLabel>Published versions</GroupLabel>
-        <div className="mt-2 flex flex-col gap-1.5">
-          {/* On a phone the panel is drawn larger, so it drops the oldest
-              version to keep some room above and below it. */}
-          {VERSIONS.map((v, i) => (
+        {/* Versions come only from publishes, so the list has no draft. */}
+        <div className="mt-4 flex flex-col gap-1.5">
+          {VERSIONS.map((v) => (
             <div
               key={v.title}
-              className={cn(
-                "flex items-start gap-2 bg-[var(--mock-well)] px-3.5 py-3",
-                i === VERSIONS.length - 1 && "max-sm:hidden",
-              )}
+              className="flex items-start gap-2 bg-[var(--mock-well)] px-3.5 py-3"
               style={{ borderRadius: ROW_RADIUS }}
             >
               <div className="min-w-0 flex-1">

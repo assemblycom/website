@@ -1,9 +1,9 @@
 import { Newsreader } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-// A free stand-in for Exposure, the serif in the quote this was modelled on;
-// swapping in Exposure needs a web licence from 205TF.
-const quoteSerif = Newsreader({
+// The quote itself is in the site's sans; only the opening mark keeps a
+// serif, since PP Mori's quotation mark is a plain slanted tick.
+const markSerif = Newsreader({
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -34,7 +34,7 @@ export function PullQuote({
       <span
         aria-hidden
         className={cn(
-          quoteSerif.className,
+          markSerif.className,
           "text-5xl leading-none text-foreground",
         )}
       >
@@ -42,7 +42,6 @@ export function PullQuote({
       </span>
       <blockquote
         className={cn(
-          quoteSerif.className,
           "mt-4 max-w-[48rem] text-pretty text-[1.625rem] leading-[1.2] md:text-balance md:leading-[1.15] tracking-[-0.02em] text-foreground md:text-[2.75rem]",
         )}
       >

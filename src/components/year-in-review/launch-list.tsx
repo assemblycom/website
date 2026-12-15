@@ -96,7 +96,7 @@ function Credits({
   return (
     <div
       tabIndex={others.length > 0 ? 0 : undefined}
-      className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-md bg-background px-2 py-1 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+      className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-md bg-background px-2 py-1 text-xs text-foreground dark-ui:bg-[#2c2c2c] dark-ui:text-[#ededed] dark-ui:ring-1 dark-ui:ring-white/[0.08] outline-none focus-visible:ring-1 focus-visible:ring-foreground"
     >
       {/* The team as one stack of faces, lead first, then the credit; the
           other names open on a line of their own on hover. */}
@@ -106,7 +106,7 @@ function Credits({
             <Avatar
               key={name}
               name={name}
-              className="size-4 ring-[1.5px] ring-background"
+              className="size-4 ring-[1.5px] ring-background dark-ui:ring-[#2c2c2c]"
             />
           ))}
         </span>

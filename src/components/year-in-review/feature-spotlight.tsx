@@ -48,7 +48,8 @@ const POINTER_ROTATION: Record<Pointer, string> = {
 // A thin arrow in the stroke style of the site's pager chevrons, drawn
 // pointing up and turned toward the image on wide screens. Below lg the
 // captions sit under their pictures, since a three-column caption beside a
-// picture is too narrow to read on a tablet.
+// picture is too narrow to read on a tablet, and there the arrow is dropped:
+// a caption right under its picture needs no pointer.
 function PointerArrow({ pointer }: { pointer: Pointer }) {
   return (
     <svg
@@ -59,7 +60,10 @@ function PointerArrow({ pointer }: { pointer: Pointer }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className={cn("size-4 text-foreground", POINTER_ROTATION[pointer])}
+      className={cn(
+        "hidden size-4 text-foreground lg:block",
+        POINTER_ROTATION[pointer],
+      )}
     >
       <path d="M12 19V5M6 11l6-6 6 6" />
     </svg>
@@ -78,7 +82,7 @@ export function FeatureSpotlight({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-16 md:gap-24", className)}>
+    <div className={cn("flex flex-col gap-12 md:gap-24", className)}>
       {features.map(({ name, description, visual }, i) => {
         const layout = LAYOUTS[i % LAYOUTS.length];
         return (
@@ -99,7 +103,7 @@ export function FeatureSpotlight({
             </div>
             <figcaption
               className={cn(
-                "type-caption flex max-w-[18rem] flex-col gap-2 text-pretty",
+                "type-caption flex max-w-[36rem] flex-col lg:max-w-[18rem] gap-2 text-pretty",
                 layout.caption,
                 layout.pointer === "right" &&
                   "lg:ml-auto lg:items-end lg:text-right",
@@ -107,7 +111,9 @@ export function FeatureSpotlight({
             >
               <PointerArrow pointer={layout.pointer} />
               <p>
-                <span className="text-foreground">{name}</span>{" "}
+                {/* The name reads as the caption's opening sentence, not a
+                    heading: darker, and closed with a period. */}
+                <span className="text-foreground">{name}.</span>{" "}
                 <span className="text-muted-foreground">{description}</span>
               </p>
             </figcaption>

@@ -33,7 +33,10 @@ export function YearCalendar({
 
   return (
     <div className={className}>
-      <div className="flex flex-col gap-16 md:gap-20">
+      {/* On a phone each month's text and figure sit closer together, so a
+          month reads as one unit and the gap between months does the
+          separating. */}
+      <div className="flex flex-col gap-12 md:gap-20">
         {shipped.map(({ month, name, title, summary, launches }) => (
           <section
             key={month}
@@ -47,7 +50,7 @@ export function YearCalendar({
                 </div>
               )}
               {launches[0] && (
-                <LaunchFigure className="mt-8" launch={launches[0]} />
+                <LaunchFigure className="mt-5 md:mt-8" launch={launches[0]} />
               )}
             </div>
           </section>

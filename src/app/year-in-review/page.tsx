@@ -18,6 +18,7 @@ import { ClientHomeMock } from "@/components/year-in-review/client-home-mock";
 import { AgentAppDataMock } from "@/components/year-in-review/agent-app-data-mock";
 import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
 import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
+import { GradientShadowTitle } from "@/components/year-in-review/gradient-shadow-title";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
 import { KeyMoment } from "@/components/year-in-review/key-moment";
 import {
@@ -32,7 +33,7 @@ import {
 // Figures, credits and the earlier releases are placeholders until the final
 // numbers and names are in, so the layout can be reviewed first.
 export const metadata: Metadata = pageMetadata({
-  title: "The final launch of 2026",
+  title: "The final Assembly launch of 2026",
   description:
     "Our gift to you: three new features in Assembly to close out the year.",
   path: "/year-in-review",
@@ -63,7 +64,7 @@ const MONTHS: CalendarMonth[] = [
       },
       {
         name: "Scheduled automations",
-        team: ["Ari", "Usama", "Adam"],
+        team: ["Usama"],
       },
     ],
   },
@@ -78,7 +79,7 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Audit log",
-        team: ["Usama", "Ari", "Tom"],
+        team: ["Usama"],
         visual: <AuditLogMock />,
       },
       {
@@ -96,7 +97,7 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Assembly MCP",
-        team: ["Kevin", "Amelia", "Usama", "Ari", "Ellie"],
+        team: ["Vivienne", "Kevin", "Amelia", "Usama", "Ana"],
         visual: <AssemblyMcpMock />,
       },
       {
@@ -126,7 +127,6 @@ const MONTHS: CalendarMonth[] = [
           "Sal",
           "Kevin",
           "Usama",
-          "Ari",
           "Aymen",
           "Usman",
           "Marlon",
@@ -134,7 +134,7 @@ const MONTHS: CalendarMonth[] = [
           "Ana",
         ],
         wholeTeam: true,
-        teamSize: 19,
+        teamSize: 17,
         visual: <AppBuilderMock />,
       },
       {
@@ -160,57 +160,60 @@ const DECEMBER: SpotlightFeature[] = [
   {
     name: "Your AI agents can use your app data",
     description:
-      "With Assembly’s MCP, ChatGPT and Claude can look up, update and analyze the data in every app you've built.",
+      "With Assembly’s MCP, ChatGPT and Claude can now work in every app in your workspace: look up and update its data, take actions, and run analysis.",
     visual: <AgentAppDataMock />,
   },
   {
     name: "Your custom apps can share data",
     description:
-      "Ask the app builder to pull projects from your project tracker into your KPI goals app, and it links the two.",
+      "Ask the app builder to connect two apps. A client-facing project tracker can feed your KPI goals app, deadlines can show up in your calendar app, and meeting notes can update a customer wiki.",
     visual: <ShareDataMock />,
   },
   {
     name: "Restore previous version history",
     description:
-      "Every publish is saved as a version. Preview any earlier one and restore it in one step, without touching your app's data.",
+      "Each publish is saved as a version with a short name for what changed. Preview any compatible version and restore it in one step. Your app's data stays as it is.",
     visual: <VersionHistoryMock />,
   },
 ];
 
-// Quotes are placeholders until each customer's line is in; Advertai and
-// Collective can fall back to their case-study quotes.
-// Lorem ipsum at the one to two sentences a real quote will run to, so the
-// rows show their true length until the quotes come in.
+// Fractional Video's quote hasn't come in yet; the lorem ipsum holds its row
+// at the length a real quote will run to.
 const QUOTE_PLACEHOLDER =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation.";
 const SHOUTOUTS: Shoutout[] = [
   {
     company: "Advertai Marketing",
     name: "Garrett Leonard",
-    quote: QUOTE_PLACEHOLDER,
+    quote:
+      "Assembly’s launch of the app builder this year has completely transformed how we do business. We’ve been able to create an experience for our clients that actually fits the way we work.",
     slug: "advertai-marketing",
   },
   {
     company: "Collective CPA & Advisors",
     name: "Kyle Pearson",
-    quote: QUOTE_PLACEHOLDER,
+    quote:
+      "Assembly has allowed us to unify our tools and build exciting new apps that enable us to deliver a better overall client experience. The ability to build bespoke solutions has unlocked all kinds of creativity and solutions that have allowed us to continue building trust and intentional relationships with our clients.",
     slug: "collective-cpa",
   },
   {
     company: "Alto Buro",
+    logo: "alto-buro",
     name: "Antonio Armendariz",
-    quote: QUOTE_PLACEHOLDER,
+    quote:
+      "Assembly lets me take practices that ran on email and spreadsheets and give them one place for intake, contracts, payments and files. With the App Builder, I build around how each firm actually works instead of forcing the firm to fit the software.",
   },
   {
     company: "Fractional Video",
+    logo: "fractional-video",
     name: "Brandan Baki",
     quote: QUOTE_PLACEHOLDER,
   },
 ];
 
-// Shanna's quote, trimmed for length so it reads at a glance.
+// The first sentence of Shanna's quote, so it reads at a glance.
 const CUSTOMER_QUOTE = {
-  text: "Assembly is the backbone of Sagebridge Financial Consulting, and the reason we grew from 40 to 87 clients this year.",
+  text: "Assembly is the reason we were able to grow our client base this year from 40 to 87 clients (and counting)!",
   name: "Shanna Martin",
   role: "Sagebridge Financial",
 };
@@ -225,7 +228,7 @@ export default function YearInReviewPage() {
     <article className="px-6 pb-24 pt-4 md:px-10 md:pb-32 md:pt-6">
       {/* The hero: a centred stack of date and title, with no cover image. On
           a phone it keeps the blog announcements' spacing under the nav. */}
-      <section className="relative mx-auto max-w-[80rem] pt-8 md:py-36">
+      <section className="relative mx-auto max-w-[80rem] pt-8 md:pb-16 md:pt-36">
         <header className="relative mx-auto max-w-[64rem] text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="rounded-sm bg-muted px-2.5 py-1 text-xs uppercase leading-none tracking-[0.06em] text-muted-foreground [font-family:var(--font-diatype-mono),ui-monospace,monospace] [[data-theme=dark]_&]:bg-white/[0.06]">
@@ -233,21 +236,22 @@ export default function YearInReviewPage() {
             </span>
             <p className="type-body text-muted-foreground">December 15, 2026</p>
           </div>
-          <h1 className="type-display-xl mt-5 text-balance text-foreground max-sm:!text-[2.125rem]">
-            The final launch
-            <br />
-            of 2026
-          </h1>
+          <GradientShadowTitle
+            lines={["The final launch", "of 2026"]}
+            className="type-display-xl mt-5 !text-[clamp(2.75rem,calc(0.4rem+8.2vw),8.5rem)] text-foreground"
+          />
         </header>
       </section>
 
       <div className="mx-auto mt-16 max-w-[40.5rem] md:mt-12">
         <div className={PROSE}>
           <p className="!mt-0">
-            We wanted to end the year with something for the people who built on
-            Assembly in 2026. So our final launch is three gifts for your apps:
-            your AI assistant can use app data, apps can share data with each
-            other, and you can restore previous versions of your apps.
+            We wanted to end the year with something for all of you who built on
+            Assembly in 2026. Our final launch is three gifts for your apps, all
+            about how your apps can work for you: your AI agents can now work
+            with what&apos;s inside your custom apps, your apps can share data
+            with each other, and every app now allows you to restore previous
+            compatible versions.
           </p>
 
           <h2 id="shipped">What we shipped</h2>
@@ -266,9 +270,8 @@ export default function YearInReviewPage() {
           <h2 id="more">A lookback at the year that got us here</h2>
           <p>
             The things we shipped in 2026 set up this launch. In March we
-            launched <KeyMoment>Assembly 2.0</KeyMoment>, in June the{" "}
-            <KeyMoment>audit log</KeyMoment> and actions from the CRM, in July
-            the first <KeyMoment>Assembly MCP</KeyMoment>, and in August the{" "}
+            launched Assembly 2.0, in June the audit log and actions from the
+            CRM, in July the first Assembly MCP, and in August the{" "}
             <KeyMoment>AI app builder opened to everyone</KeyMoment>. Here is
             the year, month by month.
           </p>
@@ -279,9 +282,11 @@ export default function YearInReviewPage() {
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="numbers">The year in numbers</h2>
           <p>
-            Businesses built <KeyMoment>6,700+ apps</KeyMoment> on Assembly this
-            year. The pace picked up in August, when the app builder opened to
-            everyone. Here is what that added up to.
+            You built a lot this year. Here is what it added up to. Businesses
+            built <KeyMoment>6,700+ apps</KeyMoment> on Assembly this year since
+            we launched the app builder. The longest conversation one of you
+            held with the app builder ran to{" "}
+            <KeyMoment>1,086 messages</KeyMoment>.
           </p>
         </div>
 
@@ -289,19 +294,18 @@ export default function YearInReviewPage() {
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
-            Businesses from <KeyMoment>160+ countries</KeyMoment> joined
-            Assembly this year, and people in 120+ countries built apps. Most
-            came from the US, Canada, Australia, and the UK.
+            More than 10,000 businesses from{" "}
+            <KeyMoment>160+ countries</KeyMoment> joined Assembly this year.
+            Most of you came from (in order) the US, Canada, Australia, and the
+            UK.
           </p>
         </div>
 
         <div className={cn(PROSE, "mt-12")}>
           <p>
-            <KeyMoment>Onboarding</KeyMoment> was the most installed template,
-            followed by Project Tracker and Proposals. Since April, Monday and
-            Tuesday have been the busiest days, almost tied at about 30,000
-            actions a day. The longest app builder conversation ran to{" "}
-            <KeyMoment>1,086 messages</KeyMoment>.
+            Your favorite template was the <KeyMoment>Onboarding</KeyMoment>{" "}
+            app, followed by Project Tracker and Proposals. Since April, Monday
+            and Tuesday have been the busiest days of the week for businesses.
           </p>
         </div>
 
@@ -312,10 +316,9 @@ export default function YearInReviewPage() {
           <p>
             A few of the businesses who built the most with us this year. Some
             replaced a stack of tools with apps of their own, some moved their
-            whole client experience into one portal, and some simply kept
-            building, week after week. Each award below is a small thank you for
-            how much they taught us about what to make next. You can read more
-            of their stories on our{" "}
+            whole client experience into one place, and some simply kept
+            building, week after week. Thank you for how much you taught us
+            about what to make next. You can read more of their stories on our{" "}
             {/* Reads as the paragraph's own text, darkening on hover, rather
                 than as an underlined link. */}
             <Link

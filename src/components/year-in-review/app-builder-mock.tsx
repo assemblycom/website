@@ -38,7 +38,7 @@ export function AppBuilderMock() {
               className="flex items-center gap-3.5 px-3 py-3.5 text-[16px] leading-none"
             >
               {step.done ? (
-                <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[var(--mock-positive-fg)] text-white">
+                <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[var(--mock-positive-fg)] text-white dark-ui:text-[#0a0a0a]">
                   <IconCheck className="size-[13px]" />
                 </span>
               ) : (

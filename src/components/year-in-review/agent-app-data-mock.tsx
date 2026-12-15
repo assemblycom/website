@@ -212,7 +212,15 @@ function ChatPanel({
 }) {
   return (
     <>
-      <MockCanvas width={CANVAS_W} height={CANVAS_H} narrowZoom={2.6}>
+      <MockCanvas
+        width={CANVAS_W}
+        height={CANVAS_H}
+        narrowZoom={2.6}
+        // The bubbles sit straight on the card with no window around them,
+        // so in dark they take the window gray the other pictures' panels
+        // use instead of a brighter raised gray.
+        className="dark-ui:[--mock-raise:#222222] dark-ui:[--mock-well-3:#262626]"
+      >
         <style>{THINK_CSS}</style>
         <div
           ref={panelRef}
