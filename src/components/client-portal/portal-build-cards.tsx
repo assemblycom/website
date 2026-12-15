@@ -1137,7 +1137,7 @@ export function DescribeCard({
                     </span>
                   ) : null}
                   <span
-                    className={`${MOVE} flex shrink-0 items-center justify-center ${R_CHROME} bg-[var(--mock-ink)] text-[color:var(--mock-window)] group-hover/card:scale-110 ${
+                    className={`${MOVE} flex shrink-0 items-center justify-center ${R_CHROME} bg-[var(--mock-ink)] text-[color:var(--mock-window)] [[data-theme=dark]_&]:bg-[var(--mock-well-3)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)] group-hover/card:scale-110 ${
                       plain ? "size-[22px]" : "size-[20px]"
                     }`}
                   >
@@ -1376,7 +1376,7 @@ export function QuestionWindow({
         })}
         <div className="flex justify-end pt-1">
           <span
-            className={`cursor-pointer ${R_CHROME} bg-[var(--mock-ink)] px-2.5 py-[5px] text-[color:var(--mock-window)] transition-opacity hover:opacity-85 ${UI_SECONDARY}`}
+            className={`cursor-pointer ${R_CHROME} bg-[var(--mock-ink)] px-2.5 py-[5px] text-[color:var(--mock-window)] transition-opacity hover:opacity-85 [[data-theme=dark]_&]:bg-[var(--mock-well-3)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)] ${UI_SECONDARY}`}
           >
             Next
           </span>

@@ -122,7 +122,7 @@ function OneSignIn() {
       </span>
 
       <span
-        className={`flex h-[32px] items-center justify-center rounded-[4px] bg-[var(--mock-cta)] text-[color:var(--mock-window)] ${MOCK_PRIMARY} [[data-theme=dark]_&]:bg-[#f4f4f5] [[data-theme=dark]_&]:text-[#111113]`}
+        className={`flex h-[32px] items-center justify-center rounded-[4px] bg-[var(--mock-cta)] text-[color:var(--mock-window)] ${MOCK_PRIMARY} [[data-theme=dark]_&]:bg-white/[0.14] [[data-theme=dark]_&]:text-[color:var(--mock-ink)]`}
       >
         Email me a sign-in link
       </span>

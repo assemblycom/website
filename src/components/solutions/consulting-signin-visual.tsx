@@ -149,7 +149,7 @@ export function ConsultingSignInVisual() {
             <span
               // Fieldstone's stone in light; in dark it sinks into the panel, so
               // it takes the near-white CTA like the rest of the dark mock UI.
-              className={`flex h-[32px] items-center justify-center rounded-[4px] bg-[#3D3530] text-white [[data-theme=dark]_&]:bg-[var(--mock-cta)] [[data-theme=dark]_&]:text-[color:var(--mock-window)] ${MOCK_PRIMARY}`}
+              className={`flex h-[32px] items-center justify-center rounded-[4px] bg-[#3D3530] text-white [[data-theme=dark]_&]:bg-[var(--mock-well-3)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)] ${MOCK_PRIMARY}`}
             >
               Email me a sign-in link
             </span>
