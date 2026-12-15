@@ -281,7 +281,7 @@ export default function ConsultingClientPortalPage() {
 
         {/* 3. Problem. Text on the left; on the right, the five tools a
             client is asked to log in to, as tiles on an isometric floor. */}
-        <section className="mx-auto max-w-[1200px] overflow-hidden px-6 py-12 md:px-10 md:py-10">
+        <section className="mx-auto max-w-[1200px] overflow-hidden px-6 py-16 md:px-10 md:py-20">
           <Reveal>
             <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
               <div>

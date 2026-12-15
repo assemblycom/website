@@ -1,8 +1,22 @@
-// The five tools a client is asked to log in to, as tiles laid on an
-// isometric floor: the floor is tilted back and turned 45 degrees, each tile
-// stands just off it. No shadows.
-// The floor carries a faint grid that fades out at its edges. Still: no
-// motion.
+"use client";
+
+// The five tools a client is asked to log in to, as a list on a grey card,
+// in the style of the partner program's client list: hovering a row slides a
+// white pill onto it and shows what that tool wants from the client before
+// they can get in. Decorative: the hover demos the picture.
+
+import { useState } from "react";
+import { IconLock } from "@/components/home/mock-icons";
+
+// Rows are a fixed height so the pill can move by index alone.
+const ROW_PX = 48;
+// Where the pill rests when nothing is hovered.
+const DEFAULT_ROW = 2;
+
+// The dark icon button steps down to a raised grey in dark mode, as the
+// partner program's does.
+const INK_FILL =
+  "bg-foreground text-background [[data-theme=dark]_&]:bg-white/[0.14] [[data-theme=dark]_&]:text-white/85";
 
 function DriveLogo() {
   return (
@@ -41,87 +55,84 @@ function FileLogo({ src }: { src: string }) {
 }
 
 const TOOLS = [
-  { name: "Google Drive", logo: <DriveLogo /> },
+  { name: "Google Drive", logo: <DriveLogo />, status: "Password reset" },
   {
     name: "Slack",
     logo: <FileLogo src="/images/logos/slack.png" />,
+    status: "Invite pending",
   },
   {
     name: "QuickBooks",
     logo: <FileLogo src="/images/logos/quickbooks.png" />,
+    status: "New account",
   },
   {
     name: "DocuSign",
     logo: <FileLogo src="/images/logos/docusign.png" />,
+    status: "Another login",
   },
   {
     name: "Calendly",
     logo: <FileLogo src="/images/logos/calendly.png" />,
+    status: "Sign up first",
   },
 ];
 
-/** A tidy plus on the floor: one tile in the middle, one at each point.
- *  Seen from the corner, that reads as a diamond of five. */
-const GAP = 136;
-const SPOTS: [number, number][] = [
-  [-GAP, -GAP],
-  [GAP, -GAP],
-  [0, 0],
-  [-GAP, GAP],
-  [GAP, GAP],
-];
-const TILE = 120;
-/** The floor's tilt. Logos are stretched back by 1/cos of it so they stand
- *  upright on their tiles instead of reading squashed. */
-const TILT = 55;
-const UNSQUASH = 1 / Math.cos((TILT * Math.PI) / 180);
-
 export function ConsultingToolLogos() {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const active = hovered ?? DEFAULT_ROW;
+
   return (
     <div
-      role="img"
-      aria-label={TOOLS.map((t) => t.name).join(", ")}
-      className="relative h-[280px] w-full overflow-hidden sm:h-[320px] md:h-[360px]"
+      aria-hidden
+      className="flex select-none items-center justify-center rounded-3xl bg-[var(--surface)] px-6 py-10 md:px-12 md:py-14 [[data-theme=dark]_&]:bg-[var(--card)]"
     >
-      <div className="absolute left-1/2 top-1/2 size-0 scale-[0.6] [transform-style:preserve-3d] sm:scale-[0.72] md:scale-[0.8]">
-        <div
-          className="absolute left-0 top-0 [transform-style:preserve-3d]"
-          style={{ transform: `rotateX(${TILT}deg) rotateZ(-45deg)` }}
-        >
-          {/* The floor's grid, lined up with the tiles' edges and fading out
-              from the middle. */}
-          <div className="absolute -left-[380px] -top-[380px] size-[760px] bg-[linear-gradient(to_right,#ececef_1px,transparent_1px),linear-gradient(to_bottom,#ececef_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(closest-side,black_35%,transparent)] [[data-theme=dark]_&]:bg-[linear-gradient(to_right,#1f1f1f_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f_1px,transparent_1px)]" />
-          {TOOLS.map((tool, i) => {
-            const [x, y] = SPOTS[i];
-            return (
-              <div
-                key={tool.name}
-                className="absolute [transform-style:preserve-3d]"
-                style={{
-                  left: x - TILE / 2,
-                  top: y - TILE / 2,
-                  width: TILE,
-                  height: TILE,
-                }}
+      <ul
+        className="relative w-full max-w-[420px]"
+        onMouseLeave={() => setHovered(null)}
+      >
+        {/* The pill sits behind the rows and slides to the active one. */}
+        <li
+          className="pointer-events-none absolute inset-x-0 rounded-full bg-[var(--mock-window)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{
+            height: ROW_PX,
+            transform: `translateY(${active * ROW_PX}px)`,
+          }}
+        />
+        {TOOLS.map((tool, i) => (
+          <li
+            key={tool.name}
+            onMouseEnter={() => setHovered(i)}
+            className="relative flex items-center px-2"
+            style={{ height: ROW_PX }}
+          >
+            <span className="mr-3 flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--mock-window)] p-[7px] ring-1 ring-[#eeeff1] [[data-theme=dark]_&]:ring-[#262626]">
+              {tool.logo}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-sm text-foreground">
+              {tool.name}
+            </span>
+            {/* Takes no width until its row is active, so the other names use
+                the whole row. */}
+            <span
+              className={`flex shrink-0 items-center gap-2 overflow-hidden transition-[max-width,opacity] duration-300 motion-reduce:transition-none ${
+                active === i
+                  ? "max-w-[180px] pl-2 opacity-100"
+                  : "max-w-0 opacity-0"
+              }`}
+            >
+              <span className="whitespace-nowrap text-xs text-muted-foreground">
+                {tool.status}
+              </span>
+              <span
+                className={`flex size-7 items-center justify-center rounded-full ${INK_FILL}`}
               >
-                {/* The tile's edge: a slab one step darker, under the face,
-                    so each tile has a little thickness. */}
-                <div className="absolute inset-0 rounded-[24px] bg-[#e7e8eb] [transform:translateZ(8px)] [[data-theme=dark]_&]:bg-[#0f0f0f]" />
-                <div className="absolute inset-0 flex items-center justify-center rounded-[24px] border border-[#e7e8eb] bg-white [transform:translateZ(16px)] [[data-theme=dark]_&]:border-[#262626] [[data-theme=dark]_&]:bg-[#171717]">
-                  <span
-                    className="block size-11"
-                    style={{
-                      transform: `rotateZ(45deg) scaleY(${UNSQUASH})`,
-                    }}
-                  >
-                    {tool.logo}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+                <IconLock className="size-3.5" />
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
