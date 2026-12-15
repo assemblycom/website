@@ -74,7 +74,7 @@ export function ConsultingToolLogos() {
     <div
       role="img"
       aria-label={TOOLS.map((t) => t.name).join(", ")}
-      className="relative h-[260px] w-full overflow-hidden sm:h-[340px] md:h-[460px]"
+      className="relative h-[260px] w-full overflow-hidden sm:h-[300px] md:h-[340px]"
     >
       <div className="absolute left-1/2 top-1/2 size-0 scale-[0.72] [transform-style:preserve-3d] sm:scale-90 md:scale-100">
         <div
