@@ -236,7 +236,7 @@ function Interests({ tags }: { tags?: string[] }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className={`truncate rounded-[4px] border bg-[var(--mock-window)] px-1.5 py-[3px] ${LINE} ${INK} ${MOCK_MICRO}`}
+          className={`truncate rounded-[4px] border bg-[var(--mock-window)] px-1.5 py-[3px] ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_MICRO}`}
         >
           {tag}
         </span>
@@ -262,7 +262,7 @@ export function ConsultingCrmVisual() {
           <span className={`${INK} ${MOCK_TITLE}`}>CRM</span>
           <span className="flex items-center gap-2">
             <span
-              className={`flex size-[26px] items-center justify-center rounded-[4px] border ${LINE} ${INK} max-sm:hidden [&>svg]:size-[12px]`}
+              className={`flex size-[26px] items-center justify-center rounded-[4px] border ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} max-sm:hidden [&>svg]:size-[12px]`}
             >
               <IconTrackerMore />
             </span>
@@ -290,13 +290,13 @@ export function ConsultingCrmVisual() {
           className={`flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2 md:px-5 ${LINE}`}
         >
           <span
-            className={`flex w-[200px] min-w-0 items-center gap-1.5 rounded-[4px] border px-2 py-[6px] max-sm:w-auto max-sm:flex-1 ${LINE} ${SOFT} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
+            className={`flex w-[200px] min-w-0 items-center gap-1.5 rounded-[4px] border px-2 py-[6px] max-sm:w-auto max-sm:flex-1 ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${SOFT} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
           >
             <IconSearch />
             Find in view…
           </span>
           <span
-            className={`flex items-center gap-1.5 rounded-[4px] border px-2 py-[6px] ${LINE} ${INK} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
+            className={`flex items-center gap-1.5 rounded-[4px] border px-2 py-[6px] ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
           >
             <IconTrackerSliders />
             View

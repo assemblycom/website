@@ -11,6 +11,13 @@ import {
 // sign-in with everything behind it).
 
 const INK = "text-[color:var(--mock-ink)]";
+
+// Dark only, as the agency page's login stack does over a dark picture: the
+// card takes the mock's lightest gray and what sits on it a step under, so
+// the UI stands off the picture instead of sinking into it.
+const LIFT_CARD = "[[data-theme=dark]_&]:bg-[var(--mock-well-3)]";
+const LIFT_INNER = "[[data-theme=dark]_&]:bg-[var(--mock-well-2)]";
+const LIFT_LINE = "[[data-theme=dark]_&]:border-transparent";
 const SOFT = "text-[color:var(--mock-ink-soft)]";
 
 type Tool = { name: string; host: string; icon: React.ReactNode };
@@ -45,10 +52,10 @@ const TOOLS: Tool[] = [
 function Prompt({ tool }: { tool: Tool }) {
   return (
     <div
-      className={`flex items-center gap-2.5 rounded-[8px] bg-[var(--mock-window)] p-2 pr-2.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)]`}
+      className={`flex items-center gap-2.5 rounded-[8px] bg-[var(--mock-window)] p-2 pr-2.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] ${LIFT_CARD}`}
     >
       <span
-        className={`flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[var(--mock-well-2)] ${INK}`}
+        className={`flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[var(--mock-well-2)] ${INK} ${LIFT_INNER}`}
       >
         {tool.icon}
       </span>
@@ -57,7 +64,7 @@ function Prompt({ tool }: { tool: Tool }) {
         <span className={`truncate ${SOFT} ${MOCK_SECONDARY}`}>{tool.host}</span>
       </span>
       <span
-        className={`shrink-0 rounded-[4px] border border-[var(--mock-line)] bg-[var(--mock-well-2)] px-2 py-[5px] ${INK} ${MOCK_SECONDARY}`}
+        className={`shrink-0 rounded-[4px] border border-[var(--mock-line)] bg-[var(--mock-well-2)] px-2 py-[5px] ${INK} ${MOCK_SECONDARY} ${LIFT_INNER} ${LIFT_LINE}`}
       >
         Sign in
       </span>
@@ -83,29 +90,29 @@ function OneSignIn() {
   return (
     <div
       aria-hidden
-      className="mx-auto flex w-full max-w-[300px] select-none flex-col font-ui gap-3.5 rounded-[8px] bg-[var(--mock-window)] px-6 py-7 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)]"
+      className="mx-auto flex w-full max-w-[300px] select-none flex-col font-ui gap-3.5 rounded-[8px] bg-[var(--mock-window)] px-6 py-7 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] [[data-theme=dark]_&]:bg-[var(--mock-well-3)]"
     >
       <span className={`pb-1 text-center text-[17px] leading-[1.25] ${INK}`}>
         Sign in to Fieldstone
       </span>
 
       <span
-        className={`flex h-[32px] items-center justify-center gap-2 rounded-[4px] border ${LINE} ${INK} ${MOCK_PRIMARY}`}
+        className={`flex h-[32px] items-center justify-center gap-2 rounded-[4px] border ${LINE} ${INK} ${MOCK_PRIMARY} ${LIFT_INNER} ${LIFT_LINE}`}
       >
         <GoogleIcon className="size-[12px]" />
         Continue with Google
       </span>
 
       <span className={`flex items-center gap-2 ${SOFT} ${MOCK_MICRO}`}>
-        <span className="h-px flex-1 bg-[var(--mock-line)]" />
+        <span className="h-px flex-1 bg-[var(--mock-line)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]" />
         or
-        <span className="h-px flex-1 bg-[var(--mock-line)]" />
+        <span className="h-px flex-1 bg-[var(--mock-line)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]" />
       </span>
 
       <span className="flex flex-col gap-1.5">
         <span className={`${INK} ${MOCK_SECONDARY}`}>Email</span>
         <span
-          className={`flex h-[32px] items-center rounded-[4px] border px-2.5 ${LINE} ${INK} ${MOCK_PRIMARY}`}
+          className={`flex h-[32px] items-center rounded-[4px] border px-2.5 ${LINE} ${INK} ${MOCK_PRIMARY} ${LIFT_INNER} ${LIFT_LINE}`}
         >
           dana@kestrellogistics.com
           <span className="ml-px inline-block h-[11px] w-px animate-caret bg-[var(--mock-ink)] motion-reduce:animate-none" />
@@ -133,7 +140,7 @@ function ToolCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl md:min-h-[540px]">
+    <div className="relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl md:min-h-[540px] [[data-theme=dark]_&]:after:pointer-events-none [[data-theme=dark]_&]:after:absolute [[data-theme=dark]_&]:after:inset-0 [[data-theme=dark]_&]:after:rounded-3xl [[data-theme=dark]_&]:after:ring-1 [[data-theme=dark]_&]:after:ring-inset [[data-theme=dark]_&]:after:ring-white/12 [[data-theme=dark]_&]:after:content-['']">
       <div className="absolute inset-0" style={{ background }} />
       {/* The picture, in the card's upper part. */}
       <div className="relative flex flex-1 items-center justify-center px-6 pt-8 md:px-10">

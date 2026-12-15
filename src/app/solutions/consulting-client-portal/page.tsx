@@ -245,7 +245,7 @@ export default function ConsultingClientPortalPage() {
 
           {/* V1 — Fieldstone's branded client experience, onboarding open; the same tray the
               marketing-agency and accounting heroes run. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0 [[data-theme=dark]_&]:bg-[var(--card)]">
             <HeroDevice>
               <div className="contents font-ui">
                 <ConsultingHeroVisual />
@@ -310,7 +310,7 @@ export default function ConsultingClientPortalPage() {
             </div>
             <div className="mt-12 md:mt-14">
               {/* V4. Fieldstone's own sign-in, in the same frame as V6. */}
-              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
+              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12 [[data-theme=dark]_&]:bg-[var(--card)]">
                 <div className="mx-auto h-[300px] max-w-[1040px] font-ui md:h-[400px]">
                   <ConsultingSignInVisual />
                 </div>
@@ -394,7 +394,7 @@ export default function ConsultingClientPortalPage() {
             <div className="mt-12 md:mt-14">
               {/* V6. Fieldstone's CRM, in the hero's frame: a grey tray with
                   the window running off its foot. */}
-              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
+              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12 [[data-theme=dark]_&]:bg-[var(--card)]">
                 <div className="mx-auto h-[300px] max-w-[1040px] font-ui md:h-[400px]">
                   <ConsultingCrmVisual />
                 </div>

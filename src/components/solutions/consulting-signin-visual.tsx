@@ -19,7 +19,6 @@ import {
 const LINE = "border-[var(--mock-line)]";
 const INK = "text-[color:var(--mock-ink)]";
 const SOFT = "text-[color:var(--mock-ink-soft)]";
-const STONE = "#3D3530";
 /** The panel's ground: a deep slate blue, the complement of the stone, so
     the art and the stone button read as a pair rather than one brown block. */
 const SLATE = "#2F3F4A";
@@ -125,7 +124,7 @@ export function ConsultingSignInVisual() {
             </span>
 
             <span
-              className={`flex h-[32px] items-center justify-center gap-2 rounded-[4px] border ${LINE} ${INK} ${MOCK_PRIMARY}`}
+              className={`flex h-[32px] items-center justify-center gap-2 rounded-[4px] border ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_PRIMARY}`}
             >
               <GoogleIcon className="size-[12px]" />
               Continue with Google
@@ -140,7 +139,7 @@ export function ConsultingSignInVisual() {
             <span className="flex flex-col gap-1.5">
               <span className={`${INK} ${MOCK_SECONDARY}`}>Email</span>
               <span
-                className={`flex h-[32px] items-center rounded-[4px] border ${LINE} px-2.5 ${INK} ${MOCK_PRIMARY}`}
+                className={`flex h-[32px] items-center rounded-[4px] border ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] px-2.5 ${INK} ${MOCK_PRIMARY}`}
               >
                 dana@kestrellogistics.com
                 <span className="ml-px inline-block h-[11px] w-px animate-caret bg-[var(--mock-ink)] motion-reduce:animate-none" />
@@ -148,8 +147,9 @@ export function ConsultingSignInVisual() {
             </span>
 
             <span
-              className={`flex h-[32px] items-center justify-center rounded-[4px] text-white ${MOCK_PRIMARY}`}
-              style={{ backgroundColor: STONE }}
+              // Fieldstone's stone in light; in dark it sinks into the panel, so
+              // it takes the near-white CTA like the rest of the dark mock UI.
+              className={`flex h-[32px] items-center justify-center rounded-[4px] bg-[#3D3530] text-white [[data-theme=dark]_&]:bg-[var(--mock-cta)] [[data-theme=dark]_&]:text-[color:var(--mock-window)] ${MOCK_PRIMARY}`}
             >
               Email me a sign-in link
             </span>
