@@ -2786,7 +2786,7 @@ function ProjectCard({
           />
         ) : (
           <span
-            className={`flex size-[18px] shrink-0 items-center justify-center ${R_CHROME} text-[9.5px] leading-none ${AVATAR_TINT[tint % AVATAR_TINT.length]}`}
+            className={`flex size-[18px] shrink-0 items-center justify-center ${R_CHROME} text-[8px] font-medium leading-none tracking-[0.02em] ${AVATAR_TINT[tint % AVATAR_TINT.length]}`}
           >
             {initials}
           </span>
