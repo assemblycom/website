@@ -90,10 +90,9 @@ const PLAN_GROUND =
 const DESCRIBE_PHOTO = "/images/solutions/consulting-describe-tee.webp";
 const BUILD_GROUND =
   "var(--ground-build) center / cover no-repeat";
-/** A deep indigo: the teal is the ground's own gradient, so the sidebar takes
- *  the blue from the step before it and stands off the teal instead of
- *  repeating it. */
-const BUILD_SIDEBAR = "bg-[#2A2F57] text-white";
+/** A deep rust: the complement of the ground's teal, muted enough to carry
+ *  white text and to sit with the page's warm Fieldstone brown. */
+const BUILD_SIDEBAR = "bg-[#4E302B] text-white";
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
 const CONSULTING_APPS = [
