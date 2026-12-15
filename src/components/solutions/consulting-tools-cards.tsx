@@ -12,12 +12,14 @@ import {
 
 const INK = "text-[color:var(--mock-ink)]";
 
-// Dark only, as the agency page's login stack does over a dark picture: the
-// card takes the mock's lightest gray and what sits on it a step under, so
-// the UI stands off the picture instead of sinking into it.
-const LIFT_CARD = "[[data-theme=dark]_&]:bg-[var(--mock-well-3)]";
-const LIFT_INNER = "[[data-theme=dark]_&]:bg-[var(--mock-well-2)]";
-const LIFT_LINE = "[[data-theme=dark]_&]:border-transparent";
+// Dark only. Flat greys over a dark picture read as unfinished, so the cards
+// take the polished dark-UI treatment: a deep card with a thin light border,
+// a hairline of light along its top edge and a real shadow under it; what sits
+// inside is a faint translucent fill with its own hairline.
+const LIFT_CARD =
+  "[[data-theme=dark]_&]:bg-[#1a1a1c] [[data-theme=dark]_&]:ring-1 [[data-theme=dark]_&]:ring-white/[0.09] [[data-theme=dark]_&]:shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_18px_44px_-14px_rgba(0,0,0,0.75)]";
+const LIFT_INNER = "[[data-theme=dark]_&]:bg-white/[0.045]";
+const LIFT_LINE = "[[data-theme=dark]_&]:border-white/[0.08]";
 const SOFT = "text-[color:var(--mock-ink-soft)]";
 
 type Tool = { name: string; host: string; icon: React.ReactNode };
@@ -90,7 +92,7 @@ function OneSignIn() {
   return (
     <div
       aria-hidden
-      className="mx-auto flex w-full max-w-[300px] select-none flex-col font-ui gap-3.5 rounded-[8px] bg-[var(--mock-window)] px-6 py-7 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] [[data-theme=dark]_&]:bg-[var(--mock-well-3)]"
+      className={`mx-auto flex w-full max-w-[300px] select-none flex-col font-ui gap-3.5 rounded-[8px] bg-[var(--mock-window)] px-6 py-7 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] ${LIFT_CARD}`}
     >
       <span className={`pb-1 text-center text-[17px] leading-[1.25] ${INK}`}>
         Sign in to Fieldstone
@@ -104,9 +106,9 @@ function OneSignIn() {
       </span>
 
       <span className={`flex items-center gap-2 ${SOFT} ${MOCK_MICRO}`}>
-        <span className="h-px flex-1 bg-[var(--mock-line)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]" />
+        <span className="h-px flex-1 bg-[var(--mock-line)] [[data-theme=dark]_&]:bg-white/[0.08]" />
         or
-        <span className="h-px flex-1 bg-[var(--mock-line)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]" />
+        <span className="h-px flex-1 bg-[var(--mock-line)] [[data-theme=dark]_&]:bg-white/[0.08]" />
       </span>
 
       <span className="flex flex-col gap-1.5">
@@ -120,7 +122,7 @@ function OneSignIn() {
       </span>
 
       <span
-        className={`flex h-[32px] items-center justify-center rounded-[4px] bg-[var(--mock-cta)] text-[color:var(--mock-window)] ${MOCK_PRIMARY}`}
+        className={`flex h-[32px] items-center justify-center rounded-[4px] bg-[var(--mock-cta)] text-[color:var(--mock-window)] ${MOCK_PRIMARY} [[data-theme=dark]_&]:bg-[#f4f4f5] [[data-theme=dark]_&]:text-[#111113]`}
       >
         Email me a sign-in link
       </span>

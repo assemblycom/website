@@ -47,7 +47,10 @@ const CLIENT_NAV: PortalApp[] = [
 ];
 
 /** The practice's colour, for the form's accents (the hero sidebar wears it too). */
-const STONE = "#3D3530";
+// A CSS var, not the hex: the stone is near the dark panels' own value, so
+// in dark the form's accents (brand bar, progress, picked radio, focus) take
+// a lighter warm stone that still reads as Fieldstone's colour.
+const STONE = "var(--fs-stone)";
 const STEP = 2;
 const STEP_COUNT = 5;
 
@@ -123,7 +126,7 @@ function Choices({ options, picked }: { options: string[]; picked: number }) {
 function OnboardingScreen() {
   return (
     // Full bleed: cancels the pane's own padding so the tint fills it.
-    <div className="-mx-5 -my-4 h-[calc(100%+2rem)] overflow-hidden bg-[#F1EEEA] px-5 pt-5 max-md:m-0 max-md:h-full max-md:!bg-transparent max-md:p-0 [[data-theme=dark]_&]:bg-[var(--mock-well)]">
+    <div className="-mx-5 -my-4 h-[calc(100%+2rem)] overflow-hidden [--fs-stone:#3D3530] [[data-theme=dark]_&]:[--fs-stone:#b5a191] bg-[#F1EEEA] px-5 pt-5 max-md:m-0 max-md:h-full max-md:!bg-transparent max-md:p-0 [[data-theme=dark]_&]:bg-[var(--mock-well)]">
       <div className="mx-auto flex max-w-[460px] flex-col gap-2.5">
         {/* The form's header card, with the brand bar across its top. */}
         <div

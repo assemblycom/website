@@ -19,77 +19,32 @@ import {
 const LINE = "border-[var(--mock-line)]";
 const INK = "text-[color:var(--mock-ink)]";
 const SOFT = "text-[color:var(--mock-ink-soft)]";
-/** The panel's ground: a deep slate blue, the complement of the stone, so
-    the art and the stone button read as a pair rather than one brown block. */
-const SLATE = "#2F3F4A";
-
 /** Tileable grey noise, the same grain the build cards use. */
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 /**
- * The panel's texture: a field of horizontal bars in columns, each bar's
- * thickness set by a slow wave plus a little noise, so it reads as a coarse
- * scanned image with darker and lighter regions rather than as static. Drawn
- * once from a fixed seed, so server and client lay out the same field and
- * nothing shifts on hydration.
+ * The panel's art: a bright burst of colour rays from just off centre,
+ * drawn as two blurred conic gradients (wide soft bands under fine streaks)
+ * with a white core. CSS rather than an image, so it scales to any panel.
  */
-function seeded(seed: number) {
-  let t = seed;
-  return () => {
-    t = (t + 0x6d2b79f5) | 0;
-    let r = Math.imul(t ^ (t >>> 15), 1 | t);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}
+const BURST_WIDE =
+  "conic-gradient(from 200deg at 48% 52%, #f4f6f8 0deg, #2f8fe8 28deg, #f4f6f8 52deg, #ef3f5f 80deg, #f4f6f8 104deg, #15c25a 130deg, #15c25a 170deg, #f4f6f8 196deg, #2f8fe8 226deg, #ef3f5f 256deg, #f4f6f8 282deg, #15c25a 312deg, #2f8fe8 338deg, #f4f6f8 360deg)";
+const BURST_STREAKS =
+  "repeating-conic-gradient(from 0deg at 48% 52%, rgba(255,255,255,0.55) 0deg, rgba(255,255,255,0) 3deg, rgba(255,255,255,0) 9deg, rgba(255,255,255,0.35) 11deg, rgba(255,255,255,0) 14deg)";
 
-const COLS = 20;
-const ROWS = 64;
-const W = 400;
-const H = 440;
-
-const BARS = (() => {
-  const rand = seeded(11);
-  const cw = W / COLS;
-  const rh = H / ROWS;
-  const out: { x: number; y: number; w: number; h: number }[] = [];
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      const wave =
-        0.5 +
-        0.3 * Math.sin(c * 0.55 + r * 0.09) +
-        0.2 * Math.cos(r * 0.21 - c * 0.3);
-      const v = wave + (rand() - 0.5) * 0.7;
-      // Four weights, from none to a full band, so neighbours merge into
-      // blocks where the wave is high.
-      const k = v < 0.3 ? 0 : v < 0.55 ? 0.3 : v < 0.8 ? 0.6 : 1;
-      if (!k) continue;
-      const h = Math.max(1, rh * k);
-      out.push({
-        x: +(c * cw).toFixed(1),
-        y: +(r * rh + (rh - h) / 2).toFixed(1),
-        w: +(cw - 1).toFixed(1),
-        h: +h.toFixed(1),
-      });
-    }
-  }
-  return out;
-})();
-
-function BarField() {
+function Burst() {
   return (
-    <svg
-      aria-hidden
-      className="pointer-events-none absolute inset-0 size-full"
-      viewBox={`0 0 ${W} ${H}`}
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <g fill="#fff" opacity="0.1">
-        {BARS.map((b, i) => (
-          <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} />
-        ))}
-      </g>
-    </svg>
+    <div aria-hidden className="pointer-events-none absolute -inset-[12%]">
+      <div className="absolute inset-0 blur-[18px]" style={{ backgroundImage: BURST_WIDE }} />
+      <div className="absolute inset-0 blur-[3px] mix-blend-soft-light" style={{ backgroundImage: BURST_STREAKS }} />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 48% 52%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.35) 10%, transparent 34%)",
+        }}
+      />
+    </div>
   );
 }
 
@@ -103,9 +58,9 @@ export function ConsultingSignInVisual() {
         {/* The practice's panel. */}
         <div
           className="relative flex w-1/2 shrink-0 items-center overflow-hidden justify-center text-white max-md:hidden"
-          style={{ backgroundColor: SLATE }}
+          style={{ backgroundColor: "#f4f6f8" }}
         >
-          <BarField />
+          <Burst />
           {/* Grain over everything, so it reads as a surface, not a flat vector. */}
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
