@@ -17,7 +17,7 @@ type Tool = { name: string; host: string; icon: React.ReactNode };
 
 // The tools' own marks, so the pile reads as the real sign-ins a client
 // juggles. Slack and QuickBooks use the files already in /images/logos; the
-// other three are drawn here.
+// Drive is drawn here.
 function DriveLogo() {
   return (
     <svg viewBox="0 0 87.3 78" className="size-[16px]" aria-hidden>
@@ -31,22 +31,6 @@ function DriveLogo() {
   );
 }
 
-function NotionLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[16px]" fill="currentColor" aria-hidden>
-      <path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z" />
-    </svg>
-  );
-}
-
-function LoomLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[16px]" fill="#625DF5" aria-hidden>
-      <path d="M24 10.665h-7.018l6.078-3.509-1.335-2.312-6.078 3.509 3.508-6.077L16.843.94l-3.508 6.077V0h-2.67v7.018L7.156.94 4.844 2.275l3.509 6.077-6.078-3.508L.94 7.156l6.078 3.509H0v2.67h7.017L.94 16.844l1.335 2.313 6.077-3.508-3.509 6.077 2.312 1.335 3.509-6.078V24h2.67v-7.017l3.508 6.077 2.312-1.335-3.509-6.078 6.078 3.509 1.335-2.313-6.077-3.508h7.017v-2.67H24zm-12 4.966a3.645 3.645 0 1 1 0-7.29 3.645 3.645 0 0 1 0 7.29z" />
-    </svg>
-  );
-}
-
 function FileLogo({ src }: { src: string }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt="" className="size-[16px] object-contain" />;
@@ -55,8 +39,6 @@ function FileLogo({ src }: { src: string }) {
 const TOOLS: Tool[] = [
   { name: "Google Drive", host: "drive.google.com", icon: <DriveLogo /> },
   { name: "Slack", host: "app.slack.com", icon: <FileLogo src="/images/logos/slack.png" /> },
-  { name: "Notion", host: "notion.so", icon: <NotionLogo /> },
-  { name: "Loom", host: "loom.com", icon: <LoomLogo /> },
   { name: "QuickBooks", host: "quickbooks.intuit.com", icon: <FileLogo src="/images/logos/quickbooks.png" /> },
 ];
 
@@ -83,21 +65,12 @@ function Prompt({ tool }: { tool: Tool }) {
   );
 }
 
-/** The problem: five sign-ins, each a step further back in the pile. */
+/** The problem: a stack of separate sign-ins. */
 function LoginPile() {
   return (
-    <div aria-hidden className="relative mx-auto w-full max-w-[320px] select-none font-ui">
-      {/* Each one a step fainter, so the stack reads as a queue you would have
-          to get through rather than a tidy list. The last two hide on a phone,
-          where five would fill the card. */}
-      {TOOLS.map((tool, i) => (
-        <div
-          key={tool.name}
-          className={`${i > 0 ? "mt-2" : ""} ${i > 2 ? "max-md:hidden" : ""}`}
-          style={{ opacity: 1 - i * 0.14 }}
-        >
-          <Prompt tool={tool} />
-        </div>
+    <div aria-hidden className="relative mx-auto flex w-full max-w-[320px] select-none flex-col gap-2 font-ui">
+      {TOOLS.map((tool) => (
+        <Prompt key={tool.name} tool={tool} />
       ))}
     </div>
   );
@@ -112,11 +85,8 @@ function OneSignIn() {
       aria-hidden
       className="mx-auto flex w-full max-w-[300px] select-none flex-col font-ui gap-3.5 rounded-[8px] bg-[var(--mock-window)] px-6 py-7 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)]"
     >
-      <span className="flex flex-col items-center gap-1.5 pb-1">
-        <span className={`text-center text-[17px] leading-[1.25] ${INK}`}>
-          Sign in to Fieldstone
-        </span>
-        <span className={`${SOFT} ${MOCK_SECONDARY}`}>portal.fieldstoneadvisory.com</span>
+      <span className={`pb-1 text-center text-[17px] leading-[1.25] ${INK}`}>
+        Sign in to Fieldstone
       </span>
 
       <span
