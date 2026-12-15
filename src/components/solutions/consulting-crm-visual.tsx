@@ -270,12 +270,12 @@ export function ConsultingCrmVisual() {
           <span className={`${INK} ${MOCK_TITLE}`}>CRM</span>
           <span className="flex items-center gap-2">
             <span
-              className={`flex size-[26px] items-center justify-center rounded-[4px] border ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} max-sm:hidden [&>svg]:size-[12px]`}
+              className={`flex size-[26px] cursor-pointer items-center justify-center rounded-[4px] border transition-colors duration-150 hover:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} max-sm:hidden [&>svg]:size-[12px]`}
             >
               <IconTrackerMore />
             </span>
             <span
-              className={`flex items-center gap-1.5 rounded-[4px] bg-[var(--mock-cta)] px-2.5 py-[7px] text-[color:var(--mock-window)] ${MOCK_PRIMARY} [&>svg]:size-[10px]`}
+              className={`flex cursor-pointer items-center gap-1.5 rounded-[4px] bg-[var(--mock-cta)] px-2.5 py-[7px] transition-opacity hover:opacity-85 text-[color:var(--mock-window)] ${MOCK_PRIMARY} [&>svg]:size-[10px]`}
             >
               Create
               <IconChevronDown />
@@ -285,7 +285,7 @@ export function ConsultingCrmVisual() {
 
         {/* Tabs. Contacts is open: people, each tied to their company. */}
         <div className={`flex shrink-0 gap-5 border-b px-4 md:px-5 ${LINE}`}>
-          <span className={`py-2.5 ${SOFT} ${MOCK_PRIMARY}`}>Companies</span>
+          <span className={`cursor-pointer py-2.5 transition-colors duration-150 hover:text-[color:var(--mock-ink)] ${SOFT} ${MOCK_PRIMARY}`}>Companies</span>
           <span
             className={`-mb-px border-b-[1.5px] border-[var(--mock-ink)] py-2.5 ${INK} ${MOCK_PRIMARY}`}
           >
@@ -298,13 +298,13 @@ export function ConsultingCrmVisual() {
           className={`flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2 md:px-5 ${LINE}`}
         >
           <span
-            className={`flex w-[200px] min-w-0 items-center gap-1.5 rounded-[4px] border px-2 py-[6px] max-sm:w-auto max-sm:flex-1 ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${SOFT} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
+            className={`flex w-[200px] min-w-0 cursor-text items-center gap-1.5 rounded-[4px] border px-2 py-[6px] transition-colors duration-150 hover:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] max-sm:w-auto max-sm:flex-1 ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${SOFT} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
           >
             <IconSearch />
             Find in view…
           </span>
           <span
-            className={`flex items-center gap-1.5 rounded-[4px] border px-2 py-[6px] ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
+            className={`flex cursor-pointer items-center gap-1.5 rounded-[4px] border px-2 py-[6px] transition-colors duration-150 hover:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)] ${INK} ${MOCK_SECONDARY} [&>svg]:size-[11px]`}
           >
             <IconTrackerSliders />
             View
@@ -314,7 +314,7 @@ export function ConsultingCrmVisual() {
         {/* The table. */}
         <div className="min-h-0 flex-1 px-4 md:px-5">
           <div
-            className={`flex items-center gap-4 border-b py-2.5 ${LINE} ${SOFT} ${MOCK_SECONDARY}`}
+            className={`-mx-2 flex items-center gap-4 border-b px-2 py-2.5 ${LINE} ${SOFT} ${MOCK_SECONDARY}`}
           >
             <span className={COL.name}>Name</span>
             <span className={COL.company}>Company</span>
@@ -326,7 +326,9 @@ export function ConsultingCrmVisual() {
           {ROWS.map((row, i) => (
             <div
               key={row.email}
-              className={`flex items-center gap-4 border-b py-2.5 ${LINE}`}
+              // Rows light on hover, full width of the table, like the
+              // product's own list.
+              className={`group/row -mx-2 flex cursor-pointer items-center gap-4 rounded-[6px] border-b px-2 py-2.5 transition-colors duration-150 hover:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] ${LINE}`}
             >
               <span className={`flex items-center gap-2.5 ${COL.name}`}>
                 <span
@@ -364,7 +366,7 @@ export function ConsultingCrmVisual() {
               <span className={COL.interests}>
                 <Interests tags={row.interests} />
               </span>
-              <span className={`${COL.more} ${SOFT} [&>svg]:size-[12px]`}>
+              <span className={`${COL.more} ${SOFT} transition-colors duration-150 group-hover/row:text-[color:var(--mock-ink)] [&>svg]:size-[12px]`}>
                 <IconTrackerMore />
               </span>
             </div>

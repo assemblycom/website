@@ -434,7 +434,7 @@ export default function ConsultingClientPortalPage() {
           <Reveal>
             <div className="grid gap-6 px-6 py-16 md:grid-cols-2 md:items-start md:gap-12 md:px-10 md:pb-16 md:pt-24">
               <h2 className="type-h2 max-w-2xl text-balance">
-                Sell, sign, and get paid, in the same place
+                Sell, sign and get paid in one place
               </h2>
               <p className="max-w-xl text-muted-foreground md:mt-2">
                 Bill retainers, send statements of work, and sell packaged
