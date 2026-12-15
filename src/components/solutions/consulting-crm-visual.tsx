@@ -328,7 +328,7 @@ export function ConsultingCrmVisual() {
               key={row.email}
               // Rows light on hover, full width of the table, like the
               // product's own list.
-              className={`group/row -mx-2 flex cursor-pointer items-center gap-4 rounded-[6px] border-b px-2 py-2.5 transition-colors duration-150 hover:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] ${LINE}`}
+              className={`group/row -mx-2 flex cursor-pointer items-center gap-4 border-b px-2 py-2.5 transition-colors duration-150 hover:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] ${LINE}`}
             >
               <span className={`flex items-center gap-2.5 ${COL.name}`}>
                 <span

@@ -6,6 +6,7 @@ import { ConsultingCrmVisual } from "@/components/solutions/consulting-crm-visua
 import { ConsultingHeroVisual } from "@/components/solutions/consulting-hero-visual";
 import { HeroDevice } from "@/components/solutions/hero-device";
 import { ConsultingSignInVisual } from "@/components/solutions/consulting-signin-visual";
+import { ConsultingToolLogos } from "@/components/solutions/consulting-tool-logos";
 import { PortalSocialProof } from "@/components/client-portal/portal-social-proof";
 import { PortalBuild } from "@/components/client-portal/portal-build";
 import {
@@ -279,25 +280,15 @@ export default function ConsultingClientPortalPage() {
         <GridRails />
         <GridDivider fullBleed />
 
-        {/* 3. Problem, as one stat: a huge faded figure with the line that
-            explains it set over its foot. */}
+        {/* 3. Problem: the five tools a client is asked to log in to, rising
+            in one by one, over the section's title. */}
         <section className="mx-auto max-w-[1200px] overflow-hidden px-6 py-20 md:px-10 md:py-32">
           <Reveal>
             <div className="flex flex-col items-center text-center">
-              <span
-                aria-hidden
-                className="select-none whitespace-nowrap bg-gradient-to-b from-foreground/[0.09] to-foreground/[0.02] bg-clip-text text-[clamp(140px,26vw,320px)] leading-[0.85] tracking-[-0.04em] text-transparent"
-              >
-                5 → 1
-              </span>
-              <h2 className="type-h2 relative -mt-[0.9em] max-w-xl md:-mt-[1.1em] md:text-balance">
-                Five client logins become one sign&#8209;in under your name
+              <ConsultingToolLogos />
+              <h2 className="type-h2 mt-6 max-w-2xl md:mt-8 md:text-balance">
+                Stop running clients across five tools
               </h2>
-              <p className="mt-5 max-w-lg text-muted-foreground md:text-pretty">
-                Busy clients won&apos;t log in to Drive, Slack, and billing
-                separately, so they email you. One portal puts it all in one
-                place.
-              </p>
             </div>
           </Reveal>
         </section>
