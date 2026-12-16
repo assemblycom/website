@@ -715,7 +715,7 @@ export const FROZEN_SOLUTIONS: CmsPage[] = [
           },
           {
             "question": "We're technical. Does Assembly have an API and developer platform?",
-            "answer": "Absolutely — and this is where Assembly really shines for startups. On Starter plans and above, you get full access to a REST API, webhooks, Zapier and Make integrations, and a Custom Apps framework (SDK, App Bridge, design system). You can embed custom applications into the client portal, build integrations with your internal systems, and extend Assembly's functionality to match your exact workflow. Think of Assembly as the foundation — you handle the core client experience out of the box, and supplement with custom development where needed."
+            "answer": "Absolutely — and this is where Assembly really shines for startups. Every plan includes a REST API, webhooks, Zapier and Make integrations, and a Custom Apps framework (SDK, App Bridge, design system), with higher API limits from Starter up. You can embed custom applications into the client portal, build integrations with your internal systems, and extend Assembly's functionality to match your exact workflow. Think of Assembly as the foundation — you handle the core client experience out of the box, and supplement with custom development where needed."
           },
           {
             "question": "How is Assembly different from building our own portal or using Softr?",
@@ -985,7 +985,7 @@ export const FROZEN_SOLUTIONS: CmsPage[] = [
           },
           {
             "question": "Does Assembly integrate with our existing legal tools?",
-            "answer": "Assembly is an open platform with one of the most comprehensive integration ecosystems in the client portal space. You can embed tools like Google Drive, SharePoint, or Airtable directly into client portals. Zapier and Make integrations (on Starter plans and above) connect Assembly to hundreds of apps. The REST API and Custom Apps framework support deeper integrations for firms with specific workflow needs — including connections to practice management tools like Clio or MyCase."
+            "answer": "Assembly is an open platform with one of the most comprehensive integration ecosystems in the client portal space. You can embed tools like Google Drive, SharePoint, or Airtable directly into client portals. Zapier and Make integrations (on every plan, with higher limits from Starter up) connect Assembly to hundreds of apps. The REST API and Custom Apps framework support deeper integrations for firms with specific workflow needs — including connections to practice management tools like Clio or MyCase."
           },
           {
             "question": "Our clients range from tech-savvy corporate counsel to individuals who prefer paper. Will they be able to use the portal?",
