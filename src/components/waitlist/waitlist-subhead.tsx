@@ -324,7 +324,7 @@ export function WaitlistSubhead() {
         >
           <span data-fixed-tile>Slack</span>
         </WithIcon>{" "}
-        to {chip(0)}, {chip(1)} and {chip(2)}.
+        to {chip(0)}, {chip(1)} and {chip(2)}, and more.
       </p>
     </div>
   );
