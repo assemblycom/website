@@ -728,7 +728,7 @@ export function PricingPlans() {
               counter-slides to stay aligned with the base labels below. */}
           <span
             aria-hidden
-            className={`pointer-events-none absolute inset-y-1 left-1 z-10 w-[calc(50%-0.25rem)] overflow-hidden rounded-full bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            className={`pointer-events-none absolute inset-y-1 left-1 z-10 w-[calc(50%-0.25rem)] overflow-hidden rounded-full bg-foreground [[data-theme=dark]_&]:bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
               billing === "yearly" ? "translate-x-full" : ""
             }`}
           >
