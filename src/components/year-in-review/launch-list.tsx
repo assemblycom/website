@@ -69,7 +69,7 @@ export interface Launch {
 const MAX_FACES = 5;
 const MAX_NAMES = 4;
 
-function Credits({
+export function Credits({
   team,
   wholeTeam = false,
   teamSize = team.length,

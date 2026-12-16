@@ -40,7 +40,7 @@ export const metadata: Metadata = pageMetadata({
   title: "The final Assembly launch of 2026",
   description:
     "Our gift to you: three new features in Assembly to close out the year.",
-  path: "/year-in-review",
+  path: "/blog/2026-year-in-review",
 });
 
 // Credits come from each launch's Linear project (lead first, then by issues
@@ -104,7 +104,7 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Assembly MCP",
-        team: ["Vivienne", "Kevin", "Amelia", "Usama", "Ana"],
+        team: ["Kevin", "Vivienne", "Amelia", "Usama", "Ana"],
         visual: <AssemblyMcpMock />,
       },
       {
@@ -181,18 +181,21 @@ const DECEMBER: SpotlightFeature[] = [
       </>
     ),
     visual: <AgentAppDataMock />,
+    team: ["Usama"],
   },
   {
     name: "Your custom apps can share data",
     description:
       "Ask the app builder to connect two apps. A client-facing project tracker can feed your KPI goals app, deadlines can show up in your calendar app, and meeting notes can update a customer wiki.",
     visual: <ShareDataMock />,
+    team: ["Tom"],
   },
   {
     name: "Restore previous version history",
     description:
-      "Each publish is saved as a version with a short name for what changed. To find them, open your app in build mode and click the last publish time next to the Publish button. Preview any compatible version and restore it in one step. Your app's data stays as it is.",
+      "Every publish is saved as a version. In build mode, click the last publish time next to Publish to preview one and restore it. Your app's data stays as it is.",
     visual: <VersionHistoryMock />,
+    team: ["Amelia", "Dovid"],
   },
 ];
 
@@ -325,8 +328,7 @@ export default function YearInReviewPage() {
         <div className={cn(PROSE, "mt-12")}>
           <p>
             Your favorite template was the <KeyMoment>Onboarding</KeyMoment>{" "}
-            app, followed by Project Tracker and Proposals. Since April, Monday
-            and Tuesday have been the busiest days of the week for businesses.
+            app, followed by Project Tracker and Proposals.
           </p>
         </div>
 
