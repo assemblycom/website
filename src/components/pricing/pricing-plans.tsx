@@ -15,8 +15,6 @@ import {
   PLAN_WASH_NEUTRAL_LG,
 } from "@/components/pricing/plan-wash";
 import { PlanGlow } from "@/components/pricing/plan-glow";
-import { PLAN_MARKS } from "@/components/pricing/plan-marks";
-import { MarkGlyph } from "@/components/home/app-marks";
 import { GRAIN } from "@/components/comparison/brand-panel";
 
 // Some lines follow the billing toggle: Advanced's credits become unlimited
@@ -581,14 +579,7 @@ function PlanGrid({
                     style={{ backgroundImage: GRAIN }}
                   />
                 )}
-                {/* The plan's mark (plan-marks.ts) sits beside its name, drawn
-                    at 20px; the dot count climbs with the tier. */}
-                <h3 className="flex items-center gap-2 text-lg font-medium">
-                  {PLAN_MARKS[plan.name] && (
-                    <MarkGlyph glyph={PLAN_MARKS[plan.name]} tint="lavender" className="block size-5 shrink-0" />
-                  )}
-                  {plan.name}
-                </h3>
+                <h3 className="text-lg font-medium">{plan.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{plan.description}</p>
                 {/* Price, then one line saying how it's billed. On monthly
                     the paid plans' line is a button that flips the toggle. */}
@@ -708,11 +699,9 @@ function PlanGrid({
 // inverted thumb alike.
 function YearlyLabel() {
   return (
-    <span className="inline-flex items-center gap-1.5">
+    <span className="inline-flex items-center gap-1">
       Yearly
-      <span className="hidden rounded-full bg-[color-mix(in_srgb,currentColor_15%,transparent)] px-1.5 text-xs leading-5 md:inline">
-        Save up to {BEST_YEARLY_PCT}%
-      </span>
+      <span className="hidden md:inline">(Save up to {BEST_YEARLY_PCT}%)</span>
     </span>
   );
 }
