@@ -699,11 +699,9 @@ function PlanGrid({
 // inverted thumb alike.
 function YearlyLabel() {
   return (
-    <span className="inline-flex items-center gap-1.5">
+    <span className="inline-flex items-center gap-1">
       Yearly
-      <span className="hidden rounded-full bg-[color-mix(in_srgb,currentColor_15%,transparent)] px-1.5 text-xs leading-5 md:inline">
-        Save up to {BEST_YEARLY_PCT}%
-      </span>
+      <span className="hidden md:inline">(save up to {BEST_YEARLY_PCT}%)</span>
     </span>
   );
 }
