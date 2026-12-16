@@ -11,6 +11,10 @@ import { useTheme } from "@/components/theme/theme-provider";
 // to fill one (see the branch below).
 const SHORT_PAGES = new Set(["/demo", "/demo-video"]);
 
+// Pages that open on the photography hero, which draws its own nav so the bar
+// can sit light over the photograph; the shell's bar would be a second one.
+const OWN_NAV_PAGES = new Set(["/", "/solutions/accounting-client-portal"]);
+
 // The page sheet. Its top corners used to be rounded, so that the announcement
 // band's ground showed through the cuts and the page read as rising out of it.
 // With the band down (see lib/announcement.ts) there is nothing above to rise
@@ -30,7 +34,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { theme, preference, setPreference } = useTheme();
   const dark = theme === "dark";
-  const isHome = pathname === "/";
+  const heroOwnsNav = OWN_NAV_PAGES.has(pathname);
   // Every page this shell renders gets the reveal footer. It used to be an
   // allowlist of known routes, which meant anything not on it — in practice
   // only the 404 — fell through to a plain footer that ended flat, with no
@@ -39,16 +43,15 @@ export function RootShell({ children }: { children: React.ReactNode }) {
   // genuinely want no footer (the proposal pair) return before this.
 
   // In light mode every reveal page (including the landing) gets a light-toned
-  // footer — but it still ends in the brand aurora (dark-based), so the bottom
-  // overscroll zone stays dark for all reveal pages.
+  // footer.
   const revealFooterLight = !dark;
 
-  // Tell CSS which footer tone the page's BOTTOM edge (the aurora) ends in, so
-  // the overscroll / iOS toolbar zone matches — see globals.css. Always dark
-  // now: every page here closes on the aurora, and the proposal page renders
-  // its own footer but ends in the same one.
+  // Tell CSS the page's bottom edge is the footer glow, so the bottom
+  // overscroll / iOS toolbar zone takes the footer's own ground (see
+  // globals.css). The proposal page renders its own footer but ends in the
+  // same glow.
   useEffect(() => {
-    document.documentElement.setAttribute("data-footer", "dark");
+    document.documentElement.setAttribute("data-footer", "glow");
   }, []);
 
   // The shared nav's SIGNED-OUT side never shows "Book a demo" (it's a
@@ -56,9 +59,9 @@ export function RootShell({ children }: { children: React.ReactNode }) {
   // regardless — see the auth-only branch in studio-nav.
   // The theme toggle now lives in the footer instead of
   // the nav. Contents ride light over the dark theme and dark over the light.
-  // The home hero renders its own sticky nav, so the global header is omitted
-  // there to avoid a duplicate bar.
-  const nav = isHome ? null : (
+  // The home hero (and the photo hero wherever it runs) renders its own sticky
+  // nav, so the global header is omitted there to avoid a duplicate bar.
+  const nav = heroOwnsNav ? null : (
     <StudioNav
       darkTop={dark}
       // Match the home hero's nav rail exactly so the logo/links don't shift
@@ -71,9 +74,13 @@ export function RootShell({ children }: { children: React.ReactNode }) {
   const themeToggle = { preference, onSelect: setPreference };
 
   // Focused, chrome-light pages: a personalized proposal (one thing to do on it,
-  // so no nav at all) and the internal tool that composes one. Each renders its
-  // own header, if any. (Placed after all hooks so the hook order stays stable.)
-  if (pathname === "/proposal" || pathname === "/proposal-creator") {
+  // so no nav at all), the internal tool that composes one, and the one-screen
+  // waitlist page. Each renders its own header, if any. (Placed after all hooks so the hook order stays stable.)
+  if (
+    pathname === "/proposal" ||
+    pathname === "/proposal-creator" ||
+    pathname === "/waitlist"
+  ) {
     return <div className="min-h-screen bg-background">{children}</div>;
   }
 

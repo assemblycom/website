@@ -503,7 +503,7 @@ function PlanGrid({
                   <button
                     type="button"
                     onClick={onYearly}
-                    className={`w-full rounded-lg border px-5 py-2 text-center text-sm transition ${BUTTON_OUTLINE}`}
+                    className={`w-full rounded-full border px-5 py-2 text-center text-sm transition ${BUTTON_OUTLINE}`}
                   >
                     Switch to yearly
                   </button>
@@ -599,7 +599,7 @@ function PlanGrid({
                 <div className="mt-4 flex flex-col gap-2">
                   <a
                     href={plan.ctaHref}
-                    className={`rounded-lg border px-5 py-2 text-center text-sm transition ${
+                    className={`rounded-full border px-5 py-2 text-center text-sm transition ${
                       plan.highlighted ? BUTTON_SOLID : BUTTON_OUTLINE
                     }`}
                   >
@@ -608,7 +608,7 @@ function PlanGrid({
                   {plan.secondaryDemo && (
                     <a
                       href={DEMO_URL}
-                      className={`rounded-lg border px-5 py-2 text-center text-sm transition ${BUTTON_OUTLINE}`}
+                      className={`rounded-full border px-5 py-2 text-center text-sm transition ${BUTTON_OUTLINE}`}
                     >
                       {DEMO_CTA_LABEL}
                     </a>
@@ -721,7 +721,7 @@ export function PricingPlans() {
         <div
           role="radiogroup"
           aria-label="Billing period"
-          className="relative grid w-full grid-cols-2 rounded-lg border border-border p-1 text-base md:inline-grid md:w-auto md:text-sm"
+          className="relative grid w-full grid-cols-2 rounded-full border border-border p-1 text-base md:inline-grid md:w-auto md:text-sm"
         >
           {/* Sliding thumb — carries the active-coloured labels inside a clipped
               window, so the highlight is REVEALED as the thumb glides rather
@@ -730,7 +730,7 @@ export function PricingPlans() {
               counter-slides to stay aligned with the base labels below. */}
           <span
             aria-hidden
-            className={`pointer-events-none absolute inset-y-1 left-1 z-10 w-[calc(50%-0.25rem)] overflow-hidden rounded-md bg-foreground [[data-theme=dark]_&]:bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            className={`pointer-events-none absolute inset-y-1 left-1 z-10 w-[calc(50%-0.25rem)] overflow-hidden rounded-full bg-foreground [[data-theme=dark]_&]:bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
               billing === "yearly" ? "translate-x-full" : ""
             }`}
           >
@@ -751,7 +751,7 @@ export function PricingPlans() {
             role="radio"
             aria-checked={billing === "monthly"}
             onClick={() => setBilling("monthly")}
-            className="relative rounded-md px-5 py-1.5 text-center text-muted-foreground transition-colors hover:text-foreground md:px-3 md:py-1"
+            className="relative rounded-full px-5 py-2 text-center text-muted-foreground transition-colors hover:text-foreground md:px-4 md:py-1.5"
           >
             Monthly
           </button>
@@ -759,7 +759,7 @@ export function PricingPlans() {
             role="radio"
             aria-checked={billing === "yearly"}
             onClick={() => setBilling("yearly")}
-            className="relative rounded-md px-5 py-1.5 text-center text-muted-foreground transition-colors hover:text-foreground md:px-3 md:py-1"
+            className="relative rounded-full px-5 py-2 text-center text-muted-foreground transition-colors hover:text-foreground md:px-4 md:py-1.5"
           >
             <YearlyLabel />
           </button>

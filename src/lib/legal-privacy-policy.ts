@@ -12,7 +12,7 @@ import type { LegalDocument } from "@/components/legal/legal-document";
 export const PRIVACY_POLICY: LegalDocument = {
   title: "Privacy Policy",
   effective: "April 15, 2022",
-  lastUpdated: "09/24/2026",
+  lastUpdated: "12/08/2026",
   showLastUpdated: true,
   parts: [
     {
@@ -191,7 +191,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           id: "8-disclosure-of-data-for-law-enforcement-business-transaction",
           heading: "Business Transaction",
           blocks: [
-            { type: "p", text: "If we or our subsidiaries are involved in a merger, acquisition or asset sale, your Personal Data may be transferred." },
+            { type: "p", text: "If we or our subsidiaries are involved in a merger, acquisition or asset sale, your Personal Data may be transferred, except as described in the Google user data subsection of Section 17." },
           ],
         },
         {
@@ -456,16 +456,43 @@ export const PRIVACY_POLICY: LegalDocument = {
           heading: null,
           blocks: [
             { type: "p", text: "Assembly offers different AI capabilities within the Service. For a complete list, see [**Assembly's AI Policy & Data Handling page**](/legal/ai-policy)." },
-            { type: "p", text: "For Assembly's in-product AI features, neither Assembly nor the applicable Service Provider uses inputs or outputs to train AI models. For MCP connections, the third-party AI provider is an **independent third party that the customer has chosen** — not Assembly's Service Provider — and the customer is responsible for the AI provider's processing of data after it leaves Assembly's Service, including any logging, retention, training, or onward sharing the AI provider performs under its own terms. Customers should review the AI provider's privacy policy, terms, and any applicable data-processing agreement before connecting." },
+            { type: "p", text: "For Assembly's in-product AI features, Assembly does not use inputs or outputs to train AI models. For MCP connections, the third-party AI provider is an **independent third party that the customer has chosen** — not Assembly's Service Provider — and the customer is responsible for the AI provider's processing of data after it leaves Assembly's Service, including any logging, retention, training, or onward sharing the AI provider performs under its own terms. Customers should review the AI provider's privacy policy, terms, and any applicable data-processing agreement before connecting." },
             { type: "p", text: "Assembly does not use traffic from its in-product AI features or MCP to train AI models, sell or \"share\" it under the California Privacy Rights Act, or use it for marketing. The retention principles in Section 6 (Retention of Data), the transfer disclosures in Section 7 (Transfer of Data), and the rights described in Sections 9 (GDPR) and 11 (CCPA) apply." },
             { type: "p", text: "For complete and up-to-date information about how Assembly Assistant, additional AI features, and MCP work — including data categories, retention periods, sub-processors, audit logging, customer responsibilities, and how to revoke access — see [**Assembly's AI Policy & Data Handling page**](/legal/ai-policy). Assembly will update that page as functionality changes; material changes affecting this Privacy Policy will be reflected here as described in Section 20." },
+          ],
+        },
+        {
+          id: "17-ai-features-and-ai-connectors-connected-services",
+          heading: "Connected services",
+          blocks: [
+            { type: "p", text: "The Assembly Assistant can connect to third party services that you choose to link, such as your Google account or your personal Slack account (each, a \"Connected Service\"). Connecting a service lets the Assistant read information from it and take actions in it for you, such as finding an email or adding a calendar event." },
+            { type: "p", text: "You can disconnect a Connected Service at any time in Settings, under Personal connections. Once you disconnect, the Assistant can no longer reach that service. Information the Assistant already saved from it, such as a conversation that quotes an email, is kept until it expires or you ask us to delete it, as described under \"Retention of Assistant data\" and \"Deleting Assistant data\" below." },
           ],
         },
         {
           id: "17-ai-features-and-ai-connectors-google-user-data",
           heading: "Google user data",
           blocks: [
-            { type: "p", text: "Assembly's use of information received from Google Workspace APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Google user data accessed through a connected Google account is used only to provide the user-facing features of the application a customer has built on Assembly, including features of those applications that use AI to produce a result for the user. It is not used, transferred, or sold to create, train, or improve any generalized or foundational machine learning or artificial intelligence model." },
+            { type: "p", text: "If you connect your Google account, the Assistant can access your Gmail, Google Calendar, Google Drive, Google Sheets and Google Contacts. This includes messages, events, files and contact details, and the related information Google shares with us through its APIs. We use this information only to provide the Assistant to you: to answer your questions, to take the actions you ask for, including tasks you schedule, and to remember context from your earlier conversations." },
+            { type: "p", text: "Applications that a customer builds on Assembly can also use a Google account the customer connects, to provide the features the customer built, such as reading and sending email." },
+            { type: "p", text: "Our use of information received from Google Workspace APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements. We do not use Google Workspace APIs to develop, improve or train non-personalized AI or machine learning models. We do not use, transfer or sell Google user data to create, train or improve any generalized or foundational machine learning or artificial intelligence model. We do not sell Google user data, and we do not use or transfer it for advertising, including retargeting and personalized or interest-based advertising." },
+            { type: "p", text: "Service providers process Google user data for us so that the Assistant can work, including the AI model providers that generate its replies. They are listed on [**Assembly's AI Policy & Data Handling page**](/legal/ai-policy)." },
+            { type: "p", text: "Our staff do not read your Google user data unless you ask us to, it is needed for security purposes such as investigating a bug or abuse, or the law requires it. We do not transfer Google user data as part of a merger, acquisition or sale of assets without your explicit prior consent." },
+          ],
+        },
+        {
+          id: "17-ai-features-and-ai-connectors-retention-of-assistant-data",
+          heading: "Retention of Assistant data",
+          blocks: [
+            { type: "p", text: "We keep the Assistant's conversations, the records of what it did, and the things it remembers so that it can help you later. These can include content from a Connected Service. We delete this information after 12 months without use. Anything the Assistant has saved to its memory is deleted 12 months after it was saved, even if you are still using the Assistant. Email sent to the Assistant's own address is deleted after 30 days." },
+          ],
+        },
+        {
+          id: "17-ai-features-and-ai-connectors-deleting-assistant-data",
+          heading: "Deleting Assistant data",
+          blocks: [
+            { type: "p", text: "You can ask us to delete your Assistant data, including information collected from your Google account, by emailing support@assembly.com. We complete these requests within 30 days. Copies in our backups are removed within a further 35 days. Information the Assistant saved for a whole workspace, and not for one person, is not removed by one person's request. It is deleted when the workspace asks, or when it expires as described under \"Retention of Assistant data\"." },
+            { type: "p", text: "You can also remove Assembly's access to your Google account at any time at https://myaccount.google.com/permissions." },
           ],
         },
       ],

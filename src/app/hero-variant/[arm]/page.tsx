@@ -18,17 +18,11 @@ import { ARMS, parseArm, type Arm } from "@/lib/hero-variants";
  * it mounts — paints the control hero and then swaps it, which is a layout
  * shift on the single element the test is measuring.
  *
- * It is NOT currently a caching win, though the shape is the one that would
- * give you one. The root layout awaits `cookies()` to stamp `data-authed`,
- * which opts every route in the app out of static rendering: `/` is already
- * server-rendered per request today, and so is this. Should that ever change,
- * Next keys its cache by path and these six become six cache entries with no
- * further work.
+ * Next keys its cache by path, so each arm is a cache entry of its own.
  */
 
-// Inert while the root layout stays dynamic, and kept deliberately: it matches
-// the `revalidate` on `/`, so the two cannot drift into different answers if
-// the layout's cookie read is ever lifted.
+// Matches the `revalidate` on `/`, so the two cannot drift into different
+// answers about how fresh the homepage is.
 export const revalidate = 300;
 
 export function generateStaticParams() {

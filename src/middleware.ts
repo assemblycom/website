@@ -1,10 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE } from "@/lib/auth-script";
+import { AUTH_HINT_COOKIE, SESSION_COOKIE } from "@/lib/auth-script";
 import {
   armFromQuery,
   HERO_COOKIE,
   migrateArm,
+  parseArm,
   randomArm,
+  SHIPPED_LAYOUT,
   type Arm,
 } from "@/lib/hero-variants";
 
@@ -17,9 +19,13 @@ import {
  * layout shift on the one element the test is trying to measure.
  *
  * The rewrite gives each arm a path of its own rather than branching inside
- * `/`. That costs nothing today (the root layout's `cookies()` call already
- * makes every route dynamic) and is the shape that caches per arm for free if
- * that ever changes.
+ * `/`, so each arm is its own cached page.
+ *
+ * It also runs on every other page, for two jobs that keep those pages
+ * cacheable: it mirrors the session into a cookie the pre-paint script can read
+ * (see AUTH_HINT_COOKIE), and it turns the query strings pages used to read
+ * (`?page=` on the archives, `?v=` on the homepage) into paths, since a page
+ * that reads its query string is rendered fresh on every visit.
  */
 
 /** Ninety days. Long enough that the test window cannot outlive an assignment. */
@@ -45,27 +51,97 @@ const enabled = process.env.HERO_TEST_ENABLED !== "0";
  */
 const isProduction = process.env.VERCEL_ENV === "production";
 
+/** Where `/?v=1|2|3` is rewritten to, so `/` itself never reads its query. */
+const HOME_VERSION_PATH = "/home-version";
+
 /**
- * `/hero-variant/<arm>` is the rewrite target and never a destination: a
- * visitor who types it gets sent home, so the test cannot leak a second URL for
- * the homepage into shares or search results.
+ * `/hero-variant/<arm>` and `/home-version/<layout>` are rewrite targets and
+ * never destinations: a visitor who types one gets sent home, so neither can
+ * leak a second URL for the homepage into shares or search results.
  */
 function isDirectVariantHit(pathname: string) {
-  return pathname.startsWith("/hero-variant");
+  return (
+    pathname.startsWith("/hero-variant") || pathname.startsWith(HOME_VERSION_PATH)
+  );
+}
+
+/**
+ * The paged archives. Their public URLs keep `?page=N` (see pagePath in
+ * lib/blog.ts); middleware serves page N from `<archive>/page/N`, a path the
+ * page can be cached under.
+ */
+const PAGED_ARCHIVE = /^\/(blog|updates|blog\/(?:tag|author)\/[^/]+)$/;
+const ARCHIVE_PAGE_PATH = /^(\/(?:blog|updates|blog\/(?:tag|author)\/[^/]+))\/page\/(\d+)$/;
+
+/** Rewrites `?page=N` onto its path; any other request is left alone. */
+function archivePage(request: NextRequest): NextResponse | null {
+  const { pathname, searchParams } = request.nextUrl;
+
+  // Typed straight in, the internal path goes to the public URL for it.
+  const direct = pathname.match(ARCHIVE_PAGE_PATH);
+  if (direct) {
+    const url = new URL(direct[1], request.url);
+    url.searchParams.set("page", direct[2]);
+    return NextResponse.redirect(url);
+  }
+
+  if (!PAGED_ARCHIVE.test(pathname)) return null;
+  const page = Number(searchParams.get("page"));
+  // Page one, and anything that is not a page, is the archive's front page,
+  // the same answer pageFromParam gives.
+  if (!Number.isInteger(page) || page < 2) return null;
+  return NextResponse.rewrite(new URL(`${pathname}/page/${page}`, request.url));
+}
+
+/** `/` for a visitor who is not enrolled, honouring a `?v=` review link. */
+function homeStraightThrough(request: NextRequest): NextResponse {
+  const parsed = parseArm(armFromQuery(request.nextUrl.searchParams));
+  if (!parsed || parsed.layout === SHIPPED_LAYOUT) return NextResponse.next();
+  return NextResponse.rewrite(
+    new URL(`${HOME_VERSION_PATH}/${parsed.layout}`, request.url),
+  );
+}
+
+/** Sets or clears AUTH_HINT_COOKIE so it says whether a session exists. */
+function syncAuthHint(request: NextRequest, response: NextResponse) {
+  const signedIn = request.cookies.has(SESSION_COOKIE);
+  const hinted = request.cookies.get(AUTH_HINT_COOKIE)?.value === "1";
+  // Only when it changed: a Set-Cookie on every page view would be noise, and
+  // the cookie already holds the answer the rest of the time.
+  if (signedIn && !hinted) {
+    response.cookies.set(AUTH_HINT_COOKIE, "1", {
+      path: "/",
+      sameSite: "lax",
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+    });
+  } else if (!signedIn && hinted) {
+    response.cookies.delete(AUTH_HINT_COOKIE);
+  }
+  return response;
 }
 
 export function middleware(request: NextRequest) {
+  return syncAuthHint(request, route(request));
+}
+
+function route(request: NextRequest): NextResponse {
   const { pathname, searchParams } = request.nextUrl;
 
   if (isDirectVariantHit(pathname)) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
+  const archive = archivePage(request);
+  if (archive) return archive;
+
+  if (pathname !== "/") return NextResponse.next();
+
   // Logged in: the test is for new visitors, and an existing customer's visit
   // says nothing about which message wins a signup. They keep today's hero and
   // are never enrolled, so no cookie is written and no exposure is recorded.
   if (request.cookies.has(SESSION_COOKIE)) {
-    return NextResponse.next();
+    return homeStraightThrough(request);
   }
 
   // Kill switch: serve the shipped hero AND drop any assignment already held.
@@ -74,7 +150,7 @@ export function middleware(request: NextRequest) {
   // the switch had just stopped showing them. Collapsing the test has to
   // collapse what it reports as well, or the arm outlives the experiment.
   if (!enabled || !isProduction) {
-    const response = NextResponse.next();
+    const response = homeStraightThrough(request);
     if (request.cookies.has(HERO_COOKIE)) {
       response.cookies.delete(HERO_COOKIE);
     }
@@ -112,7 +188,8 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // The homepage and the rewrite target, nothing else. Every other route is
-  // untouched by the test and should not pay for middleware at all.
-  matcher: ["/", "/hero-variant/:path*"],
+  // Every page, since any of them can be the first a signed-in visitor opens.
+  // Not API routes, build assets or files (anything with a dot in its last
+  // segment), which never render the nav.
+  matcher: ["/", "/((?!api/|_next/|.*\\..*).*)"],
 };

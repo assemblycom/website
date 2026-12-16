@@ -80,9 +80,9 @@ function howItWorks(template: Template) {
 const WORKS_WITH_COUNT = 6;
 
 const PRIMARY_BUTTON =
-  "rounded-lg bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90";
+  "rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90";
 const SECONDARY_BUTTON =
-  "rounded-lg border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5";
+  "rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5";
 
 /**
  * The committed record merged with its Contentful entry, the same way the page
@@ -103,7 +103,6 @@ async function resolveTemplate(slug: string) {
         // authoritative source for it; the committed value is the fallback for
         // templates the CMS doesn't hold yet.
         templateId: entry.templateId ?? local.templateId,
-        category: entry.category ?? local.category,
       }
     : local;
   const copy = templateCopy({
