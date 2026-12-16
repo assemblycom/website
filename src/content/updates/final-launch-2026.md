@@ -7,7 +7,7 @@ updated: 2026-12-17T11:30:00.000-05:00
 
 ## The final launch of 2026
 
-Our last launch of the year is three gifts for the apps you built in 2026. Read the full story, plus a look back at the year, in our [year in review](https://assembly.com/year-in-review).
+Our last launch of the year is 3 gifts to end 2026. Read the full story, plus a look back at the year, in our [year in review](https://assembly.com/year-in-review).
 
 ### Your AI agents can work across your apps
 
