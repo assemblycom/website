@@ -27,7 +27,7 @@ import { PullQuote } from "@/components/year-in-review/pull-quote";
 import { KeyMoment } from "@/components/year-in-review/key-moment";
 import {
   AppsGrowthDrawing,
-  WeekdaysDrawing,
+  TopTemplatesDrawing,
 } from "@/components/year-in-review/numbers-graphics";
 import {
   CustomerShoutouts,
@@ -330,7 +330,7 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <WeekdaysDrawing className="mt-10" />
+        <TopTemplatesDrawing className="mt-10" />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="customers">Customers who made our year</h2>
