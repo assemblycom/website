@@ -299,11 +299,11 @@ export function WaitlistSubhead() {
         ref={para}
         className="type-h3 max-w-[38ch] text-pretty xl:max-w-none text-foreground/80 xl:text-[18px] xl:leading-[1.4] xl:tracking-[-0.01em]"
       >
-        Tag{" "}
+        Use Assembly&rsquo;s assistant wherever you are: in the{" "}
         <WithIcon icon={<AssemblyMark />}>
           <span data-fixed-tile>Assembly</span>
         </WithIcon>{" "}
-        from{" "}
+        app on your phone, or tag it in{" "}
         {/* Slack's own mark, unaltered. The tiles without an icon are
             placeholders for icons still to come. */}
         <WithIcon
@@ -318,10 +318,9 @@ export function WaitlistSubhead() {
           }
         >
           <span data-fixed-tile>Slack</span>
-        </WithIcon>{" "}
-        to help manage your clients. Assembly&rsquo;s assistant {chip(0)},{" "}
-        {chip(1)} from your clients and {chip(2)}, and your clients hear back
-        from you wherever you communicate with them.
+        </WithIcon>
+        . It {chip(0)}, {chip(1)} from your clients and {chip(2)}, so your
+        clients always hear back.
       </p>
     </div>
   );
