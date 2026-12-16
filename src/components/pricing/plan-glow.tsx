@@ -131,25 +131,33 @@ export function PlanGlow({ className }: { className?: string }) {
 
     draw();
     if (still) return;
-    // Only animate while the panel is on screen.
-    let visible = false;
+    // Only animate while the panel is on screen and the tab is showing.
+    let inView = false;
+    let running = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const loop = () => {
       draw();
       timer = setTimeout(loop, FRAME_MS);
     };
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !visible) {
-        visible = true;
+    const sync = () => {
+      const should = inView && !document.hidden;
+      if (should && !running) {
+        running = true;
         loop();
-      } else if (!entry.isIntersecting && visible) {
-        visible = false;
+      } else if (!should && running) {
+        running = false;
         clearTimeout(timer);
       }
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
     });
     io.observe(el);
+    document.addEventListener("visibilitychange", sync);
     return () => {
       io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       clearTimeout(timer);
     };
   }, []);
