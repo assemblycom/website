@@ -38,13 +38,16 @@ import { SIGNUP_URL } from "@/lib/constants";
 // `logo` is the file under public/images/logos. Where a tool has none the
 // lettered tile stands in — which is what the product itself shows before
 // anyone uploads a mark, so the fallback is a real state rather than a gap.
-const TOOLS: {
+export type StackTool = {
   initials: string;
   name: string;
   does: string;
   how: string;
+  /** A file in /public/images/logos. Absent: the initials plate. */
   logo?: string;
-}[] = [
+};
+
+const TOOLS: StackTool[] = [
   {
     initials: "GC",
     name: "Google Calendar",
@@ -122,7 +125,9 @@ export function StackPicker({
    * on the panel rather than being deleted with the empty div they annotated.
    */
   title,
-}: { title?: string } = {}) {
+  /** The rows, for a page whose brief names its own stack (see /enterprise). */
+  tools = TOOLS,
+}: { title?: string; tools?: StackTool[] } = {}) {
   const [active, setActive] = useState(0);
 
   return (
@@ -173,7 +178,7 @@ export function StackPicker({
       // The first row is still what it opens on, so the panel is never waiting
       // to be touched; it just stops arguing with you afterwards.
     >
-      {TOOLS.map(({ initials, name, does, how, logo }, i) => {
+      {tools.map(({ initials, name, does, how, logo }, i) => {
         const on = i === active;
         return (
           <a

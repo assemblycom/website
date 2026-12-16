@@ -46,11 +46,18 @@ const OWN_COLUMN = "bg-muted";
 export function FeatureMatrix({
   rows,
   competitor,
+  ownLabel = "Assembly",
   caption,
   framed = false,
 }: {
   rows: ComparisonRow[];
-  competitor: string;
+  /**
+   * The second product. Left out, the table runs one answer column (each
+   * row's `assembly` value) under `ownLabel`, as a plain card on a phone — e.g.
+   * /enterprise's "Covered for PHI".
+   */
+  competitor?: string;
+  ownLabel?: string;
   caption: string;
   /**
    * Draws the table as its own outlined block instead of letting it run to the
@@ -67,9 +74,42 @@ export function FeatureMatrix({
   // keeps the padding it already had.
   const edgeL = framed ? "pl-8" : "";
   const edgeR = framed ? "pr-8" : "";
+  const single = competitor === undefined;
   return (
     <>
-      <FeatureMatrixPhone rows={rows} competitor={competitor} />
+      {single ? (
+        // One answer column needs no switcher, so the phone gets the phone
+        // matrix's card without its tabs: the column's name in the filled
+        // head, then each row with its mark on the right.
+        <div
+          className={`mt-10 overflow-clip rounded-2xl border bg-background md:hidden ${GRID_LINE}`}
+        >
+          <p className="bg-muted px-4 py-3 text-right text-sm text-foreground">
+            {ownLabel}
+          </p>
+          <dl>
+            {rows.map((row) => (
+              <div
+                key={row.label}
+                className={`flex items-start justify-between gap-4 border-t px-4 py-3.5 ${GRID_LINE}`}
+              >
+                <dt className="min-w-0 text-sm text-foreground">{row.label}</dt>
+                <dd className="shrink-0 pt-px">
+                  {typeof row.assembly === "boolean" ? (
+                    <Mark value={row.assembly} />
+                  ) : (
+                    <span className="text-sm text-muted-foreground">
+                      {row.assembly}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : (
+        <FeatureMatrixPhone rows={rows} competitor={competitor} />
+      )}
 
       <div className="mt-10 hidden overflow-x-auto md:block">
         {/* table-fixed with declared columns, so the two product columns are the
@@ -93,11 +133,18 @@ export function FeatureMatrix({
               space, while the two columns doing the actual comparing wrapped
               every other cell to a second line. 30/35/35 gives the prose the
               room and leaves the labels more than they need. */}
-          <colgroup>
-            <col className="w-[30%]" />
-            <col className="w-[35%]" />
-            <col className="w-[35%]" />
-          </colgroup>
+          {single ? (
+            <colgroup>
+              <col className="w-[75%]" />
+              <col className="w-[25%]" />
+            </colgroup>
+          ) : (
+            <colgroup>
+              <col className="w-[30%]" />
+              <col className="w-[35%]" />
+              <col className="w-[35%]" />
+            </colgroup>
+          )}
           <thead>
             <tr className={framed ? "" : `border-b ${GRID_LINE}`}>
               <th scope="col" className={`pb-5 pr-8 ${edgeL}`}>
@@ -107,14 +154,16 @@ export function FeatureMatrix({
                 scope="col"
                 className={`rounded-t-lg px-6 pb-5 pt-5 text-center text-sm font-normal text-foreground ${OWN_COLUMN}`}
               >
-                Assembly
+                {ownLabel}
               </th>
-              <th
-                scope="col"
-                className={`pb-5 pl-6 pt-5 text-center text-sm font-normal text-muted-foreground ${edgeR || "pr-6"}`}
-              >
-                {competitor}
-              </th>
+              {single ? null : (
+                <th
+                  scope="col"
+                  className={`pb-5 pl-6 pt-5 text-center text-sm font-normal text-muted-foreground ${edgeR || "pr-6"}`}
+                >
+                  {competitor}
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -160,21 +209,29 @@ export function FeatureMatrix({
                   <td
                     className={`px-6 py-6 align-top ${OWN_COLUMN} ${edge} ${
                       !framed && last ? "rounded-b-lg" : ""
-                    }`}
-                  >
-                    <Cell value={row.assembly} />
-                  </td>
-                  <td
-                    className={`py-6 pl-6 align-top ${edgeR || "pr-6"} ${edge} ${
-                      framed
+                    } ${
+                      single && framed
                         ? `border-r ${first ? "rounded-tr-xl" : ""} ${
                             last ? "rounded-br-xl" : ""
                           }`
                         : ""
                     }`}
                   >
-                    <Cell value={row.competitor} />
+                    <Cell value={row.assembly} />
                   </td>
+                  {single ? null : (
+                    <td
+                      className={`py-6 pl-6 align-top ${edgeR || "pr-6"} ${edge} ${
+                        framed
+                          ? `border-r ${first ? "rounded-tr-xl" : ""} ${
+                              last ? "rounded-br-xl" : ""
+                            }`
+                          : ""
+                      }`}
+                    >
+                      <Cell value={row.competitor} />
+                    </td>
+                  )}
                 </tr>
               );
             })}
