@@ -165,7 +165,7 @@ const AGENCY_FAQS: FAQEntry[] = [
     question: "Can I put the client portal on my agency's domain?",
     shortQuestion: "Can I use my own domain?",
     answer:
-      "Yes, on Professional and above, which also removes the Assembly badge. Your logo and colors work on every plan.",
+      "Yes, on Professional and above. Removing the Assembly badge starts on Advanced. Your logo and colors work on every plan.",
   },
   {
     question: "Is Assembly a white label client portal?",

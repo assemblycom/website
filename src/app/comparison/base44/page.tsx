@@ -79,7 +79,7 @@ const PAGE: VsPage = {
       },
       {
         label: "Branding on login",
-        assembly: "Yours; no badge on Professional",
+        assembly: "Yours; no badge on Advanced",
         competitor: "Base44 logo, even on your domain",
       },
       {
@@ -233,7 +233,7 @@ const PAGE: VsPage = {
     {
       question: "Can I white-label Base44?",
       answer:
-        "Base44 removes front-end platform branding on paid tiers, but users report the login splash still shows the Base44 logo even on custom domains. Assembly applies your logo and colors to every app, and on Professional and up your clients sign in on your own domain with the Assembly badge removed.",
+        "Base44 removes front-end platform branding on paid tiers, but users report the login splash still shows the Base44 logo even on custom domains. Assembly applies your logo and colors to every app, and on Professional and up your clients sign in on your own domain. The Assembly badge comes off on Advanced.",
     },
     {
       question: "Can I export my data?",

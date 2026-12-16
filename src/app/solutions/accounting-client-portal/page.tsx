@@ -298,7 +298,7 @@ const ACCOUNTING_FAQS: FAQEntry[] = [
     question: "Can I put the client portal on my firm's own domain?",
     shortQuestion: "Can I use my own domain?",
     answer:
-      "Yes, on Professional and above, with the Assembly badge removed. Your logo and colors are included on every plan.",
+      "Yes, on Professional and above. Removing the Assembly badge starts on Advanced. Your logo and colors are included on every plan.",
   },
   {
     question: "Is Assembly a secure client portal for CPA firms?",
