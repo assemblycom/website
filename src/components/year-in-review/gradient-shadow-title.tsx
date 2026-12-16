@@ -14,8 +14,10 @@ const END_SCALE = 0.55;
 // shrunken far copy actually reaches below the text.
 const LINE_EM = 1.02;
 // The accents the band flows through; the palest ones would vanish on white.
-const HUES = ["#FF9092", "#C5B3FF", "#7DA4FF", "#5BE4C2"];
-const CYCLE_S = 8;
+export const HUES = ["#FF9092", "#C5B3FF", "#7DA4FF", "#5BE4C2"];
+export const CYCLE_S = 8;
+// The colour cycle the shadow runs on; the hero stars run on it too.
+export const HUE_CYCLE = "gradient-shadow";
 // The share of the colour cycle laid along the shadow at once, so about
 // three colours show at a time.
 const BAND = 0.7;
@@ -47,8 +49,8 @@ export function GradientShadowTitle({
       style={{ paddingBottom: `${overhangEm}em` }}
     >
       <style>{`
-        @keyframes gradient-shadow { ${keyframes} 100% { color: ${HUES[0]} } }
-        .gradient-shadow-copy { animation: gradient-shadow ${CYCLE_S}s linear infinite; }
+        @keyframes ${HUE_CYCLE} { ${keyframes} 100% { color: ${HUES[0]} } }
+        .gradient-shadow-copy { animation: ${HUE_CYCLE} ${CYCLE_S}s linear infinite; }
         @media (prefers-reduced-motion: reduce) { .gradient-shadow-copy { animation-play-state: paused; } }
       `}</style>
       {/* The far end first, so nearer copies paint over it. A hair of blur
