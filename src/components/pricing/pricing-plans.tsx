@@ -701,7 +701,7 @@ function YearlyLabel() {
   return (
     <span className="inline-flex items-center gap-1">
       Yearly
-      <span className="hidden md:inline">(save up to {BEST_YEARLY_PCT}%)</span>
+      <span className="hidden md:inline">(Save up to {BEST_YEARLY_PCT}%)</span>
     </span>
   );
 }
