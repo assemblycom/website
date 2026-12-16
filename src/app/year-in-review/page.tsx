@@ -19,6 +19,10 @@ import { AgentAppDataMock } from "@/components/year-in-review/agent-app-data-moc
 import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
 import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
 import { GradientShadowTitle } from "@/components/year-in-review/gradient-shadow-title";
+import {
+  RisoGrainFilter,
+  RisoStars,
+} from "@/components/year-in-review/riso-stars";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
 import { KeyMoment } from "@/components/year-in-review/key-moment";
 import {
@@ -229,6 +233,8 @@ export default function YearInReviewPage() {
       {/* The hero: a centred stack of date and title, with no cover image. On
           a phone it keeps the blog announcements' spacing under the nav. */}
       <section className="relative mx-auto max-w-[80rem] pt-8 md:pb-16 md:pt-36">
+        <RisoGrainFilter />
+        <RisoStars />
         <header className="relative mx-auto max-w-[64rem] text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="rounded-sm bg-muted px-2.5 py-1 text-xs uppercase leading-none tracking-[0.06em] text-muted-foreground [font-family:var(--font-diatype-mono),ui-monospace,monospace] [[data-theme=dark]_&]:bg-white/[0.06]">
@@ -238,7 +244,7 @@ export default function YearInReviewPage() {
           </div>
           <GradientShadowTitle
             lines={["The final launch", "of 2026"]}
-            className="type-display-xl mt-5 !text-[clamp(2.75rem,calc(0.4rem+8.2vw),8.5rem)] text-foreground"
+            className="type-display-xl mt-5 !text-[clamp(2rem,max(min(2.75rem,calc(13.5vw-0.4rem)),calc(0.4rem+8.2vw)),8.5rem)] text-foreground"
           />
         </header>
       </section>
