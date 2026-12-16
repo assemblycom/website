@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export interface SpotlightFeature {
   name: string;
-  description: string;
+  description: React.ReactNode;
   /** A product shot laid inside the gray card, which keeps its own size. */
   visual?: React.ReactNode;
 }

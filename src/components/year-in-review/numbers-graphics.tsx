@@ -119,35 +119,51 @@ export function AppsGrowthDrawing({ className }: { className?: string }) {
   );
 }
 
-/* Weekdays: average actions a day since April, Monday and Tuesday in solid
-   purple as the busiest. Only their ~30,000 is a published figure; the other
-   days are placeholders until the real averages are in. */
-const DAYS_COLOR = "#C5B3FF";
-const ACTIONS_BY_DAY = [
-  { label: "Mon", value: 30200 },
-  { label: "Tue", value: 29800 },
-  { label: "Wed", value: 26500 },
-  { label: "Thu", value: 24900 },
-  { label: "Fri", value: 20300 },
-  { label: "Sat", value: 8600 },
-  { label: "Sun", value: 7900 },
+/* Top templates: the most installed templates this year, the favorite in solid
+   purple. The order is published; the install counts are placeholders until
+   the real figures are in. */
+const TEMPLATES_COLOR = "#C5B3FF";
+const TOP_TEMPLATES = [
+  { name: "Onboarding", value: 1840 },
+  { name: "Project Tracker", value: 1260 },
+  { name: "Proposals", value: 980 },
 ];
-const BUSIEST_DAYS = 2;
-const DAYS_SCALE = 35000;
-const DAYS_COLUMNS = ACTIONS_BY_DAY.map((d, i) => ({
-  ...d,
-  strong: i < BUSIEST_DAYS,
-}));
+const TEMPLATES_SCALE = 1840;
 
-export function WeekdaysDrawing({ className }: { className?: string }) {
+export function TopTemplatesDrawing({ className }: { className?: string }) {
+  const tint = `color-mix(in srgb, ${TEMPLATES_COLOR} 45%, var(--background))`;
   return (
-    <ColumnChart
-      columns={DAYS_COLUMNS}
-      color={DAYS_COLOR}
-      scale={DAYS_SCALE}
-      label="Monday and Tuesday were the busiest days since April, almost tied at about 30,000 actions a day, with weekends far quieter"
-      valueOnMobile={() => true}
-      className={className}
-    />
+    <figure
+      role="img"
+      aria-label="The most installed templates this year: Onboarding first, then Project Tracker and Proposals"
+      className={cn("flex w-full flex-col gap-5", className)}
+    >
+      {/* Name and count share a line over a full-width track, so every row
+          ends on the same edge and the fill alone carries the comparison. */}
+      {TOP_TEMPLATES.map((t, i) => (
+        <div key={t.name} aria-hidden className="flex flex-col gap-1.5">
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="text-sm text-muted-foreground md:text-[15px]">
+              {t.name}
+            </span>
+            <span className="text-xs tabular-nums text-muted-foreground md:text-[13px]">
+              {t.value.toLocaleString("en-US")} installs
+            </span>
+          </div>
+          <div className="h-5 w-full overflow-hidden rounded-[2px] bg-[var(--surface)] [[data-theme=dark]_&]:bg-white/[0.06]">
+            <div
+              className={cn(
+                "h-full rounded-[2px]",
+                i > 0 && "[[data-theme=dark]_&]:!bg-white/[0.22]",
+              )}
+              style={{
+                width: `${(t.value / TEMPLATES_SCALE) * 100}%`,
+                backgroundColor: i === 0 ? TEMPLATES_COLOR : tint,
+              }}
+            />
+          </div>
+        </div>
+      ))}
+    </figure>
   );
 }

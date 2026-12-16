@@ -19,11 +19,15 @@ import { AgentAppDataMock } from "@/components/year-in-review/agent-app-data-moc
 import { ShareDataMock } from "@/components/year-in-review/share-data-mock";
 import { VersionHistoryMock } from "@/components/year-in-review/version-history-mock";
 import { GradientShadowTitle } from "@/components/year-in-review/gradient-shadow-title";
+import {
+  RisoGrainFilter,
+  RisoStars,
+} from "@/components/year-in-review/riso-stars";
 import { PullQuote } from "@/components/year-in-review/pull-quote";
 import { KeyMoment } from "@/components/year-in-review/key-moment";
 import {
   AppsGrowthDrawing,
-  WeekdaysDrawing,
+  TopTemplatesDrawing,
 } from "@/components/year-in-review/numbers-graphics";
 import {
   CustomerShoutouts,
@@ -40,6 +44,9 @@ export const metadata: Metadata = pageMetadata({
 // Credits come from each launch's Linear project (lead first, then by issues
 // and merged PRs). Bulk actions, Client search and Remix had no project of
 // their own, so theirs are inferred and worth confirming before this ships.
+// A link inside running copy: gray, a thin underline, darker on hover.
+const INLINE_LINK =
+  "!text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:!text-foreground";
 const MONTHS: CalendarMonth[] = [
   { month: "Jan", name: "January", launches: [] },
   { month: "Feb", name: "February", launches: [] },
@@ -157,8 +164,20 @@ const MONTHS: CalendarMonth[] = [
 const DECEMBER: SpotlightFeature[] = [
   {
     name: "Your AI agents can use your app data",
-    description:
-      "AI agents like ChatGPT and Claude can now access and take actions for every app in your workspace, thanks to Assembly’s MCP and updated custom connector. Assembly’s MCP allows Claude and ChatGPT to access and update the data in the custom apps you’ve built with AI, take actions, and do analysis.",
+    description: (
+      <>
+        With Assembly’s MCP, ChatGPT and Claude can now work in every app in
+        your workspace: look up and update its data, take actions, and run
+        analysis.{" "}
+        <a
+          href="https://assembly.com/docs/connect-ai-tools/mcp"
+          className={INLINE_LINK}
+        >
+          Connect your AI tools
+        </a>
+        .
+      </>
+    ),
     visual: <AgentAppDataMock />,
   },
   {
@@ -170,7 +189,7 @@ const DECEMBER: SpotlightFeature[] = [
   {
     name: "Restore previous version history",
     description:
-      "Every time you publish an app, Assembly saves that version with a short name for what changed. See all versions in a historical log, then preview and restore any compatible version in one step. Your app’s database stays as it is.",
+      "Each publish is saved as a version with a short name for what changed. To find them, open your app in build mode and click the last publish time next to the Publish button. Preview any compatible version and restore it in one step. Your app's data stays as it is.",
     visual: <VersionHistoryMock />,
   },
 ];
@@ -224,6 +243,8 @@ export default function YearInReviewPage() {
       {/* The hero: a centred stack of date and title, with no cover image. On
           a phone it keeps the blog announcements' spacing under the nav. */}
       <section className="relative mx-auto max-w-[80rem] pt-8 md:pb-16 md:pt-36">
+        <RisoGrainFilter />
+        <RisoStars />
         <header className="relative mx-auto max-w-[64rem] text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="rounded-sm bg-muted px-2.5 py-1 text-xs uppercase leading-none tracking-[0.06em] text-muted-foreground [font-family:var(--font-diatype-mono),ui-monospace,monospace] [[data-theme=dark]_&]:bg-white/[0.06]">
@@ -233,7 +254,7 @@ export default function YearInReviewPage() {
           </div>
           <GradientShadowTitle
             lines={["The final launch", "of 2026"]}
-            className="type-display-xl mt-5 !text-[clamp(2.75rem,calc(0.4rem+8.2vw),8.5rem)] text-foreground"
+            className="type-display-xl mt-5 !text-[clamp(2rem,max(min(2.75rem,calc(13.5vw-0.4rem)),calc(0.4rem+8.2vw)),8.5rem)] text-foreground"
           />
         </header>
       </section>
@@ -304,7 +325,7 @@ export default function YearInReviewPage() {
           </p>
         </div>
 
-        <WeekdaysDrawing className="mt-10" />
+        <TopTemplatesDrawing className="mt-10" />
 
         <div className={cn(PROSE, "mt-20")}>
           <h2 id="customers">Customers who made our year</h2>
@@ -342,10 +363,7 @@ export default function YearInReviewPage() {
             Next year, we&apos;re building things that keep making Assembly even
             better for helping you work with clients. We&apos;ll keep sharing
             what we ship as we go. Until then, go unwrap your gifts, and{" "}
-            <Link
-              href="/waitlist"
-              className="!text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:!text-foreground"
-            >
+            <Link href="/waitlist" className={INLINE_LINK}>
               here&apos;s a hint of what&apos;s next
             </Link>
             .
