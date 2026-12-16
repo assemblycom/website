@@ -163,12 +163,14 @@ const MONTHS: CalendarMonth[] = [
 // is made.
 const DECEMBER: SpotlightFeature[] = [
   {
-    name: "Your AI agents can use your app data",
+    name: "Your AI agents work across all your apps",
     description: (
       <>
-        With Assembly’s MCP, ChatGPT and Claude can now work in every app in
-        your workspace: look up and update its data, take actions, and run
-        analysis.{" "}
+        AI agents like ChatGPT and Claude can now work across every app in your
+        workspace, including the custom apps you’ve built with AI, thanks to
+        Assembly’s updated MCP connector. They can do what a person on your
+        team can: look up records, add and update data, run analysis, and
+        more.{" "}
         <a
           href="https://assembly.com/docs/connect-ai-tools/mcp"
           className={INLINE_LINK}
@@ -181,9 +183,9 @@ const DECEMBER: SpotlightFeature[] = [
     visual: <AgentAppDataMock />,
   },
   {
-    name: "Your custom apps can share data",
+    name: "Your apps can talk to each other",
     description:
-      "Ask the app builder to let two apps talk to each other and share data. Your client-facing project tracker can share projects into an internal KPI goals app, project deadlines can also show up on your calendar app, and meeting notes can be used to update an internal customer wiki.",
+      "Ask the app builder to let two apps talk to each other and share data. Your client-facing project tracker can feed projects into your internal KPI goals app, project deadlines can show up on your calendar app, and meeting notes can update your internal customer wiki.",
     visual: <ShareDataMock />,
   },
   {
@@ -263,20 +265,20 @@ export default function YearInReviewPage() {
         <div className={PROSE}>
           <p className="!mt-0">
             We wanted to end the year with something for all of you who built on
-            Assembly in 2026. Our final launch is three gifts for your apps, all
-            about how your apps can work for you: your AI agents can now work
-            with what&apos;s inside your custom apps, your apps can share data
-            with each other, and every app now allows you to restore previous
+            Assembly in 2026. Our final launch is three gifts for every app in
+            your workspace, all about how your apps can work for you: your AI
+            agents can now work across all your apps, your apps can talk to
+            each other, and every app now allows you to restore previous
             compatible versions.
           </p>
 
           <h2 id="shipped">What we shipped</h2>
           <p>
-            Three gifts for your apps, all about how your apps can work for you.
-            This launch is about what happens after an app is built: AI agents
-            can look up and update the data inside it, it can share that data
-            with your other apps, and every publish is saved so an earlier
-            version is always one step away.
+            Three gifts for every app in your workspace, all about how your apps
+            can work for you: AI agents can do what a person on your team can in
+            any of them, your apps can talk to each other and share data, and
+            every publish is saved so an earlier version is always one step
+            away.
           </p>
         </div>
 
