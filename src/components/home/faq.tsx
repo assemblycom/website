@@ -102,7 +102,7 @@ const FAQS: FAQEntry[] = [
   {
     question: "What does it cost?",
     answer:
-      "Start free, stay free — the free plan never expires, and you can build and publish real apps on it. Every plan includes a set number of apps and monthly build credits for creating and editing them. Upgrade as your firm grows for more apps, more credits, and more capability. Full details on our pricing page.",
+      "Every new workspace gets 14 days of Professional, with no card required. After that, choose a paid plan or keep building and publishing real apps on the free plan. Every plan includes a set number of apps and monthly build credits for creating and editing them. Upgrade as your firm grows for more apps, more credits, and more capability. Full details on our pricing page.",
   },
   {
     question: "Is my data secure?",

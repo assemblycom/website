@@ -24,7 +24,7 @@ const STORIES = [
     quote:
       "It let us flexibly build our own version of a client portal, uniting elements of their technology with existing external core applications.",
     name: "Kyle Pearson",
-    role: "Founder @ Collective CPA",
+    role: "Founder @ Collective Advisors",
     href: "/customers/collective-cpa",
   },
   {

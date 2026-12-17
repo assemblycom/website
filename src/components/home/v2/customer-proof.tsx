@@ -41,11 +41,7 @@ export function CustomerProof() {
           quote:
             "We had more tax returns in the door, ready to start being prepped, earlier than ever this year than in our entire history.",
           name: "Kyle Pearson",
-          // "Collective CPA", not the registered "Collective CPA & Advisors":
-          // the full name is the one that wraps to two lines in a closed card,
-          // and the case study a click away carries it in full. Same cut the
-          // builder page's own row makes.
-          firm: "Collective CPA",
+          firm: "Collective Advisors",
           image: "/images/customers/collective-cpa.jpg",
           href: "/customers/collective-cpa",
         },

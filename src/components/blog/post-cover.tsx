@@ -27,6 +27,7 @@ export function PostCover({
   sizes,
   className,
   fit = "cover",
+  quality,
 }: {
   title: string;
   image?: string;
@@ -44,6 +45,8 @@ export function PostCover({
    * widest.
    */
   fit?: "cover" | "contain";
+  /** Re-encode quality; grainy artwork smears at the default 75. */
+  quality?: number;
 }) {
   if (image) {
     return (
@@ -62,6 +65,7 @@ export function PostCover({
             alt=""
             fill
             sizes={sizes ?? "(min-width: 1024px) 380px, 100vw"}
+            quality={quality}
             className={fit === "contain" ? "object-contain" : "object-cover"}
           />
         ) : (

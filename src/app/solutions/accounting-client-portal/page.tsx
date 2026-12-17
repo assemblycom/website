@@ -195,21 +195,21 @@ const ACCOUNTING_TIERS = [
   },
   {
     name: "Starter",
-    price: "$29",
+    price: "$39",
     cadence: "per month",
     perksLabel: "Everything in Free, plus:",
-    perks: ["50 active contacts", "API and MCP connector"],
+    perks: ["50 active contacts", "API and MCP access"],
     cta: "Get started",
     href: SIGNUP_URL,
   },
   {
     name: "Professional",
-    price: "$99",
+    price: "$149",
     cadence: "per month",
     perksLabel: "Everything in Starter, plus:",
     perks: [
       "Custom domain",
-      "Assembly badge removed",
+      "Multi-company clients",
       "App visibility",
       "Automation builder",
     ],
@@ -219,15 +219,15 @@ const ACCOUNTING_TIERS = [
   },
   {
     name: "Advanced",
-    price: "$499",
+    price: "$399",
     cadence: "per month",
     perksLabel: "Everything in Professional, plus:",
     perks: [
       "HIPAA BAA",
+      "Full white-labeling",
       "Audit log",
       "Client access permissions",
       "Enforced MFA",
-      "Multi-company contacts",
     ],
     cta: "Book a demo",
     href: DEMO_URL,
@@ -298,7 +298,7 @@ const ACCOUNTING_FAQS: FAQEntry[] = [
     question: "Can I put the client portal on my firm's own domain?",
     shortQuestion: "Can I use my own domain?",
     answer:
-      "Yes, on Professional and above, with the Assembly badge removed. Your logo and colors are included on every plan.",
+      "Yes, on Professional and above. Removing the Assembly badge starts on Advanced. Your logo and colors are included on every plan.",
   },
   {
     question: "Is Assembly a secure client portal for CPA firms?",
@@ -538,7 +538,7 @@ export default function AccountingClientPortalPage() {
               quote:
                 "We had more tax returns in the door, ready to start being prepped, earlier than ever this year than in our entire history.",
               name: "Kyle Pearson",
-              firm: "Collective CPA",
+              firm: "Collective Advisors",
               logoSlug: "collective-cpa",
               image: "/images/customers/collective-cpa.jpg",
               href: "/customers/collective-cpa",

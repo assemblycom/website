@@ -320,7 +320,7 @@ const BUILDER_FAQS: FAQEntry[] = [
   {
     question: "How much does Assembly's AI app builder cost?",
     answer:
-      "Assembly has a free plan that never expires, and you can build and publish working apps on it. Paid plans add more apps and your own domain for the client experience. Full details are on Assembly's pricing page.",
+      "Every new workspace starts with a 14-day Professional trial, with no card required. After that, you can keep building and publishing working apps on the free plan. Paid plans add more apps and your own domain for the client experience. Full details are on Assembly's pricing page.",
     links: [{ label: "pricing page", href: "/pricing" }],
   },
   {
