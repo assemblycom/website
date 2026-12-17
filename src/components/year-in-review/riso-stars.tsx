@@ -26,7 +26,7 @@ const STARS = [
     mobileTop: "2%",
     size: 62,
     rotate: 12,
-    color: "#FF9092",
+    color: "#F1522D",
   },
   {
     left: "90%",
@@ -35,7 +35,7 @@ const STARS = [
     mobileTop: "12%",
     size: 42,
     rotate: -8,
-    color: "#7DA4FF",
+    color: "#3E9B37",
   },
   {
     left: "84%",
@@ -44,7 +44,7 @@ const STARS = [
     mobileTop: "110%",
     size: 73,
     rotate: 20,
-    color: "#FF9092",
+    color: "#F1522D",
   },
   {
     left: "12%",
@@ -53,15 +53,15 @@ const STARS = [
     mobileTop: "98%",
     size: 36,
     rotate: -16,
-    color: "#5BE4C2",
+    color: "#B5D334",
   },
-  { left: "22%", top: "6%", size: 25, rotate: 4, color: "#C5B3FF", wide: true },
+  { left: "22%", top: "6%", size: 25, rotate: 4, color: "#F9DF17", wide: true },
   {
     left: "72%",
     top: "4%",
     size: 31,
     rotate: -24,
-    color: "#FF9092",
+    color: "#F1522D",
     wide: true,
   },
   {
@@ -69,7 +69,7 @@ const STARS = [
     top: "52%",
     size: 28,
     rotate: 8,
-    color: "#C5B3FF",
+    color: "#F9DF17",
     wide: true,
   },
 ];

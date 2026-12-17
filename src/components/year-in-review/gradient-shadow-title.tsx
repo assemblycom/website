@@ -14,7 +14,7 @@ const END_SCALE = 0.55;
 // shrunken far copy actually reaches below the text.
 const LINE_EM = 1.02;
 // The accents the band flows through; the palest ones would vanish on white.
-export const HUES = ["#FF9092", "#C5B3FF", "#7DA4FF", "#5BE4C2"];
+export const HUES = ["#F1522D", "#F9DF17", "#3E9B37", "#B5D334"];
 export const CYCLE_S = 8;
 // The colour cycle the shadow runs on; the hero stars run on it too.
 export const HUE_CYCLE = "gradient-shadow";
@@ -85,7 +85,7 @@ export function GradientShadowTitle({
         })}
       </span>
       {/* A light riso grain on the letters themselves. */}
-      <span className="relative block [filter:url(#riso-grain-soft)] dark-ui:text-[#E6DEFF]">
+      <span className="relative block [filter:url(#riso-grain-soft)] dark-ui:text-[#FBFBF7]">
         {text}
       </span>
     </h1>

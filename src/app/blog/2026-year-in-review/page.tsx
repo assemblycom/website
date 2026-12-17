@@ -212,7 +212,7 @@ const SHOUTOUTS: Shoutout[] = [
     company: "Collective CPA & Advisors",
     name: "Kyle Pearson",
     quote:
-      "Assembly has allowed us to unify our tools and build exciting new apps that enable us to deliver a better overall client experience. The ability to build bespoke solutions has unlocked all kinds of creativity and solutions that have allowed us to continue building trust and intentional relationships with our clients.",
+      "Assembly has allowed us to unify our tools and build exciting new apps that enable us to deliver a better overall client experience.",
     slug: "collective-cpa",
   },
   {
