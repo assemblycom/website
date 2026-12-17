@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrevNextPager } from "@/components/ui/pager";
-import { X_URL } from "@/lib/constants";
-import {
-  UPDATES_PER_PAGE,
-  formatEntryDate,
-  updatesPath,
-} from "@/lib/updates";
+import { UpdatesHeader } from "@/components/updates/updates-header";
+import { UPDATES_PER_PAGE, formatEntryDate, updatesPath } from "@/lib/updates";
 import { getUpdates, renderEntry } from "@/lib/updates-content";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
@@ -50,24 +46,9 @@ export default async function UpdatesPage({
     // post's rail-and-measure grid rather than a centred column of their own.
     <div className="mx-auto max-w-[1600px] px-6 pb-20 pt-12 md:px-10 md:pb-24 md:pt-16">
       <div>
-        <h1 className="type-display text-foreground">Updates</h1>
-        <p className="type-lead mt-4 max-w-xl text-pretty text-muted-foreground">
-          Trusted by 1M+ clients and counting.
-        </p>
+        <UpdatesHeader />
 
-        {/* The changelog is the one page people follow rather than visit, so it
-            carries the account that posts the same releases. The site's primary
-            button, as on /brand and /security. */}
-        <a
-          href={X_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-block rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90"
-        >
-          Subscribe to updates
-        </a>
-
-        <ol className="mt-14 md:mt-20">
+        <ol className="mt-20">
           {entries.map((entry) => (
             // Entries are separated by space alone — no rule between them, the
             // way Notion's releases and Framer's updates both read. The date in
