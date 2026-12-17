@@ -54,7 +54,7 @@ const BAR_HEIGHTS = ["md:h-[280px]", "md:h-[228px]", "md:h-[186px]"];
  * One featured customer story, in the composition the homepage established.
  *
  * Takes a story so the feature and comparison pages can run their own (the
- * client portal page leads with Collective CPA) without a second copy of this
+ * client portal page leads with Collective Advisors) without a second copy of this
  * layout drifting away from this one.
  */
 export function Testimonials({

@@ -1012,14 +1012,13 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "collective-cpa",
-    company: "Collective CPA & Advisors",
+    company: "Collective Advisors",
     seoDescription:
-      "How Collective CPA & Advisors unified fragmented accounting services into one client experience as its client teams grew.",
-    shortName: "Collective CPA",
+      "How Collective Advisors unified fragmented accounting services into one client experience as its client teams grew.",
+    shortName: "Collective Advisors",
     industry: "Accounting & Advisory",
     image: "/images/customers/collective-cpa.jpg",
-    headline:
-      "How Collective CPA & Advisors Unifies Accounting Services for Clients",
+    headline: "How Collective Advisors Unifies Accounting Services for Clients",
     summary:
       "Kyle Pearson's firm transitioned from fifty disconnected SaaS apps to Assembly's unified client portal, achieving 4x faster change management and their fastest intake process in company history.",
     stats: [
@@ -1056,7 +1055,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "paragraph",
-        text: "Collective CPA & Advisors, established in 2012 by Kyle Pearson, serves entrepreneurs and small businesses up to $25 million in revenue with comprehensive accounting and tax services. The firm addresses a gap in the market where clients needed ongoing advisory support beyond tax season.",
+        text: "Collective Advisors, established in 2012 by Kyle Pearson, serves entrepreneurs and small businesses up to $25 million in revenue with comprehensive accounting and tax services. The firm addresses a gap in the market where clients needed ongoing advisory support beyond tax season.",
       },
       {
         type: "paragraph",
@@ -1065,7 +1064,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         type: "quote",
         text: "When you start using fifty of them… you’re creating a lot of friction with the client.",
-        attribution: "Kyle Pearson, Founder, Collective CPA & Advisors",
+        attribution: "Kyle Pearson, Founder, Collective Advisors",
       },
       {
         type: "heading",
@@ -1078,7 +1077,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         type: "image",
         src: "/images/collective-cpa-portal.png",
-        alt: "Collective CPA & Advisors unified client portal",
+        alt: "Collective Advisors unified client portal",
       },
       {
         type: "paragraph",
@@ -1091,7 +1090,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         type: "quote",
         text: "We had more tax returns in the door, ready to start being prepped, earlier than ever this year than in our entire history.",
-        attribution: "Kyle Pearson, Founder, Collective CPA & Advisors",
+        attribution: "Kyle Pearson, Founder, Collective Advisors",
       },
       {
         type: "paragraph",

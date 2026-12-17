@@ -77,7 +77,7 @@ const PORTAL_FAQS: FAQEntry[] = [
 ];
 
 /**
- * Collective CPA leads here rather than AdvertAI (which leads the builder and
+ * Collective Advisors leads here rather than AdvertAI (which leads the builder and
  * comparison pages): the quote is this page's thesis in a customer's own words,
  * and accounting is the slower-converting, safety-first segment this page most
  * needs to reach. Already public on /customers, so nothing waits on approval.
@@ -269,7 +269,7 @@ export default function ClientPortalPage() {
               quote:
                 "It let us flexibly build our own version of a client portal, uniting elements of their technology with existing external core applications.",
               name: "Kyle Pearson",
-              firm: "Collective CPA",
+              firm: "Collective Advisors",
               image: "/images/customers/collective-cpa.jpg",
               href: "/customers/collective-cpa",
             },
@@ -288,9 +288,8 @@ export default function ClientPortalPage() {
               // "Heritage Law", not the registered "Heritage Law Partners":
               // it was the only one of the four that wrapped to two lines in
               // a closed card, and "Partners" is the half a reader does not
-              // need to know who is speaking. Same cut the builder page's own
-              // row makes to "Collective CPA & Advisors"; the case study a
-              // click away carries the name in full.
+              // need to know who is speaking. The case study a click away
+              // carries the name in full.
               firm: "Heritage Law",
               image: "/images/customers/heritage-law-partners.jpg",
               href: "/customers/heritage-law-partners",

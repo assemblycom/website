@@ -538,7 +538,7 @@ export default function AccountingClientPortalPage() {
               quote:
                 "We had more tax returns in the door, ready to start being prepped, earlier than ever this year than in our entire history.",
               name: "Kyle Pearson",
-              firm: "Collective CPA",
+              firm: "Collective Advisors",
               logoSlug: "collective-cpa",
               image: "/images/customers/collective-cpa.jpg",
               href: "/customers/collective-cpa",
