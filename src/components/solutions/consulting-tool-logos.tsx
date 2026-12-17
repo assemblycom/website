@@ -112,20 +112,20 @@ export function ConsultingToolLogos() {
             <span className="min-w-0 flex-1 truncate text-sm text-foreground">
               {tool.name}
             </span>
-            {/* Takes no width until its row is active, so the other names use
-                the whole row. */}
+            {/* Pinned to the row's right edge and only faded in, so the row
+                never resizes while the pill slides between rows. */}
             <span
-              className={`flex shrink-0 items-center gap-2 overflow-hidden transition-[max-width,opacity] duration-300 motion-reduce:transition-none ${
+              className={`absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                 active === i
-                  ? "max-w-[180px] pl-2 opacity-100"
-                  : "max-w-0 opacity-0"
+                  ? "translate-x-0 opacity-100"
+                  : "translate-x-1 opacity-0"
               }`}
             >
               <span className="whitespace-nowrap text-xs text-muted-foreground">
                 {tool.status}
               </span>
               <span
-                className={`flex size-7 items-center justify-center rounded-full ${INK_FILL}`}
+                className={`flex size-7 shrink-0 items-center justify-center rounded-full ${INK_FILL}`}
               >
                 <IconLock className="size-3.5" />
               </span>
