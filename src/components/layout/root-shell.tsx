@@ -19,20 +19,43 @@ const SHORT_PAGES = new Set(["/demo", "/demo-video"]);
 // can sit light over the photograph; the shell's bar would be a second one.
 const OWN_NAV_PAGES = new Set(["/", "/solutions/accounting-client-portal"]);
 
-// The page sheet. Its top corners are rounded while the announcement band is up,
-// so the band's ground shows through the cuts and the page reads as rising out
-// of it; with the band down the cuts would only expose two slivers of --muted,
-// so the sheet meets the top edge square. No overflow clip, since that would
-// stop the nav inside from sticking.
 // The ground behind the sheet, which is also the band's: grained while the band
 // is up, so the band and the corners under it are one surface.
 const GROUND = ANNOUNCEMENT
   ? { backgroundImage: `url("${BAND_GRAIN}")` }
   : undefined;
 
+// The page sheet. Its top corners are rounded while the announcement band is up,
+// so the page reads as rising out of the band; with the band down they would
+// only expose two slivers of --muted, so the sheet meets the top edge square.
+// No overflow clip, since that would stop the nav inside from sticking.
 const SHEET = `relative flex flex-1 flex-col bg-background ${
   ANNOUNCEMENT ? "rounded-t-2xl" : ""
 }`;
+
+// Rounding the sheet only rounds its own fill: the phone nav and the homepage's
+// full-bleed photo paint square over it. These two caps sit above everything at
+// the sheet's top corners and paint the band's ground outside the curve, so
+// the corners read as turned whatever is drawn under them. They scroll away
+// with the sheet, like the band.
+const CORNER = "pointer-events-none absolute top-0 z-[60] size-4 bg-muted";
+function SheetCorners() {
+  if (!ANNOUNCEMENT) return null;
+  return (
+    <>
+      <span
+        aria-hidden
+        className={`${CORNER} left-0 [mask-image:radial-gradient(circle_at_100%_100%,transparent_1rem,black_1rem)]`}
+        style={GROUND}
+      />
+      <span
+        aria-hidden
+        className={`${CORNER} right-0 [mask-image:radial-gradient(circle_at_0%_100%,transparent_1rem,black_1rem)]`}
+        style={GROUND}
+      />
+    </>
+  );
+}
 
 /**
  * Every page in this shell ends in the reveal footer — a single black sheet
@@ -102,6 +125,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col bg-muted" style={GROUND}>
         <AnnouncementBar />
         <div className={SHEET}>
+          <SheetCorners />
           {nav}
           <main id="main" className="flex-1">
             {children}
@@ -117,6 +141,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col bg-muted" style={GROUND}>
         <AnnouncementBar />
         <div className={SHEET}>
+          <SheetCorners />
           {nav}
           <main id="main" className="flex-1">
             {children}
