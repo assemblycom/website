@@ -82,7 +82,7 @@ const MONTHS: CalendarMonth[] = [
     name: "June",
     title: "Audit log, CRM actions",
     summary:
-      "In June we shipped a release for teams with lots of clients and lots of files. The audit log records every important action in your workspace, with who did it and when. From a client’s page in the CRM you can send a form, a contract, or an invoice without leaving it, and the Payments app can refund a paid invoice in two clicks.",
+      "In June, we shipped a release for teams with lots of clients and lots of files. The audit log records every important action in your workspace, with who did it and when. From a client’s page in the CRM you can send a form, a contract, or an invoice without leaving it, and the Payments app can refund a paid invoice in two clicks.",
     launches: [
       {
         name: "Audit log",
@@ -100,7 +100,7 @@ const MONTHS: CalendarMonth[] = [
     name: "July",
     title: "Assembly MCP first launch",
     summary:
-      "In July you could add Assembly to ChatGPT and Claude. Ask for a brief before a client call, find which clients brought up a topic, or send a message to every client on one tier, all from your AI assistant.",
+      "In July, you could add Assembly to ChatGPT and Claude. Ask for a brief before a client call, find which clients brought up a topic, or send a message to every client on one tier, all from your AI assistant.",
     launches: [
       {
         name: "Assembly MCP",
@@ -122,7 +122,7 @@ const MONTHS: CalendarMonth[] = [
     name: "August",
     title: "AI app builder",
     summary:
-      "In August the AI app builder opened to everyone. Describe an onboarding flow, a project tracker, or a client dashboard, and Assembly builds it into your client experience with your contacts, permissions, and branding already in place. We also shipped 20+ ready-made apps, and you can change any of them by describing what you want.",
+      "In August, the AI app builder opened to everyone. Describe an onboarding flow, a project tracker, or a client dashboard, and Assembly builds it into your client experience with your contacts, permissions, and branding already in place. We also shipped 20+ ready-made apps, and you can change any of them by describing what you want.",
     launches: [
       {
         name: "App builder",
@@ -291,7 +291,7 @@ export default function YearInReviewPage() {
         <div className={cn(PROSE, "mt-28 md:mt-40")}>
           <h2 id="more">A lookback at the year that got us here</h2>
           <p>
-            The things we shipped in 2026 set up this launch. In March we
+            The things we shipped in 2026 set up this launch. In March, we
             launched Assembly 2.0, in June the audit log and actions from the
             CRM, in July the first Assembly MCP, and in August the{" "}
             <KeyMoment>AI app builder opened to everyone</KeyMoment>. Here is
