@@ -74,9 +74,13 @@ export function RootShell({ children }: { children: React.ReactNode }) {
   const themeToggle = { preference, onSelect: setPreference };
 
   // Focused, chrome-light pages: a personalized proposal (one thing to do on it,
-  // so no nav at all) and the internal tool that composes one. Each renders its
-  // own header, if any. (Placed after all hooks so the hook order stays stable.)
-  if (pathname === "/proposal" || pathname === "/proposal-creator") {
+  // so no nav at all), the internal tool that composes one, and the one-screen
+  // waitlist page. Each renders its own header, if any. (Placed after all hooks so the hook order stays stable.)
+  if (
+    pathname === "/proposal" ||
+    pathname === "/proposal-creator" ||
+    pathname === "/waitlist"
+  ) {
     return <div className="min-h-screen bg-background">{children}</div>;
   }
 

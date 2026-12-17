@@ -51,6 +51,22 @@ Add `ANTHROPIC_API_KEY` under **Project → Settings → Environment Variables**
 The key is only ever read server-side in the API route — it is never sent to the
 browser.
 
+## Waitlist form (`/waitlist`) — Slack
+
+`POST /api/waitlist` posts each signup as a message in the team's waitlist Slack
+channel, through an incoming webhook. Server-side only, no `NEXT_PUBLIC_`
+prefix; the webhook URL never reaches the browser.
+
+| Variable | Scope | Notes |
+| --- | --- | --- |
+| `SLACK_WAITLIST_WEBHOOK_URL` | Preview, Staging, Production | Incoming webhook URL for the channel (`https://hooks.slack.com/services/…`). Slack app → Incoming Webhooks → Add New Webhook. |
+
+Without it the route answers 503 and the form shows a retryable error: no
+signups are collected.
+
+Local development: set it in `.env.local` (a test channel), or leave it unset
+and the form shows that error.
+
 ## Analytics — Segment and GTM
 
 Tracking scripts load only when their env vars are set, so preview/local

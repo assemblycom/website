@@ -1,10 +1,13 @@
 import { cn } from "@/lib/utils";
+import { Credits } from "@/components/year-in-review/launch-list";
 
 export interface SpotlightFeature {
   name: string;
   description: React.ReactNode;
   /** A product shot laid inside the gray card, which keeps its own size. */
   visual?: React.ReactNode;
+  /** Who built it, lead first, credited on the picture like the launches. */
+  team?: string[];
 }
 
 type Pointer = "up" | "left" | "right";
@@ -83,7 +86,7 @@ export function FeatureSpotlight({
 }) {
   return (
     <div className={cn("flex flex-col gap-12 md:gap-24", className)}>
-      {features.map(({ name, description, visual }, i) => {
+      {features.map(({ name, description, visual, team }, i) => {
         const layout = LAYOUTS[i % LAYOUTS.length];
         return (
           <figure
@@ -94,12 +97,13 @@ export function FeatureSpotlight({
                 inside one, like a replay button, stays reachable. */}
             <div
               className={cn(
-                "relative w-full overflow-hidden rounded-lg bg-[var(--surface)]",
+                "group/art relative w-full overflow-hidden rounded-lg bg-[var(--surface)]",
                 layout.ratio,
                 layout.image,
               )}
             >
               {visual}
+              {team && <Credits team={team} />}
             </div>
             <figcaption
               className={cn(

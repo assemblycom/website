@@ -74,6 +74,15 @@ export const API_REFERENCE_URL = `https://assembly.com/docs${API_REFERENCE_PATH}
 // invites.
 export const X_URL = "https://x.com/assemblycom";
 
+// The brand's social accounts, in the order the footer lists them. Shared so the
+// footer and the waitlist page link the same four profiles.
+export const SOCIAL_LINKS: { label: string; href: string }[] = [
+  { label: "YouTube", href: "https://www.youtube.com/@assembly" },
+  { label: "X", href: X_URL },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/assemblycom" },
+  { label: "Instagram", href: "https://instagram.com/assembly" },
+];
+
 // Off-site, and referenced from the nav — which is built at module load, so
 // these have to be declared above it.
 export const COMMUNITY_URL = "https://community.assembly.com";

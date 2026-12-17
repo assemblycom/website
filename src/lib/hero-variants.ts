@@ -1,6 +1,6 @@
 /**
- * The homepage hero: one message, the client experience one, on the simple
- * big-type layout.
+ * The homepage hero: one message, the client experience one, on the
+ * photography hero.
  *
  * It started as a test of three messages crossed with two layouts (`control`,
  * the composer, and `bigtype`). Big type won the first read and became the only
@@ -13,6 +13,11 @@
  * shipped hero has a baseline of its own, and the new name keeps it from
  * pooling with Round 2's readout. A later round can add arms back here without
  * touching the middleware.
+ *
+ * Round 4 tested three heroes over a new page body (big type, product UI,
+ * photography). Photography led on paid wins, so it now ships to everyone as
+ * the only arm. The other two heroes stay renderable for review on previews
+ * (`?v=1`, `?v=2`), but nobody is assigned to them.
  *
  * Keys are semantic rather than lettered on purpose. The prototype's switcher
  * letters its layouts by list position while the URL keys them by their own
@@ -43,14 +48,16 @@ export type LayoutKey = (typeof LAYOUT_KEYS)[number];
 /** `<copy>-<layout>`, e.g. "clients-ui". What the cookie and events carry. */
 export type Arm = `${CopyKey}-${LayoutKey}`;
 
-export const ARMS: Arm[] = COPY_KEYS.flatMap((copy) =>
-  LAYOUT_KEYS.map((layout) => `${copy}-${layout}` as Arm),
-);
+/** The hero every visitor gets: the client message on the photography hero. */
+export const SHIPPED_LAYOUT: LayoutKey = "photo";
+export const SHIPPED_ARM: Arm = `clients-${SHIPPED_LAYOUT}`;
+
+/** The arms visitors are assigned to. Only the shipped one since Round 4. */
+export const ARMS: Arm[] = [SHIPPED_ARM];
 
 /**
- * What renders for anyone the arm leaves out — logged-in visitors, and every
- * request while the kill switch is on. It is the shipped hero, so a visitor
- * outside the arm sees the same page as everyone else.
+ * The message every hero reads, and the layout the big-type hero (HeroV76)
+ * assumes when it renders without an arm. What visitors see is SHIPPED_ARM.
  */
 export const FALLBACK_COPY: CopyKey = "clients";
 export const FALLBACK_LAYOUT: LayoutKey = "type";
@@ -116,13 +123,13 @@ export function parseArm(
 }
 
 /**
- * The arm a held cookie should become: itself if it is a Round 4 arm, nothing
- * otherwise. Round 4 is a new experiment under a new cookie, so nobody carries
- * an earlier round's assignment into it; everyone is drawn fresh.
+ * The arm a held cookie should become. A visitor still holding one of the
+ * retired Round 4 arms moves to the shipped one, so their next signup reports
+ * the hero they actually saw.
  */
 export function migrateArm(value: string | undefined | null): Arm | null {
   if (!value) return null;
-  return parseArm(value) ? (value as Arm) : null;
+  return parseArm(value) ? SHIPPED_ARM : null;
 }
 
 /**

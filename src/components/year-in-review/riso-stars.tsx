@@ -1,4 +1,9 @@
 import { cn } from "@/lib/utils";
+import {
+  CYCLE_S,
+  HUE_CYCLE,
+  HUES,
+} from "@/components/year-in-review/gradient-shadow-title";
 
 // An eight-point burst, long and short points alternating, drawn in a
 // 100-unit box.
@@ -115,6 +120,7 @@ function StarMark({ star }: { star: Star }) {
         "wide" in star && "hidden md:block",
         // Pastel ink glows on black, so dark prints it a little lighter.
         "dark-ui:opacity-70",
+        "motion-reduce:[animation-play-state:paused]",
       )}
       style={{
         ["--left" as string]: star.left,
@@ -126,11 +132,16 @@ function StarMark({ star }: { star: Star }) {
         width: star.size,
         height: star.size,
         rotate: `${star.rotate}deg`,
+        // Cycles through the same colours as the title's shadow, each star
+        // starting from its own colour so they never all match at once.
+        color: star.color,
+        animation: `${HUE_CYCLE} ${CYCLE_S}s linear infinite`,
+        animationDelay: `${(-HUES.indexOf(star.color) / HUES.length) * CYCLE_S}s`,
       }}
     >
       <polygon
         points={STAR_POINTS}
-        fill={star.color}
+        fill="currentColor"
         filter="url(#riso-grain)"
       />
     </svg>

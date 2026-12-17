@@ -91,6 +91,13 @@ export const PAGE_SEO = {
       "Assembly is SOC 2 Type II certified and supports HIPAA, GDPR, and CCPA. Apps inherit platform authentication, permissions, and client experience boundaries.",
     path: "/security",
   },
+  waitlist: {
+    // " | Assembly" is added to every title, so this one doesn't repeat it.
+    title: "AI assistant for client work, join the waitlist",
+    description:
+      "Use Assembly's assistant in the mobile app or in Slack to follow up with clients, collect payments and send contracts for signature. Coming soon, join the waitlist.",
+    path: "/waitlist",
+  },
   brand: {
     title: "Brand Guidelines",
     description:

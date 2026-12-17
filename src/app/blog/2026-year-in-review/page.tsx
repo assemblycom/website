@@ -34,11 +34,13 @@ import {
   type Shoutout,
 } from "@/components/year-in-review/customer-shoutouts";
 
+// Figures, credits and the earlier releases are placeholders until the final
+// numbers and names are in, so the layout can be reviewed first.
 export const metadata: Metadata = pageMetadata({
   title: "The final Assembly launch of 2026",
   description:
     "Our gift to you: three new features in Assembly to close out the year.",
-  path: "/year-in-review",
+  path: "/blog/2026-year-in-review",
 });
 
 // Credits come from each launch's Linear project (lead first, then by issues
@@ -59,7 +61,7 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Client home redesign",
-        team: ["Ana", "Dovid", "Marlon", "Vivienne"],
+        team: ["Adam", "Ana", "Dovid", "Marlon", "Vivienne"],
         partner: "Outside",
         visual: <ClientHomeMock />,
       },
@@ -102,16 +104,16 @@ const MONTHS: CalendarMonth[] = [
     launches: [
       {
         name: "Assembly MCP",
-        team: ["Vivienne", "Kevin", "Amelia", "Usama", "Ana"],
+        team: ["Kevin", "Vivienne", "Amelia", "Usama", "Ana"],
         visual: <AssemblyMcpMock />,
       },
       {
         name: "Bulk actions",
-        team: ["Sal"],
+        team: ["Ari", "Sal"],
       },
       {
         name: "Client search",
-        team: ["Kevin", "Amelia"],
+        team: ["Kevin", "Amelia", "Adam"],
       },
     ],
   },
@@ -163,14 +165,12 @@ const MONTHS: CalendarMonth[] = [
 // is made.
 const DECEMBER: SpotlightFeature[] = [
   {
-    name: "Your AI agents work across all your apps",
+    name: "Your AI agents can use your app data",
     description: (
       <>
-        AI agents like ChatGPT and Claude can now work across every app in your
-        workspace, including the custom apps you’ve built with AI, thanks to
-        Assembly’s updated MCP connector. They can do what a person on your
-        team can: look up records, add and update data, run analysis, and
-        more.{" "}
+        With Assembly’s MCP, ChatGPT and Claude can now work in every app in
+        your workspace: look up and update its data, take actions, and run
+        analysis.{" "}
         <a
           href="https://assembly.com/docs/connect-ai-tools/mcp"
           className={INLINE_LINK}
@@ -181,21 +181,28 @@ const DECEMBER: SpotlightFeature[] = [
       </>
     ),
     visual: <AgentAppDataMock />,
+    team: ["Usama"],
   },
   {
-    name: "Your apps can talk to each other",
+    name: "Your custom apps can share data",
     description:
-      "Ask the app builder to let two apps talk to each other and share data. Your client-facing project tracker can feed projects into your internal KPI goals app, project deadlines can show up on your calendar app, and meeting notes can update your internal customer wiki.",
+      "Ask the app builder to connect two apps. A client-facing project tracker can feed your KPI goals app, deadlines can show up in your calendar app, and meeting notes can update a customer wiki.",
     visual: <ShareDataMock />,
+    team: ["Tom"],
   },
   {
     name: "Restore previous version history",
     description:
-      "Each publish is saved as a version with a short name for what changed. To find them, open your app in build mode and click the last publish time next to the Publish button. Preview any compatible version and restore it in one step. Your app's data stays as it is.",
+      "Every publish is saved as a version. In build mode, click the last publish time next to Publish to preview one and restore it. Your app's data stays as it is.",
     visual: <VersionHistoryMock />,
+    team: ["Amelia", "Dovid"],
   },
 ];
 
+// Fractional Video's quote hasn't come in yet; the lorem ipsum holds its row
+// at the length a real quote will run to.
+const QUOTE_PLACEHOLDER =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation.";
 const SHOUTOUTS: Shoutout[] = [
   {
     company: "Advertai Marketing",
@@ -222,8 +229,7 @@ const SHOUTOUTS: Shoutout[] = [
     company: "Fractional Video",
     logo: "fractional-video",
     name: "Brandan Baki",
-    quote:
-      "Assembly has helped us evolve beyond a traditional video production studio by making it incredibly easy to build custom tools and technology around what our clients actually need.",
+    quote: QUOTE_PLACEHOLDER,
   },
 ];
 
@@ -265,20 +271,20 @@ export default function YearInReviewPage() {
         <div className={PROSE}>
           <p className="!mt-0">
             We wanted to end the year with something for all of you who built on
-            Assembly in 2026. Our final launch is three gifts for every app in
-            your workspace, all about how your apps can work for you: your AI
-            agents can now work across all your apps, your apps can talk to
-            each other, and every app now allows you to restore previous
+            Assembly in 2026. Our final launch is three gifts for your apps, all
+            about how your apps can work for you: your AI agents can now work
+            with what&apos;s inside your custom apps, your apps can share data
+            with each other, and every app now allows you to restore previous
             compatible versions.
           </p>
 
           <h2 id="shipped">What we shipped</h2>
           <p>
-            Three gifts for every app in your workspace, all about how your apps
-            can work for you: AI agents can do what a person on your team can in
-            any of them, your apps can talk to each other and share data, and
-            every publish is saved so an earlier version is always one step
-            away.
+            Three gifts for your apps, all about how your apps can work for you.
+            This launch is about what happens after an app is built: AI agents
+            can look up and update the data inside it, it can share that data
+            with your other apps, and every publish is saved so an earlier
+            version is always one step away.
           </p>
         </div>
 
@@ -322,8 +328,7 @@ export default function YearInReviewPage() {
         <div className={cn(PROSE, "mt-12")}>
           <p>
             Your favorite template was the <KeyMoment>Onboarding</KeyMoment>{" "}
-            app, followed by Project Tracker and Proposals. Since April, Monday
-            and Tuesday have been the busiest days of the week for businesses.
+            app, followed by Project Tracker and Proposals.
           </p>
         </div>
 

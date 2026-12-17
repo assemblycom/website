@@ -19,6 +19,10 @@ import { PAGE_SEO, pageMetadata } from "@/lib/seo";
  * is drawn above the grid rather than repeated inside it. Which page a ?page=
  * asks for has to be resolved against that same list, so the metadata and the
  * page agree on how many there are.
+ *
+ * The page number arrives as a path param, not the query: middleware serves
+ * /blog?page=N from /blog/page/N, so this page never reads its query string and
+ * stays cached (see src/middleware.ts).
  */
 async function archive(requested: string | undefined) {
   const posts = await getPosts();
@@ -32,21 +36,21 @@ async function archive(requested: string | undefined) {
 }
 
 export async function generateMetadata({
-  searchParams,
+  params,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  params: Promise<{ page?: string }>;
 }): Promise<Metadata> {
-  const { page } = await archive((await searchParams).page);
+  const { page } = await archive((await params).page);
   return pageMetadata(pagedSeo(PAGE_SEO.blog, page));
 }
 
 export default async function BlogPage({
-  searchParams,
+  params,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  params: Promise<{ page?: string }>;
 }) {
   const [{ page: requested }, categories] = await Promise.all([
-    searchParams,
+    params,
     getCategories(),
   ]);
   const { posts, featured, page } = await archive(requested);

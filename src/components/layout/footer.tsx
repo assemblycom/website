@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   FOOTER_COLUMNS,
-  X_URL,
+  SOCIAL_LINKS,
   type FooterGroup,
   type NavLink,
 } from "@/lib/constants";
@@ -51,17 +51,11 @@ export function FooterAurora() {
 // footer cannot drift apart the way the old hand-maintained pair did.
 
 // Social links point off-site, so they keep opening in a new tab (newTab).
-const CONNECT: NavLink[] = [
-  { label: "YouTube", href: "https://www.youtube.com/@assembly", external: true, newTab: true },
-  { label: "X", href: X_URL, external: true, newTab: true },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/assemblycom",
-    external: true,
-    newTab: true,
-  },
-  { label: "Instagram", href: "https://instagram.com/assembly", external: true, newTab: true },
-];
+const CONNECT: NavLink[] = SOCIAL_LINKS.map((link) => ({
+  ...link,
+  external: true,
+  newTab: true,
+}));
 
 // Linked from every page so these posts get site-wide internal links for SEO.
 // Kept to three so the column stays about as tall as its neighbours.

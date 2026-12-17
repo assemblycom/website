@@ -7,9 +7,9 @@ import type { LegalDocument } from "@/components/legal/legal-document";
 export const AI_POLICY: LegalDocument = {
   title: "AI Policy",
   subtitle: "Assembly AI Privacy Policy & Data Handling",
-  lastUpdated: "08/07/2026",
+  lastUpdated: "12/08/2026",
   intro: [
-    { type: "p", text: "This page explains how Assembly handles workspace data when you use Assembly's AI capabilities. It is a companion to the Assembly Privacy Policy and the Assembly Terms, and it is referenced from Section 18 of the Privacy Policy. Where this page and the Privacy Policy say different things on the same topic, the Privacy Policy controls." },
+    { type: "p", text: "This page explains how Assembly handles workspace data when you use Assembly's AI capabilities. It is a companion to the Assembly Privacy Policy and the Assembly Terms, and it is referenced from Section 17 of the Privacy Policy. Where this page and the Privacy Policy say different things on the same topic, the Privacy Policy controls." },
     { type: "p", text: "We will update this page as functionality changes. Changes that affect the Privacy Policy will be reflected there (as described in Section 20 of the Privacy Policy)." },
   ],
   parts: [
@@ -25,7 +25,7 @@ export const AI_POLICY: LegalDocument = {
             {
               type: "list",
               items: [
-                "**Assembly Assistant** — Assembly's in-product AI capability for tasks such as summarization, drafting, and similar features. For Assembly Assistant, **OpenAI acts as Assembly's Service Provider** under Assembly's contract. Assembly may engage additional AI Service Providers in the future and will update this page and its sub-processor list before doing so.",
+                "**Assembly Assistant** — Assembly's in-product AI capability for tasks such as summarization, drafting, and similar features. For Assembly Assistant, the AI models are **Anthropic's Claude models, reached through OpenRouter**. Assembly may engage additional AI Service Providers in the future and will update this page and its sub-processor list before doing so.",
                 "**Third-Party AI Assistant Connections via MCP** — connections that a workspace administrator or teammate establishes from a third-party AI assistant (such as ChatGPT or Claude) to their workspace, using Assembly's Model Context Protocol (\"MCP\") server. For these connections, **the third-party AI provider is an independent third party that the customer has chosen** — not Assembly's Service Provider.",
                 "**Assembly's AI app builder** — A workspace administrator describes an app in natural language and Assembly plans, generates, and installs a working custom app in the workspace. Uses **several AI and infrastructure Service Providers** under Assembly's contracts (Anthropic, OpenAI, Vercel, Neon, Nango), to produce and host apps.",
               ],
@@ -40,7 +40,7 @@ export const AI_POLICY: LegalDocument = {
             {
               type: "list",
               items: [
-                "Use prompts, inputs, outputs, tool calls, or tool responses to train, fine-tune, or improve any AI model — whether Assembly's or any third-party AI provider's.",
+                "Use prompts, inputs, outputs, tool calls, or tool responses to train, fine-tune, or improve any AI model.",
                 "Sell, or \"share\" (as that term is used under the California Privacy Rights Act, including for cross-context behavioral advertising), any data processed through these capabilities.",
                 "Use this data for advertising, marketing, or any purpose other than operating, securing, and debugging Assembly.",
               ],
@@ -58,14 +58,14 @@ export const AI_POLICY: LegalDocument = {
           id: "part-1-assembly-assistant-how-it-works",
           heading: "How it works",
           blocks: [
-            { type: "p", text: "When you use Assembly Assistant, Assembly sends the prompt and the workspace data needed to answer it (for example, the message thread you asked to summarize) to OpenAI. OpenAI generates the response and returns it to Assembly, which surfaces it back to you in the Assistant." },
+            { type: "p", text: "When you use Assembly Assistant, Assembly sends the prompt and the workspace data needed to answer it (for example, the message thread you asked to summarize) to an AI model. The model generates the response and returns it to Assembly, which surfaces it back to you in the Assistant. If you connect a third party service such as your Google account, the Assistant can also read information from it and take actions in it for you, as described in Section 17 of the [**Privacy Policy**](/legal/privacy-policy)." },
           ],
         },
         {
           id: "part-1-assembly-assistant-openai-as-service-provider",
-          heading: "OpenAI as Service Provider",
+          heading: "AI model providers",
           blocks: [
-            { type: "p", text: "OpenAI processes data for Assembly Assistant as **Assembly's Service Provider**, under Assembly's contract and data-processing agreement with OpenAI. That contract commits both Assembly and OpenAI not to use Assembly Assistant inputs or outputs to train AI models." },
+            { type: "p", text: "Anthropic's Claude models generate the Assistant's responses. Requests reach those models through OpenRouter, which routes them. Assembly does not use Assembly Assistant inputs or outputs to train AI models." },
           ],
         },
         {
@@ -75,8 +75,9 @@ export const AI_POLICY: LegalDocument = {
             {
               type: "list",
               items: [
-                "Sends the prompt and the relevant workspace data to OpenAI to generate the response;",
+                "Sends the prompt and the relevant workspace data to the AI model to generate the response;",
                 "Returns the response to the User who requested it;",
+                "Keeps the conversation, a record of what the Assistant did, and the things it remembers, so that it can help the User later;",
                 "Records minimal operational telemetry (request metadata, latency, error counters) to operate, secure, and debug the feature.",
               ],
             },
@@ -89,7 +90,7 @@ export const AI_POLICY: LegalDocument = {
             {
               type: "list",
               items: [
-                "Inputs and outputs are processed transiently to generate the response. They are not retained by Assembly or OpenAI for training or product-development purposes.",
+                "Assembly keeps the Assistant's conversations, the records of what it did, and the things it remembers. How long they are kept, and how to ask for them to be deleted, is described in Section 17 of the Privacy Policy.",
                 "Operational telemetry is retained in line with Assembly's general log-retention practices, described in Section 6 (Retention of Data) of the Privacy Policy.",
               ],
             },
@@ -308,7 +309,16 @@ export const AI_POLICY: LegalDocument = {
               type: "list",
               items: [
                 "**Amazon Web Services (United States):** provides cloud infrastructure for authentication, compute, storage, and encryption;",
-                "**OpenAI (United States):** Service Provider for Assembly Assistant only. OpenAI is **not** Assembly's Service Provider for MCP connections; if you connect ChatGPT via MCP, OpenAI processes that data under your account with OpenAI, not under Assembly's contract.",
+                "**Anthropic:** provides the AI models that generate Assembly Assistant's responses;",
+                "**OpenRouter:** routes Assembly Assistant's requests to the AI models;",
+                "**Nango:** holds the credentials for services a User connects, such as a Google account, and relays the Assistant's requests to those services;",
+                "**Vercel (United States):** hosts the Assistant's computing environment;",
+                "**Browserbase (United States):** hosts the automated browser the Assistant uses to open web pages;",
+                "**Brave Search:** receives the Assistant's web search queries;",
+                "**Typesafe:** receives the text of Slack messages sent to the Assistant, to choose an acknowledgement emoji;",
+                "**Apple:** delivers push notifications, which include a preview of the Assistant's reply;",
+                "**Slack:** delivers messages to and from the Assistant when it is used in Slack;",
+                "**OpenAI (United States):** Service Provider for the AI app builder. OpenAI is **not** Assembly's Service Provider for MCP connections; if you connect ChatGPT via MCP, OpenAI processes that data under your account with OpenAI, not under Assembly's contract.",
               ],
             },
           ],
@@ -317,7 +327,7 @@ export const AI_POLICY: LegalDocument = {
           id: "part-2-third-party-ai-assistant-connections-via-mcp-data-subject-requests",
           heading: "Data subject requests",
           blocks: [
-            { type: "p", text: "Requests to access, correct, or delete personal data that Assembly holds about you continue to be handled as described in Section 10 (GDPR rights) and Section 11 (CCPA rights) of the Privacy Policy." },
+            { type: "p", text: "Requests to access, correct, or delete personal data that Assembly holds about you continue to be handled as described in Section 9 (GDPR rights) and Section 11 (CCPA rights) of the Privacy Policy." },
             { type: "p", text: "For requests relating to data already held by a connected third-party AI provider, please contact that provider directly using the contact details in its privacy policy. Assembly cannot recall or delete data from another company's systems." },
           ],
         },
@@ -398,7 +408,7 @@ export const AI_POLICY: LegalDocument = {
               type: "list",
               items: [
                 "**App-idea prompts, follow-up messages, and generated app metadata** (name, description, icon): retained by Assembly for **as long as the app exists**, and deleted when the administrator deletes the app;",
-                "**Generated application source code, version history, and builder conversation history**: **stored by service provides,** not by Assembly. Assembly stores only pointers to them. When an administrator deletes a generated app, Assembly instructs service providers to delete the associated project and conversation; any residual retention after that is governed by service provider's own retention practices;",
+                "**Generated application source code, version history, and builder conversation history**: **stored by service providers,** not by Assembly. Assembly stores only pointers to them. When an administrator deletes a generated app, Assembly instructs service providers to delete the associated project and conversation; any residual retention after that is governed by service provider's own retention practices;",
                 "**Deployment records and preview URLs**: retained for as long as the app exists;",
                 "**Deployment error output** captured during a failed build: retained with the app record until the app is deleted;",
                 "**Build-planning data** generated during a build: held transiently and discarded within **approximately 30 minutes**;",
