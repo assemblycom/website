@@ -165,17 +165,18 @@ const MONTHS: CalendarMonth[] = [
 // is made.
 const DECEMBER: SpotlightFeature[] = [
   {
-    name: "Your AI agents can use your app data",
+    name: "Your AI agents can work across your apps",
     description: (
       <>
-        With Assembly’s MCP, ChatGPT and Claude can now work in every app in
-        your workspace: look up and update its data, take actions, and run
-        analysis.{" "}
+        AI agents like ChatGPT and Claude can now work across every app in your
+        workspace, including the custom apps you’ve built with AI. They can do
+        what a person on your team can: look up records, add and update data,
+        run analysis, and more.{" "}
         <a
           href="https://assembly.com/docs/connect-ai-tools/mcp"
           className={INLINE_LINK}
         >
-          Connect your AI tools
+          Set up Assembly for AI agents
         </a>
         .
       </>
@@ -184,16 +185,16 @@ const DECEMBER: SpotlightFeature[] = [
     team: ["Usama"],
   },
   {
-    name: "Your custom apps can share data",
+    name: "Your apps can talk to each other",
     description:
-      "Ask the app builder to connect two apps. A client-facing project tracker can feed your KPI goals app, deadlines can show up in your calendar app, and meeting notes can update a customer wiki.",
+      "Ask the app builder to let two apps talk to each other and share data. Your client-facing project tracker can feed projects into your internal KPI goals app, project deadlines can show up on your calendar app, and meeting notes can update your internal customer wiki.",
     visual: <ShareDataMock />,
     team: ["Tom"],
   },
   {
-    name: "Restore previous version history",
+    name: "Version history for every app",
     description:
-      "Every publish is saved as a version. In build mode, click the last publish time next to Publish to preview one and restore it. Your app's data stays as it is.",
+      "Every time you publish an app, Assembly saves that version with a short name for what changed. See every version in one list, then preview and restore any compatible version in one step.",
     visual: <VersionHistoryMock />,
     team: ["Amelia", "Dovid"],
   },
