@@ -269,20 +269,20 @@ export default function YearInReviewPage() {
         <div className={PROSE}>
           <p className="!mt-0">
             We wanted to end the year with something for all of you who built on
-            Assembly in 2026. Our final launch is three gifts for your apps, all
-            about how your apps can work for you: your AI agents can now work
-            with what&apos;s inside your custom apps, your apps can share data
-            with each other, and every app now allows you to restore previous
-            compatible versions.
+            Assembly in 2026. Our final launch is three gifts for every app in
+            your workspace, all about how your apps can work for you: your AI
+            agents can now work across all your apps, your apps can talk to each
+            other, and every app now allows you to restore previous compatible
+            versions.
           </p>
 
           <h2 id="shipped">What we shipped</h2>
           <p>
-            Three gifts for your apps, all about how your apps can work for you.
-            This launch is about what happens after an app is built: AI agents
-            can look up and update the data inside it, it can share that data
-            with your other apps, and every publish is saved so an earlier
-            version is always one step away.
+            Three gifts for every app in your workspace, all about how your apps
+            can work for you: AI agents can do what a person on your team can in
+            any of them, your apps can talk to each other and share data, and
+            every publish is saved so an earlier version is always one step
+            away.
           </p>
         </div>
 
