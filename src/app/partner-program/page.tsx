@@ -100,10 +100,8 @@ const EARN_CARDS = [
  * Section 6 — the verified-partners rail (V5). One card template filled from
  * this list; adding or removing a partner is a list edit, not a design change.
  *
- * Held per the brief: Alto Buro stays switched off (`active: false`) until
- * customer marketing clears the story and card. Logos and website URLs are
- * pending Marlon's sign-off, so the logo box falls back to a wordmark and the
- * "Visit website" link only renders once a `website` is set. Where the list
+ * A partner without a logo falls back to a muted tile, and the "Visit
+ * website" link only renders once a `website` is set. Where the list
  * finally lives (for example a Contentful collection, like the template pages)
  * is the Web lead's call before build.
  */
@@ -119,29 +117,30 @@ const PARTNERS: {
 }[] = [
   {
     name: "Alto Buro",
-    line: "Branded dashboards and custom apps for financial professionals, built and maintained on Assembly.",
-    website: null,
-    logo: null,
-    active: false,
+    line: "Branded dashboards and custom apps for financial professionals.",
+    website: "https://altoburo.com",
+    logo: "/images/customers/alto-buro-logo-mask.png",
+    logoMonochrome: true,
+    active: true,
   },
   {
     name: "G&H Automation",
     line: "Sets up and runs client experiences and automations for businesses.",
-    website: null,
+    website: "https://www.gnhautomation.com",
     logo: "/images/partners/gh-automation-mark.png",
     active: true,
   },
   {
     name: "Copper City Marketing",
     line: "Digital marketing agency for SEO, search ads, and social media.",
-    website: null,
+    website: "https://coppercitymarketing.com",
     logo: "/images/partners/copper-city.svg",
     active: true,
   },
   {
     name: "Outside",
     line: "Design and technology studio in Nepal that builds custom apps on Assembly.",
-    website: null,
+    website: "https://outside.studio",
     logo: "/images/partners/outside.svg",
     logoMonochrome: true,
     active: true,
@@ -215,19 +214,21 @@ export default function PartnerProgramPage() {
           then the hero shot (V1). */}
       <section className="pb-16 pt-24 md:pb-24 md:pt-32">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
+          {/* Centred while stacked and left-aligned once split, like the homepage
+              hero. */}
+          <div className="grid gap-8 text-center lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16 lg:text-left">
             <div className="lg:col-start-1 lg:row-start-1">
-              <h1 className="type-display max-w-[30ch] text-balance">
+              <h1 className="type-display mx-auto max-w-[20ch] text-balance lg:mx-0 lg:max-w-[30ch]">
                 Build for the businesses you serve
               </h1>
             </div>
-            <p className="type-lead max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-start-1 lg:pt-2">
+            <p className="type-lead mx-auto max-w-[34rem] text-balance text-muted-foreground lg:mx-0 lg:text-pretty lg:col-start-2 lg:row-start-1 lg:pt-2">
               Set up and build Assembly for your clients, charge for the work,
               and keep it running. Assembly hosts and secures every app, so you
               never run servers.
             </p>
             <div className="lg:col-start-1 lg:row-start-2">
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
                 <a
                   href="#apply"
                   className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto"
@@ -380,8 +381,7 @@ export default function PartnerProgramPage() {
         <GridRails />
 
         {/* 6. Verified partners (W4 rail, V5). One card template, filled from the
-            list. Alto Buro is held off until sign-off, so the rail shows the
-            cleared partners. */}
+            list. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
@@ -406,11 +406,11 @@ export default function PartnerProgramPage() {
             {partners.length > 0 ? (
               // A box on phones, like the steps above it; open rows between
               // rules from md.
-              <ul className="mt-12 rounded-2xl border border-border md:mt-14 md:rounded-none md:border-x-0 md:border-b-0 [[data-theme=dark]_&]:border-white/15">
+              <ul className="mt-12 overflow-hidden rounded-2xl border border-border md:-mx-4 md:mt-14 md:rounded-none md:border-x-0 md:border-b-0 [[data-theme=dark]_&]:border-white/15">
                 {partners.map((partner) => (
                   <li
                     key={partner.name}
-                    className="grid grid-cols-1 gap-4 border-b border-border px-5 py-6 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] md:px-0 md:last:border-b md:items-center md:gap-8 [[data-theme=dark]_&]:border-white/15"
+                    className="group relative grid grid-cols-1 gap-4 border-b border-border px-5 py-6 transition-colors hover:bg-muted md:px-4 [[data-theme=dark]_&]:hover:bg-white/[0.06] last:border-b-0 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)_auto] md:last:border-b md:items-center md:gap-12 [[data-theme=dark]_&]:border-white/15"
                   >
                     {/* Logo (or its placeholder) + name. The tile is white in
                         light mode and the placeholder's grey in dark, so logos
@@ -423,36 +423,39 @@ export default function PartnerProgramPage() {
                             alt={`${partner.name} logo`}
                             width={36}
                             height={36}
-                            className={
+                            className={`object-contain ${
                               partner.logoMonochrome
                                 ? "[[data-theme=dark]_&]:opacity-85 [[data-theme=dark]_&]:invert"
-                                : undefined
-                            }
+                                : ""
+                            }`}
                           />
                         </span>
                       ) : (
                         <span className="size-12 shrink-0 rounded-lg bg-muted [[data-theme=dark]_&]:bg-white/10" />
                       )}
                       <div className="min-w-0">
-                        <span className="block text-base text-foreground">
-                          {partner.name}
-                        </span>
+                        {/* The name's link is stretched over the whole row, so
+                            the card itself opens the partner's site. */}
                         {partner.website ? (
                           <a
                             href={partner.website}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-1 inline-block text-sm text-muted-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-foreground"
+                            className="block text-base text-foreground after:absolute after:inset-0"
                           >
-                            Visit website
+                            {partner.name}
                           </a>
-                        ) : null}
+                        ) : (
+                          <span className="block text-base text-foreground">
+                            {partner.name}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {partner.line}
                     </p>
-                    <span className="hidden items-center self-start justify-self-start rounded-full bg-muted px-3 py-1 text-xs whitespace-nowrap text-muted-foreground md:inline-flex md:justify-self-end [[data-theme=dark]_&]:bg-white/10">
+                    <span className="hidden items-center justify-self-start rounded-sm bg-muted px-2.5 py-1 text-xs uppercase leading-none tracking-[0.06em] whitespace-nowrap text-muted-foreground transition-colors [font-family:var(--font-diatype-mono),ui-monospace,monospace] group-hover:bg-background md:inline-flex md:justify-self-end [[data-theme=dark]_&]:bg-white/[0.06]">
                       Verified partner
                     </span>
                   </li>
