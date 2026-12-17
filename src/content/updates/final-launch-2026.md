@@ -11,9 +11,7 @@ Our last launch of the year is 3 gifts to end 2026. Read the full story, plus a 
 
 ### Your AI agents can work across your apps
 
-AI agents like ChatGPT and Claude can now work across every app in your workspace, including the custom apps you've built with AI. They can do what a person on your team can: look up records, add and update data, run analysis, and more.
-
-[Set up Assembly for AI agents](https://assembly.com/docs/connect-ai-tools/mcp).
+AI agents like ChatGPT and Claude can now work across every app in your workspace, including the custom apps you've built with AI. They can do what a person on your team can: look up records, add and update data, run analysis, and more. [Set up Assembly for AI agents](https://assembly.com/docs/connect-ai-tools/mcp).
 
 ### Your apps can talk to each other
 
