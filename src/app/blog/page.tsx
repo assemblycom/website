@@ -113,7 +113,11 @@ export default async function BlogPage({
             {/* In dark the cover is inset on the card's fill: full bleed, the
                 black in most covers ran straight into the page's black and only
                 an outline could hold the card's edge. */}
-            <div className="dark-ui:p-2 dark-ui:pb-0 dark-ui:md:p-3 dark-ui:md:pb-0 dark-ui:lg:pb-3 dark-ui:lg:pr-0">
+            {/* Hidden on a tablet: stacked at that width the cover ran the
+                full page wide and filled the screen before the title came into
+                view. A phone keeps it, smaller, and from lg it sits beside the
+                copy. */}
+            <div className="md:max-lg:hidden dark-ui:p-2 dark-ui:pb-0 dark-ui:md:p-3 dark-ui:md:pb-0 dark-ui:lg:pb-3 dark-ui:lg:pr-0">
               <PostCover
                 title={featured.title}
                 image={featured.image}
