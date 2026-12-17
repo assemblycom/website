@@ -363,10 +363,10 @@ export default function PartnerProgramPage() {
                 earn on top
               </h2>
               <p className="max-w-xl text-muted-foreground md:mt-2">
-                You set the price for every build and every month of upkeep.
-                Assembly adds 20% of what each client pays us in their first
-                year. Partners also get a free sandbox workspace and early
-                access to new features.
+                You set the price for clients. Assembly gives you a first-year
+                revenue sharing commission for each client you bring in.
+                Partners also get a free sandbox workspace and early access to
+                new features.
               </p>
             </div>
             <div className="mt-12 md:mt-14">
