@@ -50,7 +50,7 @@ const PORTAL_FAQS: FAQEntry[] = [
   {
     question: "Can I white-label the client portal?",
     answer:
-      "Yes. Your logo and colors are on every plan. On Professional and up, clients sign in on your own domain with the Assembly badge removed, and every new app inherits your brand.",
+      "Yes. Your logo and colors are on every plan. On Professional and up, clients sign in on your own domain, and every new app inherits your brand. On Advanced, the Assembly badge is removed.",
   },
   {
     question: "Is my client portal secure?",

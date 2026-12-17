@@ -79,7 +79,7 @@ const PAGE: VsPage = {
       },
       {
         label: "Branding on login",
-        assembly: "Yours; no badge on Professional",
+        assembly: "Yours; no badge on Advanced",
         competitor: "Base44 logo, even on your domain",
       },
       {
@@ -156,11 +156,11 @@ const PAGE: VsPage = {
       heading: "One credit meter, not two",
       tabLabel: "Credits",
       card: <CreditsCardVisual />,
-      body: "One credit balance that rolls over a month. A live app is $5.",
+      body: "One credit balance that rolls over a month. A live app is $8.",
       // EDITORIAL, not rendered: "Confirm the exact figures against the live
       // pricing page before publish: paid plans include 200 build credits a
       // month and Free includes 50, unused credits roll over one additional
-      // month, extra credits are $0.60 each, extra apps are $5 a month. The
+      // month, extra credits are $0.60 each, extra apps are $8 a month. The
       // rollover policy changed recently."
       visual: {
         art: <CreditsVisual />,
@@ -233,7 +233,7 @@ const PAGE: VsPage = {
     {
       question: "Can I white-label Base44?",
       answer:
-        "Base44 removes front-end platform branding on paid tiers, but users report the login splash still shows the Base44 logo even on custom domains. Assembly applies your logo and colors to every app, and on Professional and up your clients sign in on your own domain with the Assembly badge removed.",
+        "Base44 removes front-end platform branding on paid tiers, but users report the login splash still shows the Base44 logo even on custom domains. Assembly applies your logo and colors to every app, and on Professional and up your clients sign in on your own domain. The Assembly badge comes off on Advanced.",
     },
     {
       question: "Can I export my data?",

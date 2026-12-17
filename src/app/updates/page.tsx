@@ -22,12 +22,14 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.updates);
 // sitemap lists; this is the stream, not the only way to reach one.
 
 export default async function UpdatesPage({
-  searchParams,
+  params,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  // From the path, not the query: middleware serves /updates?page=N from
+  // /updates/page/N so this page stays cached.
+  params: Promise<{ page?: string }>;
 }) {
   const [{ page: requested }, posts] = await Promise.all([
-    searchParams,
+    params,
     getUpdates(),
   ]);
 
