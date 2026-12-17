@@ -36,7 +36,7 @@ const PINNED_FEATURE: GhostPost | undefined = {
   author: "The Assembly team",
   date: "2026-12-15T12:00:00.000Z",
   updatedAt: "2026-12-17T12:00:00.000Z",
-  image: "/images/blog/2026-year-in-review-cover.webp",
+  image: "/images/blog/2026-year-in-review-stars.webp",
   showToc: false,
   html: "",
 };
