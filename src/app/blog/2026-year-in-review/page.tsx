@@ -199,10 +199,6 @@ const DECEMBER: SpotlightFeature[] = [
   },
 ];
 
-// Fractional Video's quote hasn't come in yet; the lorem ipsum holds its row
-// at the length a real quote will run to.
-const QUOTE_PLACEHOLDER =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation.";
 const SHOUTOUTS: Shoutout[] = [
   {
     company: "Advertai Marketing",
@@ -229,7 +225,8 @@ const SHOUTOUTS: Shoutout[] = [
     company: "Fractional Video",
     logo: "fractional-video",
     name: "Brandan Baki",
-    quote: QUOTE_PLACEHOLDER,
+    quote:
+      "Assembly has helped us evolve beyond a traditional video production studio by making it incredibly easy to build custom tools and technology around what our clients actually need.",
   },
 ];
 
