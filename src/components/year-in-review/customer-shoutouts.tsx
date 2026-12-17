@@ -49,7 +49,7 @@ export function CustomerShoutouts({
               {name}
             </span>
             <span className="type-body col-span-2 mt-3 text-muted-foreground md:col-span-1 md:mt-0">
-              {quote}
+              “{quote}”
             </span>
           </>
         );

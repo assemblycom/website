@@ -9,6 +9,7 @@ import {
   getPosts,
   standfirst,
   toCard,
+  type GhostPost,
 } from "@/lib/ghost";
 import { pageCount, pageFromParam, pagedSeo } from "@/lib/blog";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -24,9 +25,26 @@ import { PAGE_SEO, pageMetadata } from "@/lib/seo";
  * /blog?page=N from /blog/page/N, so this page never reads its query string and
  * stays cached (see src/middleware.ts).
  */
+// The year in review is a page of its own rather than a Ghost post, so Ghost's
+// featured flag cannot lead with it; it is pinned here instead. Set to
+// undefined to hand the lead back to Ghost.
+const PINNED_FEATURE: GhostPost | undefined = {
+  slug: "2026-year-in-review",
+  title: "The final launch of 2026",
+  excerpt:
+    "Our gift to you: three new features in Assembly to close out the year, plus a look back at everything you built with us in 2026.",
+  author: "The Assembly team",
+  date: "2026-12-15T12:00:00.000Z",
+  updatedAt: "2026-12-17T12:00:00.000Z",
+  image: "/images/blog/2026-year-in-review-stars.webp",
+  showToc: false,
+  html: "",
+};
+
 async function archive(requested: string | undefined) {
   const posts = await getPosts();
-  const featured = posts.find((post) => post.featured) ?? posts[0];
+  const featured =
+    PINNED_FEATURE ?? posts.find((post) => post.featured) ?? posts[0];
   const inGrid = posts.filter((post) => post.slug !== featured?.slug);
   return {
     posts,
@@ -95,7 +113,11 @@ export default async function BlogPage({
             {/* In dark the cover is inset on the card's fill: full bleed, the
                 black in most covers ran straight into the page's black and only
                 an outline could hold the card's edge. */}
-            <div className="dark-ui:p-2 dark-ui:pb-0 dark-ui:md:p-3 dark-ui:md:pb-0 dark-ui:lg:pb-3 dark-ui:lg:pr-0">
+            {/* Hidden on a tablet: stacked at that width the cover ran the
+                full page wide and filled the screen before the title came into
+                view. A phone keeps it, smaller, and from lg it sits beside the
+                copy. */}
+            <div className="md:max-lg:hidden dark-ui:p-2 dark-ui:pb-0 dark-ui:md:p-3 dark-ui:md:pb-0 dark-ui:lg:pb-3 dark-ui:lg:pr-0">
               <PostCover
                 title={featured.title}
                 image={featured.image}
@@ -106,7 +128,10 @@ export default async function BlogPage({
                 // the product's wordmark — filling cropped straight through it on
                 // the ones that do not. Where the cover is 16:9 this is identical
                 // to filling, so nothing changes for most posts.
-                fit="contain"
+                // The pinned cover is artwork with no wordmark at its edges, so
+                // it fills the frame instead of sitting in a matte.
+                fit={featured === PINNED_FEATURE ? "cover" : "contain"}
+                quality={featured === PINNED_FEATURE ? 100 : undefined}
                 // 16:9 sets the frame's own height, and beside the copy it fills
                 // whatever the taller of the two comes to. At the wide end the
                 // cover is the taller and nothing is added; at the narrow end of

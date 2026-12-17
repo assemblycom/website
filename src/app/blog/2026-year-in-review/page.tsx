@@ -82,7 +82,7 @@ const MONTHS: CalendarMonth[] = [
     name: "June",
     title: "Audit log, CRM actions",
     summary:
-      "In June we shipped a release for teams with lots of clients and lots of files. The audit log records every important action in your workspace, with who did it and when. From a client’s page in the CRM you can send a form, a contract, or an invoice without leaving it, and the Payments app can refund a paid invoice in two clicks.",
+      "In June, we shipped a release for teams with lots of clients and lots of files. The audit log records every important action in your workspace, with who did it and when. From a client’s page in the CRM you can send a form, a contract, or an invoice without leaving it, and the Payments app can refund a paid invoice in two clicks.",
     launches: [
       {
         name: "Audit log",
@@ -100,7 +100,7 @@ const MONTHS: CalendarMonth[] = [
     name: "July",
     title: "Assembly MCP first launch",
     summary:
-      "In July you could add Assembly to ChatGPT and Claude. Ask for a brief before a client call, find which clients brought up a topic, or send a message to every client on one tier, all from your AI assistant.",
+      "In July, you could add Assembly to ChatGPT and Claude. Ask for a brief before a client call, find which clients brought up a topic, or send a message to every client on one tier, all from your AI assistant.",
     launches: [
       {
         name: "Assembly MCP",
@@ -122,7 +122,7 @@ const MONTHS: CalendarMonth[] = [
     name: "August",
     title: "AI app builder",
     summary:
-      "In August the AI app builder opened to everyone. Describe an onboarding flow, a project tracker, or a client dashboard, and Assembly builds it into your client experience with your contacts, permissions, and branding already in place. We also shipped 20+ ready-made apps, and you can change any of them by describing what you want.",
+      "In August, the AI app builder opened to everyone. Describe an onboarding flow, a project tracker, or a client dashboard, and Assembly builds it into your client experience with your contacts, permissions, and branding already in place. We also shipped 20+ ready-made apps, and you can change any of them by describing what you want.",
     launches: [
       {
         name: "App builder",
@@ -165,17 +165,18 @@ const MONTHS: CalendarMonth[] = [
 // is made.
 const DECEMBER: SpotlightFeature[] = [
   {
-    name: "Your AI agents can use your app data",
+    name: "Your AI agents can work across your apps",
     description: (
       <>
-        With Assembly’s MCP, ChatGPT and Claude can now work in every app in
-        your workspace: look up and update its data, take actions, and run
-        analysis.{" "}
+        AI agents like ChatGPT and Claude can now work across every app in your
+        workspace, including the custom apps you’ve built with AI. They can do
+        what a person on your team can: look up records, add and update data,
+        run analysis, and more.{" "}
         <a
           href="https://assembly.com/docs/connect-ai-tools/mcp"
           className={INLINE_LINK}
         >
-          Connect your AI tools
+          Set up Assembly for AI agents
         </a>
         .
       </>
@@ -184,16 +185,16 @@ const DECEMBER: SpotlightFeature[] = [
     team: ["Usama"],
   },
   {
-    name: "Your custom apps can share data",
+    name: "Your apps can talk to each other",
     description:
-      "Ask the app builder to connect two apps. A client-facing project tracker can feed your KPI goals app, deadlines can show up in your calendar app, and meeting notes can update a customer wiki.",
+      "Ask the app builder to let two apps talk to each other and share data. Your client-facing project tracker can feed projects into your internal KPI goals app, project deadlines can show up on your calendar app, and meeting notes can update your internal customer wiki.",
     visual: <ShareDataMock />,
     team: ["Tom"],
   },
   {
-    name: "Restore previous version history",
+    name: "Version history for every app",
     description:
-      "Every publish is saved as a version. In build mode, click the last publish time next to Publish to preview one and restore it. Your app's data stays as it is.",
+      "Every time you publish an app, Assembly saves that version with a short name for what changed. See every version in one list, then preview and restore any compatible version in one step.",
     visual: <VersionHistoryMock />,
     team: ["Amelia", "Dovid"],
   },
@@ -211,7 +212,7 @@ const SHOUTOUTS: Shoutout[] = [
     company: "Collective CPA & Advisors",
     name: "Kyle Pearson",
     quote:
-      "Assembly has allowed us to unify our tools and build exciting new apps that enable us to deliver a better overall client experience. The ability to build bespoke solutions has unlocked all kinds of creativity and solutions that have allowed us to continue building trust and intentional relationships with our clients.",
+      "Assembly has allowed us to unify our tools and build exciting new apps that enable us to deliver a better overall client experience.",
     slug: "collective-cpa",
   },
   {
@@ -268,11 +269,11 @@ export default function YearInReviewPage() {
         <div className={PROSE}>
           <p className="!mt-0">
             We wanted to end the year with something for all of you who built on
-            Assembly in 2026. Our final launch is three gifts for your apps, all
-            about how your apps can work for you: your AI agents can now work
-            with what&apos;s inside your custom apps, your apps can share data
-            with each other, and every app now allows you to restore previous
-            compatible versions.
+            Assembly in 2026. Our final launch is three gifts for every app in
+            your workspace, all about how your apps can work for you: your AI
+            agents can now work across all your apps, your apps can talk to each
+            other, and every app now allows you to restore previous compatible
+            versions.
           </p>
 
           <h2 id="shipped">What we shipped</h2>
@@ -290,7 +291,7 @@ export default function YearInReviewPage() {
         <div className={cn(PROSE, "mt-28 md:mt-40")}>
           <h2 id="more">A lookback at the year that got us here</h2>
           <p>
-            The things we shipped in 2026 set up this launch. In March we
+            The things we shipped in 2026 set up this launch. In March, we
             launched Assembly 2.0, in June the audit log and actions from the
             CRM, in July the first Assembly MCP, and in August the{" "}
             <KeyMoment>AI app builder opened to everyone</KeyMoment>. Here is
@@ -318,13 +319,7 @@ export default function YearInReviewPage() {
             More than 10,000 businesses from{" "}
             <KeyMoment>160+ countries</KeyMoment> joined Assembly this year.
             Most of you came from (in order) the US, Canada, Australia, and the
-            UK.
-          </p>
-        </div>
-
-        <div className={cn(PROSE, "mt-12")}>
-          <p>
-            Your favorite template was the <KeyMoment>Onboarding</KeyMoment>{" "}
+            UK. Your favorite template was the <KeyMoment>Onboarding</KeyMoment>{" "}
             app, followed by Project Tracker and Proposals.
           </p>
         </div>
