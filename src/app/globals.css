@@ -3558,6 +3558,12 @@ html[data-theme="dark"] .v63-ring-solid::before {
   .updates-entry :is(h3, h4) + * {
     margin-top: 0.75rem;
   }
+  /* An entry whose title runs straight into its first sub-head keeps the same
+     gap a title keeps above a paragraph; the sub-head's section-break air above
+     made the title look detached from its own entry. */
+  .updates-entry h2 + :is(h3, h4) {
+    margin-top: 1rem;
+  }
 
   /* Most of these are screenshots of other products' interfaces, which are white
      to the edge — without an outline they bleed into the page. */

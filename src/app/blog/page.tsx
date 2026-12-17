@@ -9,6 +9,7 @@ import {
   getPosts,
   standfirst,
   toCard,
+  type GhostPost,
 } from "@/lib/ghost";
 import { pageCount, pageFromParam, pagedSeo } from "@/lib/blog";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -24,9 +25,26 @@ import { PAGE_SEO, pageMetadata } from "@/lib/seo";
  * /blog?page=N from /blog/page/N, so this page never reads its query string and
  * stays cached (see src/middleware.ts).
  */
+// The year in review is a page of its own rather than a Ghost post, so Ghost's
+// featured flag cannot lead with it; it is pinned here instead. Set to
+// undefined to hand the lead back to Ghost.
+const PINNED_FEATURE: GhostPost | undefined = {
+  slug: "2026-year-in-review",
+  title: "The final launch of 2026",
+  excerpt:
+    "Our gift to you: three new features in Assembly to close out the year, plus a look back at everything you built with us in 2026.",
+  author: "The Assembly team",
+  date: "2026-12-15T12:00:00.000Z",
+  updatedAt: "2026-12-17T12:00:00.000Z",
+  image: "/images/blog/2026-year-in-review-cover.webp",
+  showToc: false,
+  html: "",
+};
+
 async function archive(requested: string | undefined) {
   const posts = await getPosts();
-  const featured = posts.find((post) => post.featured) ?? posts[0];
+  const featured =
+    PINNED_FEATURE ?? posts.find((post) => post.featured) ?? posts[0];
   const inGrid = posts.filter((post) => post.slug !== featured?.slug);
   return {
     posts,

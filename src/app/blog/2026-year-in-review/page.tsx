@@ -319,13 +319,7 @@ export default function YearInReviewPage() {
             More than 10,000 businesses from{" "}
             <KeyMoment>160+ countries</KeyMoment> joined Assembly this year.
             Most of you came from (in order) the US, Canada, Australia, and the
-            UK.
-          </p>
-        </div>
-
-        <div className={cn(PROSE, "mt-12")}>
-          <p>
-            Your favorite template was the <KeyMoment>Onboarding</KeyMoment>{" "}
+            UK. Your favorite template was the <KeyMoment>Onboarding</KeyMoment>{" "}
             app, followed by Project Tracker and Proposals.
           </p>
         </div>
