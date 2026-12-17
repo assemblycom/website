@@ -255,7 +255,7 @@ export default function YearInReviewPage() {
             <span className="rounded-sm bg-muted px-2.5 py-1 text-xs uppercase leading-none tracking-[0.06em] text-muted-foreground [font-family:var(--font-diatype-mono),ui-monospace,monospace] [[data-theme=dark]_&]:bg-white/[0.06]">
               Company
             </span>
-            <p className="type-body text-muted-foreground">December 15, 2026</p>
+            <p className="type-body text-muted-foreground">December 17, 2026</p>
           </div>
           <GradientShadowTitle
             lines={["The final launch", "of 2026"]}
