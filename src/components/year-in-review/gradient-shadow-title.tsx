@@ -66,7 +66,14 @@ export function GradientShadowTitle({
             <span
               key={i}
               aria-hidden
-              className="gradient-shadow-copy absolute inset-x-0 top-0 block origin-top select-none"
+              className={cn(
+                "gradient-shadow-copy absolute inset-x-0 top-0 block origin-top select-none",
+                // The title is a third of the size on a phone, so half the
+                // copies already sit a pixel apart there; hidden copies skip
+                // the colour animation, which halves the redraw on the
+                // devices that feel it most.
+                i % 2 === 1 && "max-md:hidden",
+              )}
               style={{
                 transform: `translateY(${t * DEPTH_EM}em) scale(${1 - t * (1 - END_SCALE)})`,
                 animationDelay: `${-t * BAND * CYCLE_S}s`,
