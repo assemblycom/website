@@ -33,8 +33,8 @@ const PINNED_FEATURE: GhostPost | undefined = {
   title: "The final launch of 2026",
   excerpt:
     "Our gift to you: three new features in Assembly to close out the year, plus a look back at everything you built with us in 2026.",
-  author: "The Assembly team",
-  date: "2026-12-15T12:00:00.000Z",
+  author: "Marlon Misra",
+  date: "2026-12-17T12:00:00.000Z",
   updatedAt: "2026-12-17T12:00:00.000Z",
   image: "/images/blog/2026-year-in-review-stars.webp",
   showToc: false,
@@ -43,8 +43,18 @@ const PINNED_FEATURE: GhostPost | undefined = {
 
 async function archive(requested: string | undefined) {
   const posts = await getPosts();
-  const featured =
-    PINNED_FEATURE ?? posts.find((post) => post.featured) ?? posts[0];
+  // The pinned post isn't in Ghost, so its byline borrows the author's photo
+  // and profile from one of their Ghost posts.
+  const byPinnedAuthor = posts.find(
+    (post) => post.author === PINNED_FEATURE?.author,
+  );
+  const featured = PINNED_FEATURE
+    ? {
+        ...PINNED_FEATURE,
+        authorImage: byPinnedAuthor?.authorImage,
+        authorSlug: byPinnedAuthor?.authorSlug,
+      }
+    : (posts.find((post) => post.featured) ?? posts[0]);
   const inGrid = posts.filter((post) => post.slug !== featured?.slug);
   return {
     posts,
@@ -130,8 +140,12 @@ export default async function BlogPage({
                 // to filling, so nothing changes for most posts.
                 // The pinned cover is artwork with no wordmark at its edges, so
                 // it fills the frame instead of sitting in a matte.
-                fit={featured === PINNED_FEATURE ? "cover" : "contain"}
-                quality={featured === PINNED_FEATURE ? 100 : undefined}
+                fit={
+                  featured.slug === PINNED_FEATURE?.slug ? "cover" : "contain"
+                }
+                quality={
+                  featured.slug === PINNED_FEATURE?.slug ? 100 : undefined
+                }
                 // 16:9 sets the frame's own height, and beside the copy it fills
                 // whatever the taller of the two comes to. At the wide end the
                 // cover is the taller and nothing is added; at the narrow end of
