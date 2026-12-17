@@ -168,10 +168,9 @@ const DECEMBER: SpotlightFeature[] = [
     name: "Your AI agents can work across your apps",
     description: (
       <>
-        AI agents like ChatGPT and Claude can now work across every app in your
-        workspace, including the custom apps you’ve built with AI. They can do
-        what a person on your team can: look up records, add and update data,
-        run analysis, and more.{" "}
+        ChatGPT, Claude and other AI agents can now work in every app in your
+        workspace, custom apps included. They can look up records, add and
+        update data, run analysis and more, just like a teammate.{" "}
         <a
           href="https://assembly.com/docs/connect-ai-tools/mcp"
           className={INLINE_LINK}
