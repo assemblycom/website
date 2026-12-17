@@ -196,6 +196,20 @@ export function IconChevronDown({ className }: IconProps) {
   );
 }
 
+// More — approved product glyph (horizontal ellipsis), from the design system.
+export function IconEllipsis({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className={className}
+      fill="currentColor"
+      aria-hidden
+    >
+      <path d="M1 10a2.188 2.188 0 1 1 4.375 0A2.188 2.188 0 0 1 1 10m6.563 0a2.188 2.188 0 1 1 4.375 0 2.188 2.188 0 0 1-4.376 0m8.75-2.187a2.187 2.187 0 1 1 0 4.374 2.187 2.187 0 0 1 0-4.374" />
+    </svg>
+  );
+}
+
 export function IconChevronLeft({ className }: IconProps) {
   return (
     <svg viewBox="0 0 16 16" className={className} {...STROKE}>
