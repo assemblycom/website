@@ -131,6 +131,7 @@ export default async function BlogPage({
                 // The pinned cover is artwork with no wordmark at its edges, so
                 // it fills the frame instead of sitting in a matte.
                 fit={featured === PINNED_FEATURE ? "cover" : "contain"}
+                quality={featured === PINNED_FEATURE ? 100 : undefined}
                 // 16:9 sets the frame's own height, and beside the copy it fills
                 // whatever the taller of the two comes to. At the wide end the
                 // cover is the taller and nothing is added; at the narrow end of
