@@ -278,11 +278,11 @@ export default function YearInReviewPage() {
 
           <h2 id="shipped">What we shipped</h2>
           <p>
-            Three gifts for every app in your workspace, all about how your apps
-            can work for you: AI agents can do what a person on your team can in
-            any of them, your apps can talk to each other and share data, and
-            every publish is saved so an earlier version is always one step
-            away.
+            Three gifts for your apps, all about how your apps can work for you.
+            This launch is about what happens after an app is built: AI agents
+            can look up and update the data inside it, it can share that data
+            with your other apps, and every publish is saved so an earlier
+            version is always one step away.
           </p>
         </div>
 
