@@ -97,12 +97,7 @@ const QUOTES: CustomerQuote[] = [
     quote:
       "We had more tax returns in the door, ready to start being prepped, earlier than ever this year than in our entire history.",
     name: "Kyle Pearson",
-    // "Collective CPA", not the registered "Collective CPA & Advisors" the
-    // case study uses. The full name is the only one of the four that wraps to
-    // two lines in a closed card, and the "& Advisors" half is the part a
-    // reader does not need to know who is speaking. The case study a click
-    // away carries the name in full.
-    firm: "Collective CPA",
+    firm: "Collective Advisors",
     image: "/images/customers/collective-cpa.jpg",
     href: "/customers/collective-cpa",
   },

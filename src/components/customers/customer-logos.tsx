@@ -15,7 +15,11 @@ type LogoSpec =
   | { kind: "mask"; src: string; aspect: string; width: string };
 
 const CUSTOMER_LOGO_SPECS: Record<string, LogoSpec> = {
-  "capital-one-luxury-travel": { kind: "svg", mark: "capital-one", width: "w-16" },
+  "capital-one-luxury-travel": {
+    kind: "svg",
+    mark: "capital-one",
+    width: "w-16",
+  },
   "advertai-marketing": { kind: "svg", mark: "advertai", width: "w-14" },
   "ditto-by-dbc": {
     kind: "mask",
@@ -70,6 +74,20 @@ const CUSTOMER_LOGO_SPECS: Record<string, LogoSpec> = {
     src: "/images/customers/heritage-logo-mask.png",
     aspect: "401 / 138",
     width: "w-16",
+  },
+  // No case study yet: their marks appear in the year-in-review customer list.
+  // Both are the square icons from their own sites, flattened to one colour.
+  "alto-buro": {
+    kind: "mask",
+    src: "/images/customers/alto-buro-logo-mask.png",
+    aspect: "288 / 150",
+    width: "w-12",
+  },
+  "fractional-video": {
+    kind: "mask",
+    src: "/images/customers/fractional-video-logo-mask.png",
+    aspect: "239 / 268",
+    width: "w-10",
   },
   "durrick-designs": {
     kind: "mask",

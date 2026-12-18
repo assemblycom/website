@@ -14,7 +14,11 @@ const WAITLIST_TAGS = ["Coming soon", "Waitlist"];
 // so there is nothing to flicker.
 // ─────────────────────────────────────────────────────────────────────────
 
-const PHRASES = ["follows up", "collects payments", "sends contracts to sign"];
+const PHRASES = [
+  "follow up with clients",
+  "collect payments",
+  "send contracts for signature",
+];
 /** The words in each phrase that can carry its icon tile, in order of
  *  preference. Where the text wraps, a tile can land right under the one on
  *  the line above; the paragraph then moves it to the next word (see
@@ -22,8 +26,8 @@ const PHRASES = ["follows up", "collects payments", "sends contracts to sign"];
  *  for a tile that would start a line: it moves inside the text. */
 const ICON_WORDS: string[][] = [
   [],
-  ["payments", "collects"],
-  ["contracts", "sign", "sends"],
+  ["payments", "collect"],
+  ["contracts", "signature", "send"],
 ];
 /** Tiles closer than this across consecutive lines read as a stack. */
 const STACK_DISTANCE_PX = 48;
@@ -299,11 +303,12 @@ export function WaitlistSubhead() {
         ref={para}
         className="type-h3 max-w-[38ch] text-pretty xl:max-w-none text-foreground/80 xl:text-[18px] xl:leading-[1.4] xl:tracking-[-0.01em]"
       >
-        Tag{" "}
+        Wherever you work,{" "}
         <WithIcon icon={<AssemblyMark />}>
-          <span data-fixed-tile>Assembly</span>
+          <span data-fixed-tile>Assembly&rsquo;s</span>
         </WithIcon>{" "}
-        from{" "}
+        assistant helps you manage client relationships and keep business
+        moving. Use it in the mobile app or tag it in{" "}
         {/* Slack's own mark, unaltered. The tiles without an icon are
             placeholders for icons still to come. */}
         <WithIcon
@@ -319,9 +324,7 @@ export function WaitlistSubhead() {
         >
           <span data-fixed-tile>Slack</span>
         </WithIcon>{" "}
-        to help manage your clients. Assembly&rsquo;s assistant {chip(0)},{" "}
-        {chip(1)} from your clients and {chip(2)}, and your clients hear back
-        from you wherever you communicate with them.
+        to {chip(0)}, {chip(1)} and {chip(2)}, and more.
       </p>
     </div>
   );

@@ -278,8 +278,11 @@ export function PortalProblem({
   link,
   linkFirst = false,
   split = false,
+  afterScreens,
+  afterBackground,
 }: {
-  heading?: string;
+  /** A node, so a vertical page can set a two-tone (primary / muted) heading. */
+  heading?: React.ReactNode;
   /** A lead under the heading. /client-portal deliberately has none. */
   body?: string;
   /**
@@ -321,6 +324,13 @@ export function PortalProblem({
    * quote sitting under the picture. See the wrapper in the markup.
    */
   split?: boolean;
+  /**
+   * A second tray in the split layout's right column, in place of the quote —
+   * the "after" to the picture's "before". Its own background, since the
+   * contrast is part of the point.
+   */
+  afterScreens?: React.ReactNode;
+  afterBackground?: string;
 } = {}) {
   // 1, the built app, because that is the half the section argues for; the
   // generic portal is the before. Only the default pair reads this — a page
@@ -504,7 +514,7 @@ export function PortalProblem({
               --muted-foreground is light's own #6b7079 here, not the navy the
               hero needs: that card is a mid blue, this tray is near-white, so
               the grey tuned against white is correct again. */}
-            <div className="relative overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 [[data-theme=dark]_&]:bg-[#F5F5F0] [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]">
+            <div className={`relative overflow-hidden rounded-2xl px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 ${trayBackground || trayImage ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}>
               {/* THEIRS / OURS, inside the tray and above the screens — FROM md.
               On a phone it moves out from under the tray; see the copy below.
 
@@ -549,14 +559,19 @@ export function PortalProblem({
                   style={{ backgroundImage: trayBackground }}
                 />
               ) : null}
+              {/* A pixel past the tray on every side: the tray is paper in
+                  dark, and at the rounded corners it showed through as a
+                  pale sliver around a dark picture. */}
               {trayImage ? (
-                <Image
-                  src={trayImage}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 600px, 100vw"
-                  className="object-cover"
-                />
+                <div className="absolute -inset-px">
+                  <Image
+                    src={trayImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 600px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
               ) : null}
               {!screens ? (
                 <div className="hidden justify-end md:mb-3 md:flex">
@@ -623,10 +638,24 @@ export function PortalProblem({
               </div>
             ) : null}
           </div>
-          {/* Quote and jump link close the section, under the picture that is its
-            argument rather than above it. On /client-portal both are absent and
-            the section ends on the tray, which is why they are optional. */}
-          {quote ? (
+          {/* The "after" tray: the one branded portal that answers the pile of
+            logins beside it. Takes the right column in place of the quote; its
+            content is centred rather than running off the bottom. */}
+          {afterScreens ? (
+            // No fill of its own under a background: the two rounded edges
+            // antialias together and the fill shows as a pale rim at the corners.
+            <div className={`relative h-full overflow-hidden rounded-2xl md:rounded-3xl ${afterBackground ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}>
+              {afterBackground ? (
+                <div
+                  className="absolute -inset-px"
+                  style={{ background: afterBackground }}
+                />
+              ) : null}
+              <div className="relative flex h-full min-h-[340px] items-center justify-center p-6 md:min-h-[480px] md:p-8">
+                {afterScreens}
+              </div>
+            </div>
+          ) : quote ? (
             <figure
               // A card of its own when it sits BESIDE the picture, plain text
               // when it sits under it. Beside, it is one of two objects on the

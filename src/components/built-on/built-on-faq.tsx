@@ -24,7 +24,7 @@ function builtOnFaqs(firm?: BuiltOnFirm): FAQEntry[] {
     {
       question: "Why did I see “Powered by Assembly”?",
       shortQuestion: "Why “Powered by Assembly”?",
-      answer: `${business} uses Assembly to run their client experience. The “Powered by Assembly” badge explains more about the platform. Assembly is free to use. You can choose to white-label Assembly on our Professional paid plan.`,
+      answer: `${business} uses Assembly to run their client experience. The “Powered by Assembly” badge explains more about the platform. Assembly is free to use. You can choose to white-label Assembly on our Advanced paid plan.`,
     },
     {
       question: `Could I build what ${businessInSentence} has?`,
@@ -52,7 +52,7 @@ function builtOnFaqs(firm?: BuiltOnFirm): FAQEntry[] {
       question: "Will my clients see my brand or Assembly’s?",
       shortQuestion: "My brand or Assembly’s?",
       answer:
-        "Your brand. Assembly uses your logo, colors and domain, so clients see your business, not Assembly. Free and Starter plans show a small “Powered by Assembly” badge like the one that brought you here. The Professional plan and above remove the badge.",
+        "Your brand. Assembly uses your logo, colors and domain, so clients see your business, not Assembly. Free, Starter and Professional plans show a small “Powered by Assembly” badge like the one that brought you here. The Advanced plan and above remove the badge.",
     },
     {
       question: "Is client data secure on Assembly?",

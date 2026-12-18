@@ -28,9 +28,12 @@ export function PortalTailor({
   body = "Control which apps each client and company sees, brand it on your own domain, and give each segment the workflow it actually needs.",
   visual,
   split = false,
+  aside,
 }: {
   heading?: string;
   body?: string;
+  /** A short line under the heading, in the split layout only. */
+  aside?: React.ReactNode;
   /**
    * Heading on the left, lead on the right, picture full width below — the
    * problem section's split header (portal-problem.tsx), grid for grid.
@@ -50,7 +53,10 @@ export function PortalTailor({
       <Reveal>
         {split ? (
           <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
-            <h2 className="type-h2 max-w-2xl text-balance">{heading}</h2>
+            <div>
+              <h2 className="type-h2 max-w-2xl text-balance">{heading}</h2>
+              {aside}
+            </div>
             <p className="max-w-xl text-muted-foreground md:mt-2">{body}</p>
           </div>
         ) : (

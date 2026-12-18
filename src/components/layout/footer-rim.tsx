@@ -42,6 +42,17 @@ const LOOP = [
   "#BCE7F4", // Assembly Blue
   "#7DA4FF", // Technical Blue
 ];
+// Dark's own shape: the inner edges reach past the middle so the two corners
+// meet in one band rather than dipping between them.
+const DARK_BARS = [
+  { x: 0.42, y: 250, o: 0.6 },
+  { x: 0.5, y: 350, o: 1 },
+];
+// Over black a color fading out at low alpha goes dull (warm red reads as
+// brown), so dark eases the glow in over a shorter span and lets the colors
+// sit at full strength where they show.
+const DARK_FADE_FROM = 0.04;
+const DARK_FADE_TO = 0.9;
 const LUT_SIZE = 600;
 const CANVAS_SCALE = 0.25;
 const FRAME_MS = 1000 / 30;
@@ -54,23 +65,22 @@ const WAVE_REF_W = 1024;
 const GRAIN_URL = `url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>",
 )}")`;
-const DARK_STRENGTH_BOOST = 1.8;
 const RESIZE_SETTLE_MS = 150;
 // How far ahead of the screen the glow starts building, so it is ready when
 // the footer scrolls in.
 const NEAR_SCREEN = "400px";
 
-function buildLut() {
+function buildLut(loop: string[]) {
   const hex = (c: string) =>
     [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
   const lut = new Float32Array(LUT_SIZE * 3);
   for (let i = 0; i < LUT_SIZE; i++) {
-    const v = (i / LUT_SIZE) * LOOP.length;
+    const v = (i / LUT_SIZE) * loop.length;
     const k = Math.floor(v);
     const t = v - k;
     const e = t * t * (3 - 2 * t);
-    const a = hex(LOOP[k % LOOP.length]);
-    const b = hex(LOOP[(k + 1) % LOOP.length]);
+    const a = hex(loop[k % loop.length]);
+    const b = hex(loop[(k + 1) % loop.length]);
     for (let j = 0; j < 3; j++) lut[i * 3 + j] = a[j] + (b[j] - a[j]) * e;
   }
   return lut;
@@ -91,6 +101,7 @@ function barPath(W: number, x: number, y: number, r: number, flip: boolean) {
 }
 
 function shapeField(
+  bars: typeof BARS,
   W: number,
   Hl: number,
   lift: number,
@@ -110,7 +121,7 @@ function shapeField(
   ctx.save();
   ctx.scale(w / W, h / Hl);
   for (const flip of [false, true]) {
-    for (const b of BARS) {
+    for (const b of bars) {
       ctx.fillStyle = `rgba(255,255,255,${b.o})`;
       ctx.fill(barPath(W, b.x * W, Hl - (H - b.y) * lift, RADIUS, flip));
     }
@@ -155,7 +166,7 @@ export function FooterRim({ className = "" }: { className?: string }) {
     const el = ref.current;
     const out = el?.getContext("2d");
     if (!el || !out) return;
-    const lut = buildLut();
+    const lut = buildLut(LOOP);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let still = motion.matches;
     const t0 = performance.now();
@@ -192,8 +203,10 @@ export function FooterRim({ className = "" }: { className?: string }) {
       // The blur grows with the lift: at the desktop width on a phone's scale
       // it was a few pixels, and the two bars showed as hard steps.
       const soften = Math.sqrt(lift);
-      tight = shapeField(W, Hl, lift, w, h, BLUR_TIGHT * soften);
-      wide = shapeField(W, Hl, lift, w, h, BLUR_WIDE * soften);
+      const bars =
+        document.documentElement.dataset.theme === "dark" ? DARK_BARS : BARS;
+      tight = shapeField(bars, W, Hl, lift, w, h, BLUR_TIGHT * soften);
+      wide = shapeField(bars, W, Hl, lift, w, h, BLUR_WIDE * soften);
       maskGrain(grainRef.current, wide, w, h);
       img = out.createImageData(w, h);
       draw();
@@ -233,23 +246,19 @@ export function FooterRim({ className = "" }: { className?: string }) {
             (((Math.floor((f + t * 0.02) * LUT_SIZE) % LUT_SIZE) + LUT_SIZE) %
               LUT_SIZE) *
             3;
-          const k = Math.min(1, a * 1.15);
+          const k = dark
+            ? Math.min(
+                1,
+                Math.max(
+                  0,
+                  (a - DARK_FADE_FROM) / (DARK_FADE_TO - DARK_FADE_FROM),
+                ),
+              ) ** 0.8
+            : Math.min(1, a * 1.15);
           d[i] = lut[li];
           d[i + 1] = lut[li + 1];
           d[i + 2] = lut[li + 2];
-          // On white a pale color nearly vanishes and only the strong ones
-          // show, which is what gives the light glow its pattern. On black
-          // every color showed at full strength, so dark weights each one by
-          // how far it stands from white and lets the pale ones sink into the
-          // black the same way.
-          const strength = dark
-            ? Math.min(
-                1,
-                ((255 - Math.min(lut[li], lut[li + 1], lut[li + 2])) / 255) *
-                  DARK_STRENGTH_BOOST,
-              )
-            : 1;
-          d[i + 3] = k * strength * 255;
+          d[i + 3] = k * 255;
         }
       }
       out.putImageData(img, 0, 0);
@@ -308,8 +317,12 @@ export function FooterRim({ className = "" }: { className?: string }) {
       }
     };
     motion.addEventListener("change", onMotion);
-    // Redraw on a theme switch, which matters when reduced motion holds a still frame.
-    const mo = new MutationObserver(() => draw());
+    // Rebuild on a theme switch: the shape differs by theme, and reduced
+    // motion would otherwise hold the old frame.
+    const mo = new MutationObserver(() => {
+      if (visible) layout();
+      else stale = true;
+    });
     mo.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],

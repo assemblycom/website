@@ -4,6 +4,7 @@ import { GridRails, GRID_LINE } from "@/components/ui/grid-lines";
 import { DOCS_URL, DOCS_WELCOME_PATH } from "@/lib/constants";
 import {
   blogUrls,
+  resourceUrls,
   definitionUrls,
   embedUrls,
   mainUrls,
@@ -92,12 +93,13 @@ function Section({
 }
 
 export default async function SitemapPage() {
-  const [allMain, templates, embeds, blog, updates, definitions] =
+  const [allMain, templates, embeds, blog, resources, updates, definitions] =
     await Promise.all([
       mainUrls(),
       templateUrls(),
       embedUrls(),
       blogUrls(),
+      resourceUrls(),
       updatesUrls(),
       definitionUrls(),
     ]);
@@ -125,6 +127,7 @@ export default async function SitemapPage() {
           <Section heading="Templates" urls={templates} />
           <Section heading="Embeds" urls={embeds} />
           <Section heading="Blog" urls={blog} />
+          <Section heading="Resources" urls={resources} />
           <Section heading="Updates" urls={updates} />
           <Section heading="Definitions" urls={definitions} />
           {/* Mintlify serves the docs and their own sitemap. One link out rather

@@ -2,7 +2,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import type { GhostPost } from "@/lib/ghost";
 
 /**
- * Article structured data for a blog post.
+ * Article structured data for a blog post or a resource.
  *
  * Every value is the one the page already renders or declares — the headline is
  * the <h1>, the description is the same excerpt the meta description carries,
@@ -25,8 +25,9 @@ export const PUBLISHER = {
   logo: { "@type": "ImageObject", url: PUBLISHER_LOGO },
 } as const;
 
-export function articleSchema(post: GhostPost) {
-  const url = `${SITE_URL}/blog/${post.slug}`;
+/** `path` is the post's own URL: /blog/<slug>, or /resources/<slug>. */
+export function articleSchema(post: GhostPost, path: string) {
+  const url = `${SITE_URL}${path}`;
 
   return {
     "@context": "https://schema.org",

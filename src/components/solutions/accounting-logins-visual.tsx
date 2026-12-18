@@ -64,15 +64,26 @@ const TOOLS = [
 /** One tool a client has to sign in to: its name, its address, its mark. */
 export type LoginTool = { name: string; host: string; icon: React.ReactNode };
 
+// Dark only, for a stack over a dark picture: the card takes the mock's
+// lightest gray and its tile and button sit a step under it, so the prompts
+// stand off the picture instead of sinking into it.
+const LIFT_CARD = "[[data-theme=dark]_&]:bg-[var(--mock-well-3)]";
+const LIFT_INNER = "[[data-theme=dark]_&]:bg-[var(--mock-well-2)]";
+
 function SignInPrompt({
   name,
   host,
   icon,
   className = "",
-}: LoginTool & { className?: string }) {
+  lift = false,
+}: LoginTool & { className?: string; lift?: boolean }) {
   return (
-    <div className={`flex items-center gap-2.5 md:gap-3 rounded-[10px] bg-[var(--mock-window)] p-2 pr-3 ${className}`}>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] text-[color:var(--mock-ink)] md:size-10">
+    <div
+      className={`flex items-center gap-2.5 md:gap-3 rounded-[10px] bg-[var(--mock-window)] p-2 pr-3 ${lift ? LIFT_CARD : ""} ${className}`}
+    >
+      <span
+        className={`flex size-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] text-[color:var(--mock-ink)] md:size-10 ${lift ? LIFT_INNER : ""}`}
+      >
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -84,7 +95,7 @@ function SignInPrompt({
         </span>
       </span>
       <span
-        className={`shrink-0 rounded-[4px] border border-[var(--mock-line)] bg-[var(--mock-well-2)] px-2.5 py-1.5 text-[11.5px] leading-none text-[color:var(--mock-ink)]`}
+        className={`shrink-0 rounded-[4px] border border-[var(--mock-line)] bg-[var(--mock-well-2)] px-2.5 py-1.5 text-[11.5px] leading-none text-[color:var(--mock-ink)] ${lift ? LIFT_INNER : ""}`}
       >
         Sign in
       </span>
@@ -101,7 +112,14 @@ export function AccountingLoginsVisual() {
  * runs the same picture with its own three (see agency-logins-visual.tsx).
  * One component so the two pages cannot drift into two versions of it.
  */
-export function LoginsVisual({ tools }: { tools: LoginTool[] }) {
+export function LoginsVisual({
+  tools,
+  lift = false,
+}: {
+  tools: LoginTool[];
+  /** Lighter prompts in dark, for a picture that is itself dark. */
+  lift?: boolean;
+}) {
   return (
     <div
       aria-hidden
@@ -124,6 +142,7 @@ export function LoginsVisual({ tools }: { tools: LoginTool[] }) {
         <SignInPrompt
           key={tool.name}
           {...tool}
+          lift={lift}
           className={i >= 2 ? "max-md:hidden" : ""}
         />
       ))}

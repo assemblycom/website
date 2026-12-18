@@ -20,7 +20,7 @@ import Image from "next/image";
 import { MockFit } from "@/components/templates/mock-fit";
 import { fadeMask } from "@/components/ui/fade-mask";
 import { FootBlur } from "@/components/ui/foot-blur";
-import { PANEL_BG } from "@/components/comparison/brand-panel";
+import { GRAIN as PANEL_GRAIN, PANEL_BG } from "@/components/comparison/brand-panel";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import {
   IconApp,
@@ -637,14 +637,31 @@ const PANEL_SCENE_WIDE_TALL = {
   size: "w-[360px] h-[300px] sm:w-[620px] sm:h-[400px] md:h-[520px] lg:w-[900px] lgx:w-[1040px]",
 };
 
+/** Tileable fractal noise, for photoGrain. Grey, so it shifts light and dark without tinting. */
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
 export function DescribeCard({
   plain = false,
   vertical = "default",
   prompt,
   photo,
+  photoClassName = "",
+  photoUnoptimized = false,
+  photoGrain = false,
+  phonePrompt,
+  phoneNarrow = false,
+  showAuto = false,
   typing = false,
   ring = true,
+  framed = false,
 }: SceneProps & {
+  /**
+   * The rail box's double outline in light too, matching QuestionWindow's
+   * `framed`: a hairline, a 3px band of --mock-well, the box's own edge.
+   * Off by default, where the box sits on a photo and the band can read as
+   * one fat border.
+   */
+  framed?: boolean;
   /**
    * The lime-to-blue ring around the composer, and the band of ground inside
    * it. On by default.
@@ -680,6 +697,31 @@ export function DescribeCard({
    * Portrait like the card, so it fills at the card's width.
    */
   photo?: string;
+  /**
+   * Extra classes for the photo, to reframe one whose subject sits behind
+   * the composer (e.g. a bottom-anchored scale to lift a face clear of it).
+   */
+  photoClassName?: string;
+  /**
+   * Serve the photo's own file instead of a resized re-encode. For a source
+   * that is already small and is scaled up by photoClassName, where the
+   * optimiser's q75 copy visibly softens it.
+   */
+  photoUnoptimized?: boolean;
+  /**
+   * A fine film grain over the photo, so a clean digital still sits with the
+   * grained artwork on the Plan and Build cards beside it.
+   */
+  photoGrain?: boolean;
+  /** A shorter sentence for phones, where the full one wraps to a ragged
+      second line. Ignored while `typing`. */
+  phonePrompt?: string;
+  /** Narrows the composer on phones so it sits on the photo rather than
+      spanning it. */
+  phoneNarrow?: boolean;
+  /** The model picker's "Auto" beside send on the rail card too, which
+      otherwise keeps send alone. */
+  showAuto?: boolean;
 } = {}) {
   const line =
     prompt ??
@@ -784,6 +826,7 @@ export function DescribeCard({
             }
             alt=""
             fill
+            unoptimized={photoUnoptimized}
             // A landscape photo in a portrait card is sized by the card's
             // HEIGHT, so it is drawn ~1.8x the card's width — at the card's
             // own width the optimiser served half the pixels and it came out
@@ -794,8 +837,14 @@ export function DescribeCard({
                 : "(min-width: 1024px) 420px, 90vw"
             }
             quality={vertical === "agency" && !photo ? 90 : undefined}
-            className={`object-cover ${vertical === "agency" && !photo ? "object-[68%_50%]" : ""}`}
+            className={`object-cover ${vertical === "agency" && !photo ? "object-[68%_50%]" : ""} ${photoClassName}`}
           />
+          {photoGrain && (
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-overlay"
+              style={{ backgroundImage: GRAIN, backgroundSize: "180px 180px" }}
+            />
+          )}
         </div>
       )}
       {/* The rail takes the PHONE box too, like Build beside it. Without it
@@ -1016,8 +1065,12 @@ export function DescribeCard({
                     // below it moves. The sentence rises 8px and the control
                     // row drops 8px, which is the whole change.
                     "px-4 py-4"
-                  : "overflow-hidden p-4 [[data-theme=dark]_&]:shadow-[0_0_0_3px_var(--surface),0_0_0_4px_var(--mock-line)]"
-              }`}
+                  : `overflow-hidden p-4 ${
+                      framed
+                        ? "shadow-[0_0_0_3px_var(--mock-well),0_0_0_4px_var(--mock-line)]"
+                        : "[[data-theme=dark]_&]:shadow-[0_0_0_3px_var(--surface),0_0_0_4px_var(--mock-line)]"
+                    }`
+              } ${phoneNarrow ? "max-sm:mx-auto max-sm:w-[82%]" : ""}`}
             >
               <p
                 className={`text-[color:var(--mock-ink)] ${plain ? CARD_BODY_PLAIN : CARD_BODY}`}
@@ -1029,7 +1082,15 @@ export function DescribeCard({
                 calendar; /client-portal's rail still runs the project tracker
                 through its own Plan and Build, and a prompt shared between them
                 would be wrong on one page whichever app it named. */}
-                <span ref={typedRef}>{line}</span>
+                {phonePrompt && !typing && (
+                  <span className="sm:hidden">{phonePrompt}</span>
+                )}
+                <span
+                  ref={typedRef}
+                  className={phonePrompt && !typing ? "max-sm:hidden" : undefined}
+                >
+                  {line}
+                </span>
                 {/* The site's own caret blink (--animate-caret, the one the
               hero typewriter uses). It BLINKS AT REST now rather than only
               while the card is hovered: a still caret parked after a finished
@@ -1075,20 +1136,20 @@ export function DescribeCard({
                   </span>
                 ) : null}
                 <span className="flex items-center gap-2">
-                  {plain ? (
+                  {plain || showAuto ? (
                     // The word alone, no chevron — the same call the Add App
                     // mock's composer already made. A caret says "this opens",
                     // which in a still picture is a promise the picture cannot
                     // keep, and at 10px it read as a smudge beside the type rather
                     // than as a mark.
                     <span
-                      className={`flex items-center ${R_CHROME} px-1.5 py-1 text-[color:var(--mock-ink-soft)] ${UI_PLAIN}`}
+                      className={`flex items-center ${R_CHROME} px-1.5 py-1 text-[color:var(--mock-ink-soft)] ${plain ? UI_PLAIN : UI_SECONDARY}`}
                     >
                       Auto
                     </span>
                   ) : null}
                   <span
-                    className={`${MOVE} flex shrink-0 items-center justify-center ${R_CHROME} bg-[var(--mock-ink)] text-[color:var(--mock-window)] group-hover/card:scale-110 ${
+                    className={`${MOVE} flex shrink-0 items-center justify-center ${R_CHROME} bg-[var(--mock-ink)] text-[color:var(--mock-window)] [[data-theme=dark]_&]:bg-[var(--mock-well-3)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)] group-hover/card:scale-110 ${
                       plain ? "size-[22px]" : "size-[20px]"
                     }`}
                   >
@@ -1248,6 +1309,103 @@ function AssemblyLoader() {
   );
 }
 
+/**
+ * One of the builder's questions, as the Answer step asks it: the question,
+ * a few options with one picked, and Next. For a page whose step copy is
+ * about answering questions rather than reading a finished plan. Same window,
+ * header tint and type as ChecklistWindow, so the rail still reads as one set.
+ */
+export function QuestionWindow({
+  question,
+  options,
+  picked,
+  className = "",
+  framed = false,
+}: {
+  question: string;
+  options: string[];
+  /** Zero-based index of the chosen option. */
+  picked: number;
+  className?: string;
+  /**
+   * The composer's frame: an outer hairline, a thin band, then the window
+   * with the lit .mock-edge border, so it reads as the same object as the
+   * Describe box beside it.
+   */
+  framed?: boolean;
+}) {
+  // Live, like the rail's other mocks: options light on hover and a click
+  // moves the pick, so the step reads as a question you can answer.
+  const [choice, setChoice] = useState(picked);
+  const body = (
+    // WINDOW without its hairline: on the dark ground the white card holds
+    // its own edge, and the line read as a second frame around it.
+    <div
+      className={`flex flex-col overflow-hidden ${R_WINDOW} bg-[var(--mock-window)] text-[color:var(--mock-ink)] ${
+        framed
+          ? `mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] border ${LINE}`
+          : className
+      }`}
+    >
+      <div className="flex flex-col gap-1.5 px-4 pb-3 pt-3.5">
+        <span className={`pb-1 text-[color:var(--mock-ink)] ${UI_PRIMARY}`}>
+          {question}
+        </span>
+        {options.map((option, i) => {
+          const on = i === choice;
+          return (
+            <div
+              key={option}
+              onClick={() => setChoice(i)}
+              className={`flex cursor-pointer items-center gap-2.5 ${R_CHROME} border px-2.5 py-[7px] transition-colors duration-150 ${
+                on
+                  ? `border-[var(--mock-line)] bg-[var(--mock-well)] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]`
+                  : `${LINE} hover:bg-[var(--mock-well-soft)] [[data-theme=dark]_&]:hover:bg-[var(--mock-well)] [&:hover>span:last-child]:text-[color:var(--mock-ink)]`
+              }`}
+            >
+              {/* Same marks as the plan checklist: filled with a check
+                  for the picked option, a faint empty circle for the rest. */}
+              <span className="flex size-[13px] shrink-0 items-center justify-center">
+                {on ? (
+                  <span className="flex size-[13px] items-center justify-center rounded-full bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
+                    <IconCheck className="size-[8px]" />
+                  </span>
+                ) : (
+                  <span className={`size-[13px] rounded-full border ${CIRCLE_TRACK}`} />
+                )}
+              </span>
+              <span
+                className={`min-w-0 flex-1 truncate transition-colors duration-150 ${UI_PRIMARY} ${
+                  on
+                    ? "text-[color:var(--mock-ink)]"
+                    : "text-[color:var(--mock-ink-soft)]"
+                }`}
+              >
+                {option}
+              </span>
+            </div>
+          );
+        })}
+        <div className="flex justify-end pt-1">
+          <span
+            className={`cursor-pointer ${R_CHROME} bg-[var(--mock-ink)] px-2.5 py-[5px] text-[color:var(--mock-window)] transition-opacity hover:opacity-85 [[data-theme=dark]_&]:bg-[var(--mock-well-3)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)] ${UI_SECONDARY}`}
+          >
+            Next
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+  if (!framed) return body;
+  // Radii step out with the layers: 8 on the window, +3 for the band, +1 for
+  // the hairline, so the three curves stay concentric.
+  return (
+    <div className={`rounded-[12px] bg-[var(--mock-line)] p-px ${className}`}>
+      <div className="rounded-[11px] bg-[var(--mock-well)] p-[3px]">{body}</div>
+    </div>
+  );
+}
+
 function ChecklistWindow({
   title,
   items,
@@ -1358,7 +1516,13 @@ export function PlanCard({
   vertical = "default",
   doc = PLAN_DOC,
   tall = false,
+  background,
+  scene,
 }: SceneProps & {
+  /** Replaces the plan checklist on the card, for a page with its own picture of the step. */
+  scene?: React.ReactNode;
+  /** The card's ground as a CSS `background`, for a page with its own picture. */
+  background?: string;
   /**
    * Draws the `plain` document 500px tall from `md` instead of 400.
    *
@@ -1431,6 +1595,8 @@ export function PlanCard({
               className="object-cover"
             />
           </div>
+        ) : background ? (
+          <div className="absolute -inset-px" style={{ background }} />
         ) : (
           <div
             className={`absolute -inset-px ${
@@ -1459,7 +1625,7 @@ export function PlanCard({
         // The PHONE box, as Describe and Build take — see the note on
         // Describe's Scene. One scale across the rail's three cards.
         <Scene {...RAIL_SCENE_PHONE_PROPS}>
-          <ChecklistWindow
+          {scene ?? <ChecklistWindow
             title={building ? "Building…" : "Plan"}
             loader={building}
             items={
@@ -1469,7 +1635,7 @@ export function PlanCard({
                   ? PLAN_ITEMS_AGENCY
                   : PLAN_ITEMS
             }
-          />
+          />}
         </Scene>
       )}
     </>
@@ -2632,7 +2798,7 @@ function ProjectCard({
           />
         ) : (
           <span
-            className={`flex size-[18px] shrink-0 items-center justify-center ${R_CHROME} text-[9.5px] leading-none ${AVATAR_TINT[tint % AVATAR_TINT.length]}`}
+            className={`flex size-[18px] shrink-0 items-center justify-center ${R_CHROME} text-[8px] font-medium leading-none tracking-[0.02em] ${AVATAR_TINT[tint % AVATAR_TINT.length]}`}
           >
             {initials}
           </span>
@@ -2662,6 +2828,13 @@ function ProjectCard({
   );
 }
 
+const AGENCY_BUILD_GROUND = "/images/solutions/agency-build-ground-arm.png";
+/** Everything but a thin foot from the screen's left edge, `--sill`. */
+const SILL_MASK =
+  "linear-gradient(to top, transparent 4px, black 4px), linear-gradient(to right, black var(--sill), transparent var(--sill))";
+/** The screen's left edge as a share of the card, which it scales with. */
+const SILL_EDGE = "[--sill:15.7%] min-[480px]:[--sill:10.1%] lg:[--sill:11.9%]";
+
 export function BuildCard({
   plain = false,
   vertical = "default",
@@ -2672,7 +2845,26 @@ export function BuildCard({
   closedRight = false,
   menuBar = false,
   titleBar = false,
+  background = PANEL_BG,
+  sidebar,
+  soften = false,
+  footBlur = true,
 }: SceneProps & {
+  /** The phone foot blur in the rail. Off for a page that wants a clean cut. */
+  footBlur?: boolean;
+  /**
+   * Blurs the ground slightly and lays a finer grain over it. For a page whose
+   * picture carries a coarse baked-in grain that reads as noise at card size.
+   */
+  soften?: boolean;
+  /** The card's ground as a CSS `background`, for a page with its own picture. */
+  background?: string;
+  /**
+   * The sidebar's colour classes, to tune it to a page's own ground. The
+   * window then paints no white of its own under the sidebar, since that white
+   * shows through as a pale line where the two antialiased edges meet.
+   */
+  sidebar?: string;
   /** The screen's name as a top bar from sm too, where the sidebar shows. */
   titleBar?: boolean;
   /**
@@ -2774,14 +2966,54 @@ export function BuildCard({
           and reads as a pale hairline drawn under the card. Over-covering by a
           pixel removes it; the parent is overflow-hidden, so the extra is
           clipped and the radius is unaffected. */}
-      {!plain && (
+      {bloomhouse ? (
+        <>
+          {/* The agency page has its own ground: a teal light study, served
+              unoptimized so its grain survives. Cropped to one clean arm of
+              the X and left-anchored, so the strips of ground around the
+              screen run teal to blue with no dark mud.
+
+              The mask cuts it out of the last few pixels under the screen: both end
+              on the card's rounded edge, and its antialiasing let the bright
+              picture through as a hairline under the screen. */}
+          <div
+            className={`absolute -inset-px ${SILL_EDGE}`}
+            style={{ maskImage: SILL_MASK, WebkitMaskImage: SILL_MASK }}
+          >
+            <Image
+              src={AGENCY_BUILD_GROUND}
+              alt=""
+              fill
+              unoptimized
+              // Softened and scaled past the blur's edge: the crop is drawn
+              // about three times its size, which made its own grain coarse,
+              // so the site's fine grain goes on top instead.
+              className="scale-110 object-cover object-left blur-[6px]"
+            />
+            <div
+              className="absolute inset-0"
+              style={{ backgroundImage: PANEL_GRAIN }}
+            />
+          </div>
+        </>
+      ) : !plain ? (
         // The comparison pages' grained brand panel, so the rail's picture
         // grounds match theirs.
-        <div
-          className="absolute -inset-px"
-          style={{ backgroundImage: PANEL_BG }}
-        />
-      )}
+        <div className="absolute -inset-px overflow-hidden">
+          {/* Scaled up a touch while blurred, so the blur's soft edge falls
+              outside the card instead of showing as a pale rim. */}
+          <div
+            className={`absolute inset-0 ${soften ? "scale-[1.06] blur-[5px]" : ""}`}
+            style={{ background }}
+          />
+          {soften && (
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
+              style={{ backgroundImage: GRAIN, backgroundSize: "110px 110px" }}
+            />
+          )}
+        </div>
+      ) : null}
       {/* fadeFrom 100 — the right-edge fade is OFF for this card. That ramp
           exists to dissolve art that overruns the card, and nothing overruns it
           any more: the window is drawn at exactly the width the card shows.
@@ -2810,7 +3042,16 @@ export function BuildCard({
             // the foot. That is the right end to lose it: the board's rows
             // carry on down past the cut either way, and the sidebar's own
             // header stays inside what is left.
-            RAIL_SCENE_PHONE_PROPS)}
+            //
+            // Nudged 2px down: fitted and scaled, the box ended a pixel short
+            // of the card's rounded foot and the dark ground showed through
+            // as a hairline under the screen. `top`, not a translate, since
+            // the fit rule already owns `translate` for its centring; `!` to
+            // beat that rule, which is unlayered.
+            {
+              ...RAIL_SCENE_PHONE_PROPS,
+              boxSizeClass: `${RAIL_SCENE_PHONE.size} !top-[calc(50%+2px)]`,
+            })}
       >
         {/* 320 wide, which is exactly what the card shows — the scene is 340 and
           the bleed insets it by 20. So the board is cropped on the BOTTOM only,
@@ -2926,7 +3167,7 @@ export function BuildCard({
           // grey ground than the rule it replaced. Clipping the background to
           // the padding box leaves the border area genuinely empty, so the
           // card's own ground shows through and there is no line at all.
-          className={`flex shrink-0 ${plain ? "mock-edge" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${
+className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
             closedRight
               ? "border-r rounded-tr-[10px]"
               : "rounded-tr-none border-r-0 sm:rounded-tr-[10px] sm:border-r"
@@ -3017,11 +3258,11 @@ export function BuildCard({
             className={`${
               sidebarOnly
                 ? "flex w-[184px]"
-                : "hidden w-[124px] lg:flex lg:w-[136px]"
+                : "hidden w-[140px] lg:flex lg:w-[152px]"
             } shrink-0 flex-col px-2 py-2.5 ${
               ledgerline
                 ? "bg-[var(--ledgerline-clay)] text-white"
-                : BRAND_SIDEBAR
+                : (sidebar ?? BRAND_SIDEBAR)
             }`}
           >
             <span className="flex items-center gap-1.5 px-1.5 pb-3 pt-0.5">
@@ -3083,7 +3324,9 @@ export function BuildCard({
             className={`flex min-w-0 flex-1 flex-col ${
               sidebarOnly
                 ? "bg-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-transparent"
-                : ""
+                : sidebar
+                  ? "bg-[var(--mock-window)]"
+                  : ""
             }`}
           >
             {/* No title bar — FROM sm. It carried the app's name and nothing
@@ -3110,23 +3353,16 @@ export function BuildCard({
                   {screenName}
                 </span>
               </div>
-            ) : (
-              <div
-                className={`flex shrink-0 items-center gap-1.5 border-b px-3 py-2 ${LINE} text-[color:var(--mock-ink)] ${UI_PRIMARY} sm:hidden`}
-              >
-                <IconApp className="size-[10px] shrink-0" />
-                <span className="truncate">{screenName}</span>
-              </div>
-            )}
+            ) : null /* On a phone the plain card opens straight on the lane:
+                         a title bar and search over one column was more
+                         chrome than screen. */}
             {titleBar && !sidebarOnly ? (
               <div
                 className={`hidden h-[37px] shrink-0 items-center gap-2 border-b px-3 ${LINE} text-[color:var(--mock-ink)] sm:flex`}
               >
                 {/* The board's own primary size, as the workspace name and
                     column heads: a larger title read as a second type scale. */}
-                <span className={`truncate ${UI_PRIMARY}`}>
-                  {screenName}
-                </span>
+                <span className={`truncate ${UI_PRIMARY}`}>{screenName}</span>
               </div>
             ) : null}
             {sidebarOnly ? null : plain && !tracker ? (
@@ -3135,7 +3371,7 @@ export function BuildCard({
               <>
                 {/* Search alone. Filters sat beside it and was the first thing the
               crop took, so the row ended on half a control. */}
-                <div className="flex shrink-0 items-center px-3 pt-2.5">
+                <div className={`flex shrink-0 items-center px-3 pt-2.5 ${menuBar ? "" : "max-sm:hidden"}`}>
                   <span
                     className={`flex h-[22px] ${menuBar ? "w-full" : "w-[120px]"} items-center gap-1.5 ${R_CHROME} border px-2 text-[color:var(--mock-ink-soft)] ${UI_SECONDARY} ${LINE}`}
                   >
@@ -3153,17 +3389,27 @@ export function BuildCard({
                 reading as a lane. --mock-well-2 is #f2f3f6, double the step,
                 which is the scale's own next rung rather than a value invented
                 here. */}
-                  {(plain && tracker ? WIDE_BOARD : [board]).map((lane) => (
+                  {(plain && tracker
+                    ? WIDE_BOARD
+                    : [board, { ...WIDE_BOARD[0], phoneOnly: true }]
+                  ).map((lane) => (
                     <div
                       key={lane.name}
-                      // On a phone the Active lane alone, at the full width:
-                      // three lanes in that window were slivers.
-                      className={`min-w-0 flex-1 flex-col gap-1.5 rounded-t-[4px] bg-[var(--mock-well-2)] p-1.5 transition-colors duration-150 hover:bg-[var(--mock-well-3)] sm:[&+&]:ml-2 ${
+                      // On a phone the rail card shows two lanes at a fixed
+                      // width, the second running off the window's edge: one
+                      // lane at full width read as a stretched list rather
+                      // than a board. The plain card keeps the Active lane
+                      // alone there.
+                      className={`min-w-0 flex-1 flex-col gap-1.5 rounded-t-[4px] bg-[var(--mock-well-2)] p-1.5 transition-colors duration-150 hover:bg-[var(--mock-well-3)] [&+&]:ml-2 ${
+                        plain ? "" : "max-sm:w-[62%] max-sm:flex-none"
+                      } ${
                         lane === board
                           ? "flex"
-                          : "desktopOnly" in lane
-                            ? "hidden md:flex"
-                            : "hidden sm:flex"
+                          : "phoneOnly" in lane
+                            ? "flex sm:hidden"
+                            : "desktopOnly" in lane
+                              ? "hidden md:flex"
+                              : "hidden sm:flex"
                       }`}
                     >
                       <div className="flex items-center gap-1.5 px-0.5 pt-0.5">
@@ -3198,7 +3444,7 @@ export function BuildCard({
           foot, and a hard cut there read as the screen stopping. The shared
           progressive blur softens it into the edge, as the comparison pages'
           phone windows do. */}
-      {!plain && <FootBlur className="sm:hidden" />}
+      {!plain && footBlur && <FootBlur className="sm:hidden" />}
     </>
   );
 }
