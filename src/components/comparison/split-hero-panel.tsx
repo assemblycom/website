@@ -18,6 +18,11 @@ import { ViewToggle } from "@/components/ui/view-toggle";
 const CARD =
   "[grid-area:1/1] overflow-hidden rounded-[28px] max-lg:rounded-b-none bg-background [[data-theme=dark]_&]:bg-[var(--mock-window)] shadow-[inset_0_0_0_1px_rgba(16,24,40,0.05),inset_0_1px_3px_rgba(16,24,40,0.05)] transition-opacity duration-500 motion-reduce:transition-none";
 
+// On a near-black backdrop the dark card's window grey sits a few points off
+// the artwork and loses its outline, so it takes the mock family's lit edge.
+const CARD_ON_DARK =
+  "[[data-theme=dark]_&]:shadow-[inset_0_0_0_1px_var(--mock-edge-lit)]";
+
 /**
  * The right half of a comparison page's split hero: a brand panel, a two-way
  * switch, and one card that crossfades between the two views.
@@ -114,7 +119,7 @@ export function SplitHeroPanel({
                 <div
                   key={v.label}
                   aria-hidden={view !== i}
-                  className={`${CARD} ${view === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
+                  className={`${CARD} ${onDark ? CARD_ON_DARK : ""} ${view === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
                 >
                   {v.content}
                 </div>

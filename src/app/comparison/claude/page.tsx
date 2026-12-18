@@ -11,8 +11,13 @@ import {
 import { SplitHero } from "@/components/comparison/vs-page";
 import { DeepDiveCard } from "@/components/comparison/deep-dive-cards";
 import {
+  AssemblyFitVisual,
+  ClaudeFitVisual,
   ClaudeHeroVisual,
+  ImportAppVisual,
   ModelPlanVisual,
+  RebuildArtifactVisual,
+  WorkshopIdeaVisual,
 } from "@/components/comparison/claude-visuals";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -28,7 +33,7 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
  * Built from the Notion design-and-copy brief: seven sections, final copy,
  * reusing the Lovable comparison page's components (the shared split hero, checklist,
  * plan mockup, FAQ, CTA band) with Claude-specific labels. Nothing is net new on
- * the product side. Claude is named only in text, never by its logo.
+ * the product side. Claude's mark appears once, at the top of the hero chat.
  *
  * Every heading is one colour; the brief's " / " two-tone headings are not a
  * site style (see CLAUDE.md). The primary CTA is Get started free; the
@@ -40,35 +45,36 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
  * the page ships, with the table caption date updated to match.
  */
 
-// The pictures are blank screens until they are designed: a white window
-// that runs off its card's foot.
-const BLANK_SCREEN = "rounded-t-2xl bg-background";
-
 /** Section 2 — where each tool fits. Two cards, the brief's words. */
-const WHERE_EACH_FITS: { tool: string; body: string }[] = [
+const WHERE_EACH_FITS: { tool: string; body: string; visual: React.ReactNode }[] = [
   {
     tool: "Claude",
     body: "Explore ideas, prototype fast, and build tools for you and your team.",
+    visual: <ClaudeFitVisual />,
   },
   {
     tool: "Assembly",
     body: "Run apps your clients sign in to, with your brand and your contacts and companies behind them.",
+    visual: <AssemblyFitVisual />,
   },
 ];
 
-/** Section 3 — bring it from Claude. Three rail cards; the pictures are blank screens for now. */
-const BRING_CARDS: { title: string; body: string }[] = [
+/** Section 3 — bring it from Claude. Three rail cards, each with its own screen. */
+const BRING_CARDS: { title: string; body: string; visual: React.ReactNode }[] = [
   {
     title: "Import an app",
     body: "Built it in Claude Code? Bring it in, and Assembly rebuilds it on the platform.",
+    visual: <ImportAppVisual />,
   },
   {
     title: "Rebuild an artifact",
     body: "Embed a Claude artifact, or rebuild it in the AI app builder before it touches client data.",
+    visual: <RebuildArtifactVisual />,
   },
   {
     title: "Workshop your idea",
     body: "Shape the prompt in Claude, then paste it into Assembly and build.",
+    visual: <WorkshopIdeaVisual />,
   },
 ];
 
@@ -219,9 +225,7 @@ export default function ClaudeComparisonPage() {
                     visual: {
                       label: card.tool,
                       description: `Where ${card.tool} fits`,
-                      art: (
-                        <div aria-hidden className={`h-full ${BLANK_SCREEN}`} />
-                      ),
+                      art: card.visual,
                     },
                   }}
                 />
@@ -250,13 +254,7 @@ export default function ClaudeComparisonPage() {
                     caption={card.body}
                     short
                   >
-                    {/* A blank screen for now, until the pictures are
-                        designed: pinned near the top and running off the
-                        panel's foot. */}
-                    <div
-                      aria-hidden
-                      className={`absolute inset-x-6 -bottom-px top-8 sm:inset-x-8 sm:top-10 ${BLANK_SCREEN}`}
-                    />
+                    {card.visual}
                   </RailCard>
                 ))}
               </CardRail>
