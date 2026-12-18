@@ -598,26 +598,35 @@ export interface GhostAuthor {
  * Ghost includes internal tags in a post's `tags`. Read alongside the archive
  * and cached the same way.
  *
- * A failed read returns an empty set and the tag list below still applies, so
- * the worst case is a resource showing on the blog for an hour, never the blog
- * going down.
+ * Any failure, HTTP or network or a malformed body, returns an empty set and
+ * the tag list below still applies, so the worst case is a resource showing on
+ * the blog for an hour, never the blog going down.
  */
 async function fetchResourceSlugs(
   source: GhostSource,
   key: string,
 ): Promise<Set<string>> {
-  const response = await fetch(
-    `${source.url}/ghost/api/content/posts/` +
-      `?key=${key}&limit=all&fields=slug` +
-      `&filter=${encodeURIComponent(`tag:${RESOURCES_TAG}`)}`,
-    { next: GHOST_CACHE },
-  );
-  if (!response.ok) {
-    console.error(`Ghost #resources request returned ${response.status}`);
+  try {
+    const response = await fetch(
+      `${source.url}/ghost/api/content/posts/` +
+        `?key=${key}&limit=all&fields=slug` +
+        `&filter=${encodeURIComponent(`tag:${RESOURCES_TAG}`)}`,
+      { next: GHOST_CACHE },
+    );
+    if (!response.ok) {
+      console.error(`Ghost #resources request returned ${response.status}`);
+      return new Set();
+    }
+    const { posts } = (await response.json()) as {
+      posts: { slug: string }[];
+    };
+    return new Set(posts.map((post) => post.slug));
+  } catch (error) {
+    // A lookup on the side must never be what takes the archive down: the
+    // root layout awaits the post list on every page.
+    console.error("Ghost #resources request failed", error);
     return new Set();
   }
-  const { posts } = (await response.json()) as { posts: { slug: string }[] };
-  return new Set(posts.map((post) => post.slug));
 }
 
 async function fetchFromContentApi(
@@ -861,10 +870,35 @@ async function fetchAuthors(): Promise<GhostAuthor[]> {
 let buildAuthors: Promise<GhostAuthor[]> | undefined;
 const authorsPerRequest = cache(fetchAuthors);
 
-export function getAuthors(): Promise<GhostAuthor[]> {
+function allAuthors(): Promise<GhostAuthor[]> {
   if (!IS_BUILD) return authorsPerRequest();
   buildAuthors ??= fetchAuthors();
   return buildAuthors;
+}
+
+/**
+ * The blog's authors. Ghost's count covers every post, the #resources ones
+ * included, so each author's resources are taken off it: the count is what
+ * their /blog/author page lists. An author left with nothing on the blog has
+ * no page, the same rule as Ghost's never-posted staff account.
+ */
+export async function getAuthors(): Promise<GhostAuthor[]> {
+  const [authors, resources] = await Promise.all([
+    allAuthors(),
+    getResources(),
+  ]);
+  const moved = new Map<string, number>();
+  for (const post of resources) {
+    if (post.authorSlug) {
+      moved.set(post.authorSlug, (moved.get(post.authorSlug) ?? 0) + 1);
+    }
+  }
+  return authors
+    .map((author) => ({
+      ...author,
+      postCount: author.postCount - (moved.get(author.slug) ?? 0),
+    }))
+    .filter((author) => author.postCount > 0);
 }
 
 export async function getAuthor(

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { PostArticle } from "@/components/blog/post-article";
-import { getPost, getResource, getResources } from "@/lib/ghost";
+import { getResource, getResources } from "@/lib/ghost";
 import { RESOURCES_SECTION, resourcePath } from "@/lib/resources";
 import { pageMetadata } from "@/lib/seo";
 
@@ -37,11 +37,10 @@ export default async function ResourcePage({
 }) {
   const { slug } = await params;
   const post = await getResource(slug);
-  if (!post) {
-    // The #resources tag was taken off in Ghost, so the post is back on the
-    // blog; send this URL after it rather than leaving a 404.
-    if (await getPost(slug)) permanentRedirect(`/blog/${slug}`);
-    notFound();
-  }
+  // Deliberately no redirect back to /blog when the tag comes off. Redirects
+  // run one way only, /blog to /resources, because the two decisions read
+  // Ghost through different caches (middleware's and the pages'), and a
+  // redirect each way would loop for as long as those disagreed about a post.
+  if (!post) notFound();
   return <PostArticle post={post} section={RESOURCES_SECTION} />;
 }

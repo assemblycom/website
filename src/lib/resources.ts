@@ -54,10 +54,20 @@ export const RESOURCES_SECTION: PostSection = {
 // the status code: a page's permanentRedirect() always answers 308, and these
 // moves are meant to be 301s. The page keeps a permanentRedirect() as a
 // backstop for the moments this lookup can't answer (Ghost slow or down).
+//
+// Nothing redirects the other way. Middleware and the pages read Ghost through
+// different caches, so for a moment after a tag change they can disagree about
+// a post; with redirects in both directions that moment is a redirect loop.
+// One direction can't loop, so a resource whose tag comes off answers 404 at
+// /resources rather than pointing back at /blog.
 // ---------------------------------------------------------------------------
 
-/** How long one read of the tagged slugs is trusted, per server instance. */
-const SLUGS_TTL_MS = 5 * 60 * 1000;
+/**
+ * How long one read of the tagged slugs is trusted, per server instance. Short,
+ * because the pages hear about a tag change from Ghost's webhook within
+ * seconds, and this is the window in which the two can disagree.
+ */
+const SLUGS_TTL_MS = 60 * 1000;
 
 /** Middleware sits in front of every blog request; Ghost must not stall it. */
 const SLUGS_TIMEOUT_MS = 1500;
