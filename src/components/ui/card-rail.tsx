@@ -789,6 +789,7 @@ export function RailCard({
   name,
   copyInside = false,
   tallOnPhone = false,
+  short = false,
   picture = "fit",
   copyClassName,
   children,
@@ -840,6 +841,12 @@ export function RailCard({
    * a single small UI that reads short in a square on a phone.
    */
   tallOnPhone?: boolean;
+  /**
+   * 6:5 at every width, for a rail whose pictures are a single short UI card.
+   * In the square or 3:4 panel such a card left most of the panel empty.
+   * Copy-under cards only.
+   */
+  short?: boolean;
   children: React.ReactNode;
 }) {
   const copy = (
@@ -1000,15 +1007,17 @@ export function RailCard({
           with the copy UNDER the card, a 483px picture on a tablet pushed its
           own caption most of a screen down the page. */}
       <div
-        className={`relative w-full select-none overflow-hidden rounded-3xl bg-[var(--surface)] lg:aspect-[3/4] ${
-          copyClassName ? "z-[1]" : ""
-        } ${
+        className={`relative w-full select-none overflow-hidden rounded-3xl bg-[var(--surface)] ${
+          short ? "" : "lg:aspect-[3/4]"
+        } ${copyClassName ? "z-[1]" : ""} ${
           // The 4:5 card also tells the scenes inside it how tall to draw
           // (RAIL_SCENE_PHONE in portal-build-cards): a square phone box in a
           // 4:5 card left a bare band under the picture.
-          tallOnPhone
-            ? "aspect-[4/5] max-sm:[--rail-phone-h:362px] max-sm:[--rail-phone-h-wide:500px] sm:aspect-square"
-            : "aspect-square"
+          short
+            ? "aspect-[6/5]"
+            : tallOnPhone
+              ? "aspect-[4/5] max-sm:[--rail-phone-h:362px] max-sm:[--rail-phone-h-wide:500px] sm:aspect-square"
+              : "aspect-square"
         }`}
       >
         {children}

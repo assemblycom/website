@@ -48,6 +48,14 @@ src/
   no `italic` in components. For a UI label or an identifier, write it plain. Only a
   hard override from the site owner lifts this.
 - Keep heading sizes restrained — prefer text-3xl/text-4xl, max text-5xl for page titles.
+- Headings are one color, always. Never split a heading into a dark half and a
+  gray half (`<span className="text-muted-foreground">` inside an h1/h2), even
+  when a copy brief writes it with a " / " to mark a second tone. To give a
+  heading two parts, break the line instead (`<br />`), as the CTA bands do.
+- No small gray line above a hero headline. Comparison pages use the shared
+  `SplitHero` from `vs-page.tsx`, and their tables use `CompareChecklist`.
+- A label inside a picture (e.g. "Model: Claude Opus 5.5") is plain page type
+  (PP Mori, `text-sm text-muted-foreground`), not a pill or a white chip.
 - Use CSS variables from globals.css for colors (--accent, --muted, --border, etc).
 - Keep components responsive — mobile-first, max-w-7xl container.
 

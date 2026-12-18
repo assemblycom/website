@@ -72,16 +72,21 @@ export function CompareChecklist({
   rows,
   competitor,
   caption,
+  fullWidth = false,
 }: {
   rows: ChecklistRow[];
   competitor: string;
   caption: string;
+  /** Runs to the section's full width, for a page whose cards above it do. */
+  fullWidth?: boolean;
 }) {
   return (
     // Outlined, not filled: the gray is kept for the header bar alone, so the
     // column names read as a heading and the rows sit on the page.
     <div
-      className={`mx-auto mt-10 max-w-[1000px] overflow-hidden rounded-2xl border md:mt-12 ${GRID_LINE}`}
+      className={`mx-auto mt-10 overflow-hidden rounded-2xl border md:mt-12 ${
+        fullWidth ? "" : "max-w-[1000px]"
+      } ${GRID_LINE}`}
     >
       <table className="w-full table-fixed text-left">
         <caption className="sr-only">{caption}</caption>
