@@ -130,7 +130,8 @@ const PROJECTS = [
 ];
 
 /** A bordered control in the toolbar: Search, Filters, the view group. */
-const CONTROL = `flex h-[26px] items-center rounded-[4px] border bg-[var(--mock-window)] ${LINE}`;
+// Dark gives the controls a crisper hairline, as on the partner page's hero.
+const CONTROL = `flex h-[26px] items-center rounded-[4px] border bg-[var(--mock-window)] ${LINE} [[data-theme=dark]_&]:border-[var(--mock-well-3)]`;
 
 /** Where a bar starts on a phone: its own week, or 3px inside the scrolled
     view's left edge if it began before it. */
@@ -195,11 +196,6 @@ function TrackerScreen() {
         // table's right border (100cqw) with its rounded end showing.
         style={{ containerType: "inline-size" }}
       >
-        {/* The scroll edge: a slight blur just inside the right border, the
-            cue that the table carries on. A blur rather than a fade to the
-            ground, so the bars keep their colour and only soften; masked so it
-            eases in rather than starting at a hard line. */}
-        <span className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 backdrop-blur-[2px] [mask-image:linear-gradient(to_right,transparent,black)] max-sm:hidden" />
         {/* On a phone the table is ~240px, five weeks. Scrolled to start at
             the end of June (eight weeks on), every bar's start falls inside
             it — the early ones run in from the left, the late ones begin in

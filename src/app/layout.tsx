@@ -148,7 +148,10 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <meta name="facebook-domain-verification" content="73ez73pudx2usus1si5il3vmxyvh5p" />
+        <meta
+          name="facebook-domain-verification"
+          content="73ez73pudx2usus1si5il3vmxyvh5p"
+        />
         <SegmentScript />
         <GtmScript />
         {/* Applies the persisted theme to <html> before paint to avoid a flash of
@@ -198,7 +201,11 @@ export default async function RootLayout({
             connection is warmed up front. One decorative number swapping face a
             beat late is a far smaller cost than the whole page doing it. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         {/* Template and customer screenshots live in Contentful, and their blur
             placeholders are fetched straight from there — so the connection is
             worth having open before the first of them is asked for. */}

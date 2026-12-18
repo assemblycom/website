@@ -5,6 +5,7 @@ import {
   type ProgramCategory,
   type ProgramStep,
 } from "@/components/programs/program-page";
+import { AffiliateStepsVisual } from "@/components/programs/affiliate-visuals";
 import { AFFILIATE_APPLY_URL, PARTNERSHIPS_EMAIL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
@@ -13,46 +14,43 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.affiliatesProgram);
 const CATEGORIES: ProgramCategory[] = [
   {
     title: "Video creators",
-    description:
-      "Add affiliate links to videos about starting a business, setting up best-in-class software, and the tools you run on.",
+    image: "/images/partners/affiliate-video-creator.webp",
+    description: "Add your link to videos about running a business.",
   },
   {
     title: "Influencers",
-    description:
-      "Social media creators can earn by sharing their own Assembly experience with their community.",
+    image: "/images/partners/affiliate-influencer.png",
+    description: "Share your Assembly experience with your followers.",
   },
   {
     title: "Bloggers",
-    description:
-      "Add affiliate links to your newsletter, blog posts, reviews, or any written material.",
+    image: "/images/partners/affiliate-blogger.png",
+    description: "Add your link to newsletters, posts and reviews.",
   },
   {
     title: "Networks",
+    image: "/images/partners/affiliate-network.png",
     description:
-      "News aggregators, outlets, and directories can use Assembly affiliate links to earn from their audience.",
+      "Earn from your audience with links in your outlet or directory.",
   },
 ];
 
 const STEPS: ProgramStep[] = [
   {
     title: "Apply",
-    description:
-      "Apply to be an affiliate and hear back from our team in less than seven days.",
+    description: "Hear back from our team within a week.",
   },
   {
     title: "Create",
-    description:
-      "Make videos on YouTube or TikTok, write in your blog, or record a podcast.",
+    description: "Make a video, write a post or record a podcast.",
   },
   {
     title: "Share",
-    description:
-      "Share your unique link as much as you want, in any medium you choose.",
+    description: "Share your link anywhere, as often as you like.",
   },
   {
     title: "Earn",
-    description:
-      "Earn 20% commission automatically on businesses that sign up through your link.",
+    description: "Get 20% on every business that signs up through you.",
   },
 ];
 
@@ -90,14 +88,25 @@ export default function AffiliatesProgramPage() {
   return (
     <ProgramPage
       title="Assembly Affiliate Program"
-      lede="Refer Assembly to friends and followers and earn 20% of every referred payment for a year, with no cap on your earnings."
-      actions={[
-        { label: "Apply now", href: AFFILIATE_APPLY_URL, external: true },
-      ]}
-      categoriesHeading="For people with an audience that can benefit from Assembly"
+      lede="Earn 20% of every referred payment for a year. No cap."
+      action={{ label: "Apply now", href: AFFILIATE_APPLY_URL, external: true }}
+      categoriesHeading="Made for creators"
+      categoriesLede="For anyone whose audience runs a business. Freelancers, agencies, consultants and small firms use Assembly to run their client work, so your link lands with people who need it."
       categories={CATEGORIES}
-      stepsHeading="Apply now, get accepted tomorrow, and start earning"
+      stepsHeading="How it works"
+      stepsLede="Apply in a few minutes and hear back within a week. Then share your link wherever your audience is, and earn 20% of every payment from the businesses that sign up through you for a full year."
       steps={STEPS}
+      stepsVisual={<AffiliateStepsVisual />}
+      closingHeading="Grow with Assembly"
+      closingLede={
+        <>
+          Join our partner program and earn by
+          <br />
+          introducing businesses to Assembly.
+        </>
+      }
+      closingSecondary={{ label: "Partner program", href: "/partner-program" }}
+      faqHeading="What affiliates ask"
       faqs={FAQS}
     />
   );

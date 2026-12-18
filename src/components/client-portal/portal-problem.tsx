@@ -559,14 +559,19 @@ export function PortalProblem({
                   style={{ backgroundImage: trayBackground }}
                 />
               ) : null}
+              {/* A pixel past the tray on every side: the tray is paper in
+                  dark, and at the rounded corners it showed through as a
+                  pale sliver around a dark picture. */}
               {trayImage ? (
-                <Image
-                  src={trayImage}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 600px, 100vw"
-                  className="object-cover"
-                />
+                <div className="absolute -inset-px">
+                  <Image
+                    src={trayImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 600px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
               ) : null}
               {!screens ? (
                 <div className="hidden justify-end md:mb-3 md:flex">

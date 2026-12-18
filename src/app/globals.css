@@ -6506,3 +6506,18 @@ html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
     transition: none;
   }
 }
+
+/* Typing indicator in the partner page's chat mock: each dot lifts and
+   brightens in turn, the way a messaging app shows someone replying. */
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
