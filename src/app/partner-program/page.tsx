@@ -92,7 +92,7 @@ const EARN_CARDS = [
   },
   {
     title: "20% from Assembly",
-    body: "On top, 20% of what each client you bring pays Assembly in their first year.",
+    body: "Assembly gives you 20% of what each client you bring pays in the first year.",
   },
 ];
 
