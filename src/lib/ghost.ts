@@ -19,6 +19,7 @@
  */
 
 import { cache } from "react";
+import { RESOURCES_TAG } from "@/lib/resources";
 
 /** One Ghost instance: where it lives, and the read-only key for it if we have one. */
 interface GhostSource {
@@ -91,6 +92,11 @@ export interface GhostPost {
   image?: string;
   /** The post body, as Ghost renders it. */
   html: string;
+  /**
+   * Carries Ghost's internal #resources tag, so it lives at /resources/<slug>
+   * rather than on the blog. See src/lib/resources.ts.
+   */
+  resource?: boolean;
 }
 
 /**
@@ -570,6 +576,7 @@ interface ContentApiPost {
   featured?: boolean;
   custom_template?: string | null;
   primary_tag?: { name: string; slug: string } | null;
+  tags?: { slug: string }[];
   primary_author?: {
     name: string;
     slug: string;
@@ -585,11 +592,40 @@ export interface GhostAuthor {
   postCount: number;
 }
 
+/**
+ * The slugs carrying the internal #resources tag, asked for by filter rather
+ * than read off each post's tag list, so the answer does not depend on whether
+ * Ghost includes internal tags in a post's `tags`. Read alongside the archive
+ * and cached the same way.
+ *
+ * A failed read returns an empty set and the tag list below still applies, so
+ * the worst case is a resource showing on the blog for an hour, never the blog
+ * going down.
+ */
+async function fetchResourceSlugs(
+  source: GhostSource,
+  key: string,
+): Promise<Set<string>> {
+  const response = await fetch(
+    `${source.url}/ghost/api/content/posts/` +
+      `?key=${key}&limit=all&fields=slug` +
+      `&filter=${encodeURIComponent(`tag:${RESOURCES_TAG}`)}`,
+    { next: GHOST_CACHE },
+  );
+  if (!response.ok) {
+    console.error(`Ghost #resources request returned ${response.status}`);
+    return new Set();
+  }
+  const { posts } = (await response.json()) as { posts: { slug: string }[] };
+  return new Set(posts.map((post) => post.slug));
+}
+
 async function fetchFromContentApi(
   source: GhostSource,
   key: string,
 ): Promise<GhostPost[]> {
   const posts: GhostPost[] = [];
+  const resources = await fetchResourceSlugs(source, key);
 
   for (let page = 1; page <= MAX_PAGES; page++) {
     const url =
@@ -637,6 +673,9 @@ async function fetchFromContentApi(
         updatedAt:
           post.updated_at ?? post.published_at ?? new Date(0).toISOString(),
         image: post.feature_image ?? undefined,
+        resource:
+          resources.has(post.slug) ||
+          Boolean(post.tags?.some((tag) => tag.slug === RESOURCES_TAG)),
         ...withBody(post.html ?? "", Boolean(post.feature_image)),
       })),
     );
@@ -693,12 +732,29 @@ function getFrom(source: GhostSource): Promise<GhostPost[]> {
   return pending;
 }
 
-export function getPosts(): Promise<GhostPost[]> {
-  return getFrom(BLOG);
+/**
+ * The blog's posts: everything in Ghost except the #resources posts, which
+ * live at /resources instead. Every blog surface reads this — the index, the
+ * tag shelves, the author pages, the nav's featured post, sitemap-blog.xml — so
+ * a resource drops out of all of them at once rather than being listed twice.
+ */
+export async function getPosts(): Promise<GhostPost[]> {
+  return (await getFrom(BLOG)).filter((post) => !post.resource);
 }
 
 export async function getPost(slug: string): Promise<GhostPost | undefined> {
   return (await getPosts()).find((post) => post.slug === slug);
+}
+
+/** The #resources posts, behind /resources, newest first. */
+export async function getResources(): Promise<GhostPost[]> {
+  return (await getFrom(BLOG)).filter((post) => post.resource);
+}
+
+export async function getResource(
+  slug: string,
+): Promise<GhostPost | undefined> {
+  return (await getResources()).find((post) => post.slug === slug);
 }
 
 /** Just enough of a post to name it and link to it. */

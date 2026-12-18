@@ -15,9 +15,12 @@ import { PostByline } from "./post-byline";
  */
 export function PostGrid({
   posts,
+  postPath = "/blog",
   className,
 }: {
   posts: PostCard[];
+  /** The section the cards link into: "/blog", or "/resources". */
+  postPath?: string;
   /** The column count. */
   className?: string;
 }) {
@@ -31,7 +34,7 @@ export function PostGrid({
       {posts.map((post) => (
         <Link
           key={post.slug}
-          href={`/blog/${post.slug}`}
+          href={`${postPath}/${post.slug}`}
           className="group flex flex-col border-b border-r border-border p-6 transition-colors hover:bg-muted/50 lg:p-8 [[data-theme=dark]_&]:border-[#383838]"
         >
           <h3 className="type-h4 line-clamp-2 text-balance text-foreground">
