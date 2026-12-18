@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { FootBlur } from "@/components/ui/foot-blur";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { AgencyHeroVisual } from "@/components/solutions/agency-hero-visual";
+import { HeroDevice } from "@/components/solutions/hero-device";
 import { AgencyLoginsVisual } from "@/components/solutions/agency-logins-visual";
 import { AgencyViewsVisual } from "@/components/solutions/agency-views-visual";
+import { PartnerLine } from "@/components/solutions/partner-line";
 import {
   BuildCard,
   DescribeCard,
@@ -27,7 +28,6 @@ import {
 import { Testimonials } from "@/components/home/testimonials";
 import { CTA } from "@/components/home/cta";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
-import { PANEL_BG } from "@/components/comparison/brand-panel";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -203,7 +203,7 @@ export default function MarketingAgencyClientPortalPage() {
                 Alternatives kept for a quick swap: "Your marketing agency,
                 rebuilt for the AI era" and "Run every client relationship
                 from one branded place". */}
-            <h1 className="type-display max-w-[30ch] text-balance lg:col-start-1">
+            <h1 className="type-display max-w-[30ch] text-balance max-sm:text-wrap lg:col-start-1">
               Make working with your marketing agency feel effortless
             </h1>
             {/* Two leads, one measure — the pair the accounting page already
@@ -257,7 +257,9 @@ export default function MarketingAgencyClientPortalPage() {
               sides of the screen rather than hugging it as a 16px border —
               with 24px of padding and no bottom at all it was an outline drawn
               on the shot rather than the ground the shot sits on. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
+          {/* Dark sets the tray a step under the window, darkest at the back
+              like the partner page's hero, so the window lifts off it. */}
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0 [[data-theme=dark]_&]:bg-[var(--card)]">
             {/* Narrower than the tray and centred in it, running to the tray's
                 bottom edge: the grey is the ground on three sides and the
                 screen gives out on the fourth.
@@ -278,14 +280,9 @@ export default function MarketingAgencyClientPortalPage() {
                 tray is content-sized and so drifts a little between these two
                 widths, where this one is fixed — they are matched at the two
                 breakpoints the page actually declares, not at every width. */}
-            <div className="relative mx-auto h-[280px] max-w-[1040px] overflow-hidden rounded-t-xl md:h-[391px]">
-              <div className="absolute inset-x-0 top-0 h-[860px]">
-                <AgencyHeroVisual />
-              </div>
-              {/* On a phone the crop is the window's foot, so it softens there
-                  rather than at the timeline's right edge. */}
-              <FootBlur className="sm:hidden" />
-            </div>
+            <HeroDevice windowInner="h-[860px]">
+              <AgencyHeroVisual />
+            </HeroDevice>
           </div>
 
           <PortalSocialProof />
@@ -311,11 +308,9 @@ export default function MarketingAgencyClientPortalPage() {
             logoSlug: "advertai-marketing",
           }}
           // The accounting page's picture, with the agency's own tools: a
-          // stack of sign-ins, same component and the same heights. On the
-          // build rail's own ramp rather than a photograph — the photograph
-          // moved to the Plan card. PANEL_BG is the comparison pages' grained
-          // brand panel.
-          trayBackground={PANEL_BG}
+          // stack of sign-ins, same component and the same heights, on a green
+          // light study that holds up against the dark sign-in cards.
+          trayImage="/images/solutions/agency-logins-ground.webp"
           screens={
             <div className="h-[340px] md:h-[480px]">
               <AgencyLoginsVisual />
@@ -372,6 +367,8 @@ export default function MarketingAgencyClientPortalPage() {
           // Heading left, lead right, the picture below: the two tiers the
           // lead names, in the agency's own portal. See agency-views-visual.
           split
+          // Some agencies build for their own clients, the partner program's audience.
+          aside={<PartnerLine className="mt-5" />}
           visual={<AgencyViewsVisual />}
         />
 

@@ -941,6 +941,8 @@
   /* The site has one monospace — ABC Diatype Mono. (Was pointing at an
      undefined --font-geist-mono, so `font-mono` fell back to the OS mono.) */
   --font-mono: var(--font-diatype-mono);
+  /* Inter, for mock product UI. Loaded in layout.tsx. */
+  --font-ui: var(--font-inter), system-ui, sans-serif;
 }
 
 @theme {
@@ -6502,5 +6504,20 @@ html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
   }
   .waitlist-ripple {
     transition: none;
+  }
+}
+
+/* Typing indicator in the partner page's chat mock: each dot lifts and
+   brightens in turn, the way a messaging app shows someone replying. */
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
   }
 }

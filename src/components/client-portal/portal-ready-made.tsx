@@ -88,19 +88,27 @@ const PICKS: {
  * Copy and picks are props so a vertical page can run the same rail over its
  * own set. Defaults are /client-portal's, which calls this with no props.
  */
+/** The filled pill, sized to match QUIET_BUTTON so swapping one for the other keeps the layout. */
+const PRIMARY_LINK =
+  "block w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:inline-block sm:w-auto sm:py-1.5 sm:text-left";
+
 export function PortalReadyMade({
   id,
   heading = "Start with what every firm needs",
   body = "Choose from 30+ pre-made app templates, all added to a branded portal ready for your clients to use. Every one is a working app: install it, use it, or tell the builder what to change.",
   picks = PICKS,
   link = { label: "Browse templates", href: "/templates" },
+  primaryLink = false,
 }: {
   /** An anchor, for a section above that jumps here. */
   id?: string;
-  heading?: string;
+  /** A node, so a vertical page can set a two-tone (primary / muted) heading. */
+  heading?: React.ReactNode;
   body?: string;
   picks?: typeof PICKS;
   link?: { label: string; href: string };
+  /** Fill the link as the page's primary button instead of the quiet outline. */
+  primaryLink?: boolean;
 } = {}) {
   const cards = picks.map((pick) => ({
     ...pick,
@@ -124,7 +132,7 @@ export function PortalReadyMade({
               wrap greedily, a short line filled the first row and dropped one
               word onto the second. */}
           <p className="mt-4 max-w-2xl text-balance text-muted-foreground">{body}</p>
-          <Link href={link.href} className={`mt-6 ${QUIET_BUTTON}`}>
+          <Link href={link.href} className={`mt-6 ${primaryLink ? PRIMARY_LINK : QUIET_BUTTON}`}>
             {link.label}
           </Link>
         </div>

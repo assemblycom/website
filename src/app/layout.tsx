@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { La_Belle_Aurore } from "next/font/google";
+import { Inter, La_Belle_Aurore } from "next/font/google";
 import { RootShell } from "@/components/layout/root-shell";
 import { FeaturedPostProvider } from "@/components/layout/featured-post";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -25,6 +25,14 @@ const laBelleAurore = La_Belle_Aurore({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-signature",
+  display: "swap",
+});
+
+// The product's own face, for the mock UIs (sign-in screens, CRM tables) so
+// they read as Assembly's app rather than as the marketing site's type.
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -133,14 +141,17 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${laBelleAurore.variable}`}
+      className={`h-full antialiased ${laBelleAurore.variable} ${inter.variable}`}
       // data-theme and data-authed are both set by the pre-paint script, never
       // by the server: the HTML is cached and shared, so it cannot know who is
       // visiting. Both therefore differ from the server markup by design.
       suppressHydrationWarning
     >
       <head>
-        <meta name="facebook-domain-verification" content="73ez73pudx2usus1si5il3vmxyvh5p" />
+        <meta
+          name="facebook-domain-verification"
+          content="73ez73pudx2usus1si5il3vmxyvh5p"
+        />
         <SegmentScript />
         <GtmScript />
         {/* Applies the persisted theme to <html> before paint to avoid a flash of
@@ -190,7 +201,11 @@ export default async function RootLayout({
             connection is warmed up front. One decorative number swapping face a
             beat late is a far smaller cost than the whole page doing it. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         {/* Template and customer screenshots live in Contentful, and their blur
             placeholders are fetched straight from there — so the connection is
             worth having open before the first of them is asked for. */}
