@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostArticle } from "@/components/blog/post-article";
-import { getResource, getResources } from "@/lib/ghost";
+import { getAuthors, getResource, getResources } from "@/lib/ghost";
 import { RESOURCES_SECTION, resourcePath } from "@/lib/resources";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,5 +42,18 @@ export default async function ResourcePage({
   // Ghost through different caches (middleware's and the pages'), and a
   // redirect each way would loop for as long as those disagreed about a post.
   if (!post) notFound();
-  return <PostArticle post={post} section={RESOURCES_SECTION} />;
+
+  // Author pages live on the blog and list only blog posts, so an author whose
+  // posts have all moved here has none. Their byline (and the schema's author
+  // url, which reads the same field) stays plain text rather than linking to a
+  // 404.
+  const hasAuthorPage = (await getAuthors()).some(
+    (author) => author.slug === post.authorSlug,
+  );
+  return (
+    <PostArticle
+      post={hasAuthorPage ? post : { ...post, authorSlug: undefined }}
+      section={RESOURCES_SECTION}
+    />
+  );
 }
