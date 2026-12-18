@@ -4,6 +4,7 @@ import { AgencyHeroVisual } from "@/components/solutions/agency-hero-visual";
 import { HeroDevice } from "@/components/solutions/hero-device";
 import { AgencyLoginsVisual } from "@/components/solutions/agency-logins-visual";
 import { AgencyViewsVisual } from "@/components/solutions/agency-views-visual";
+import { PartnerLine } from "@/components/solutions/partner-line";
 import {
   BuildCard,
   DescribeCard,
@@ -367,6 +368,8 @@ export default function MarketingAgencyClientPortalPage() {
           // Heading left, lead right, the picture below: the two tiers the
           // lead names, in the agency's own portal. See agency-views-visual.
           split
+          // Some agencies build for their own clients, the partner program's audience.
+          aside={<PartnerLine className="mt-5" />}
           visual={<AgencyViewsVisual />}
         />
 

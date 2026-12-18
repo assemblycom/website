@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import { ConsultingCrmVisual } from "@/components/solutions/consulting-crm-visual";
@@ -7,6 +6,7 @@ import { ConsultingHeroVisual } from "@/components/solutions/consulting-hero-vis
 import { HeroDevice } from "@/components/solutions/hero-device";
 import { ConsultingSignInVisual } from "@/components/solutions/consulting-signin-visual";
 import { ConsultingToolLogos } from "@/components/solutions/consulting-tool-logos";
+import { PartnerLine } from "@/components/solutions/partner-line";
 import { PortalSocialProof } from "@/components/client-portal/portal-social-proof";
 import { PortalBuild } from "@/components/client-portal/portal-build";
 import {
@@ -308,12 +308,7 @@ export default function ConsultingClientPortalPage() {
                 <h2 className="type-h2 max-w-2xl text-balance">
                   One place for each client, across every engagement
                 </h2>
-                <Link
-                  href="/partners"
-                  className="mt-5 block w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:inline-block sm:w-auto sm:py-1.5 sm:text-left"
-                >
-                  Become a partner
-                </Link>
+                <PartnerLine className="mt-5" />
               </div>
               <div className="md:mt-2">
                 <p className="max-w-xl text-muted-foreground">
