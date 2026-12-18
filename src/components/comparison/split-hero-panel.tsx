@@ -38,6 +38,7 @@ export function SplitHeroPanel({
   label: string;
   /** Blurs the foot of the cropped window below lg. */
   blurFoot?: boolean;
+  /** A single view shows on its own, with no switch. */
   views: { label: string; content: ReactNode }[];
   /** A CSS background for the panel, in place of the brand gradient. */
   background?: string;
@@ -45,6 +46,7 @@ export function SplitHeroPanel({
   onDark?: boolean;
 }) {
   const [view, setView] = useState(0);
+  const switchable = views.length > 1;
 
   return (
     <div className="flex h-full flex-col">
@@ -64,32 +66,34 @@ export function SplitHeroPanel({
           does not flip with the theme (the labels already hardcode a dark-mode
           ink for the same reason), so a token that flips would go dark on a
           surface that stayed light. */}
-        <div
-          // A light island: the gradient does not flip with the theme, so the
-          // switch on it stays light too. Inverted, its picked pill went black.
-          className="light-island flex items-center gap-1 rounded-full border border-white/55 bg-white/15 p-1 max-lg:hidden"
-          role="tablist"
-          aria-label={label}
-        >
-          {views.map((v, i) => (
-            <button
-              key={v.label}
-              type="button"
-              role="tab"
-              aria-selected={i === view}
-              onClick={() => setView(i)}
-              className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-300 ${
-                i === view
-                  ? "bg-background text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.08)]"
-                  : onDark
-                    ? "text-white/75 hover:bg-white/15"
-                    : "text-foreground/70 hover:bg-white/30"
-              }`}
-            >
-              {v.label}
-            </button>
-          ))}
-        </div>
+        {switchable && (
+          <div
+            // A light island: the gradient does not flip with the theme, so the
+            // switch on it stays light too. Inverted, its picked pill went black.
+            className="light-island flex items-center gap-1 rounded-full border border-white/55 bg-white/15 p-1 max-lg:hidden"
+            role="tablist"
+            aria-label={label}
+          >
+            {views.map((v, i) => (
+              <button
+                key={v.label}
+                type="button"
+                role="tab"
+                aria-selected={i === view}
+                onClick={() => setView(i)}
+                className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-300 ${
+                  i === view
+                    ? "bg-background text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.08)]"
+                    : onDark
+                      ? "text-white/75 hover:bg-white/15"
+                      : "text-foreground/70 hover:bg-white/30"
+                }`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* On a phone the card is a FIXED window and the screen inside it
           crops on the bottom edge, which is what /client-portal's hero does
@@ -132,14 +136,16 @@ export function SplitHeroPanel({
       {/* BELOW THE PANEL ON A PHONE, as the accounting hero does: on the
           picture it took the top of a short panel, and outside it the shot
           gets that space back while the switch reads as a control for it. */}
-      <div className="mt-4 flex justify-center lg:hidden">
-        <ViewToggle
-          options={views.map((v) => v.label)}
-          view={view}
-          onSelect={setView}
-          label={label}
-        />
-      </div>
+      {switchable && (
+        <div className="mt-4 flex justify-center lg:hidden">
+          <ViewToggle
+            options={views.map((v) => v.label)}
+            view={view}
+            onSelect={setView}
+            label={label}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -4,6 +4,12 @@ export interface DeepDive {
   heading: string;
   body: string;
   visual: { label: string; description: string; art?: React.ReactNode };
+  /**
+   * A dark artwork behind the whole card, copy included. The card then runs
+   * as a dark island (`data-theme="dark"`), so its text stays light on the
+   * artwork in either site theme.
+   */
+  background?: string;
 }
 
 /**
@@ -63,6 +69,8 @@ export function DeepDiveCard({
     // body (8rem), the shot's gap and its window.
     <div
       className={`${CARD} ${wide ? "max-sm:min-h-[424px] sm:col-span-2" : "max-sm:min-h-[392px]"}`}
+      data-theme={dive.background ? "dark" : undefined}
+      style={dive.background ? { background: dive.background } : undefined}
     >
       <div className={CARD_PAD}>
         <h3 className="type-h4 text-balance leading-[1.25]">{dive.heading}</h3>

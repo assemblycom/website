@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import { SplitHeroPanel } from "@/components/comparison/split-hero-panel";
-import { ClientApp } from "@/components/comparison/team-clients-hero-visual";
 import {
   BrandedPortalVisual,
   PORTAL_STOCK_CORE,
 } from "@/components/ai-app-builder/branded-portal-visual";
 import {
-  IconApp,
+  IconAssemblyMark,
   IconCheck,
   IconCheckCircle,
   IconChevronDown,
@@ -17,7 +16,6 @@ import {
   IconFolder,
   IconGlobeSolid,
   IconPlus,
-  IconSearch,
 } from "@/components/home/mock-icons";
 import {
   MOCK_BODY,
@@ -28,10 +26,8 @@ import {
 } from "@/components/ui/mock-type";
 
 /**
- * V1, the hero. The left side is a Claude chat under Claude's own square mark:
- * a prompt, the reply, and the artifact it made. The right side is
- * the client sign-in view reused from the Lovable hero — "Welcome back, Renee" —
- * so one frame shows a Claude prompt becoming a client sign-in.
+ * V1, the hero: a Claude chat under Claude's own square mark, with the prompt,
+ * the reply, and the app it made. One view, so the panel shows no switch.
  */
 export function ClaudeHeroVisual() {
   return (
@@ -47,10 +43,7 @@ export function ClaudeHeroVisual() {
         blurFoot
         background="linear-gradient(var(--hero-lift), var(--hero-lift)), center / cover no-repeat url(/images/comparison/claude-hero-bg.webp) #111"
         onDark
-        views={[
-          { label: "Build in Claude", content: <ClaudeChat /> },
-          { label: "Live in Assembly", content: <ClientApp /> },
-        ]}
+        views={[{ label: "Build in Claude", content: <ClaudeChat /> }]}
       />
     </div>
   );
@@ -64,15 +57,18 @@ export function ClaudeHeroVisual() {
  * own values instead of tints laid over the light ones.
  */
 // In dark the hero window is --mock-window itself, and one well step above it
-// barely showed. Inner panels sit two steps up with a brighter edge, and the
-// tiles and bubble inside them one more, so each layer reads on its own.
-const DARK_LIFT =
-  "[[data-theme=dark]_&]:border-white/[0.12] [[data-theme=dark]_&]:bg-[var(--mock-well-2)]";
+// barely showed. Inner panels sit two steps up, and the tiles and bubble
+// inside them one more, so each layer reads on its own.
 const DARK_TILE = "[[data-theme=dark]_&]:bg-[var(--mock-well-3)]";
 
 function ClaudeChat() {
   return (
-    <div aria-hidden className={`flex h-full select-none flex-col p-5 ${INK}`}>
+    // Phones crop the card at 300px; without the composer it fell short of
+    // that, so it is held to the crop height to run off the bottom edge.
+    <div
+      aria-hidden
+      className={`flex h-full select-none flex-col p-5 max-lg:min-h-[300px] ${INK}`}
+    >
       <div className="flex items-center gap-2.5">
         {/* The mark as Claude's own app icon draws it: a square tile, at the
             radius BuildChat gives Assembly's mark. */}
@@ -82,49 +78,51 @@ function ClaudeChat() {
           alt=""
           className="size-9 shrink-0 rounded-[10px]"
         />
-        <span className="flex flex-col">
-          <span className={MOCK_BODY}>Claude</span>
-          <span className={`${MOCK_SECONDARY} ${SOFT}`}>Onboarding tracker</span>
-        </span>
+        <span className={MOCK_BODY}>Claude</span>
       </div>
       <div className="mt-5 flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
         <p
           className={`max-w-[85%] self-end rounded-[10px] bg-[var(--mock-well-2)] px-4 py-2.5 ${MOCK_BODY} ${DARK_TILE}`}
         >
-          An onboarding tracker where each client sees their own steps.
+          Build an onboarding tracker in{" "}
+          <span className="text-[color:var(--mock-info-fg)]">@Assembly</span>{" "}
+          where each client sees their own steps.
         </p>
         <p className={`max-w-[90%] ${MOCK_BODY}`}>
-          Here is a first version. Each client signs in and sees only their
-          own steps.
+          Here is a first version. Each client signs in and sees only their own
+          steps.
         </p>
-        {/* The artifact as Claude shows one in the thread: an icon tile, the
-            name, and what kind of thing it is. */}
-        <div className={`flex items-center gap-3 p-2 pr-4 ${CARD} ${DARK_LIFT}`}>
+        {/* What Claude made, as it shows one in the thread: an icon tile, the
+            name, and where it lives. */}
+        {/* No outline: the fill alone sets it off the thread. Light needs that
+            fill to be a well, since --mock-window is the thread's own tone. */}
+        <div
+          className={`flex items-center gap-3 rounded-[10px] bg-[var(--mock-well)] p-2 pr-4 [[data-theme=dark]_&]:bg-[var(--mock-well-2)]`}
+        >
           <span
-            className={`flex size-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${DARK_TILE}`}
+            className={`flex size-11 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${DARK_TILE}`}
           >
-            <IconApp className="size-4" />
+            <IconAssemblyMark className={`size-5 ${SOFT}`} />
           </span>
           <span className="flex min-w-0 flex-col gap-1">
             <span className={`truncate ${MOCK_BODY}`}>Onboarding tracker</span>
             <span className={`truncate ${MOCK_PRIMARY_STACKED} ${SOFT}`}>
-              Artifact
+              Assembly
             </span>
           </span>
         </div>
       </div>
-      {/* Claude's composer: the field on top, then attach, the model and send
-          along the foot. Square-cornered controls, like the page's composer
-          in "Or start in Assembly". */}
-      <div className={`mt-4 shrink-0 p-3 ${CARD} ${DARK_LIFT}`}>
+      {/* Claude's composer: the field on top, then the model and send along
+          the foot. A square-cornered send, like the page's composer in "Or
+          start in Assembly". No outline, like the artifact card above it.
+          Phones show only the top of the card, which cut the composer in
+          half, so it is left out below lg. */}
+      <div className="mt-4 shrink-0 rounded-[10px] max-lg:hidden bg-[var(--mock-well)] p-3 [[data-theme=dark]_&]:bg-[var(--mock-well-2)]">
         <span className={`flex items-center ${MOCK_BODY} ${SOFT}`}>
-          <span className="mr-[3px] inline-block h-[14px] w-[1.5px] bg-[var(--mock-ink)] motion-safe:animate-caret" />
+          <span className="mr-px inline-block h-[1.1em] w-[1.5px] bg-[var(--mock-ink)] motion-safe:animate-caret" />
           Reply to Claude
         </span>
         <div className="mt-3 flex items-center gap-2">
-          <span className={`flex size-6 items-center justify-center rounded-[6px] border ${LINE} [[data-theme=dark]_&]:border-white/15`}>
-            <IconPlus className="size-[12px]" />
-          </span>
           <span className={`ml-auto ${MOCK_SECONDARY} ${SOFT}`}>Opus 5.5</span>
           <span className="flex size-6 items-center justify-center rounded-[6px] bg-[var(--mock-ink)] text-[color:var(--mock-window)]">
             <IconArrowUp className="size-3.5" />
@@ -162,8 +160,10 @@ export function ModelPlanVisual() {
   const [model, setModel] = useState(DEFAULT_MODEL);
   return (
     <div className="relative flex aspect-[4/3] w-full select-none items-center justify-center overflow-hidden rounded-3xl bg-[var(--surface)] px-5 sm:aspect-[5/2]">
+      {/* The lift is half of what the open menu hangs below the composer, so
+          the pair sits centred on a phone. */}
       <Composer
-        className="max-w-[560px] -translate-y-10"
+        className="max-w-[560px] -translate-y-[34px] sm:-translate-y-10"
         prompt="A client-facing calendar where my team schedules sessions and each client books only their own."
         model={
           <>
@@ -273,8 +273,7 @@ function Composer({
 // ── Bring it from Claude: one small screen per rail card ──────────────────
 
 /** Where a rail card's screen sits: inset from the sides, centred top to bottom. */
-const BRING_INSET =
-  "absolute inset-x-6 top-1/2 -translate-y-1/2 sm:inset-x-8";
+const BRING_INSET = "absolute inset-x-6 top-1/2 -translate-y-1/2 sm:inset-x-8";
 
 /** A rail card's screen: ends with its content, like the composer in card 3. */
 const BRING_PANEL = `${BRING_INSET} ${WINDOW} p-4 sm:p-5`;
@@ -289,49 +288,37 @@ const IMPORT_STEPS: { label: string; done: boolean }[] = [
   { label: "Rebuilding on Assembly", done: false },
 ];
 
+// The same teal band as the hero's backdrop, so the import card reads as the
+// step that picks up where Claude leaves off.
+const IMPORT_BG =
+  "center / cover no-repeat url(/images/comparison/import-app-bg.webp) #111";
+
 /** Card 1: a Claude Code project dropped into Assembly's import, mid-rebuild. */
 export function ImportAppVisual() {
   return (
-    // On a phone the card is shorter than this screen, so there it is pinned
-    // near the top and runs off the card's foot instead of being clipped at
-    // both ends.
     <div
       aria-hidden
-      className={`${BRING_PANEL} max-sm:-bottom-px max-sm:top-8 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:border-b-0`}
+      className="absolute inset-0"
+      style={{ background: IMPORT_BG }}
     >
-      <WindowTitle>Import an app</WindowTitle>
-      {/* The sign-in prompts' row: an icon tile on a well, name over source. */}
-      <div className="mt-4 flex items-center gap-2.5 rounded-[10px] bg-[var(--mock-well)] p-2 pr-3">
-        <span
-          className={`flex size-8 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${INK}`}
-        >
-          <IconFolder className="size-[14px]" />
-        </span>
-        <span className="flex min-w-0 flex-col gap-1.5">
-          <span className={`truncate ${MOCK_PRIMARY} ${INK}`}>
-            client-booking
-          </span>
-          <span className={`truncate ${MOCK_SECONDARY} ${SOFT}`}>
-            From Claude Code, 48 files
-          </span>
-        </span>
-      </div>
-      <ul className="mt-4 flex flex-col gap-3 px-1">
-        {IMPORT_STEPS.map((step) => (
-          <li key={step.label} className="flex items-center gap-2.5">
-            {step.done ? (
-              <IconCheckCircle className={`size-[14px] shrink-0 ${INK}`} />
-            ) : (
-              <span className="flex size-[14px] shrink-0 items-center justify-center">
-                <span className="size-[11px] rounded-full border-[1.5px] border-[var(--mock-well-3)] border-t-[var(--mock-ink)] motion-safe:animate-spin" />
+      <div className={BRING_PANEL}>
+        <ul className="flex flex-col gap-3">
+          {IMPORT_STEPS.map((step) => (
+            <li key={step.label} className="flex items-center gap-2.5">
+              {step.done ? (
+                <IconCheckCircle className={`size-[14px] shrink-0 ${INK}`} />
+              ) : (
+                <span className="flex size-[14px] shrink-0 items-center justify-center">
+                  <span className="size-[11px] rounded-full border-[1.5px] border-[var(--mock-well-3)] border-t-[var(--mock-ink)] motion-safe:animate-spin" />
+                </span>
+              )}
+              <span className={`${MOCK_PRIMARY} ${step.done ? INK : SOFT}`}>
+                {step.label}
               </span>
-            )}
-            <span className={`${MOCK_PRIMARY} ${step.done ? INK : SOFT}`}>
-              {step.label}
-            </span>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -353,19 +340,26 @@ export function RebuildArtifactVisual() {
   );
 }
 
+const WORKSHOP_BG =
+  "center / cover no-repeat url(/images/comparison/workshop-idea-bg.webp) #111";
+
 /** Card 3: a prompt shaped in Claude, pasted whole into Assembly's composer. */
 export function WorkshopIdeaVisual() {
   return (
-    <div aria-hidden className={BRING_INSET}>
-      <Composer
-        compact
-        prompt="Build a client onboarding tracker where each client sees only their own steps."
-        model={
-          <span className={`px-1 ${MOCK_SECONDARY} ${SOFT}`}>
-            {DEFAULT_MODEL}
-          </span>
-        }
-      />
+    <div
+      aria-hidden
+      className="absolute inset-0"
+      style={{ background: WORKSHOP_BG }}
+    >
+      <div className={BRING_INSET}>
+        <Composer
+          compact
+          prompt="Build a client onboarding tracker where each client sees only their own steps."
+          model={
+            <span className={`px-1 ${MOCK_SECONDARY} ${SOFT}`}>Opus 5.5</span>
+          }
+        />
+      </div>
     </div>
   );
 }
@@ -413,84 +407,96 @@ function Home({
   );
 }
 
-const CLAUDE_NAV = [
-  { icon: <IconPlus />, label: "New" },
-  { icon: <IconSearch />, label: "Search" },
-  { icon: <IconFolder />, label: "Projects" },
-  { icon: <IconApp />, label: "Artifacts" },
-];
-
 /**
- * Claude: a workspace for you and your team. The layout of Claude's own home
- * screen on the same frame as the portal beside it, named in text only. Its
- * sidebar is a light well where the portal's is the firm's brand slab, which
- * is the difference the pair is about.
+ * Claude: a workspace for you and your team. Only the greeting and the prompt
+ * box from Claude's own home screen, set straight on the card with no window
+ * around them.
  */
 export function ClaudeFitVisual() {
   return (
     <div
       aria-hidden
-      className={`mock-edge flex h-full select-none overflow-hidden rounded-t-xl border border-b-0 bg-[var(--mock-window)] ${INK} ${LINE}`}
+      // Padded at the foot so the pair sits above the middle of the space
+      // under the copy, closer to the text it illustrates.
+      className={`flex h-full select-none items-center justify-center pb-24 ${INK}`}
     >
-      <div className="flex w-[160px] shrink-0 flex-col gap-[2px] bg-[var(--mock-well)] px-2.5 py-3 max-md:hidden">
-        {CLAUDE_NAV.map(({ icon, label }, i) => (
-          <span
-            key={label}
-            className={`${ROW} ${i === 0 ? `bg-[var(--mock-well-2)] ${INK}` : "text-[color:var(--mock-nav-rest)]"}`}
-          >
-            <span className="flex shrink-0 items-center [&>svg]:size-[12px]">
-              {icon}
-            </span>
-            {label}
-          </span>
-        ))}
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col px-5 py-4">
-        <Home
-          greeting="Good afternoon"
-          shelf="Recent artifacts"
-          items={["Team tracker", "Project brief"]}
+      {/* Laid out at four fifths of the width and scaled up a quarter, so
+          the pair fills the card on a phone and grows with it up to 400px. */}
+      <div className="flex w-4/5 max-w-[320px] scale-125 flex-col items-center">
+        <p className={`flex items-center gap-2 ${MOCK_TITLE} ${INK}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/comparison/claude-starburst.svg"
+            alt=""
+            className="size-5 shrink-0"
+          />
+          Good afternoon
+        </p>
+        <div
+          className={`mt-4 w-full rounded-[10px] border bg-[var(--mock-well)] px-3 pb-2.5 pt-3 ${LINE}`}
         >
-          <div
-            className={`mt-4 w-full rounded-[10px] border bg-[var(--mock-window)] px-3 pb-2.5 pt-3 ${LINE}`}
-          >
-            <p className={`${MOCK_PRIMARY} ${SOFT}`}>
-              How can I help you today?
-            </p>
-            <div className="mt-5 flex items-center justify-between">
-              <IconPlus className={`size-[12px] ${SOFT}`} />
-              <span className={`${MOCK_SECONDARY} ${SOFT}`}>Opus 5.5</span>
-            </div>
+          <p className={`${MOCK_SECONDARY} ${SOFT}`}>
+            How can I help you today?
+          </p>
+          <div className="mt-5 flex items-center justify-between">
+            <IconPlus className={`size-[12px] ${SOFT}`} />
+            <span className={`${MOCK_SECONDARY} ${SOFT}`}>Opus 5.5</span>
           </div>
-        </Home>
+        </div>
       </div>
     </div>
   );
 }
 
+// One client of the firm, on their own company's apps.
+const PORTAL_CLIENT = {
+  name: "Renee",
+  company: "Harbor & Co.",
+  apps: [
+    { icon: <IconDocuments />, label: "Onboarding" },
+    { icon: <IconFolder />, label: "Project tracker" },
+  ],
+};
+const PORTAL_BRAND = "Brandmages";
+
 /**
- * Assembly: the firm's branded client portal, the same component the
- * solutions pages run, with a named client signed in to their own apps.
+ * Behind the whole Assembly card in "Where each fits", copy included. The
+ * artwork's brightest band sits behind the copy, so a fade of the page's own
+ * near-black over the top keeps the grey body text readable on it.
+ */
+export const ASSEMBLY_FIT_BG =
+  "linear-gradient(to bottom, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.7) 28%, rgba(10, 10, 10, 0) 55%), center / cover no-repeat url(/images/comparison/assembly-fit-bg.webp) #111";
+
+/**
+ * Assembly: the firm's branded client portal as one client sees it, run off
+ * the card's right and bottom edges so it reads as a real screen rather than
+ * a thumbnail of one.
  */
 export function AssemblyFitVisual() {
   return (
-    <BrandedPortalVisual
-      stock={PORTAL_STOCK_CORE}
-      apps={[
-        { icon: <IconDocuments />, label: "Onboarding" },
-        { icon: <IconFolder />, label: "Project tracker" },
-      ]}
-      activeLabel="Home"
-      appHeader={false}
-      navOnPhone={false}
-    >
-      <Home
-        greeting="Welcome back, Renee"
-        shelf="Your apps"
-        items={["Onboarding", "Project tracker"]}
-      >
-        <p className={`mt-2 ${MOCK_SECONDARY} ${SOFT}`}>Harbor &amp; Co.</p>
-      </Home>
-    </BrandedPortalVisual>
+    <div aria-hidden className="relative h-full">
+      {/* Wider than the picture's column so the window's right side passes
+          the card's edge, where the card's frame cuts it. */}
+      <div className="absolute inset-y-0 left-0 -right-[45%]">
+        <BrandedPortalVisual
+          brand={PORTAL_BRAND}
+          stock={PORTAL_STOCK_CORE}
+          apps={PORTAL_CLIENT.apps}
+          activeLabel="Home"
+          appHeader={false}
+          navOnPhone={false}
+        >
+          <Home
+            greeting={`Welcome back, ${PORTAL_CLIENT.name}`}
+            shelf="Your apps"
+            items={PORTAL_CLIENT.apps.map((app) => app.label)}
+          >
+            <p className={`mt-2 ${MOCK_SECONDARY} ${SOFT}`}>
+              {PORTAL_CLIENT.company}
+            </p>
+          </Home>
+        </BrandedPortalVisual>
+      </div>
+    </div>
   );
 }

@@ -11,6 +11,7 @@ import {
 import { SplitHero } from "@/components/comparison/vs-page";
 import { DeepDiveCard } from "@/components/comparison/deep-dive-cards";
 import {
+  ASSEMBLY_FIT_BG,
   AssemblyFitVisual,
   ClaudeFitVisual,
   ClaudeHeroVisual,
@@ -46,7 +47,12 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
  */
 
 /** Section 2 — where each tool fits. Two cards, the brief's words. */
-const WHERE_EACH_FITS: { tool: string; body: string; visual: React.ReactNode }[] = [
+const WHERE_EACH_FITS: {
+  tool: string;
+  body: string;
+  visual: React.ReactNode;
+  background?: string;
+}[] = [
   {
     tool: "Claude",
     body: "Explore ideas, prototype fast, and build tools for you and your team.",
@@ -56,6 +62,7 @@ const WHERE_EACH_FITS: { tool: string; body: string; visual: React.ReactNode }[]
     tool: "Assembly",
     body: "Run apps your clients sign in to, with your brand and your contacts and companies behind them.",
     visual: <AssemblyFitVisual />,
+    background: ASSEMBLY_FIT_BG,
   },
 ];
 
@@ -222,6 +229,7 @@ export default function ClaudeComparisonPage() {
                   dive={{
                     heading: card.tool,
                     body: card.body,
+                    background: card.background,
                     visual: {
                       label: card.tool,
                       description: `Where ${card.tool} fits`,
