@@ -14,7 +14,8 @@ import { getComparisons } from "@/lib/comparisons";
 import { getAppTemplates, getListedEmbeds } from "@/lib/contentful";
 import { getDefinitions } from "@/lib/definitions";
 import { getFeaturePages } from "@/lib/features";
-import { getAuthors, getCategories, getPosts } from "@/lib/ghost";
+import { getAuthors, getCategories, getPosts, getResources } from "@/lib/ghost";
+import { RESOURCES_PATH, resourcePath } from "@/lib/resources";
 import { getOpenRoles } from "@/lib/careers";
 import { getSolutions } from "@/lib/solutions";
 import { getVisibleTemplates } from "@/lib/visible-templates";
@@ -94,6 +95,8 @@ if (IS_LIVE_SITE) EXCLUDED.add("/about");
 const OWNED_BY_CONTENT_SITEMAP = new Set<string>([
   // updatesUrls() lists the changelog, page one included.
   "/updates",
+  // resourceUrls() lists the resources index with its posts.
+  RESOURCES_PATH,
 ]);
 
 // Set at BUILD time by next.config.ts, not read at request time: it stands in as
@@ -310,6 +313,29 @@ export async function blogUrls(): Promise<SitemapUrl[]> {
 }
 
 /**
+ * /resources: the index, then every post tagged #resources in Ghost.
+ *
+ * getPosts() leaves these posts out, so a post moved here leaves
+ * sitemap-blog.xml in the same read that adds it to this one — it is never
+ * listed under both URLs, and its old /blog URL (now a 301) is never listed.
+ */
+export async function resourceUrls(): Promise<SitemapUrl[]> {
+  const posts = await getResources();
+  return [
+    {
+      path: RESOURCES_PATH,
+      lastModified: newestOf(posts),
+      title: "Resources",
+    },
+    ...posts.map((post) => ({
+      path: resourcePath(post.slug),
+      lastModified: post.updatedAt,
+      title: post.title,
+    })),
+  ];
+}
+
+/**
  * The changelog: the listing, then one URL per entry.
  *
  * It used to list /updates?page=2 … ?page=17, which told a crawler where the
@@ -366,7 +392,7 @@ export const DOCS_SITEMAP = `${SITE_URL}/docs/sitemap.xml`;
 export { DOCS_URL };
 
 /**
- * The five content sitemaps. Kept apart from main() because these can be
+ * The content sitemaps. Kept apart from main() because these can be
  * regenerated in a lambda — they only talk to Ghost and Contentful — while main
  * has to be built with the filesystem in reach.
  */
@@ -376,6 +402,11 @@ export const CONTENT_GROUPS: {
   urls: () => Promise<SitemapUrl[]>;
 }[] = [
   { file: "sitemap-blog.xml", heading: "Blog", urls: blogUrls },
+  {
+    file: "sitemap-resources.xml",
+    heading: "Resources",
+    urls: resourceUrls,
+  },
   { file: "sitemap-updates.xml", heading: "Updates", urls: updatesUrls },
   {
     file: "sitemap-definitions.xml",

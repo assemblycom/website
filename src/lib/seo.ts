@@ -162,6 +162,12 @@ export const PAGE_SEO = {
       "Product announcements, notes from the team, and practical guides to building client-facing apps for professional service firms.",
     path: "/blog",
   },
+  resources: {
+    title: "Resources",
+    description:
+      "Guides, tool comparisons, and practical advice for professional service firms running client work.",
+    path: "/resources",
+  },
   updates: {
     title: "Updates",
     description:

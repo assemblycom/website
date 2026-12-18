@@ -31,6 +31,10 @@ export function BlogBrowser({
   page,
   /** Shown above the grid, so it is left out of it until a search narrows things. */
   featuredSlug,
+  /** The section the cards link into. The blog's unless this is /resources. */
+  postPath = "/blog",
+  /** The paginator's accessible name. */
+  pagerLabel = "Blog pages",
 }: {
   posts: PostCard[];
   categories?: Category[];
@@ -38,6 +42,8 @@ export function BlogBrowser({
   basePath: string;
   page: number;
   featuredSlug?: string;
+  postPath?: string;
+  pagerLabel?: string;
 }) {
   const [query, setQuery] = useState("");
   const searching = query.trim().length > 0;
@@ -159,14 +165,18 @@ export function BlogBrowser({
           No posts match {query.trim() ? `“${query.trim()}”` : "that filter"}.
         </p>
       ) : (
-        <PostGrid posts={shown} className="sm:grid-cols-2 lg:grid-cols-3" />
+        <PostGrid
+          posts={shown}
+          postPath={postPath}
+          className="sm:grid-cols-2 lg:grid-cols-3"
+        />
       )}
 
       {!searching && (
         <Pager
           current={page}
           total={total}
-          label="Blog pages"
+          label={pagerLabel}
           hrefFor={(to) => pagePath(basePath, to)}
         />
       )}
