@@ -162,14 +162,16 @@ export function ModelPlanVisual() {
     <div className="relative flex aspect-[4/3] w-full select-none items-center justify-center overflow-hidden rounded-3xl bg-[var(--surface)] px-5 sm:aspect-[5/2]">
       {/* The lift is half of what the open menu hangs below the composer, so
           the pair sits centred on a phone. */}
+      {/* The builder composer's own gradient ring (globals.css v63-*): still
+          at rest, sweeping and brighter on hover, as on /ai-app-builder. */}
       <Composer
-        className="max-w-[560px] -translate-y-[34px] sm:-translate-y-10"
+        className="v63-gradient-border v63-ring-solid v63-spin-on-hover max-w-[560px] -translate-y-[34px] border-transparent sm:-translate-y-10"
         prompt="A client-facing calendar where my team schedules sessions and each client books only their own."
         model={
           <>
             <span
               aria-hidden
-              className={`flex items-center gap-1 rounded-[4px] bg-[var(--mock-well-2)] px-2 py-[6px] ${MOCK_SECONDARY} ${INK}`}
+              className={`flex items-center gap-1 rounded-[4px] bg-[var(--mock-well-2)] px-2 py-[6px] ${MOCK_PRIMARY} ${INK}`}
             >
               {model}
               <IconChevronDown className={`size-[9px] ${SOFT}`} />
@@ -250,17 +252,21 @@ function Composer({
         {prompt}
       </div>
       <div className="mt-4 flex items-center justify-between gap-2.5">
+        {/* A tile the send button's size, so the two ends of the footer
+            read as a pair. */}
         <span
           aria-hidden
-          className={`flex size-6 items-center justify-center rounded-[6px] ${SOFT}`}
+          className={`flex size-6 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${SOFT}`}
         >
-          <IconPlus className="size-[14px]" />
+          <IconPlus className="size-3" />
         </span>
         <span className="relative flex items-center gap-2">
           {model}
           <span
             aria-hidden
-            className="flex size-6 items-center justify-center rounded-[6px] bg-[var(--mock-ink)] text-[color:var(--mock-window)]"
+            // --mock-cta, not --mock-ink: in dark the ink is near-white,
+            // which as a fill glared brighter than anything else in the card.
+            className="flex size-6 items-center justify-center rounded-[6px] bg-[var(--mock-cta)] text-[color:var(--mock-window)]"
           >
             <IconArrowUp className="size-3" />
           </span>
@@ -275,13 +281,6 @@ function Composer({
 /** Where a rail card's screen sits: inset from the sides, centred top to bottom. */
 const BRING_INSET = "absolute inset-x-6 top-1/2 -translate-y-1/2 sm:inset-x-8";
 
-/** A rail card's screen: ends with its content, like the composer in card 3. */
-const BRING_PANEL = `${BRING_INSET} ${WINDOW} p-4 sm:p-5`;
-
-function WindowTitle({ children }: { children: React.ReactNode }) {
-  return <p className={`${MOCK_TITLE} ${INK}`}>{children}</p>;
-}
-
 const IMPORT_STEPS: { label: string; done: boolean }[] = [
   { label: "Files read", done: true },
   { label: "Clients and companies mapped", done: true },
@@ -292,6 +291,9 @@ const IMPORT_STEPS: { label: string; done: boolean }[] = [
 // step that picks up where Claude leaves off.
 const IMPORT_BG =
   "center / cover no-repeat url(/images/comparison/import-app-bg.webp) #111";
+/** Light mode's own artwork for the import card, laid over the dark one. */
+const IMPORT_BG_LIGHT =
+  "center / cover no-repeat url(/images/comparison/import-app-bg-light.webp) #111";
 
 /** Card 1: a Claude Code project dropped into Assembly's import, mid-rebuild. */
 export function ImportAppVisual() {
@@ -301,15 +303,22 @@ export function ImportAppVisual() {
       className="absolute inset-0"
       style={{ background: IMPORT_BG }}
     >
-      <div className={BRING_PANEL}>
+      <div
+        className="absolute inset-0 [[data-theme=dark]_&]:hidden"
+        style={{ background: IMPORT_BG_LIGHT }}
+      />
+      {/* Hugs the list, so the window has no empty run beside the steps. */}
+      <div
+        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-4 py-3.5 ${WINDOW}`}
+      >
         <ul className="flex flex-col gap-3">
           {IMPORT_STEPS.map((step) => (
-            <li key={step.label} className="flex items-center gap-2.5">
+            <li key={step.label} className="flex items-center gap-2">
               {step.done ? (
-                <IconCheckCircle className={`size-[14px] shrink-0 ${INK}`} />
+                <IconCheckCircle className={`size-3 shrink-0 ${INK}`} />
               ) : (
-                <span className="flex size-[14px] shrink-0 items-center justify-center">
-                  <span className="size-[11px] rounded-full border-[1.5px] border-[var(--mock-well-3)] border-t-[var(--mock-ink)] motion-safe:animate-spin" />
+                <span className="flex size-3 shrink-0 items-center justify-center">
+                  <span className="size-[9px] rounded-full border-[1.5px] border-[var(--mock-well-3)] border-t-[var(--mock-ink)] motion-safe:animate-spin" />
                 </span>
               )}
               <span className={`${MOCK_PRIMARY} ${step.done ? INK : SOFT}`}>
@@ -326,12 +335,12 @@ export function ImportAppVisual() {
 /** Card 2: a Claude artifact link, pasted in to be rebuilt. */
 export function RebuildArtifactVisual() {
   return (
-    <div aria-hidden className={BRING_PANEL}>
-      <WindowTitle>Add a Claude artifact</WindowTitle>
+    // Only the link field, on its own: the pasted address is the whole idea.
+    <div aria-hidden className={BRING_INSET}>
       {/* The agency hero's toolbar field (4px, a hairline) with the globe the
           comparison hero's address bar carries. */}
       <div
-        className={`mt-4 flex h-[30px] items-center gap-1.5 rounded-[4px] border bg-[var(--mock-window)] px-2.5 ${MOCK_PRIMARY} ${SOFT} ${LINE}`}
+        className={`flex h-11 items-center gap-2 rounded-[6px] border bg-[var(--mock-window)] px-3.5 ${MOCK_PRIMARY} ${SOFT} ${LINE}`}
       >
         <IconGlobeSolid className="size-4 shrink-0" />
         <span className="truncate">claude.ai/public/artifacts/7f3c2a</span>
