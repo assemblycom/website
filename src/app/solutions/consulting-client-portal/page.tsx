@@ -172,7 +172,7 @@ const CONSULTING_FAQS: FAQEntry[] = [
     question: "Will my clients see my brand or Assembly's?",
     shortQuestion: "Do clients see my brand?",
     answer:
-      "Yours. Your logo and colors come on every plan, and your own domain with the Assembly badge removed starts on Professional.",
+      "Yours. Your logo and colors come on every plan. Your own domain starts on Professional, and removing the Assembly badge starts on Advanced.",
   },
   {
     question: "Can I work with several people at one client company?",

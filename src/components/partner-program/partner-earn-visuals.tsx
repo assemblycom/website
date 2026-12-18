@@ -205,18 +205,23 @@ export function PartnerEarnTour({
   const onScreenRef = useRef(true);
   // With reduced motion the active card's rule is simply full; nothing sweeps.
   const reducedRef = useRef(false);
+  // Once a visitor picks a card the tour stops, so they can read it for as
+  // long as they need.
+  const pickedRef = useRef(false);
   const fills = useRef<(HTMLSpanElement | null)[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
 
   const paint = () => {
     fills.current.forEach((el, i) => {
       if (!el) return;
-      const full = reducedRef.current ? 1 : progressRef.current;
+      const full =
+        reducedRef.current || pickedRef.current ? 1 : progressRef.current;
       el.style.transform = `scaleX(${i === activeRef.current ? full : 0})`;
     });
   };
 
   const activate = (i: number) => {
+    pickedRef.current = true;
     activeRef.current = i;
     progressRef.current = 0;
     paint();
@@ -242,7 +247,7 @@ export function PartnerEarnTour({
     let raf = 0;
     let last = 0;
     const tick = (ts: number) => {
-      if (!onScreenRef.current || document.hidden) {
+      if (pickedRef.current || !onScreenRef.current || document.hidden) {
         // Resume with a fresh delta rather than one leap for the time away.
         last = 0;
       } else {
@@ -293,7 +298,7 @@ export function PartnerEarnTour({
             type="button"
             onClick={() => activate(i)}
             aria-pressed={active === i}
-            className="group block text-left outline-none"
+            className="group block text-left"
           >
             {/* The card's rule doubles as its progress bar. It starts full on the
                 first card so the still, server-rendered frame reads right. */}

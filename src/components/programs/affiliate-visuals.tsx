@@ -8,9 +8,9 @@ import {
 // One commission per paid plan, at 20% of the plan's yearly-billed monthly
 // price, so the amounts match the pricing page.
 const COMMISSIONS: LandingCard[] = [
-  { client: "Northwind Studio", plan: "Professional plan", amount: "+$19.80" },
-  { client: "Halden & Co", plan: "Starter plan", amount: "+$5.80" },
-  { client: "Brightpath Coaching", plan: "Advanced plan", amount: "+$99.80" },
+  { client: "Northwind Studio", plan: "Professional plan", amount: "+$29.80" },
+  { client: "Halden & Co", plan: "Starter plan", amount: "+$7.80" },
+  { client: "Brightpath Coaching", plan: "Advanced plan", amount: "+$79.80" },
 ].map(({ client, plan, amount }) => ({
   key: client,
   badge: "$",
