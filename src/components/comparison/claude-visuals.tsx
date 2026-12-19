@@ -14,14 +14,21 @@ import {
   IconChevronDown,
   IconDocuments,
   IconFolder,
+  IconBookBlank,
+  IconChevronRight,
   IconGlobeSolid,
+  IconMenu,
+  IconMic,
   IconPlus,
+  IconSearch,
 } from "@/components/home/mock-icons";
 import {
   MOCK_BODY,
+  MOCK_MICRO,
   MOCK_PRIMARY,
   MOCK_PRIMARY_STACKED,
   MOCK_SECONDARY,
+  MOCK_SECONDARY_STACKED,
   MOCK_TITLE,
 } from "@/components/ui/mock-type";
 
@@ -100,9 +107,13 @@ function ClaudeChat() {
           className={`flex items-center gap-3 rounded-[10px] bg-[var(--mock-well)] p-2 pr-4 [[data-theme=dark]_&]:bg-[var(--mock-well-2)]`}
         >
           <span
-            className={`flex size-11 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${DARK_TILE}`}
+            className={`flex size-11 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-3)] ${DARK_TILE}`}
           >
-            <IconAssemblyMark className={`size-5 ${SOFT}`} />
+            {/* In light, well-2 and the soft ink washed out against the card's
+                well; dark already reads, so it keeps the soft ink. */}
+            <IconAssemblyMark
+              className={`size-5 ${INK} [[data-theme=dark]_&]:text-[color:var(--mock-ink-soft)]`}
+            />
           </span>
           <span className="flex min-w-0 flex-col gap-1">
             <span className={`truncate ${MOCK_BODY}`}>Onboarding tracker</span>
@@ -243,7 +254,9 @@ function Composer({
 }) {
   return (
     <div
-      className={`relative w-full rounded-2xl border bg-[var(--mock-window)] p-4 shadow-[0_0_0_3px_var(--surface),0_0_0_4px_var(--mock-line)] sm:p-5 ${INK} ${LINE} ${className}`}
+      // The small card's box is tighter and squarer, sized to the card
+      // rather than to the builder's own composer.
+      className={`relative w-full border bg-[var(--mock-window)] shadow-[0_0_0_3px_var(--surface),0_0_0_4px_var(--mock-line)] ${compact ? "rounded-xl p-3 sm:p-3.5" : "rounded-2xl p-4 sm:p-5"} ${INK} ${LINE} ${className}`}
     >
       <div
         aria-hidden
@@ -251,15 +264,20 @@ function Composer({
       >
         {prompt}
       </div>
-      <div className="mt-4 flex items-center justify-between gap-2.5">
+      <div
+        className={`${compact ? "mt-3 justify-end" : "mt-4 justify-between"} flex items-center gap-2.5`}
+      >
         {/* A tile the send button's size, so the two ends of the footer
-            read as a pair. */}
-        <span
-          aria-hidden
-          className={`flex size-6 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${SOFT}`}
-        >
-          <IconPlus className="size-3" />
-        </span>
+            read as a pair. The small card leaves it out: there the prompt is
+            the whole idea. */}
+        {compact ? null : (
+          <span
+            aria-hidden
+            className={`flex size-6 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${SOFT}`}
+          >
+            <IconPlus className="size-3" />
+          </span>
+        )}
         <span className="relative flex items-center gap-2">
           {model}
           <span
@@ -309,19 +327,19 @@ export function ImportAppVisual() {
       />
       {/* Hugs the list, so the window has no empty run beside the steps. */}
       <div
-        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-4 py-3.5 ${WINDOW}`}
+        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-4 py-3 ${WINDOW}`}
       >
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-2.5">
           {IMPORT_STEPS.map((step) => (
-            <li key={step.label} className="flex items-center gap-2">
+            <li key={step.label} className="flex items-center gap-2.5">
               {step.done ? (
-                <IconCheckCircle className={`size-3 shrink-0 ${INK}`} />
+                <IconCheckCircle className={`size-3.5 shrink-0 ${INK}`} />
               ) : (
-                <span className="flex size-3 shrink-0 items-center justify-center">
-                  <span className="size-[9px] rounded-full border-[1.5px] border-[var(--mock-well-3)] border-t-[var(--mock-ink)] motion-safe:animate-spin" />
+                <span className="flex size-3.5 shrink-0 items-center justify-center">
+                  <span className="size-[11px] rounded-full border-[1.5px] border-[var(--mock-well-3)] border-t-[var(--mock-ink)] motion-safe:animate-spin" />
                 </span>
               )}
-              <span className={`${MOCK_PRIMARY} ${step.done ? INK : SOFT}`}>
+              <span className={`${MOCK_TITLE} ${step.done ? INK : SOFT}`}>
                 {step.label}
               </span>
             </li>
@@ -375,81 +393,85 @@ export function WorkshopIdeaVisual() {
 
 // ── Where each fits: one screen per tool ─────────────────────────────────
 
-/** A page thumbnail with its name under it: an artifact, or an app. */
-function Thumb({ name }: { name: string }) {
-  return (
-    <div className={`min-w-0 flex-1 overflow-hidden ${CARD}`}>
-      <div className="flex h-12 flex-col gap-1.5 bg-[var(--mock-well)] px-3 pt-3">
-        <span className="h-1 w-2/3 rounded-full bg-[var(--mock-well-3)]" />
-        <span className="h-1 w-1/2 rounded-full bg-[var(--mock-well-3)]" />
-      </div>
-      <p className={`truncate px-3 py-2.5 ${MOCK_SECONDARY} ${INK}`}>{name}</p>
-    </div>
-  );
-}
 
-/** The centred column both screens open on: a greeting, then a shelf. */
-function Home({
-  greeting,
-  children,
-  shelf,
-  items,
-}: {
-  greeting: string;
-  children?: React.ReactNode;
-  shelf: string;
-  items: string[];
-}) {
-  return (
-    <div className="mx-auto flex w-full max-w-[320px] flex-col items-center pt-6">
-      <p className={`${MOCK_TITLE} ${INK}`}>{greeting}</p>
-      {children}
-      <div className="mt-6 w-full">
-        <p className={`${MOCK_SECONDARY} ${SOFT}`}>{shelf}</p>
-        <div className="mt-2.5 flex gap-2.5">
-          {items.map((item) => (
-            <Thumb key={item} name={item} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+// Claude's own sidebar rows, quiet, so the home screen beside them carries
+// the shot.
+const CLAUDE_NAV = ["New chat", "Chats", "Projects", "Artifacts"];
 
 /**
- * Claude: a workspace for you and your team. Only the greeting and the prompt
- * box from Claude's own home screen, set straight on the card with no window
- * around them.
+ * Claude: a workspace for you and your team. Claude's home screen in a window
+ * of the same make as the Assembly portal beside it: a sidebar, the greeting
+ * and the prompt box, run off the panel's foot.
  */
 export function ClaudeFitVisual() {
   return (
     <div
       aria-hidden
-      // Padded at the foot so the pair sits above the middle of the space
-      // under the copy, closer to the text it illustrates.
-      className={`flex h-full select-none items-center justify-center pb-24 ${INK}`}
+      className={`mock-edge flex h-full select-none overflow-hidden rounded-t-xl border border-b-0 bg-[var(--mock-window)] ${LINE} ${INK}`}
     >
-      {/* Laid out at four fifths of the width and scaled up a quarter, so
-          the pair fills the card on a phone and grows with it up to 400px. */}
-      <div className="flex w-4/5 max-w-[320px] scale-125 flex-col items-center">
-        <p className={`flex items-center gap-2 ${MOCK_TITLE} ${INK}`}>
+      <div
+        className={`flex w-[160px] shrink-0 flex-col gap-[2px] border-r bg-[var(--mock-well-soft)] px-2.5 py-3 max-lg:hidden ${LINE}`}
+      >
+        <span className="flex items-center gap-2 px-2 pb-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/comparison/claude-starburst.svg"
             alt=""
-            className="size-5 shrink-0"
+            className="size-[14px] shrink-0"
           />
-          Good afternoon
-        </p>
-        <div
-          className={`mt-4 w-full rounded-[10px] border bg-[var(--mock-well)] px-3 pb-2.5 pt-3 ${LINE}`}
-        >
-          <p className={`${MOCK_SECONDARY} ${SOFT}`}>
-            How can I help you today?
+          <span className={MOCK_BODY}>Claude</span>
+        </span>
+        {CLAUDE_NAV.map((label) => (
+          <span
+            key={label}
+            className={`rounded-[6px] px-2 py-1.5 ${MOCK_SECONDARY} ${label === "New chat" ? `bg-[var(--mock-well-2)] ${INK}` : SOFT}`}
+          >
+            {label}
+          </span>
+        ))}
+      </div>
+      {/* Centred in the window, as Claude's home screen is. With Assembly in
+          front its right side runs under that window, like a real screen. */}
+      <div className="flex min-w-0 flex-1 justify-center px-8 pt-[18%]">
+        <div className="flex w-full max-w-[440px] flex-col items-center">
+          {/* Claude sets its greeting in a serif; the site loads none, so
+              this takes the system's. */}
+          <p className={`flex items-center gap-2.5 font-serif text-[22px] leading-none ${INK}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/comparison/claude-starburst.svg"
+              alt=""
+              className="size-[22px] shrink-0"
+            />
+            Good afternoon
           </p>
-          <div className="mt-5 flex items-center justify-between">
-            <IconPlus className={`size-[12px] ${SOFT}`} />
-            <span className={`${MOCK_SECONDARY} ${SOFT}`}>Opus 5.5</span>
+          <div
+            className={`mt-5 w-full rounded-[12px] border bg-[var(--mock-raise)] px-3.5 pb-2.5 pt-3 shadow-[0_4px_16px_rgba(16,24,40,0.06)] [[data-theme=dark]_&]:shadow-none ${LINE}`}
+          >
+            <p className={`flex items-center ${MOCK_PRIMARY} ${SOFT}`}>
+              <span className="mr-px inline-block h-[1.1em] w-[1.5px] bg-[var(--mock-ink)] motion-safe:animate-caret" />
+              How can I help you today?
+            </p>
+            <div className="mt-6 flex items-center justify-between">
+              <IconPlus className={`size-[13px] ${INK}`} />
+              <span className={`flex items-center gap-2.5 ${INK}`}>
+                <IconMic className="size-[13px]" />
+                <IconChevronDown className={`-ml-1.5 size-[8px] ${SOFT}`} />
+                <IconWave className="size-[13px]" />
+              </span>
+            </div>
+          </div>
+          {/* Under the box, as Claude lays it out: where the chat lives on
+              the left, the model on the right. */}
+          <div className={`mt-2.5 flex w-full items-center justify-between px-3 ${MOCK_SECONDARY}`}>
+            <span className={`flex items-center gap-1 ${INK}`}>
+              Project or folder
+              <IconChevronDown className={`size-[8px] ${SOFT}`} />
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className={INK}>Opus 5.5</span>
+              <span className={SOFT}>Medium</span>
+            </span>
           </div>
         </div>
       </div>
@@ -457,55 +479,178 @@ export function ClaudeFitVisual() {
   );
 }
 
-// One client of the firm, on their own company's apps.
-const PORTAL_CLIENT = {
-  name: "Renee",
-  company: "Harbor & Co.",
-  apps: [
-    { icon: <IconDocuments />, label: "Onboarding" },
-    { icon: <IconFolder />, label: "Project tracker" },
-  ],
-};
+// One client of the firm, reading the firm's helpdesk in its portal.
+const PORTAL_APPS = [
+  { icon: <IconBookBlank />, label: "Helpdesk" },
+  { icon: <IconDocuments />, label: "Onboarding" },
+  { icon: <IconFolder />, label: "Project tracker" },
+];
 const PORTAL_BRAND = "Brandmages";
 
-/**
- * Behind the whole Assembly card in "Where each fits", copy included. The
- * artwork's brightest band sits behind the copy, so a fade of the page's own
- * near-black over the top keeps the grey body text readable on it.
- */
-export const ASSEMBLY_FIT_BG =
-  "linear-gradient(to bottom, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.7) 28%, rgba(10, 10, 10, 0) 55%), center / cover no-repeat url(/images/comparison/assembly-fit-bg.webp) #111";
+const KICKOFF_STEPS = [
+  "Complete your account details in the portal.",
+  "Share any existing documents we should review.",
+  "Invite teammates who should have access.",
+];
+
+function IconBookmark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinejoin="round"
+    >
+      <path d="M4.5 2.75h7v10.5L8 10.75l-3.5 2.5z" />
+    </svg>
+  );
+}
+
+function IconWave({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.3}
+      strokeLinecap="round"
+    >
+      <path d="M2.5 7v2M5 5v6M8 3v10M11 5.5v5M13.5 7v2" />
+    </svg>
+  );
+}
+
+function IconBulb({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.3}
+      strokeLinecap="round"
+    >
+      <path d="M5.5 9.75a3.75 3.75 0 1 1 5 0c-.5.45-.75 1-.75 1.5h-3.5c0-.5-.25-1.05-.75-1.5zM6.5 13.25h3" />
+    </svg>
+  );
+}
+
+/** The helpdesk app's bar: its own menu button and a resource search. */
+function HelpdeskSearch() {
+  return (
+    <span
+      className={`flex w-[200px] min-w-0 items-center gap-1.5 rounded-[6px] border px-2 py-1.5 ${LINE} ${SOFT}`}
+    >
+      <IconSearch className="size-[11px] shrink-0" />
+      <span className={`min-w-0 flex-1 truncate ${MOCK_SECONDARY}`}>
+        Search resources
+      </span>
+      <span
+        className={`rounded-[3px] bg-[var(--mock-well-2)] px-1 py-0.5 ${MOCK_MICRO}`}
+      >
+        ⌘K
+      </span>
+    </span>
+  );
+}
+
+// The article's own scale, two steps under the shot's other screens so it
+// reads as a page of small print: body at 10.5px with room between lines, and
+// headings one step up in size rather than in weight, since medium reads as
+// bold at this size.
+const ARTICLE_BODY = "text-[10.5px] leading-[1.5]";
+const ARTICLE_HEAD = `mt-2 ${MOCK_PRIMARY_STACKED}`;
+
+/** One helpdesk article, as a client opens it from the portal. */
+function HelpdeskArticle() {
+  return (
+    <div className={`flex flex-col ${INK}`}>
+      <div className="rounded-[8px] bg-[var(--mock-info-bg)] px-4 py-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[16px] leading-[1.25]">Your first week with us</p>
+          <span
+            className={`flex shrink-0 items-center gap-1 rounded-[5px] border bg-[var(--mock-raise)] px-1.5 py-1 ${MOCK_MICRO} ${LINE}`}
+          >
+            <IconBookmark className="size-[10px]" />
+            Save
+          </span>
+        </div>
+        <p className={`mt-1.5 ${MOCK_SECONDARY_STACKED} ${SOFT}`}>
+          A step-by-step walkthrough of what happens during your first week.
+        </p>
+      </div>
+
+      <div className="mt-3.5 flex flex-col gap-1.5 px-1">
+        <p className={ARTICLE_BODY}>
+          Welcome aboard! This guide walks you through your first week, so you
+          always know what comes next.
+        </p>
+        <p className={ARTICLE_HEAD}>Before your kickoff call</p>
+        <ol className={`flex list-decimal flex-col gap-0.5 pl-4 ${ARTICLE_BODY}`}>
+          {KICKOFF_STEPS.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+        <p className={ARTICLE_HEAD}>During the kickoff call</p>
+        <p className={ARTICLE_BODY}>
+          We&apos;ll confirm goals, timelines and who your main point of
+          contact is.
+        </p>
+        <div className="mt-1.5 flex items-start gap-2 rounded-[6px] border-l-2 border-l-[var(--mock-accent-bg)] bg-[var(--mock-info-bg)] px-3 py-2">
+          <IconBulb className="mt-[2px] size-[12px] shrink-0 text-[color:var(--mock-info-fg)]" />
+          <p className={ARTICLE_BODY}>
+            Tip: bring your top three priorities so we can focus on what
+            matters most.
+          </p>
+        </div>
+        <p className={ARTICLE_HEAD}>After the call</p>
+        <p className={ARTICLE_BODY}>
+          You&apos;ll get a summary and next steps here within one business
+          day.
+        </p>
+        <div
+          className={`mt-2 flex items-center justify-between rounded-[6px] border px-3 py-2 ${LINE}`}
+        >
+          <span className="flex flex-col gap-1">
+            <span className={`${MOCK_MICRO} ${SOFT}`}>Next</span>
+            <span className={ARTICLE_BODY}>Onboarding checklist</span>
+          </span>
+          <IconChevronRight className={`size-[12px] ${SOFT}`} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /**
- * Assembly: the firm's branded client portal as one client sees it, run off
- * the card's right and bottom edges so it reads as a real screen rather than
- * a thumbnail of one.
+ * Assembly: the firm's branded client portal as one client sees it, open on
+ * the helpdesk app, run off the panel's foot so it reads as a real screen.
  */
 export function AssemblyFitVisual() {
   return (
-    <div aria-hidden className="relative h-full">
-      {/* Wider than the picture's column so the window's right side passes
-          the card's edge, where the card's frame cuts it. */}
-      <div className="absolute inset-y-0 left-0 -right-[45%]">
-        <BrandedPortalVisual
-          brand={PORTAL_BRAND}
-          stock={PORTAL_STOCK_CORE}
-          apps={PORTAL_CLIENT.apps}
-          activeLabel="Home"
-          appHeader={false}
-          navOnPhone={false}
-        >
-          <Home
-            greeting={`Welcome back, ${PORTAL_CLIENT.name}`}
-            shelf="Your apps"
-            items={PORTAL_CLIENT.apps.map((app) => app.label)}
+    <div aria-hidden className="h-full">
+      <BrandedPortalVisual
+        brand={PORTAL_BRAND}
+        stock={PORTAL_STOCK_CORE}
+        apps={PORTAL_APPS}
+        activeLabel="Helpdesk"
+        navOnPhone={false}
+        // Below md the portal puts its own menu button in this bar, so the
+        // helpdesk's is left out there rather than shown twice.
+        title={
+          <span
+            className={`flex size-[22px] items-center justify-center rounded-[4px] border max-md:hidden ${LINE}`}
           >
-            <p className={`mt-2 ${MOCK_SECONDARY} ${SOFT}`}>
-              {PORTAL_CLIENT.company}
-            </p>
-          </Home>
-        </BrandedPortalVisual>
-      </div>
+            <IconMenu className="size-[11px]" />
+          </span>
+        }
+        headerAction={<HelpdeskSearch />}
+      >
+        <HelpdeskArticle />
+      </BrandedPortalVisual>
     </div>
   );
 }

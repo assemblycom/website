@@ -9,9 +9,8 @@ import {
   type ChecklistRow,
 } from "@/components/comparison/compare-checklist";
 import { SplitHero } from "@/components/comparison/vs-page";
-import { DeepDiveCard } from "@/components/comparison/deep-dive-cards";
+import { PlatformPair, type PlatformPairItem } from "@/components/comparison/platform-pair";
 import {
-  ASSEMBLY_FIT_BG,
   AssemblyFitVisual,
   ClaudeFitVisual,
   ClaudeHeroVisual,
@@ -47,22 +46,16 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
  */
 
 /** Section 2 — where each tool fits. Two cards, the brief's words. */
-const WHERE_EACH_FITS: {
-  tool: string;
-  body: string;
-  visual: React.ReactNode;
-  background?: string;
-}[] = [
+const WHERE_EACH_FITS: [PlatformPairItem, PlatformPairItem] = [
   {
-    tool: "Claude",
+    title: "Claude",
     body: "Explore ideas, prototype fast, and build tools for you and your team.",
-    visual: <ClaudeFitVisual />,
+    window: <ClaudeFitVisual />,
   },
   {
-    tool: "Assembly",
+    title: "Assembly",
     body: "Run apps your clients sign in to, with your brand and your contacts and companies behind them.",
-    visual: <AssemblyFitVisual />,
-    background: ASSEMBLY_FIT_BG,
+    window: <AssemblyFitVisual />,
   },
 ];
 
@@ -217,28 +210,13 @@ export default function ClaudeComparisonPage() {
         <GridRails />
         <GridDivider fullBleed />
 
-        {/* 2. Where each fits — two cards, the page's fairness up front. */}
+        {/* 2. Where each fits — the page's fairness up front. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <SectionHead heading="Two good tools, two different jobs" centered />
-            {/* The comparison pages' deep-dive card, two across. */}
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {WHERE_EACH_FITS.map((card) => (
-                <DeepDiveCard
-                  key={card.tool}
-                  dive={{
-                    heading: card.tool,
-                    body: card.body,
-                    background: card.background,
-                    visual: {
-                      label: card.tool,
-                      description: `Where ${card.tool} fits`,
-                      art: card.visual,
-                    },
-                  }}
-                />
-              ))}
-            </div>
+            <SectionHead heading="Two good tools, two different jobs" />
+            {/* Both products in one panel; pointing at a side brings its
+                window forward. Assembly leads, since it is the page's product. */}
+            <PlatformPair items={WHERE_EACH_FITS} initialFront={1} />
           </Reveal>
         </section>
         <GridDivider />
