@@ -20,10 +20,6 @@ import {
   type StackTool,
 } from "@/components/client-portal/stack-picker";
 import { PhiCoverageTable } from "@/components/enterprise/phi-coverage-table";
-import {
-  PROGRAM_DRAWINGS,
-  type ProgramDrawing,
-} from "@/components/enterprise/program-drawings";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL, TRUST_CENTER_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
@@ -117,20 +113,17 @@ const STACK_TOOLS: StackTool[] = [
 ];
 
 /** Section 4's three programs — what the client experience becomes per industry. */
-const PROGRAMS: { title: string; drawing: ProgramDrawing; body: string }[] = [
+const PROGRAMS: { title: string; body: string }[] = [
   {
     title: "Client onboarding",
-    drawing: "onboarding",
     body: "A guided onboarding flow that collects documents, signatures, and approvals in the right order.",
   },
   {
     title: "Partner program",
-    drawing: "partner",
     body: "A partner review process with its own forms, status tracking, and support requests.",
   },
   {
     title: "Patient intake",
-    drawing: "intake",
     body: "A patient intake flow and messaging experience designed around each visit.",
   },
 ];
@@ -147,7 +140,6 @@ const CAPITAL_ONE: CustomerStory = {
     { value: "2x", label: "faster partner onboarding" },
     { value: "4 apps", label: "Messages, Forms, Contracts, Helpdesk" },
   ],
-  intro: "Ready-made apps plus custom development, for 1,100+ hotel partners.",
   href: "/customers/capital-one-luxury-travel",
   linkLabel: "Read the full story",
 };
@@ -282,14 +274,10 @@ export default function EnterprisePage() {
             </div>
           </div>
 
-          {/* The solutions pages' tray at their height (304px, 439px from md):
-              the shot is anchored at the top and runs past the window's foot. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
-            <div className="relative mx-auto h-[280px] max-w-[1040px] overflow-hidden rounded-t-xl md:h-[391px]">
-              <div className="absolute inset-x-0 top-0 md:h-[460px]">
-                <EnterpriseHeroVisual />
-              </div>
-            </div>
+          {/* The solutions pages' tray: the toggle at its head, and the shot
+              anchored under it running past the tray's foot. */}
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 pt-5 md:mt-16 md:px-12 md:pt-8">
+            <EnterpriseHeroVisual />
           </div>
         </div>
       </section>
@@ -305,7 +293,7 @@ export default function EnterprisePage() {
               heading="Stop choosing between build versus buy"
               body="The platform comes ready. Your solutions architect builds what's unique to your business."
             />
-            <div className="mt-10 rounded-3xl bg-[var(--surface)] p-4 md:p-10">
+            <div className="mt-10 overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pt-4 md:px-12 md:pt-8">
               <BuildBuyMap />
             </div>
             <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -341,29 +329,23 @@ export default function EnterprisePage() {
               heading="Make the whole client experience your own"
               body="From onboarding to messaging, shape every step around how your clients work with you. Your solutions architect builds it with you. Your team keeps building with the AI app builder."
             />
-            {/* Open columns split by hairlines, a drawing over each program.
+            {/* Open columns split by hairlines, one per program.
                 The row runs out to the rails and ends on the section's own
                 divider, so its rules meet the page grid. */}
             <ul
               className={`-mx-6 mt-10 grid grid-cols-1 border-t md:-mx-10 md:grid-cols-3 ${GRID_LINE}`}
             >
-              {PROGRAMS.map((p) => {
-                const Drawing = PROGRAM_DRAWINGS[p.drawing];
-                return (
-                  <li
-                    key={p.title}
-                    className={`px-6 py-10 md:px-10 md:py-12 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0 ${GRID_LINE}`}
-                  >
-                    <div className="flex h-[140px] items-center justify-center">
-                      <Drawing />
-                    </div>
-                    <h3 className="mt-10 text-lg text-foreground">{p.title}</h3>
-                    <p className="mt-1.5 text-pretty text-muted-foreground">
-                      {p.body}
-                    </p>
-                  </li>
-                );
-              })}
+              {PROGRAMS.map((p) => (
+                <li
+                  key={p.title}
+                  className={`px-6 py-10 md:px-10 md:py-12 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0 ${GRID_LINE}`}
+                >
+                  <h3 className="text-lg text-foreground">{p.title}</h3>
+                  <p className="mt-1.5 text-pretty text-muted-foreground">
+                    {p.body}
+                  </p>
+                </li>
+              ))}
             </ul>
           </Reveal>
         </section>
@@ -378,7 +360,7 @@ export default function EnterprisePage() {
         />
 
         {/* 6. Customer proof — the site's featured-story block, as the other
-            pages run it, with the brief's line as its intro. */}
+            pages run it. */}
         <Testimonials story={CAPITAL_ONE} />
         <GridDivider />
 

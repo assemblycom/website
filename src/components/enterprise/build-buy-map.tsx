@@ -1,22 +1,53 @@
-import { MOCK_MICRO, MOCK_SECONDARY } from "@/components/ui/mock-type";
+import { BrandedPortalVisual } from "@/components/ai-app-builder/branded-portal-visual";
+import { WINDOW_LIFT } from "@/components/enterprise/parts";
+import {
+  IconCard,
+  IconChat,
+  IconChecks,
+  IconClipboard,
+  IconFile,
+  IconHome,
+  IconHouse,
+} from "@/components/home/mock-icons";
+import {
+  MOCK_BODY,
+  MOCK_PRIMARY,
+  MOCK_SECONDARY,
+} from "@/components/ui/mock-type";
 
 // ─────────────────────────────────────────────────────────────────────────
-// V2 — THE ORGANIZATION MAP. The page's one net-new visual, carrying the
-// build-vs-buy argument in a single picture: the platform comes ready (the
-// outer frame), and the solutions architect builds what's unique (the arrow
-// into the custom app cards). Each block shows only its label and its card
-// line — no feature lists, per the brief's ban.
+// BUILD VS. BUY, drawn the way /client-portal draws its argument: a real
+// portal screen on the grey tray, running off the tray's foot, rather than a
+// boxed diagram with labels about the boxes.
 //
-// The parent demo brand for portal.[demo brand].com is still undecided
-// (Vivienne), so the address shows a neutral placeholder until then.
+// The section's two halves are both in the one screen. The portal's stock
+// rows are what "comes ready"; the three apps under them are what the
+// solutions architect built for this business, with one of them open. The legend cards under the tray
+// name the same three things in words.
 // ─────────────────────────────────────────────────────────────────────────
 
-const DEMO_HOST = "portal.yourbrand.com";
-const SURFACE_CHIPS = ["Clients", "Partners", "Patients"];
-const APP_CARDS = [
-  "Client onboarding",
-  "Partner property review",
-  "Patient intake",
+const LINE = "border-[var(--mock-line)]";
+const INK = "text-[color:var(--mock-ink)]";
+const INK_SOFT = "text-[color:var(--mock-ink-soft)]";
+
+/** What every portal has on day one. */
+const READY = [
+  { icon: <IconHome />, label: "Home" },
+  { icon: <IconChat />, label: "Messages" },
+  { icon: <IconFile />, label: "Files" },
+  { icon: <IconCard />, label: "Billing" },
+];
+
+/** What the architect built for this business. The last one is open. */
+const BUILT = [
+  { icon: <IconChecks />, label: "Client onboarding" },
+  { icon: <IconHouse />, label: "Partner review" },
+  { icon: <IconClipboard />, label: "Patient intake" },
+];
+
+const FIELDS = [
+  { label: "Insurance provider", value: "Blue Shield PPO" },
+  { label: "Member ID", value: "XWB 4471 0923" },
 ];
 
 /** A compass, no face — the architect's mark. */
@@ -38,94 +69,57 @@ export function Compass({ className = "" }: { className?: string }) {
   );
 }
 
-function AppCard({ label }: { label: string }) {
+/** The open custom app: a short intake form, centred in its pane. */
+function PatientIntake() {
   return (
-    <div className="rounded-lg border border-[var(--mock-line)] bg-background px-3 py-2.5">
-      <div className={`${MOCK_SECONDARY} text-foreground`}>{label}</div>
+    <div className="mx-auto flex w-full max-w-[520px] flex-col gap-3.5 pt-2">
+      {FIELDS.map((field) => (
+        <div key={field.label}>
+          <p className={`${MOCK_SECONDARY} ${INK_SOFT}`}>{field.label}</p>
+          <div
+            className={`mt-1.5 rounded-md border px-3 py-2 ${MOCK_PRIMARY} ${INK} ${LINE}`}
+          >
+            {field.value}
+          </div>
+        </div>
+      ))}
+      <div>
+        <p className={`${MOCK_SECONDARY} ${INK_SOFT}`}>Photo ID</p>
+        <div
+          className={`mt-1.5 rounded-md border border-dashed px-3 py-2 ${MOCK_PRIMARY} ${INK_SOFT} ${LINE}`}
+        >
+          Upload
+        </div>
+      </div>
     </div>
   );
 }
 
-export function BuildBuyMap({ className = "" }: { className?: string }) {
+export function BuildBuyMap() {
   return (
-    <div
-      className={`overflow-hidden rounded-xl border border-[var(--mock-line)] bg-background ${className}`}
-    >
-      {/* Browser chrome: the platform's address and the three audiences one
-          client experience serves. */}
-      <div className="flex items-center gap-3 border-b border-[var(--mock-line)] px-4 py-3">
-        <div className="flex gap-1.5" aria-hidden>
-          <span className="size-2.5 rounded-full bg-foreground/10" />
-          <span className="size-2.5 rounded-full bg-foreground/10" />
-          <span className="size-2.5 rounded-full bg-foreground/10" />
-        </div>
-        <div
-          className={`flex-1 truncate rounded-md bg-muted/60 px-3 py-1.5 text-center ${MOCK_SECONDARY} text-muted-foreground`}
-        >
-          {DEMO_HOST}
-        </div>
-      </div>
-
-      <div className="p-5 md:p-7">
-        <div className="flex items-center justify-between gap-3">
-          <span className={`${MOCK_SECONDARY} font-medium text-foreground`}>
-            Your platform
-          </span>
-          <ul className="flex flex-wrap gap-1.5">
-            {SURFACE_CHIPS.map((chip) => (
-              <li
-                key={chip}
-                className={`rounded-full border border-[var(--mock-line)] bg-background px-2.5 py-1 ${MOCK_MICRO} text-muted-foreground`}
-              >
-                {chip}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* The build. Architect on the left, the custom app cards on the
-            right, an arrow labelled "Builds with you" between them. Stacks on
-            a phone, where the arrow turns to point down. */}
-        <div className="mt-5 grid grid-cols-1 items-center gap-4 md:grid-cols-[auto_1fr] md:gap-6">
-          <div className="flex items-center gap-3 rounded-xl border border-[var(--mock-line)] bg-background px-4 py-3 md:flex-col md:items-start md:px-5 md:py-5">
-            <span className="flex size-10 items-center justify-center rounded-full border border-[var(--mock-line)] text-foreground">
-              <Compass className="size-5" />
-            </span>
-            <span className={`${MOCK_SECONDARY} font-medium text-foreground`}>
-              Your solutions
-              <br className="hidden md:inline" /> architect
-            </span>
-          </div>
-
-          <div className="relative">
-            <div
-              className={`mb-2 flex items-center gap-2 ${MOCK_MICRO} uppercase tracking-wide text-muted-foreground`}
-            >
-              <span aria-hidden className="hidden md:inline">
-                &larr;
-              </span>
-              <span aria-hidden className="md:hidden">
-                &uarr;
-              </span>
-              Builds with you
-            </div>
-            <div className={`mb-2 ${MOCK_SECONDARY} text-foreground`}>
-              Custom applications for your business
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {APP_CARDS.map((label) => (
-                <AppCard key={label} label={label} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* The base band every block sits on. */}
+    // The window runs past the tray's foot, the solutions heroes' crop. The
+    // frame leaves room at the sides and top for the window's shadow.
+    <div className="relative -mx-4 h-[340px] overflow-hidden md:mx-auto md:h-[420px] md:max-w-[1088px]">
       <div
-        className={`border-t border-[var(--mock-line)] bg-[var(--surface-2)] px-5 py-3 text-center ${MOCK_MICRO} uppercase tracking-wide text-muted-foreground md:px-7`}
+        className={`absolute inset-x-4 top-4 h-[400px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
       >
-        Powered by Assembly
+        <BrandedPortalVisual
+          brand="Your brand"
+          stock={READY}
+          apps={BUILT}
+          // One even list, like the hero's portal: the extra break above the
+          // built apps read as stray spacing rather than as a second group.
+          appsBreak={false}
+          navOnPhone={false}
+          title={<span className={MOCK_BODY}>Patient intake</span>}
+          headerAction={
+            <span className={`whitespace-nowrap ${MOCK_SECONDARY} ${INK_SOFT}`}>
+              Step 2 of 3
+            </span>
+          }
+        >
+          <PatientIntake />
+        </BrandedPortalVisual>
       </div>
     </div>
   );
