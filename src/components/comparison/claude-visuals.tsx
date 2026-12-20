@@ -17,7 +17,6 @@ import {
   IconBookBlank,
   IconChevronRight,
   IconGlobeSolid,
-  IconMenu,
   IconMic,
   IconPlus,
   IconSearch,
@@ -89,7 +88,7 @@ function ClaudeChat() {
       </div>
       <div className="mt-5 flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
         <p
-          className={`max-w-[85%] self-end rounded-[10px] bg-[var(--mock-well-2)] px-4 py-2.5 ${MOCK_BODY} ${DARK_TILE}`}
+          className={`max-w-[85%] self-end rounded-[10px] bg-[var(--mock-well-3)] px-4 py-2.5 ${MOCK_BODY} ${DARK_TILE}`}
         >
           Build an onboarding tracker in{" "}
           <span className="text-[color:var(--mock-info-fg)]">@Assembly</span>{" "}
@@ -104,10 +103,10 @@ function ClaudeChat() {
         {/* No outline: the fill alone sets it off the thread. Light needs that
             fill to be a well, since --mock-window is the thread's own tone. */}
         <div
-          className={`flex items-center gap-3 rounded-[10px] bg-[var(--mock-well)] p-2 pr-4 [[data-theme=dark]_&]:bg-[var(--mock-well-2)]`}
+          className={`flex items-center gap-3 rounded-[10px] bg-[var(--mock-well-2)] p-2 pr-4`}
         >
           <span
-            className={`flex size-11 shrink-0 items-center justify-center rounded-[6px] bg-[var(--mock-well-3)] ${DARK_TILE}`}
+            className={`flex size-11 shrink-0 items-center justify-center rounded-[6px] border border-[var(--mock-line)] bg-[var(--mock-raise)] [[data-theme=dark]_&]:border-transparent ${DARK_TILE}`}
           >
             {/* In light, well-2 and the soft ink washed out against the card's
                 well; dark already reads, so it keeps the soft ink. */}
@@ -128,7 +127,7 @@ function ClaudeChat() {
           start in Assembly". No outline, like the artifact card above it.
           Phones show only the top of the card, which cut the composer in
           half, so it is left out below lg. */}
-      <div className="mt-4 shrink-0 rounded-[10px] max-lg:hidden bg-[var(--mock-well)] p-3 [[data-theme=dark]_&]:bg-[var(--mock-well-2)]">
+      <div className="mt-4 shrink-0 rounded-[10px] max-lg:hidden bg-[var(--mock-well-2)] p-3">
         <span className={`flex items-center ${MOCK_BODY} ${SOFT}`}>
           <span className="mr-px inline-block h-[1.1em] w-[1.5px] bg-[var(--mock-ink)] motion-safe:animate-caret" />
           Reply to Claude
@@ -185,7 +184,7 @@ export function ModelPlanVisual() {
               className={`flex items-center gap-1 rounded-[4px] bg-[var(--mock-well-2)] px-2 py-[6px] ${MOCK_PRIMARY} ${INK}`}
             >
               {model}
-              <IconChevronDown className={`size-[9px] ${SOFT}`} />
+              <IconCaretDown className={`size-[9px] ${SOFT}`} />
             </span>
             <ModelMenu selected={model} onSelect={setModel} />
           </>
@@ -275,7 +274,7 @@ function Composer({
             aria-hidden
             className={`flex size-6 items-center justify-center rounded-[6px] bg-[var(--mock-well-2)] ${SOFT}`}
           >
-            <IconPlus className="size-3" />
+            <IconAddPlus className="size-[11px]" />
           </span>
         )}
         <span className="relative flex items-center gap-2">
@@ -301,8 +300,8 @@ const BRING_INSET = "absolute inset-x-6 top-1/2 -translate-y-1/2 sm:inset-x-8";
 
 const IMPORT_STEPS: { label: string; done: boolean }[] = [
   { label: "Files read", done: true },
-  { label: "Clients and companies mapped", done: true },
-  { label: "Rebuilding on Assembly", done: false },
+  { label: "Clients mapped", done: true },
+  { label: "Rebuilding", done: false },
 ];
 
 // The same teal band as the hero's backdrop, so the import card reads as the
@@ -311,7 +310,7 @@ const IMPORT_BG =
   "center / cover no-repeat url(/images/comparison/import-app-bg.webp) #111";
 /** Light mode's own artwork for the import card, laid over the dark one. */
 const IMPORT_BG_LIGHT =
-  "center / cover no-repeat url(/images/comparison/import-app-bg-light.webp) #111";
+  "center / cover no-repeat url(/images/comparison/import-app-bg-light-v2.webp) #111";
 
 /** Card 1: a Claude Code project dropped into Assembly's import, mid-rebuild. */
 export function ImportAppVisual() {
@@ -325,13 +324,15 @@ export function ImportAppVisual() {
         className="absolute inset-0 [[data-theme=dark]_&]:hidden"
         style={{ background: IMPORT_BG_LIGHT }}
       />
-      {/* Hugs the list, so the window has no empty run beside the steps. */}
+      {/* Hugs the list, so the window has no empty run beside the steps. The
+          double outline is the workshop card's composer's, so the two rail
+          screens read as one family. */}
       <div
-        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-4 py-3 ${WINDOW}`}
+        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-3 py-2.5 shadow-[0_0_0_3px_var(--surface),0_0_0_4px_var(--mock-line)] ${WINDOW}`}
       >
         <ul className="flex flex-col gap-2.5">
           {IMPORT_STEPS.map((step) => (
-            <li key={step.label} className="flex items-center gap-2.5">
+            <li key={step.label} className="flex items-center gap-2">
               {step.done ? (
                 <IconCheckCircle className={`size-3.5 shrink-0 ${INK}`} />
               ) : (
@@ -368,7 +369,7 @@ export function RebuildArtifactVisual() {
 }
 
 const WORKSHOP_BG =
-  "center / cover no-repeat url(/images/comparison/workshop-idea-bg.webp) #111";
+  "center / cover no-repeat url(/images/comparison/workshop-idea-bg-v2.webp) #111";
 
 /** Card 3: a prompt shaped in Claude, pasted whole into Assembly's composer. */
 export function WorkshopIdeaVisual() {
@@ -417,9 +418,8 @@ export function ClaudeFitVisual() {
           <img
             src="/images/comparison/claude-starburst.svg"
             alt=""
-            className="size-[14px] shrink-0"
+            className="size-[16px] shrink-0"
           />
-          <span className={MOCK_BODY}>Claude</span>
         </span>
         {CLAUDE_NAV.map((label) => (
           <span
@@ -446,19 +446,17 @@ export function ClaudeFitVisual() {
             Good afternoon
           </p>
           <div
-            className={`mt-5 w-full rounded-[12px] border bg-[var(--mock-raise)] px-3.5 pb-2.5 pt-3 shadow-[0_4px_16px_rgba(16,24,40,0.06)] [[data-theme=dark]_&]:shadow-none ${LINE}`}
+            className={`mt-5 w-full rounded-[12px] border bg-[var(--mock-raise)] px-3 pb-2 pt-2.5 shadow-[0_4px_16px_rgba(16,24,40,0.06)] [[data-theme=dark]_&]:shadow-none ${LINE}`}
           >
-            <p className={`flex items-center ${MOCK_PRIMARY} ${SOFT}`}>
-              <span className="mr-px inline-block h-[1.1em] w-[1.5px] bg-[var(--mock-ink)] motion-safe:animate-caret" />
+            <p className={`flex items-center ${MOCK_PRIMARY_STACKED} ${SOFT}`}>
+              {/* Raised a pixel: the font sits its capitals above the middle
+                  of its line box, so a box-centred caret hung low. */}
+              <span className="mr-px inline-block h-[1em] w-[1.5px] -translate-y-px bg-[var(--mock-ink)] motion-safe:animate-caret" />
               How can I help you today?
             </p>
-            <div className="mt-6 flex items-center justify-between">
-              <IconPlus className={`size-[13px] ${INK}`} />
-              <span className={`flex items-center gap-2.5 ${INK}`}>
-                <IconMic className="size-[13px]" />
-                <IconChevronDown className={`-ml-1.5 size-[8px] ${SOFT}`} />
-                <IconWave className="size-[13px]" />
-              </span>
+            <div className={`mt-4 flex items-center justify-between ${INK}`}>
+              <IconPlus className="size-[13px]" />
+              <IconMic className="size-[13px]" />
             </div>
           </div>
           {/* Under the box, as Claude lays it out: where the chat lives on
@@ -493,6 +491,24 @@ const KICKOFF_STEPS = [
   "Invite teammates who should have access.",
 ];
 
+// The builder composer's own glyphs, from the design system (Plus, CaretDown),
+// so this prompt box carries the same marks as the real one.
+function IconAddPlus({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} fill="currentColor">
+      <path d="M10.688 2.188a.935.935 0 0 0-.938-.938.935.935 0 0 0-.937.938v6.874H1.936A.935.935 0 0 0 1 10c0 .52.418.938.938.938h6.875v6.874c0 .52.417.938.937.938s.938-.418.938-.937v-6.875h6.874c.52 0 .938-.418.938-.938a.935.935 0 0 0-.937-.937h-6.875z" />
+    </svg>
+  );
+}
+
+function IconCaretDown({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} fill="currentColor">
+      <path d="M3.252 6c-.504 0-.96.305-1.156.773a1.24 1.24 0 0 0 .273 1.36l6.25 6.25a1.25 1.25 0 0 0 1.77 0l6.25-6.25A1.251 1.251 0 0 0 15.752 6z" />
+    </svg>
+  );
+}
+
 function IconBookmark({ className }: { className?: string }) {
   return (
     <svg
@@ -504,21 +520,6 @@ function IconBookmark({ className }: { className?: string }) {
       strokeLinejoin="round"
     >
       <path d="M4.5 2.75h7v10.5L8 10.75l-3.5 2.5z" />
-    </svg>
-  );
-}
-
-function IconWave({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.3}
-      strokeLinecap="round"
-    >
-      <path d="M2.5 7v2M5 5v6M8 3v10M11 5.5v5M13.5 7v2" />
     </svg>
   );
 }
@@ -568,7 +569,7 @@ const ARTICLE_HEAD = `mt-2 ${MOCK_PRIMARY_STACKED}`;
 function HelpdeskArticle() {
   return (
     <div className={`flex flex-col ${INK}`}>
-      <div className="rounded-[8px] bg-[var(--mock-info-bg)] px-4 py-3.5">
+      <div className="rounded-[4px] bg-[var(--mock-info-bg)] px-4 py-3.5">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[16px] leading-[1.25]">Your first week with us</p>
           <span
@@ -599,7 +600,7 @@ function HelpdeskArticle() {
           We&apos;ll confirm goals, timelines and who your main point of
           contact is.
         </p>
-        <div className="mt-1.5 flex items-start gap-2 rounded-[6px] border-l-2 border-l-[var(--mock-accent-bg)] bg-[var(--mock-info-bg)] px-3 py-2">
+        <div className="mt-1.5 flex items-start gap-2 rounded-[4px] bg-[var(--mock-info-bg)] px-3 py-2">
           <IconBulb className="mt-[2px] size-[12px] shrink-0 text-[color:var(--mock-info-fg)]" />
           <p className={ARTICLE_BODY}>
             Tip: bring your top three priorities so we can focus on what
@@ -638,15 +639,9 @@ export function AssemblyFitVisual() {
         apps={PORTAL_APPS}
         activeLabel="Helpdesk"
         navOnPhone={false}
-        // Below md the portal puts its own menu button in this bar, so the
-        // helpdesk's is left out there rather than shown twice.
-        title={
-          <span
-            className={`flex size-[22px] items-center justify-center rounded-[4px] border max-md:hidden ${LINE}`}
-          >
-            <IconMenu className="size-[11px]" />
-          </span>
-        }
+        // No title: the bar carries only the search. Phones still get the
+        // portal's own menu button here.
+        title={null}
         headerAction={<HelpdeskSearch />}
       >
         <HelpdeskArticle />

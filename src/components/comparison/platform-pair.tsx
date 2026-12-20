@@ -79,7 +79,7 @@ export function PlatformPair({
                 key={item.title}
                 aria-hidden
                 onPointerEnter={() => setFront(i)}
-                className="absolute bottom-0 transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+                className="absolute bottom-0 transition-[transform,filter] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
                 style={{
                   top: INSET_PX,
                   width: WINDOW_W,
@@ -88,6 +88,9 @@ export function PlatformPair({
                   // The one behind drops a step, so the pair reads as one in
                   // front of the other rather than two cut to fit.
                   transform: `translateY(${isFront ? 0 : 12}px)`,
+                  // A light blur on the one behind keeps the eye on the one in
+                  // front without hiding what the other product is.
+                  filter: `blur(${isFront ? 0 : 1}px)`,
                 }}
               >
                 {item.window}
