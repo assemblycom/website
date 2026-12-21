@@ -43,9 +43,9 @@ export function McpIcon() {
  * reads the same here as on the other pages.
  */
 // Below lg the tile sits inside a pill, so it drops its own border and box
-// and the pill carries the white.
+// and the pill carries the ground.
 const TILE =
-  "flex size-7 shrink-0 items-center justify-center rounded-full lg:size-8 lg:rounded-lg lg:border lg:border-border lg:bg-white [[data-theme=dark]_&]:lg:bg-[#ededed]";
+  "flex size-5 shrink-0 items-center justify-center lg:size-8 lg:rounded-lg lg:border lg:border-border lg:bg-white [[data-theme=dark]_&]:lg:bg-[#ededed]";
 
 export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
   return (
@@ -57,14 +57,14 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
       {tools.map(({ initials, name, logo, icon }) => (
         <li
           key={name}
-          // The hairline is what holds the pill: white on the section's
-          // #fafafa tint has no edge of its own.
-          className="flex min-w-0 items-center gap-2 rounded-full border border-border bg-white py-1.5 pl-1.5 pr-4 [[data-theme=dark]_&]:bg-white/10 lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 [[data-theme=dark]_&]:lg:bg-transparent"
+          // The site's chip (the customers filter, the why-Assembly tags):
+          // rounded-full, border-border on bg-background, text-sm, py-1.5.
+          className="flex min-w-0 items-center gap-2 rounded-full border border-border bg-background py-1.5 pl-2 pr-3.5 lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
         >
           {icon ? (
             <span className={`${TILE} text-[#101114]`}>{icon}</span>
           ) : logo ? (
-            <span className={`${TILE} p-1.5`}>
+            <span className={`${TILE} p-0.5 lg:p-1.5`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/images/logos/${logo}`}
@@ -77,7 +77,9 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
               {initials}
             </span>
           )}
-          <span className="truncate text-[15px] text-foreground">{name}</span>
+          <span className="truncate text-sm text-foreground lg:text-[15px]">
+            {name}
+          </span>
         </li>
       ))}
     </ul>
