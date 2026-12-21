@@ -383,7 +383,7 @@ export default function EnterprisePage() {
         <GridRails />
         {/* 8. FAQ. */}
         <FAQ
-          heading="Questions about an enterprise client portal"
+          heading="Frequently asked questions"
           items={ENTERPRISE_FAQS}
           variant="divided"
           dottedRules
