@@ -23,8 +23,8 @@ const BODY = "mt-3 max-w-sm text-pretty text-muted-foreground";
 /**
  * Two products, two columns of copy, one shared panel. Pointing at either
  * side, its copy or its window, brings that window to the front and steps the
- * other one back. Below `md` there is no room to overlap, so each window sits
- * in its own panel under its copy.
+ * other one back. Below `lg` the overlap squeezes both windows and the copy
+ * into a tablet's width, so each window sits in its own panel under its copy.
  */
 export function PlatformPair({
   items,
@@ -38,20 +38,22 @@ export function PlatformPair({
 
   return (
     <div className="mt-12">
-      {/* Phones: copy, then its window in its own panel, twice. */}
-      <div className="flex flex-col gap-12 md:hidden">
+      {/* Phones and tablets: copy, then its window in its own panel, twice. */}
+      <div className="flex flex-col gap-12 lg:hidden">
         {items.map((item) => (
           <div key={item.title}>
             <h3 className="type-h4 text-balance leading-[1.25]">{item.title}</h3>
             <p className={BODY}>{item.body}</p>
             <div className="mt-6 h-[300px] overflow-hidden rounded-3xl bg-[var(--surface)] px-5 pt-5 sm:h-[360px]">
-              {item.window}
+              {/* Faded at the foot, on the window rather than the panel, so the
+                  screen runs out softly instead of being sliced by the card. */}
+              <div className="mock-foot-fade h-full">{item.window}</div>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         {/* The first column sits on the heading's edge; the second starts
             where its window does. */}
         <div
@@ -71,7 +73,7 @@ export function PlatformPair({
           ))}
         </div>
 
-        <div className="relative h-[440px] overflow-hidden rounded-3xl bg-[var(--surface)] lg:h-[500px]">
+        <div className="relative h-[500px] overflow-hidden rounded-3xl bg-[var(--surface)]">
           {items.map((item, i) => {
             const isFront = front === i;
             return (

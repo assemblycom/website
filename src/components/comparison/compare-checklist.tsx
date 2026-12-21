@@ -92,8 +92,10 @@ export function CompareChecklist({
         <caption className="sr-only">{caption}</caption>
         <colgroup>
           <col />
-          <col className="w-[84px] md:w-[180px]" />
-          <col className="w-[84px] md:w-[180px]" />
+          {/* Narrow on phones so the feature names get the width: at 84px
+              each they wrapped one word to a line. */}
+          <col className="w-[68px] md:w-[180px]" />
+          <col className="w-[68px] md:w-[180px]" />
         </colgroup>
         <thead className="bg-muted [[data-theme=dark]_&]:bg-white/[0.04]">
           <tr>
@@ -122,7 +124,7 @@ export function CompareChecklist({
             <tr key={row.label} className={`border-t ${GRID_LINE}`}>
               <th
                 scope="row"
-                className="py-3.5 pl-4 pr-3 text-[15px] font-normal leading-snug text-foreground md:py-4 md:pl-8"
+                className="py-3.5 pl-4 pr-2 text-[14px] font-normal leading-snug text-foreground md:py-4 md:pl-8 md:pr-3 md:text-[15px]"
               >
                 {row.label}
               </th>
