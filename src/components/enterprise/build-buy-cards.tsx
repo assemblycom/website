@@ -32,7 +32,6 @@ import {
 const LINE = "border-[var(--mock-line)]";
 const INK = "text-[color:var(--mock-ink)]";
 const INK_SOFT = "text-[color:var(--mock-ink-soft)]";
-const PANEL = `rounded-xl border bg-[var(--mock-window)] ${LINE}`;
 const MOVE =
   "motion-safe:transition-all motion-safe:duration-500 motion-safe:ease-out";
 
@@ -43,7 +42,7 @@ const MOVE =
 function PlatformVisual() {
   return (
     <div
-      className={`w-full max-w-[280px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_62%,transparent)] ${PANEL} ${PORTAL_BRAND_VARS} ${MOVE} group-hover/card:-translate-y-1`}
+      className={`w-full max-w-[280px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_62%,transparent)] rounded-xl bg-[var(--mock-window)] ${PORTAL_BRAND_VARS} ${MOVE} group-hover/card:-translate-y-1`}
     >
       <div className="flex flex-col gap-3 px-4 pb-8 pt-4 md:pb-14">
         <div className="flex items-center gap-2">
