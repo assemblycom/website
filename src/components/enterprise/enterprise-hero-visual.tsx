@@ -513,6 +513,7 @@ export function EnterpriseHeroVisual() {
               melt={false}
               sideButtons={false}
               squareFoot
+              statusBar
               screenBg="bg-[var(--mock-window)]"
             >
               {/* The phone is the frame, so the window's own border and
