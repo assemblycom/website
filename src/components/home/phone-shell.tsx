@@ -75,7 +75,7 @@ export function PhoneShell({
           {/* Status bar carrying the dynamic island, so the mock's own header
               clears it. */}
           <div
-            className={`relative z-20 flex h-7 shrink-0 items-center ${statusBar ? "font-ui text-[11px] font-semibold leading-none text-[color:var(--mock-ink,currentColor)]" : "justify-center"}`}
+            className={`relative z-20 flex shrink-0 items-center ${statusBar ? "h-9 font-ui text-[11px] font-semibold leading-none text-[color:var(--mock-ink,currentColor)]" : "h-7 justify-center"}`}
           >
             {/* As iOS sets it: the time and the glyphs are each centred in
                 the space between the screen's edge and the island, on the
@@ -85,7 +85,12 @@ export function PhoneShell({
                 9:41
               </span>
             )}
-            <span className="h-[16px] w-[54px] shrink-0 rounded-full bg-foreground/10" />
+            {/* With a status bar the island is drawn as a real one: black and
+                about a third of the screen wide, which is what makes the time
+                and glyphs either side read as an iPhone's. */}
+            <span
+              className={`shrink-0 rounded-full ${statusBar ? "h-[22px] w-[76px] bg-[#0E0E10]" : "h-[16px] w-[54px] bg-foreground/10"}`}
+            />
             {statusBar && (
               <span className="flex flex-1 justify-center">
                 <StatusGlyphs />
