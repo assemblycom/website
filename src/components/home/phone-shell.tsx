@@ -87,9 +87,10 @@ export function PhoneShell({
             )}
             {/* With a status bar the island is drawn as a real one: black and
                 about a third of the screen wide, which is what makes the time
-                and glyphs either side read as an iPhone's. */}
+                and glyphs either side read as an iPhone's. In dark it is a
+                lifted grey, not a black hole in the screen. */}
             <span
-              className={`shrink-0 rounded-full ${statusBar ? "h-[22px] w-[76px] bg-[#0E0E10]" : "h-[16px] w-[54px] bg-foreground/10"}`}
+              className={`shrink-0 rounded-full ${statusBar ? "h-[22px] w-[76px] bg-[#0E0E10] [[data-theme=dark]_&]:bg-white/10" : "h-[16px] w-[54px] bg-foreground/10"}`}
             />
             {statusBar && (
               <span className="flex flex-1 justify-center">
