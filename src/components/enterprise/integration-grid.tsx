@@ -47,6 +47,10 @@ export function McpIcon() {
 const TILE =
   "flex size-5 shrink-0 items-center justify-center lg:size-8 lg:rounded-lg lg:border lg:border-border lg:bg-white [[data-theme=dark]_&]:lg:bg-[#ededed]";
 
+// Drawn marks take the text colour in a chip, which follows the theme, and
+// the near-black ink on the desktop tile, which stays light in dark too.
+const GLYPH_INK = "text-foreground lg:text-[#101114]";
+
 export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
   return (
     // Below lg, under the copy: pills that wrap from the heading's edge, so
@@ -62,7 +66,7 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
           className="flex min-w-0 items-center gap-2 rounded-full border border-border bg-background py-1.5 pl-2 pr-3.5 lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
         >
           {icon ? (
-            <span className={`${TILE} text-[#101114]`}>{icon}</span>
+            <span className={`${TILE} ${GLYPH_INK}`}>{icon}</span>
           ) : logo ? (
             <span className={`${TILE} p-0.5 lg:p-1.5`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,7 +77,7 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
               />
             </span>
           ) : (
-            <span className={`${TILE} text-[10px] leading-none text-[#101114]`}>
+            <span className={`${TILE} text-[10px] leading-none ${GLYPH_INK}`}>
               {initials}
             </span>
           )}
