@@ -78,6 +78,7 @@ export function PortalStack({
   body = "Embed the tools your clients already use, connect what you run, and automate the busywork. Every app connects to the same client records.",
   ways = WAYS,
   visual,
+  tinted = true,
   visualTitle = "Stack visual — an outside tool running as an app inside the portal: Assembly's sidebar with a scheduler open in the content area, marked Embedded, cropped right so the screen continues past the rail.",
 }: {
   heading?: string;
@@ -91,6 +92,8 @@ export function PortalStack({
    */
   visual?: React.ReactNode;
   visualTitle?: string;
+  /** False keeps the page's own ground, for a page whose sections are all white. */
+  tinted?: boolean;
 } = {}) {
   // No picture: the heading takes the left column and the list the right, so
   // the band keeps its two-column shape instead of leaving half of it empty.
@@ -139,7 +142,7 @@ export function PortalStack({
       className={`border-y ${
         listBeside
           ? BUILDER_GRID_LINE
-          : "border-border bg-[var(--surface)]/50 [[data-theme=dark]_&]:border-[#383838]"
+          : `border-border [[data-theme=dark]_&]:border-[#383838] ${tinted ? "bg-[var(--surface)]/50" : ""}`
       }`}
     >
       <Reveal>

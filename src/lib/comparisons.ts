@@ -43,6 +43,8 @@ export interface ComparisonRow {
    * plus a gloss, which is two lines of different weight, not one sentence.
    */
   detail?: string;
+  /** A shorter label for the single-column phone card, where the full one wraps. */
+  phoneLabel?: string;
   assembly: string | boolean;
   competitor: string | boolean;
 }
