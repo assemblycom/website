@@ -56,7 +56,7 @@ const ITEMS: { icon: React.ReactNode; label: string; body: string }[] = [
 export function ManagedSecurityRow({ className = "" }: { className?: string }) {
   return (
     <ul
-      className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 ${className}`}
+      className={`grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4 ${className}`}
     >
       {ITEMS.map((item) => (
         <IconCard
