@@ -355,7 +355,7 @@ export default function EnterprisePage() {
             Its own band rules close the section above and open the one below. */}
         <PortalStack
           heading="Connect the systems you already run"
-          body="Data flows securely into your systems via API or MCP."
+          body={null}
           ways={[]}
           tinted
           visual={<IntegrationGrid tools={STACK_TOOLS} />}
