@@ -288,7 +288,7 @@ export default function EnterprisePage() {
               {/* Copy on top, at the cards' own inset: the window runs off the tray's foot, so there is no foot to caption. */}
               <div className="px-6 pb-2 pt-6 md:px-8 md:pb-3 md:pt-8">
                 <h3 className={CARD_TITLE}>
-                  Ready on day one, built for your business
+                  Ready on day one, built for you
                 </h3>
                 <p className={`max-w-xl ${CARD_BODY}`}>
                   The essentials come standard. Your solutions architect adds
