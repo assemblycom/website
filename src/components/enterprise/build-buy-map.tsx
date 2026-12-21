@@ -146,7 +146,8 @@ export function BuildBuyMap() {
     // frame leaves room at the sides and top for the window's shadow.
     <div className="relative -mx-4 h-[200px] overflow-hidden font-ui md:mx-auto md:h-[420px] md:max-w-[1088px]">
       <div
-        className={`absolute inset-x-4 top-4 h-[320px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
+        // Inset further on a phone, so the window sits in the tray rather than filling it.
+        className={`absolute inset-x-9 top-4 h-[320px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
       >
         <BrandedPortalVisual
           brand="Cedarline"
