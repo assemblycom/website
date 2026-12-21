@@ -42,18 +42,23 @@ export function McpIcon() {
  * than as tall as a picker. The tile matches the stack picker's, so a logo
  * reads the same here as on the other pages.
  */
+// Below lg the tile sits inside a pill, so it drops its own border and box
+// and the pill carries the white.
 const TILE =
-  "flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-white [[data-theme=dark]_&]:bg-[#ededed]";
+  "flex size-7 shrink-0 items-center justify-center rounded-full lg:size-8 lg:rounded-lg lg:border lg:border-border lg:bg-white [[data-theme=dark]_&]:lg:bg-[#ededed]";
 
 export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
   return (
-    // Left on the heading's edge at every width. Phones: two columns, kept
-    // narrow so they don't drift apart. Tablets, where the list runs under the
-    // copy at full width: four across, one tidy band. From lg it sits in its
-    // half column beside the heading, two across again.
-    <ul className="grid max-w-[480px] grid-cols-2 gap-x-6 gap-y-4 md:max-w-none md:grid-cols-4 md:gap-x-4 md:gap-y-5 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-4">
-      {tools.map(({ initials, name, shortName, logo, icon }) => (
-        <li key={name} className="flex min-w-0 items-center gap-3">
+    // Below lg, under the copy: pills that wrap from the heading's edge, so
+    // there is no grid to leave empty columns or a lone last item at any
+    // width. From lg it sits in its half column beside the heading as the
+    // two-column list.
+    <ul className="flex flex-wrap gap-2 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:gap-y-4">
+      {tools.map(({ initials, name, logo, icon }) => (
+        <li
+          key={name}
+          className="flex min-w-0 items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 [[data-theme=dark]_&]:bg-white/10 lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 [[data-theme=dark]_&]:lg:bg-transparent"
+        >
           {icon ? (
             <span className={`${TILE} text-[#101114]`}>{icon}</span>
           ) : logo ? (
@@ -70,16 +75,7 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
               {initials}
             </span>
           )}
-          <span className="truncate text-[15px] text-foreground">
-            {shortName ? (
-              <>
-                <span className="sm:hidden">{shortName}</span>
-                <span className="max-sm:hidden">{name}</span>
-              </>
-            ) : (
-              name
-            )}
-          </span>
+          <span className="truncate text-[15px] text-foreground">{name}</span>
         </li>
       ))}
     </ul>
