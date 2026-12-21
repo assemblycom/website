@@ -95,7 +95,7 @@ export function FeatureMatrix({
                 className={`flex items-start justify-between gap-4 border-t px-4 py-3.5 ${GRID_LINE}`}
               >
                 <dt className="min-w-0 text-pretty text-sm text-foreground">
-                  {row.label}
+                  {row.phoneLabel ?? row.label}
                 </dt>
                 <dd className="shrink-0 pt-px">
                   {typeof row.assembly === "boolean" ? (
