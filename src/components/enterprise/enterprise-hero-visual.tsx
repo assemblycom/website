@@ -482,17 +482,6 @@ export function EnterpriseHeroVisual() {
 
   return (
     <div>
-      {/* On a phone the toggle sits above the tray, centred on the page's
-          own ground, as the solutions pages place it. Both copies drive the
-          same state. */}
-      <div className="mb-4 flex justify-center md:hidden">
-        <ViewToggle
-          options={VIEWS}
-          view={view}
-          onSelect={setView}
-          label="Which side of the platform to show"
-        />
-      </div>
       <div
         className={`overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 md:px-12 md:pt-8 ${WINDOW_TRAY_DARK}`}
       >
@@ -529,6 +518,16 @@ export function EnterpriseHeroVisual() {
             ),
           )}
         </div>
+      </div>
+      {/* On a phone the toggle sits under the tray, centred on the page's
+          own ground. Both copies drive the same state. */}
+      <div className="mt-4 flex justify-center md:hidden">
+        <ViewToggle
+          options={VIEWS}
+          view={view}
+          onSelect={setView}
+          label="Which side of the platform to show"
+        />
       </div>
     </div>
   );
