@@ -1,18 +1,25 @@
 import { BrandedPortalVisual } from "@/components/ai-app-builder/branded-portal-visual";
-import { WINDOW_LIFT } from "@/components/enterprise/parts";
+import {
+  CARD_TINT,
+  FIRM_ACCENT,
+  FIRM_LOGO,
+  PORTAL_BRAND,
+  WINDOW_LIFT,
+} from "@/components/enterprise/parts";
 import {
   IconCard,
   IconChat,
-  IconChecks,
+  IconTrackerList,
   IconClipboard,
   IconFile,
   IconHome,
-  IconHouse,
+  IconUsers,
 } from "@/components/home/mock-icons";
 import {
-  MOCK_BODY,
+  MOCK_MICRO,
   MOCK_PRIMARY,
   MOCK_SECONDARY,
+  MOCK_TITLE,
 } from "@/components/ui/mock-type";
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -40,8 +47,8 @@ const READY = [
 
 /** What the architect built for this business. The last one is open. */
 const BUILT = [
-  { icon: <IconChecks />, label: "Client onboarding" },
-  { icon: <IconHouse />, label: "Partner review" },
+  { icon: <IconTrackerList />, label: "Client onboarding" },
+  { icon: <IconUsers />, label: "Partner review" },
   { icon: <IconClipboard />, label: "Patient intake" },
 ];
 
@@ -69,26 +76,60 @@ export function Compass({ className = "" }: { className?: string }) {
   );
 }
 
-/** The open custom app: a short intake form, centred in its pane. */
+/** The intake's three steps; the second is open. */
+const STEPS = ["Personal", "Insurance", "Review"];
+const CURRENT_STEP = 1;
+
+/** The open custom app: step two of a short intake, laid out like the hero's tracker. */
 function PatientIntake() {
   return (
-    <div className="mx-auto flex w-full max-w-[520px] flex-col gap-3.5 pt-2">
-      {FIELDS.map((field) => (
-        <div key={field.label}>
-          <p className={`${MOCK_SECONDARY} ${INK_SOFT}`}>{field.label}</p>
-          <div
-            className={`mt-1.5 rounded-md border px-3 py-2 ${MOCK_PRIMARY} ${INK} ${LINE}`}
-          >
-            {field.value}
-          </div>
-        </div>
-      ))}
+    <div className="mx-auto flex w-full max-w-[520px] flex-col gap-4 pt-1">
       <div>
-        <p className={`${MOCK_SECONDARY} ${INK_SOFT}`}>Photo ID</p>
-        <div
-          className={`mt-1.5 rounded-md border border-dashed px-3 py-2 ${MOCK_PRIMARY} ${INK_SOFT} ${LINE}`}
-        >
-          Upload
+        <span className={`block ${MOCK_TITLE} ${INK}`}>Insurance details</span>
+        <span className={`mt-1.5 block ${MOCK_SECONDARY} ${INK_SOFT}`}>
+          Step {CURRENT_STEP + 1} of {STEPS.length}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-1.5">
+        {STEPS.map((step, i) => (
+          <div key={step}>
+            <div
+              className={`h-[3px] rounded-full ${
+                i <= CURRENT_STEP ? FIRM_ACCENT : "bg-[var(--mock-well-3)]"
+              }`}
+            />
+            <span
+              className={`mt-2 block truncate ${MOCK_MICRO} ${
+                i === CURRENT_STEP ? INK : INK_SOFT
+              }`}
+            >
+              {step}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div
+        className={`mt-2 flex flex-col gap-3.5 rounded-lg border p-4 ${CARD_TINT} ${LINE}`}
+      >
+        {FIELDS.map((field) => (
+          <div key={field.label}>
+            <p className={`${MOCK_MICRO} ${INK_SOFT}`}>{field.label}</p>
+            <div
+              className={`mt-1.5 rounded-md border bg-[var(--mock-window)] px-3 py-2 ${MOCK_SECONDARY} ${INK} ${LINE}`}
+            >
+              {field.value}
+            </div>
+          </div>
+        ))}
+        <div>
+          <p className={`${MOCK_MICRO} ${INK_SOFT}`}>Photo ID</p>
+          <div
+            className={`mt-1.5 rounded-md border border-dashed px-3 py-2 ${MOCK_SECONDARY} ${INK_SOFT} ${LINE}`}
+          >
+            Upload a file
+          </div>
         </div>
       </div>
     </div>
@@ -104,17 +145,22 @@ export function BuildBuyMap() {
         className={`absolute inset-x-4 top-4 h-[400px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
       >
         <BrandedPortalVisual
-          brand="Your brand"
+          brand="Cedarline"
+          brandMark={FIRM_LOGO}
+          brandColor={PORTAL_BRAND}
+          compact
           stock={READY}
           apps={BUILT}
           // One even list, like the hero's portal: the extra break above the
           // built apps read as stray spacing rather than as a second group.
           appsBreak={false}
           navOnPhone={false}
-          title={<span className={MOCK_BODY}>Patient intake</span>}
+          title={<span className={MOCK_PRIMARY}>Patient intake</span>}
           headerAction={
-            <span className={`whitespace-nowrap ${MOCK_SECONDARY} ${INK_SOFT}`}>
-              Step 2 of 3
+            <span
+              className={`flex h-[24px] items-center whitespace-nowrap rounded-[4px] bg-[var(--mock-cta)] px-2.5 text-[color:var(--mock-window)] ${MOCK_SECONDARY}`}
+            >
+              Continue
             </span>
           }
         >

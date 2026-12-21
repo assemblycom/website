@@ -63,14 +63,20 @@ const ADDED = [{ icon: <IconDocuments />, label: "Year-end docs" }];
 
 export type PortalApp = { icon: React.ReactNode; label: string };
 
+// The workspace sidebar's own metrics (team-crm-visual), for a page that shows
+// this portal beside that dashboard and wants the two navs to read as one set.
+const COMPACT_ROW = "h-[22px] px-1.5";
+
 function NavRow({
   icon,
   label,
   active = false,
+  compact = false,
 }: {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
+  compact?: boolean;
 }) {
   return (
     <span
@@ -92,10 +98,14 @@ function NavRow({
       // Rest rows answer the cursor the way the workspace sidebar's do: full
       // ink and a fill a step under the picked row's, so hover never reads as
       // a second selection.
-      className={`flex items-center gap-2 rounded-[4px] px-2 py-[6px] transition-colors ${MOCK_PRIMARY} ${
+      className={`flex items-center gap-2 rounded-[4px] transition-colors ${compact ? COMPACT_ROW : "px-2 py-[6px]"} ${MOCK_PRIMARY} ${
         active
-          ? "bg-white/15 text-white [[data-theme=dark]_&]:bg-white/[0.09]"
-          : "text-white/70 hover:bg-white/[0.08] hover:text-white [[data-theme=dark]_&]:hover:bg-white/[0.05]"
+          ? `bg-white/15 [[data-theme=dark]_&]:bg-white/[0.09] ${compact ? "text-white/90" : "text-white"}`
+          : compact
+            ? // About half the open row's fill, the workspace sidebar's ratio, so
+              // hover answers the cursor without reading as a second selection.
+              "text-white/70 hover:bg-white/[0.07] hover:text-white/90 [[data-theme=dark]_&]:hover:bg-white/[0.045]"
+            : "text-white/70 hover:bg-white/[0.08] hover:text-white [[data-theme=dark]_&]:hover:bg-white/[0.05]"
       }`}
     >
       <span className="flex shrink-0 items-center [&>svg]:size-[12px]">
@@ -121,6 +131,8 @@ export function BrandedPortalVisual({
   appsBreak = true,
   headerAction,
   activeLabel,
+  compact = false,
+  headerRule = true,
 }: {
   brand?: string;
   /** The firm's mark, on the white tile beside its name. */
@@ -181,6 +193,10 @@ export function BrandedPortalVisual({
    * one, which is what every caller showing a new app wants.
    */
   activeLabel?: string;
+  /** Match the workspace sidebar: its padding, row height and firm-coloured brand tile. */
+  compact?: boolean;
+  /** The hairline under the app's title bar. */
+  headerRule?: boolean;
 } = {}) {
   return (
     <div
@@ -208,14 +224,22 @@ export function BrandedPortalVisual({
           its value across both themes, because it stands for the client's own
           brand slab rather than for our chrome. */}
       <div
-        className={`flex w-[160px] shrink-0 flex-col gap-[2px] bg-[var(--mock-brand)] px-2.5 py-3 ${navOnPhone ? "" : "max-md:hidden"}`}
+        className={`flex shrink-0 flex-col bg-[var(--mock-brand)] ${compact ? "w-[164px] px-1.5 py-2" : "w-[160px] gap-[2px] px-2.5 py-3"} ${navOnPhone ? "" : "max-md:hidden"}`}
         style={brandColor ? { backgroundColor: brandColor } : undefined}
       >
-        <span className="flex items-center gap-2 px-2 pb-3">
-          <span className="flex size-[18px] items-center justify-center rounded-[4px] bg-white text-black">
+        <span
+          className={`flex items-center ${compact ? "gap-1.5 px-1.5 pb-2.5 pt-0.5" : "gap-2 px-2 pb-3"}`}
+        >
+          <span
+            className={`flex items-center justify-center ${compact ? "size-[15px] rounded bg-[var(--mock-firm)] text-[color:var(--mock-firm-ink)] [&>svg]:size-[9px]" : "size-[18px] rounded-[4px] bg-white text-black"}`}
+          >
             {brandMark}
           </span>
-          <span className={`truncate text-white ${MOCK_PRIMARY}`}>{brand}</span>
+          <span
+            className={`truncate ${compact ? "text-white/90" : "text-white"} ${MOCK_PRIMARY}`}
+          >
+            {brand}
+          </span>
           {/* No chevron. It is the workspace switcher's mark, and a switcher
               is not what this card is about — on a still picture it promises a
               menu that cannot open, and at 10px in white/50 it read as a
@@ -224,6 +248,7 @@ export function BrandedPortalVisual({
 
         {stock.map(({ icon, label }) => (
           <NavRow
+            compact={compact}
             key={label}
             icon={icon}
             label={label}
@@ -242,9 +267,12 @@ export function BrandedPortalVisual({
             ones already there, so it should sit just clear of Files rather
             than across a gap from it. Still a break, because a row with no
             break at all is just a fifth stock row. */}
-        <div className={`${appsBreak ? "mt-2" : ""} flex flex-col gap-[2px]`}>
+        <div
+          className={`${appsBreak ? "mt-2" : ""} flex flex-col ${compact ? "" : "gap-[2px]"}`}
+        >
           {apps.map(({ icon, label }, i) => (
             <NavRow
+              compact={compact}
               key={label}
               icon={icon}
               label={label}
@@ -365,7 +393,7 @@ export function BrandedPortalVisual({
             // Slimmer on a phone where the menu button leads it: the product's
             // mobile bar is a single tight row, and at desktop padding plus
             // a 24px button it took a sixth of a 420px shot.
-            className={`flex items-center justify-between gap-3 border-b px-5 py-3.5 ${navOnPhone ? "" : "max-md:px-4 max-md:py-2"} ${LINE}`}
+            className={`flex items-center justify-between gap-3 ${headerRule ? "border-b" : ""} ${compact ? "py-2.5 pl-5 pr-2.5" : "px-5 py-3.5"} ${navOnPhone ? "" : "max-md:px-4 max-md:py-2"} ${LINE}`}
           >
             <span className="flex min-w-0 items-center gap-2.5">
               {/* Where the nav goes on a phone. A window that steps its nav

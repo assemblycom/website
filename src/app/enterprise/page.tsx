@@ -2,23 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GRID_LINE, GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
-import { QUIET_BUTTON } from "@/components/ui/quiet-button";
 import {
   Testimonials,
   type CustomerStory,
 } from "@/components/home/testimonials";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
-import { CTA, PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta";
-import { IconCard } from "@/components/enterprise/parts";
-import { Glyph } from "@/components/security/glyph";
+import { CTA } from "@/components/home/cta";
+import {
+  CARD_BODY,
+  CARD_TITLE,
+  PAGE_PRIMARY,
+  PAGE_SECONDARY,
+  WINDOW_TRAY_DARK,
+} from "@/components/enterprise/parts";
 import { EnterpriseHeroVisual } from "@/components/enterprise/enterprise-hero-visual";
-import { BuildBuyMap, Compass } from "@/components/enterprise/build-buy-map";
+import { BuildBuyMap } from "@/components/enterprise/build-buy-map";
+import { BuildBuyCards } from "@/components/enterprise/build-buy-cards";
 import { ManagedSecurityRow } from "@/components/enterprise/managed-security-row";
 import { PortalStack } from "@/components/client-portal/portal-stack";
 import {
-  StackPicker,
-  type StackTool,
-} from "@/components/client-portal/stack-picker";
+  ApiIcon,
+  IntegrationGrid,
+  McpIcon,
+  type IntegrationTool,
+} from "@/components/enterprise/integration-grid";
 import { PhiCoverageTable } from "@/components/enterprise/phi-coverage-table";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { DEMO_URL, TRUST_CENTER_URL } from "@/lib/constants";
@@ -38,40 +45,19 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.enterprise);
  * throughout; the secondary is the Trust Center.
  */
 
-/** Section 2's three cards — the map's legend, in the brief's words. */
-const BUILD_BUY_CARDS: {
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-}[] = [
-  {
-    icon: <Glyph name="globe" />,
-    title: "Your platform",
-    body: "One client experience in your brand, powered by Assembly's foundation.",
-  },
-  {
-    icon: <Compass className="size-5" />,
-    title: "Your solutions architect",
-    body: "A forward-deployed teammate who scopes, builds, and ships with your input.",
-  },
-  {
-    icon: <Glyph name="target" />,
-    title: "Custom applications for your business",
-    body: "The workflows only your business runs, built on the platform.",
-  },
-];
-
 /** Section 5's stack: the brief's seven, developer routes first. */
-const STACK_TOOLS: StackTool[] = [
+const STACK_TOOLS: IntegrationTool[] = [
   {
     initials: "API",
     name: "API",
+    icon: <ApiIcon />,
     does: "Your own systems, in code",
     how: "Connect",
   },
   {
     initials: "MCP",
     name: "MCP connector",
+    icon: <McpIcon />,
     does: "Your AI tools, connected",
     how: "Connect",
   },
@@ -236,7 +222,7 @@ function SplitHead({
         <h2 className="type-h2 max-w-[20ch] text-balance">{heading}</h2>
         {action}
       </div>
-      <p className="max-w-[34rem] text-pretty text-lg text-muted-foreground lg:pt-2">
+      <p className="max-w-[34rem] text-pretty text-muted-foreground lg:pt-2">
         {body}
       </p>
     </div>
@@ -264,10 +250,10 @@ export default function EnterprisePage() {
             </p>
             <div className="lg:col-start-1 lg:row-start-2">
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <a href={DEMO_URL} className={PRIMARY_CTA}>
+                <a href={DEMO_URL} className={PAGE_PRIMARY}>
                   Book a demo
                 </a>
-                <a href={TRUST_CENTER_URL} className={SECONDARY_CTA}>
+                <a href={TRUST_CENTER_URL} className={PAGE_SECONDARY}>
                   Visit the Trust Center
                 </a>
               </div>
@@ -276,7 +262,9 @@ export default function EnterprisePage() {
 
           {/* The solutions pages' tray: the toggle at its head, and the shot
               anchored under it running past the tray's foot. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 pt-5 md:mt-16 md:px-12 md:pt-8">
+          <div
+            className={`mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 pt-5 md:mt-16 md:px-12 md:pt-8 ${WINDOW_TRAY_DARK}`}
+          >
             <EnterpriseHeroVisual />
           </div>
         </div>
@@ -293,14 +281,24 @@ export default function EnterprisePage() {
               heading="Stop choosing between build versus buy"
               body="The platform comes ready. Your solutions architect builds what's unique to your business."
             />
-            <div className="mt-10 overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pt-4 md:px-12 md:pt-8">
-              <BuildBuyMap />
+            <div
+              className={`mt-10 overflow-hidden rounded-3xl bg-[var(--surface)] ${WINDOW_TRAY_DARK}`}
+            >
+              {/* Copy on top, at the cards' own inset: the window runs off the tray's foot, so there is no foot to caption. */}
+              <div className="px-6 pb-2 pt-6 md:px-8 md:pb-3 md:pt-8">
+                <h3 className={CARD_TITLE}>
+                  Ready on day one, built for your business
+                </h3>
+                <p className={`max-w-xl ${CARD_BODY}`}>
+                  The essentials come standard. Your solutions architect adds
+                  the rest.
+                </p>
+              </div>
+              <div className="px-4 md:px-12">
+                <BuildBuyMap />
+              </div>
             </div>
-            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {BUILD_BUY_CARDS.map((card) => (
-                <IconCard key={card.title} {...card} />
-              ))}
-            </ul>
+            <BuildBuyCards />
           </Reveal>
         </section>
         <GridDivider />
@@ -312,9 +310,11 @@ export default function EnterprisePage() {
               heading="Managed security and ready-made apps included"
               body="Sign-in, permissions, and hosting we run for you, plus templates for the standard work."
               action={
-                <Link href="/templates" className={`mt-6 ${QUIET_BUTTON}`}>
-                  Browse all templates
-                </Link>
+                <div className="mt-6">
+                  <Link href="/templates" className={PAGE_PRIMARY}>
+                    Browse all templates
+                  </Link>
+                </div>
               }
             />
             <ManagedSecurityRow className="mt-10" />
@@ -340,10 +340,8 @@ export default function EnterprisePage() {
                   key={p.title}
                   className={`px-6 py-10 md:px-10 md:py-12 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0 ${GRID_LINE}`}
                 >
-                  <h3 className="text-lg text-foreground">{p.title}</h3>
-                  <p className="mt-1.5 text-pretty text-muted-foreground">
-                    {p.body}
-                  </p>
+                  <h3 className={CARD_TITLE}>{p.title}</h3>
+                  <p className={CARD_BODY}>{p.body}</p>
                 </li>
               ))}
             </ul>
@@ -356,7 +354,8 @@ export default function EnterprisePage() {
           heading="Connect the systems you already run"
           body="Data flows securely into your systems via API or MCP."
           ways={[]}
-          visual={<StackPicker tools={STACK_TOOLS} />}
+          tinted={false}
+          visual={<IntegrationGrid tools={STACK_TOOLS} />}
         />
 
         {/* 6. Customer proof — the site's featured-story block, as the other

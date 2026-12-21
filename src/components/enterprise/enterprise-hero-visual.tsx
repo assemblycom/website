@@ -3,25 +3,31 @@
 import { useState } from "react";
 import { BrandedPortalVisual } from "@/components/ai-app-builder/branded-portal-visual";
 import {
+  CARD_TINT,
+  FIRM_ACCENT,
+  FIRM_LOGO,
+  PORTAL_BRAND,
+} from "@/components/enterprise/parts";
+import {
   IconCard,
   IconChat,
   IconCheck,
   IconChevronDown,
-  IconDots,
   IconFile,
   IconForm,
   IconHome,
-  IconList,
   IconPen,
   IconSearch,
+  IconTrackerMore,
+  IconTrackerSliders,
   IconTrackerList,
 } from "@/components/home/mock-icons";
-import { AVATAR_TINTS } from "@/components/home/team-crm-visual";
+import { AVATAR_TINTS, CompanyMark } from "@/components/home/team-crm-visual";
 import { WorkspaceSidebar } from "@/components/home/workspace-sidebar";
 import {
-  MOCK_BODY,
   MOCK_MICRO,
   MOCK_PRIMARY,
+  MOCK_TITLE,
   MOCK_PRIMARY_STACKED,
   MOCK_SECONDARY,
   MOCK_SECONDARY_STACKED,
@@ -37,19 +43,18 @@ import { ViewToggle } from "@/components/ui/view-toggle";
 // the tray and both ran out of content halfway down it.
 //
 // The team side is drawn after the product's own CRM screen, not a summary
-// of it. The three client companies are the page's fixed cast — Meridian
-// Advisory, Oakwood Hotels, Northwind Health — and no others; Meridian is the
-// one whose portal the client side opens. The firm stays a neutral
-// placeholder until the demo brand is decided.
+// of it. The three client companies are the homepage CRM's (Symphony, Wave,
+// Godo), so they carry its logo artwork; Symphony is the one whose portal the
+// client side opens. The firm is a medical
+// practice, Cedarline, which is why it runs a Patient intake app.
 // ─────────────────────────────────────────────────────────────────────────
 
 const LINE = "border-[var(--mock-line)]";
 const INK = "text-[color:var(--mock-ink)]";
 const INK_SOFT = "text-[color:var(--mock-ink-soft)]";
-const FIRM = "Your brand";
+const FIRM = "Cedarline";
 
 const VIEWS = ["Your team", "Your clients"] as const;
-
 
 type Tone = "info" | "positive" | "warning";
 
@@ -67,43 +72,43 @@ const CLIENTS: {
 }[] = [
   {
     name: "Elena Park",
-    email: "elena@meridian.co",
-    company: "Meridian Advisory",
+    email: "elena@symphony.co",
+    company: "Symphony",
     status: "Active",
     created: "Dec 2, 2026",
   },
   {
     name: "Marcus Webb",
-    email: "marcus@oakwood.com",
-    company: "Oakwood Hotels",
+    email: "marcus@wave.co",
+    company: "Wave",
     status: "Active",
     created: "Nov 24, 2026",
   },
   {
     name: "Priya Shah",
-    email: "priya@northwind.org",
-    company: "Northwind Health",
+    email: "priya@godo.com",
+    company: "Godo",
     status: "Invited",
     created: "Nov 19, 2026",
   },
   {
     name: "David Chen",
-    email: "david@meridian.co",
-    company: "Meridian Advisory",
+    email: "david@symphony.co",
+    company: "Symphony",
     status: "Active",
     created: "Nov 12, 2026",
   },
   {
     name: "Sofia Alvarez",
-    email: "sofia@oakwood.com",
-    company: "Oakwood Hotels",
+    email: "sofia@wave.co",
+    company: "Wave",
     status: "Active",
     created: "Oct 30, 2026",
   },
   {
     name: "Tom Becker",
-    email: "tom@northwind.org",
-    company: "Northwind Health",
+    email: "tom@godo.com",
+    company: "Godo",
     status: "Active",
     created: "Oct 21, 2026",
   },
@@ -115,7 +120,7 @@ const STATUS_TONE: Record<"Active" | "Invited", Tone> = {
 };
 
 /**
- * Meridian's program in the Progress Tracker app: the app's four stages, the
+ * Symphony's program in the Progress Tracker app: the app's four stages, the
  * one it is on, and the updates the team has posted, newest first.
  */
 const STAGES = ["Onboarding", "In progress", "Review", "Complete"];
@@ -123,14 +128,25 @@ const CURRENT_STAGE = 1;
 const TIMELINE = [
   {
     stage: "In progress",
-    when: "Dec 2, 2026, 10:15 AM",
+    when: "Dec 2",
     note: "Your workspace is live. Team training is booked for Dec 9.",
   },
   {
     stage: "Onboarding",
-    when: "Nov 24, 2026, 1:30 PM",
+    when: "Nov 24",
     note: "Welcome! We are getting your project set up.",
   },
+];
+
+/** The Symphony rollout's facts, as the client sees them: their contact is the firm's, not Assembly's. */
+const DETAILS: { label: string; value: string; photo?: string }[] = [
+  {
+    label: "Your point of contact",
+    value: "Marcus Hale",
+    photo: "/images/enterprise/avatar-marcus.jpg",
+  },
+  { label: "Team training", value: "Dec 9" },
+  { label: "Go-live", value: "Dec 16" },
 ];
 
 const TONE_CLASS: Record<Tone, string> = {
@@ -156,7 +172,10 @@ const NAV_GLYPH_FIT = "scale-[0.7]";
 const PORTAL_APPS = [
   { icon: <IconForm />, label: "Forms" },
   { icon: <IconPen className={NAV_GLYPH_FIT} />, label: "Contracts" },
-  { icon: <IconTrackerList className={NAV_GLYPH_FIT} />, label: "Progress tracker" },
+  {
+    icon: <IconTrackerList className={NAV_GLYPH_FIT} />,
+    label: "Progress tracker",
+  },
 ];
 
 /**
@@ -173,10 +192,13 @@ const WORKSPACE_APPS = [
 const CRM_COLS =
   "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_72px_96px]";
 
+// The builder hero's table rows answer the cursor this way; same window set.
+const ROW_HOVER = "transition-colors hover:bg-[var(--mock-well)]";
+
 function StatusPill({ tone, children }: { tone: Tone; children: string }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-1 ${MOCK_MICRO} ${TONE_CLASS[tone]}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[4px] px-2 py-1 ${MOCK_MICRO} ${TONE_CLASS[tone]}`}
     >
       {children}
     </span>
@@ -191,51 +213,6 @@ function initials(name: string) {
     .slice(0, 2);
 }
 
-/**
- * Each company's own mark on its own colour, so the three read apart at a
- * glance. The colours are brand colours rather than theme tokens, the way the
- * homepage CRM's company tiles are, so they hold in both themes.
- */
-const COMPANY_LOGOS: Record<string, { tile: string; mark: React.ReactNode }> = {
-  "Meridian Advisory": {
-    tile: "bg-[#4F5BD5]",
-    mark: (
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="8" cy="8" r="5.6" />
-        <ellipse cx="8" cy="8" rx="2.3" ry="5.6" />
-      </svg>
-    ),
-  },
-  "Oakwood Hotels": {
-    tile: "bg-[#3F7D4E]",
-    mark: (
-      <svg viewBox="0 0 16 16" fill="currentColor">
-        <circle cx="8" cy="6.4" r="4.6" />
-        <rect x="7.1" y="9" width="1.8" height="5.4" rx="0.9" />
-      </svg>
-    ),
-  },
-  "Northwind Health": {
-    tile: "bg-[#E5674F]",
-    mark: (
-      <svg viewBox="0 0 16 16" fill="currentColor">
-        <path d="M6.4 2.2h3.2v4.2h4.2v3.2H9.6v4.2H6.4V9.6H2.2V6.4h4.2z" />
-      </svg>
-    ),
-  },
-};
-
-function CompanyLogo({ name }: { name: string }) {
-  const logo = COMPANY_LOGOS[name];
-  return (
-    <span
-      className={`flex size-[16px] shrink-0 items-center justify-center rounded-[4px] text-white [&>svg]:size-[10px] ${logo.tile}`}
-    >
-      {logo.mark}
-    </span>
-  );
-}
-
 /** The team's side: the product's CRM screen, on its Clients tab. */
 function TeamView() {
   return (
@@ -246,6 +223,7 @@ function TeamView() {
       <WorkspaceSidebar
         active="CRM"
         brand={FIRM}
+        brandMark={FIRM_LOGO}
         apps={WORKSPACE_APPS}
         showcase
         appsOnly
@@ -258,9 +236,9 @@ function TeamView() {
           <span className={`${MOCK_PRIMARY} ${INK}`}>CRM</span>
           <span className="flex items-center gap-2">
             <span
-              className={`flex size-[24px] items-center justify-center rounded-[5px] border ${INK_SOFT} ${LINE}`}
+              className={`flex size-[24px] items-center justify-center rounded-[5px] border ${INK} ${LINE}`}
             >
-              <IconDots className="size-[12px]" />
+              <IconTrackerMore className="size-[12px]" />
             </span>
             <span
               className={`flex h-[24px] items-center gap-1.5 rounded-[5px] bg-[var(--mock-ink)] px-2.5 text-[color:var(--mock-window)] ${MOCK_SECONDARY}`}
@@ -298,7 +276,7 @@ function TeamView() {
           <span
             className={`flex h-[26px] shrink-0 items-center gap-1.5 rounded-[5px] border px-2.5 ${MOCK_SECONDARY} ${INK} ${LINE}`}
           >
-            <IconList className="size-[11px]" />
+            <IconTrackerSliders className="size-[11px]" />
             View
           </span>
         </div>
@@ -316,7 +294,7 @@ function TeamView() {
           {CLIENTS.map((c, i) => (
             <li
               key={c.email}
-              className={`${CRM_COLS} border-b px-5 py-2.5 ${LINE}`}
+              className={`${CRM_COLS} border-b px-5 py-2.5 ${ROW_HOVER} ${LINE}`}
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 <span
@@ -324,10 +302,12 @@ function TeamView() {
                     AVATAR_TINTS[(i + 1) % AVATAR_TINTS.length]
                   }`}
                 >
-                  {initials(c.name)}
+                  <span className="translate-y-px">{initials(c.name)}</span>
                 </span>
                 <span className="min-w-0">
-                  <span className={`block truncate ${MOCK_PRIMARY_STACKED} ${INK}`}>
+                  <span
+                    className={`block truncate ${MOCK_PRIMARY_STACKED} ${INK}`}
+                  >
                     {c.name}
                   </span>
                   <span
@@ -338,7 +318,7 @@ function TeamView() {
                 </span>
               </span>
               <span className="flex min-w-0 items-center gap-2 max-sm:hidden">
-                <CompanyLogo name={c.company} />
+                <CompanyMark company={c.company} />
                 <span className={`truncate ${MOCK_SECONDARY} ${INK}`}>
                   {c.company}
                 </span>
@@ -357,104 +337,139 @@ function TeamView() {
   );
 }
 
-/** The client's side: Meridian in the firm's portal, on its Progress Tracker. */
+/** The client's side: Symphony in the firm's portal, on its Progress Tracker. */
 function ClientView() {
   return (
     <BrandedPortalVisual
       brand={FIRM}
+      brandMark={FIRM_LOGO}
+      brandColor={PORTAL_BRAND}
+      compact
       stock={PORTAL_STOCK}
       apps={PORTAL_APPS}
       appsBreak={false}
       navOnPhone={false}
       title={<span className={MOCK_PRIMARY}>Progress Tracker</span>}
       headerAction={
+        // --mock-cta, the consulting CRM's button fill: ink in light, a soft
+        // grey in dark rather than a pure white slab.
         <span
-          className={`flex h-[24px] items-center whitespace-nowrap rounded-[5px] bg-[var(--mock-ink)] px-2.5 text-[color:var(--mock-window)] ${MOCK_SECONDARY}`}
+          className={`flex h-[24px] items-center whitespace-nowrap rounded-[4px] bg-[var(--mock-cta)] px-2.5 text-[color:var(--mock-window)] ${MOCK_SECONDARY}`}
         >
           Request an update
         </span>
       }
     >
-      <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 pt-2">
-        <div>
-          <span className={`block ${MOCK_SECONDARY} ${INK_SOFT}`}>
-            Progress for
-          </span>
-          <span className={`mt-1.5 block ${MOCK_BODY} ${INK}`}>
-            Meridian Advisory
+      <div className="mx-auto grid w-full max-w-[720px] gap-4 pt-1 md:grid-cols-[minmax(0,1fr)_196px]">
+        <div className="md:col-span-2">
+          <span className={`block ${MOCK_TITLE} ${INK}`}>Symphony rollout</span>
+          <span className={`mt-1.5 block ${MOCK_SECONDARY} ${INK_SOFT}`}>
+            Started Nov 24, 4 stages
           </span>
         </div>
 
-        <div className={`rounded-lg border px-4 py-3.5 ${LINE}`}>
-          <div className="flex items-center justify-between gap-3">
-            <span className={`${MOCK_PRIMARY} ${INK}`}>
-              {STAGES[CURRENT_STAGE]}
-            </span>
-            <span className={`${MOCK_SECONDARY} ${INK_SOFT}`}>
-              step {CURRENT_STAGE + 1} of {STAGES.length}
-            </span>
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className={`rounded-lg border p-4 ${CARD_TINT} ${LINE}`}>
+            <div className="flex items-center justify-between gap-3">
+              <span className={`${MOCK_PRIMARY} ${INK}`}>
+                {STAGES[CURRENT_STAGE]}
+              </span>
+              <span className={`${MOCK_SECONDARY} ${INK_SOFT}`}>
+                Step {CURRENT_STAGE + 1} of {STAGES.length}
+              </span>
+            </div>
+            {/* The page's one accent, the firm's own orange, on the bar only:
+                colour as a small signal on neutral surfaces, never a fill. */}
+            <div className="mt-4 grid grid-cols-4 gap-1.5">
+              {STAGES.map((stage, i) => (
+                <div key={stage}>
+                  <div
+                    className={`h-[3px] rounded-full ${
+                      i <= CURRENT_STAGE
+                        ? FIRM_ACCENT
+                        : "bg-[var(--mock-well-3)]"
+                    }`}
+                  />
+                  <span
+                    className={`mt-2 block truncate max-sm:hidden ${MOCK_MICRO} ${
+                      i === CURRENT_STAGE ? INK : INK_SOFT
+                    }`}
+                  >
+                    {stage}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="mt-3.5 grid grid-cols-4 gap-1">
-            {STAGES.map((stage, i) => (
-              <div key={stage}>
-                <div
-                  className={`h-1 rounded-full ${
-                    i <= CURRENT_STAGE
-                      ? "bg-[var(--mock-ink)]"
-                      : "bg-[var(--mock-well-2)]"
-                  }`}
-                />
-                <span
-                  className={`mt-2 block truncate max-sm:hidden ${MOCK_MICRO} ${INK_SOFT}`}
-                >
-                  {stage}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div
-            className={`mt-3.5 rounded-md bg-[var(--mock-well)] px-3 py-2.5 ${MOCK_SECONDARY_STACKED} ${INK}`}
-          >
-            {TIMELINE[0].note}
-          </div>
-        </div>
 
-        <div className={`rounded-lg border px-4 py-3.5 ${LINE}`}>
-          <span className={`block ${MOCK_PRIMARY} ${INK}`}>Timeline</span>
-          <ul className="mt-3.5 space-y-3.5">
-            {TIMELINE.map((entry, i) => (
-              <li key={entry.when} className="flex gap-2.5">
-                <span
-                  className={`mt-px flex size-[12px] shrink-0 items-center justify-center rounded-full border ${
-                    i === 0
-                      ? "border-[var(--mock-ink)]"
-                      : "border-[var(--mock-ink)] bg-[var(--mock-ink)] text-[color:var(--mock-window)]"
-                  }`}
+          <div className={`rounded-lg border ${CARD_TINT} ${LINE}`}>
+            <span className={`block px-4 pt-4 ${MOCK_PRIMARY} ${INK}`}>
+              Updates
+            </span>
+            <ul className="mt-1 px-4 pb-1.5">
+              {TIMELINE.map((entry, i) => (
+                <li
+                  key={entry.when}
+                  className={`flex gap-3 py-2.5 ${i > 0 ? `border-t ${LINE}` : ""}`}
                 >
-                  {i === 0 ? (
-                    <span className="size-[4px] rounded-full bg-[var(--mock-ink)]" />
-                  ) : (
-                    <IconCheck className="size-[7px]" />
-                  )}
-                </span>
-                <span className="min-w-0">
-                  <span className="flex flex-wrap items-baseline gap-x-2">
-                    <span className={`${MOCK_PRIMARY} ${INK}`}>
+                  <span
+                    className={`mt-[1.5px] flex size-[11px] shrink-0 items-center justify-center rounded-full ${
+                      i === 0
+                        ? "border border-[var(--mock-ink-soft)]"
+                        : "bg-[var(--mock-well-3)] text-[color:var(--mock-ink)]"
+                    }`}
+                  >
+                    {i === 0 ? (
+                      <span className="size-[3px] rounded-full bg-[var(--mock-ink-soft)]" />
+                    ) : (
+                      <IconCheck className="size-[6.5px]" />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`block ${MOCK_PRIMARY} ${INK}`}>
                       {entry.stage}
                     </span>
-                    <span className={`${MOCK_MICRO} ${INK_SOFT}`}>
-                      {entry.when}
+                    <span
+                      className={`mt-1.5 block ${MOCK_SECONDARY_STACKED} ${INK_SOFT}`}
+                    >
+                      {entry.note}
                     </span>
                   </span>
                   <span
-                    className={`mt-1.5 block ${MOCK_SECONDARY_STACKED} ${INK_SOFT}`}
+                    className={`shrink-0 whitespace-nowrap pt-px ${MOCK_MICRO} ${INK_SOFT}`}
                   >
-                    {entry.note}
+                    {entry.when}
                   </span>
-                </span>
-              </li>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div
+          className={`self-start rounded-lg border p-4 max-md:hidden ${CARD_TINT} ${LINE}`}
+        >
+          <span className={`block ${MOCK_PRIMARY} ${INK}`}>Details</span>
+          <dl className="mt-3.5 flex flex-col gap-3.5">
+            {DETAILS.map(({ label, value, photo }) => (
+              <div key={label}>
+                <dt className={`${MOCK_MICRO} ${INK_SOFT}`}>{label}</dt>
+                <dd
+                  className={`mt-1.5 flex items-center gap-1.5 ${MOCK_SECONDARY} ${INK}`}
+                >
+                  {photo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={photo}
+                      alt=""
+                      className="size-[16px] rounded-full object-cover"
+                    />
+                  )}
+                  {value}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </div>
     </BrandedPortalVisual>
@@ -466,9 +481,9 @@ export function EnterpriseHeroVisual() {
 
   return (
     <div>
-      <div className="mx-auto mb-1 flex max-w-[1040px] justify-end md:mb-2">
+      {/* Pulled out of the tray's padding to sit 16px off its corner. */}
+      <div className="-mt-1 mb-1 flex justify-end md:-mr-8 md:-mt-4 md:mb-2">
         <ViewToggle
-          onPaper
           options={VIEWS}
           view={view}
           onSelect={setView}
@@ -476,18 +491,21 @@ export function EnterpriseHeroVisual() {
         />
       </div>
 
-      {/* Both views stay mounted and cross-fade, so switching never reflows
-          the tray. The window runs past the tray's foot, as the solutions
-          heroes do. */}
+      {/* Both views stay mounted, so switching never reflows the tray. The
+          window runs past the tray's foot, as the solutions heroes do. */}
       <div className="relative -mx-4 h-[300px] overflow-hidden md:mx-auto md:h-[400px] md:max-w-[1088px]">
         {[<TeamView key="team" />, <ClientView key="client" />].map(
           (shot, i) => (
             <div
               key={i}
-              className={`absolute inset-x-4 top-4 h-[360px] md:inset-x-6 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:h-[460px] ${WINDOW_LIFT} ${
+              // The incoming window fades in OVER the outgoing one, which
+              // stays solid until it is covered and then drops out. Fading
+              // both at once let each show through the other mid-way, and
+              // the frames never moved, so only the content should change.
+              className={`absolute inset-x-4 top-4 h-[360px] md:inset-x-6 transition-opacity motion-reduce:transition-none md:h-[460px] ${WINDOW_LIFT} ${
                 i === view
-                  ? "translate-y-0 opacity-100"
-                  : "pointer-events-none translate-y-2 opacity-0"
+                  ? "z-10 opacity-100 duration-300 ease-out"
+                  : "pointer-events-none z-0 opacity-0 delay-300 duration-0"
               }`}
             >
               {shot}
