@@ -165,7 +165,7 @@ function AppsVisual() {
   return (
     // The list runs on past the last row and fades into the card, like the
     // platform card's sign-in, so it reads as part of a longer list.
-    <ul className="flex w-full max-w-[280px] flex-col gap-2 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
+    <ul className="-my-3 flex w-full max-w-[280px] flex-col gap-2 py-3 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
       {APPS.map((app) => (
         <li
           key={app.label}

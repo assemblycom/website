@@ -152,7 +152,13 @@ export function FeatureMatrix({
               </th>
               <th
                 scope="col"
-                className={`rounded-t-lg px-6 pb-5 pt-5 text-center text-sm font-normal text-foreground ${OWN_COLUMN}`}
+                // One framed column: the head is the top of the frame's own
+                // column, outlined like it, so the two meet in one edge.
+                className={`px-6 pb-5 pt-5 text-center text-sm font-normal text-foreground ${OWN_COLUMN} ${
+                  single && framed
+                    ? `rounded-t-xl border-x border-t ${GRID_LINE}`
+                    : "rounded-t-lg"
+                }`}
               >
                 {ownLabel}
               </th>
@@ -211,9 +217,7 @@ export function FeatureMatrix({
                       !framed && last ? "rounded-b-lg" : ""
                     } ${
                       single && framed
-                        ? `border-r ${first ? "rounded-tr-xl" : ""} ${
-                            last ? "rounded-br-xl" : ""
-                          }`
+                        ? `border-r ${last ? "rounded-br-xl" : ""}`
                         : ""
                     }`}
                   >

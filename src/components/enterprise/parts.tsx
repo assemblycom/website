@@ -38,7 +38,7 @@ export function IconCard({
     <li className={`flex flex-col rounded-3xl bg-[var(--surface)] ${CARD_PAD}`}>
       {/* Dark takes the client-portal proof tiles' white wash, not the page's
           near-black ground. */}
-      <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-foreground [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-white/[0.06]">
+      <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-foreground [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-white/[0.06] [[data-theme=dark]_&]:text-muted-foreground">
         {icon}
       </span>
       <h3 className={`mt-14 ${CARD_TITLE}`}>{title}</h3>
