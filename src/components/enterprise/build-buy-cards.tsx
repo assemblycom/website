@@ -212,6 +212,8 @@ const CARDS = [
   },
   {
     visual: <ArchitectVisual />,
+    // Just a name pill, so on a phone it needs far less room than the panels.
+    phoneHeight: "h-[120px]",
     title: "Your solutions architect",
     body: "A forward-deployed teammate who scopes, builds, and ships with your input.",
   },
@@ -230,8 +232,10 @@ export function BuildBuyCards() {
           key={card.title}
           className={`group/card flex min-w-0 flex-col overflow-hidden rounded-3xl bg-[var(--surface)] ${CARD_PAD}`}
         >
-          {/* Fixed height, so the titles sit level across the row; shorter on a phone, where the cards stack and there is no row to level. */}
-          <div className="flex h-[200px] items-center justify-center md:h-[220px]">
+          {/* Fixed height, so the titles sit level across the row; on a phone the cards stack, so each can be as short as its visual allows. */}
+          <div
+            className={`flex ${"phoneHeight" in card ? card.phoneHeight : "h-[200px]"} items-center justify-center md:h-[220px]`}
+          >
             {card.visual}
           </div>
           <h3 className={`mt-6 ${CARD_TITLE}`}>{card.title}</h3>
