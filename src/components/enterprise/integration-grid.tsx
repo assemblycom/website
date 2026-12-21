@@ -57,7 +57,9 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
       {tools.map(({ initials, name, logo, icon }) => (
         <li
           key={name}
-          className="flex min-w-0 items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 [[data-theme=dark]_&]:bg-white/10 lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 [[data-theme=dark]_&]:lg:bg-transparent"
+          // The hairline is what holds the pill: white on the section's
+          // #fafafa tint has no edge of its own.
+          className="flex min-w-0 items-center gap-2 rounded-full border border-border bg-white py-1.5 pl-1.5 pr-4 [[data-theme=dark]_&]:bg-white/10 lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 [[data-theme=dark]_&]:lg:bg-transparent"
         >
           {icon ? (
             <span className={`${TILE} text-[#101114]`}>{icon}</span>
