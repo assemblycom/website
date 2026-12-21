@@ -357,7 +357,7 @@ export default function EnterprisePage() {
           heading="Connect the systems you already run"
           body="Data flows securely into your systems via API or MCP."
           ways={[]}
-          tinted={false}
+          tinted
           visual={<IntegrationGrid tools={STACK_TOOLS} />}
         />
 

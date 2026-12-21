@@ -47,10 +47,11 @@ const TILE =
 
 export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
   return (
-    // Capped and centred below lg, where the list runs the full width of the
-    // section and two columns end up a screen apart. From lg it sits in its
-    // half column.
-    <ul className="mx-auto grid w-full max-w-[560px] grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-10 lg:mx-0 lg:max-w-none">
+    // Left on the heading's edge at every width. Phones: two columns, kept
+    // narrow so they don't drift apart. Tablets, where the list runs under the
+    // copy at full width: four across, one tidy band. From lg it sits in its
+    // half column beside the heading, two across again.
+    <ul className="grid max-w-[480px] grid-cols-2 gap-x-6 gap-y-4 md:max-w-none md:grid-cols-4 md:gap-x-4 md:gap-y-5 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-4">
       {tools.map(({ initials, name, shortName, logo, icon }) => (
         <li key={name} className="flex min-w-0 items-center gap-3">
           {icon ? (
