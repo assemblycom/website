@@ -125,7 +125,7 @@ const CAPITAL_ONE: CustomerStory = {
   stats: [
     { value: "1,100+", label: "hotel partners" },
     { value: "2x", label: "faster partner onboarding" },
-    { value: "4 apps", label: "Messages, Forms, Contracts, Helpdesk" },
+    { value: "4 apps", label: "Messages, Forms, + 2 more" },
   ],
   href: "/customers/capital-one-luxury-travel",
   linkLabel: "Read the full story",
