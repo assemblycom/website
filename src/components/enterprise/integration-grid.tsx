@@ -63,7 +63,9 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
           key={name}
           // The site's chip (the customers filter, the why-Assembly tags):
           // rounded-full, border-border on bg-background, text-sm, py-1.5.
-          className="flex min-w-0 items-center gap-2 rounded-full border border-border bg-background py-1.5 pl-2 pr-3.5 lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
+          // In dark, a lifted grey with no outline rather than a black pill
+          // ringed in grey.
+          className="flex min-w-0 items-center gap-2 rounded-full border border-border bg-background py-1.5 pl-2 pr-3.5 [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-white/[0.07] lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 [[data-theme=dark]_&]:lg:bg-transparent"
         >
           {icon ? (
             <span className={`${TILE} ${GLYPH_INK}`}>{icon}</span>
