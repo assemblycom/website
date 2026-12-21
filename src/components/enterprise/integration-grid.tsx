@@ -47,7 +47,9 @@ const TILE =
 
 export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-10">
+    // Capped below lg, where the list runs the full width of the section and
+    // two columns end up a screen apart. From lg it sits in its half column.
+    <ul className="grid max-w-[560px] grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-10 lg:max-w-none">
       {tools.map(({ initials, name, shortName, logo, icon }) => (
         <li key={name} className="flex min-w-0 items-center gap-3">
           {icon ? (
