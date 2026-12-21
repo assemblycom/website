@@ -1,7 +1,11 @@
 import type { StackTool } from "@/components/client-portal/stack-picker";
 
 /** A tool, optionally with a drawn icon where it has no logo file. */
-export type IntegrationTool = StackTool & { icon?: React.ReactNode };
+export type IntegrationTool = StackTool & {
+  icon?: React.ReactNode;
+  /** A shorter name for a phone's half-width column, where the full one truncates. */
+  shortName?: string;
+};
 
 const GLYPH = {
   viewBox: "0 0 20 20",
@@ -44,7 +48,7 @@ const TILE =
 export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
   return (
     <ul className="grid grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-10">
-      {tools.map(({ initials, name, logo, icon }) => (
+      {tools.map(({ initials, name, shortName, logo, icon }) => (
         <li key={name} className="flex min-w-0 items-center gap-3">
           {icon ? (
             <span className={`${TILE} text-[#101114]`}>{icon}</span>
@@ -62,7 +66,16 @@ export function IntegrationGrid({ tools }: { tools: IntegrationTool[] }) {
               {initials}
             </span>
           )}
-          <span className="truncate text-[15px] text-foreground">{name}</span>
+          <span className="truncate text-[15px] text-foreground">
+            {shortName ? (
+              <>
+                <span className="sm:hidden">{shortName}</span>
+                <span className="max-sm:hidden">{name}</span>
+              </>
+            ) : (
+              name
+            )}
+          </span>
         </li>
       ))}
     </ul>

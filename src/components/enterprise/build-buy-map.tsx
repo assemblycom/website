@@ -84,14 +84,18 @@ const CURRENT_STEP = 1;
 function PatientIntake() {
   return (
     <div className="mx-auto flex w-full max-w-[520px] flex-col gap-4 pt-1">
-      <div>
+      {/* On a phone the step count joins the title's line and the bar drops
+          its labels, as the hero's tracker does, so the form starts sooner. */}
+      <div className="flex items-baseline justify-between gap-3 md:block">
         <span className={`block ${MOCK_TITLE} ${INK}`}>Insurance details</span>
-        <span className={`mt-1.5 block ${MOCK_SECONDARY} ${INK_SOFT}`}>
+        <span
+          className={`block shrink-0 md:mt-1.5 ${MOCK_SECONDARY} ${INK_SOFT}`}
+        >
           Step {CURRENT_STEP + 1} of {STEPS.length}
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-1.5">
+      <div className="grid grid-cols-3 gap-1.5 max-md:-mt-1.5">
         {STEPS.map((step, i) => (
           <div key={step}>
             <div
@@ -100,7 +104,7 @@ function PatientIntake() {
               }`}
             />
             <span
-              className={`mt-2 block truncate ${MOCK_MICRO} ${
+              className={`mt-2 block truncate max-md:hidden ${MOCK_MICRO} ${
                 i === CURRENT_STEP ? INK : INK_SOFT
               }`}
             >
@@ -111,7 +115,7 @@ function PatientIntake() {
       </div>
 
       <div
-        className={`mt-2 flex flex-col gap-3.5 rounded-lg border p-4 ${CARD_TINT} ${LINE}`}
+        className={`flex flex-col gap-3.5 rounded-lg border p-4 md:mt-2 ${CARD_TINT} ${LINE}`}
       >
         {FIELDS.map((field) => (
           <div key={field.label}>
@@ -140,9 +144,9 @@ export function BuildBuyMap() {
   return (
     // The window runs past the tray's foot, the solutions heroes' crop. The
     // frame leaves room at the sides and top for the window's shadow.
-    <div className="relative -mx-4 h-[340px] overflow-hidden md:mx-auto md:h-[420px] md:max-w-[1088px]">
+    <div className="relative -mx-4 h-[260px] overflow-hidden md:mx-auto md:h-[420px] md:max-w-[1088px]">
       <div
-        className={`absolute inset-x-4 top-4 h-[400px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
+        className={`absolute inset-x-4 top-4 h-[320px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
       >
         <BrandedPortalVisual
           brand="Cedarline"

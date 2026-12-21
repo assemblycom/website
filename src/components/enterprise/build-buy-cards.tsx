@@ -45,7 +45,7 @@ function PlatformVisual() {
     <div
       className={`w-full max-w-[280px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_62%,transparent)] ${PANEL} ${PORTAL_BRAND_VARS} ${MOVE} group-hover/card:-translate-y-1`}
     >
-      <div className="flex flex-col gap-3 px-4 pb-14 pt-4">
+      <div className="flex flex-col gap-3 px-4 pb-8 pt-4 md:pb-14">
         <div className="flex items-center gap-2">
           <span className="size-5 shrink-0 overflow-hidden rounded-[5px]">
             {FIRM_LOGO}
@@ -230,8 +230,8 @@ export function BuildBuyCards() {
           key={card.title}
           className={`group/card flex min-w-0 flex-col overflow-hidden rounded-3xl bg-[var(--surface)] ${CARD_PAD}`}
         >
-          {/* Fixed height, so the titles sit level across the row. */}
-          <div className="flex h-[220px] items-center justify-center">
+          {/* Fixed height, so the titles sit level across the row; shorter on a phone, where the cards stack and there is no row to level. */}
+          <div className="flex h-[200px] items-center justify-center md:h-[220px]">
             {card.visual}
           </div>
           <h3 className={`mt-6 ${CARD_TITLE}`}>{card.title}</h3>

@@ -57,6 +57,7 @@ const STACK_TOOLS: IntegrationTool[] = [
   {
     initials: "MCP",
     name: "MCP connector",
+    shortName: "MCP",
     icon: <McpIcon />,
     does: "Your AI tools, connected",
     how: "Connect",
@@ -260,11 +261,9 @@ export default function EnterprisePage() {
             </div>
           </div>
 
-          {/* The solutions pages' tray: the toggle at its head, and the shot
-              anchored under it running past the tray's foot. */}
-          <div
-            className={`mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 pt-5 md:mt-16 md:px-12 md:pt-8 ${WINDOW_TRAY_DARK}`}
-          >
+          {/* The solutions pages' tray, drawn by the visual itself so its
+              toggle can step above the tray on a phone. */}
+          <div className="mt-12 md:mt-16">
             <EnterpriseHeroVisual />
           </div>
         </div>
@@ -327,7 +326,7 @@ export default function EnterprisePage() {
           <Reveal>
             <SplitHead
               heading="Make the whole client experience your own"
-              body="From onboarding to messaging, shape every step around how your clients work with you. Your solutions architect builds it with you. Your team keeps building with the AI app builder."
+              body="Shape every step around how your clients work with you. Your solutions architect builds it with you, and your team keeps building with AI."
             />
             {/* Open columns split by hairlines, one per program.
                 The row runs out to the rails and ends on the section's own
@@ -368,7 +367,7 @@ export default function EnterprisePage() {
           <Reveal>
             <SplitHead
               heading="Configure your client experience for HIPAA compliance"
-              body="Get a signed BAA that also covers custom apps built in a dedicated sandbox. We keep AI away from PHI. With our Enterprise plan, you build custom apps away from it too."
+              body="Get a signed BAA that also covers your custom apps. We keep AI and app building away from PHI."
             />
             <PhiCoverageTable />
           </Reveal>

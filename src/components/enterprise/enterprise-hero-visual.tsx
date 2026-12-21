@@ -7,6 +7,7 @@ import {
   FIRM_ACCENT,
   FIRM_LOGO,
   PORTAL_BRAND,
+  WINDOW_TRAY_DARK,
 } from "@/components/enterprise/parts";
 import {
   IconCard,
@@ -481,8 +482,10 @@ export function EnterpriseHeroVisual() {
 
   return (
     <div>
-      {/* Pulled out of the tray's padding to sit 16px off its corner. */}
-      <div className="-mt-1 mb-1 flex justify-end md:-mr-8 md:-mt-4 md:mb-2">
+      {/* On a phone the toggle sits above the tray, centred on the page's
+          own ground, as the solutions pages place it. Both copies drive the
+          same state. */}
+      <div className="mb-4 flex justify-center md:hidden">
         <ViewToggle
           options={VIEWS}
           view={view}
@@ -490,28 +493,42 @@ export function EnterpriseHeroVisual() {
           label="Which side of the platform to show"
         />
       </div>
+      <div
+        className={`overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 md:px-12 md:pt-8 ${WINDOW_TRAY_DARK}`}
+      >
+        {/* From md, on the tray: pulled out of its padding to sit 16px off
+            its corner. */}
+        <div className="hidden justify-end md:-mr-8 md:-mt-4 md:mb-2 md:flex">
+          <ViewToggle
+            options={VIEWS}
+            view={view}
+            onSelect={setView}
+            label="Which side of the platform to show"
+          />
+        </div>
 
-      {/* Both views stay mounted, so switching never reflows the tray. The
+        {/* Both views stay mounted, so switching never reflows the tray. The
           window runs past the tray's foot, as the solutions heroes do. */}
-      <div className="relative -mx-4 h-[300px] overflow-hidden md:mx-auto md:h-[400px] md:max-w-[1088px]">
-        {[<TeamView key="team" />, <ClientView key="client" />].map(
-          (shot, i) => (
-            <div
-              key={i}
-              // The incoming window fades in OVER the outgoing one, which
-              // stays solid until it is covered and then drops out. Fading
-              // both at once let each show through the other mid-way, and
-              // the frames never moved, so only the content should change.
-              className={`absolute inset-x-4 top-4 h-[360px] md:inset-x-6 transition-opacity motion-reduce:transition-none md:h-[460px] ${WINDOW_LIFT} ${
-                i === view
-                  ? "z-10 opacity-100 duration-300 ease-out"
-                  : "pointer-events-none z-0 opacity-0 delay-300 duration-0"
-              }`}
-            >
-              {shot}
-            </div>
-          ),
-        )}
+        <div className="relative -mx-4 h-[300px] overflow-hidden md:mx-auto md:h-[400px] md:max-w-[1088px]">
+          {[<TeamView key="team" />, <ClientView key="client" />].map(
+            (shot, i) => (
+              <div
+                key={i}
+                // The incoming window fades in OVER the outgoing one, which
+                // stays solid until it is covered and then drops out. Fading
+                // both at once let each show through the other mid-way, and
+                // the frames never moved, so only the content should change.
+                className={`absolute inset-x-4 top-4 h-[360px] md:inset-x-6 transition-opacity motion-reduce:transition-none md:h-[460px] ${WINDOW_LIFT} ${
+                  i === view
+                    ? "z-10 opacity-100 duration-300 ease-out"
+                    : "pointer-events-none z-0 opacity-0 delay-300 duration-0"
+                }`}
+              >
+                {shot}
+              </div>
+            ),
+          )}
+        </div>
       </div>
     </div>
   );

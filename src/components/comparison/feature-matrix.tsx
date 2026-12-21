@@ -80,11 +80,12 @@ export function FeatureMatrix({
       {single ? (
         // One answer column needs no switcher, so the phone gets the phone
         // matrix's card without its tabs: the column's name in the filled
-        // head, then each row with its mark on the right.
+        // head, read as the card's title so it sits left, then each row with
+        // its mark on the right.
         <div
           className={`mt-10 overflow-clip rounded-2xl border bg-background md:hidden ${GRID_LINE}`}
         >
-          <p className="bg-muted px-4 py-3 text-right text-sm text-foreground">
+          <p className="bg-muted px-4 py-3 text-sm text-foreground">
             {ownLabel}
           </p>
           <dl>
@@ -93,7 +94,9 @@ export function FeatureMatrix({
                 key={row.label}
                 className={`flex items-start justify-between gap-4 border-t px-4 py-3.5 ${GRID_LINE}`}
               >
-                <dt className="min-w-0 text-sm text-foreground">{row.label}</dt>
+                <dt className="min-w-0 text-pretty text-sm text-foreground">
+                  {row.label}
+                </dt>
                 <dd className="shrink-0 pt-px">
                   {typeof row.assembly === "boolean" ? (
                     <Mark value={row.assembly} />

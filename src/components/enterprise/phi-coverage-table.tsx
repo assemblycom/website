@@ -7,12 +7,12 @@ import { FeatureMatrix } from "@/components/comparison/feature-matrix";
  */
 const ROWS: { label: string; covered: boolean }[] = [
   {
-    label: "The client experience, the CRM, sign-in, and MFA",
+    label: "The client experience, the CRM, sign‑in, and MFA",
     covered: true,
   },
   {
     label:
-      "Built-in apps that don't use AI, like Messages, Files, Contracts, Forms, and Payments",
+      "Built‑in apps that don't use AI, like Messages, Files, Contracts, Forms, and Payments",
     covered: true,
   },
   {
@@ -32,7 +32,7 @@ const ROWS: { label: string; covered: boolean }[] = [
     covered: false,
   },
   {
-    label: "Third-party embeds and integrations, such as Zapier or Make",
+    label: "Third‑party embeds and integrations, such as Zapier or Make",
     covered: false,
   },
 ];
