@@ -75,11 +75,21 @@ export function PhoneShell({
           {/* Status bar carrying the dynamic island, so the mock's own header
               clears it. */}
           <div
-            className={`relative z-20 flex h-7 shrink-0 items-center ${statusBar ? "justify-between px-6 font-ui text-[11px] font-semibold text-[color:var(--mock-ink,currentColor)]" : "justify-center"}`}
+            className={`relative z-20 flex h-7 shrink-0 items-center ${statusBar ? "px-7 font-ui text-[11px] font-semibold leading-none text-[color:var(--mock-ink,currentColor)]" : "justify-center"}`}
           >
-            {statusBar && <span className="w-[54px] tabular-nums">9:41</span>}
-            <span className="h-[16px] w-[54px] rounded-full bg-foreground/10" />
-            {statusBar && <StatusGlyphs />}
+            {/* The time and the glyphs sit the same distance in from the
+                screen's edges, on the island's midline. */}
+            {statusBar && (
+              <span className="flex flex-1 justify-start tabular-nums">
+                9:41
+              </span>
+            )}
+            <span className="h-[16px] w-[54px] shrink-0 rounded-full bg-foreground/10" />
+            {statusBar && (
+              <span className="flex flex-1 justify-end">
+                <StatusGlyphs />
+              </span>
+            )}
           </div>
           {children}
         </div>
@@ -93,9 +103,10 @@ function StatusGlyphs() {
   return (
     <svg
       viewBox="0 0 54 13"
+      preserveAspectRatio="xMidYMid meet"
       fill="none"
       aria-hidden="true"
-      className="h-[10px] w-[54px] shrink-0 text-[color:var(--mock-ink,currentColor)]"
+      className="h-[9px] w-[37px] shrink-0 text-[color:var(--mock-ink,currentColor)]"
     >
       <path
         opacity="0.35"
