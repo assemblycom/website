@@ -238,7 +238,8 @@ function TeamView() {
           <span className={`${MOCK_PRIMARY} ${INK}`}>CRM</span>
           <span className="flex items-center gap-2">
             <span
-              className={`flex size-[24px] items-center justify-center rounded-[5px] border ${INK} ${LINE}`}
+              // Off on a phone, where Create is the one action the header needs.
+              className={`flex size-[24px] items-center justify-center rounded-[5px] border max-md:hidden ${INK} ${LINE}`}
             >
               <IconTrackerMore className="size-[12px]" />
             </span>
@@ -276,12 +277,11 @@ function TeamView() {
             Find in view...
           </span>
           <span
-            // Icon only on a phone, a square that matches the search field's
-            // height, so the search gets the room.
-            className={`flex h-[26px] shrink-0 items-center gap-1.5 rounded-[5px] border max-md:w-[26px] max-md:justify-center md:px-2.5 ${MOCK_SECONDARY} ${INK} ${LINE}`}
+            // Off on a phone, so the search gets the whole row.
+            className={`flex h-[26px] shrink-0 items-center gap-1.5 rounded-[5px] border px-2.5 max-md:hidden ${MOCK_SECONDARY} ${INK} ${LINE}`}
           >
             <IconTrackerSliders className="size-[11px]" />
-            <span className="max-md:hidden">View</span>
+            View
           </span>
         </div>
 
