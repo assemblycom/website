@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneShell } from "@/components/home/phone-shell";
 import { useState } from "react";
 import { BrandedPortalVisual } from "@/components/ai-app-builder/branded-portal-visual";
 import {
@@ -232,7 +233,7 @@ function TeamView() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <div
-          className={`flex items-center justify-between gap-3 border-b px-5 py-3 ${LINE}`}
+          className={`flex items-center justify-between gap-3 border-b px-3 md:px-5 py-3 ${LINE}`}
         >
           <span className={`${MOCK_PRIMARY} ${INK}`}>CRM</span>
           <span className="flex items-center gap-2">
@@ -250,7 +251,7 @@ function TeamView() {
           </span>
         </div>
 
-        <div className={`flex gap-5 border-b px-5 pt-3 ${LINE}`}>
+        <div className={`flex gap-5 border-b px-3 md:px-5 pt-3 ${LINE}`}>
           {["Companies", "Clients"].map((tab, i) => (
             <span
               key={tab}
@@ -266,24 +267,26 @@ function TeamView() {
         </div>
 
         <div
-          className={`flex items-center justify-between gap-3 border-b px-5 py-2.5 ${LINE}`}
+          className={`flex items-center justify-between gap-3 border-b px-3 md:px-5 py-2.5 ${LINE}`}
         >
           <span
-            className={`flex h-[26px] w-full max-w-[220px] items-center gap-2 rounded-[5px] border px-2.5 ${MOCK_SECONDARY} ${INK_SOFT} ${LINE}`}
+            className={`flex h-[26px] w-full max-md:max-w-none md:max-w-[220px] items-center gap-2 rounded-[5px] border px-2.5 ${MOCK_SECONDARY} ${INK_SOFT} ${LINE}`}
           >
             <IconSearch className="size-[11px]" />
             Find in view...
           </span>
           <span
-            className={`flex h-[26px] shrink-0 items-center gap-1.5 rounded-[5px] border px-2.5 ${MOCK_SECONDARY} ${INK} ${LINE}`}
+            // Icon only on a phone, a square that matches the search field's
+            // height, so the search gets the room.
+            className={`flex h-[26px] shrink-0 items-center gap-1.5 rounded-[5px] border max-md:w-[26px] max-md:justify-center md:px-2.5 ${MOCK_SECONDARY} ${INK} ${LINE}`}
           >
             <IconTrackerSliders className="size-[11px]" />
-            View
+            <span className="max-md:hidden">View</span>
           </span>
         </div>
 
         <div
-          className={`${CRM_COLS} border-b px-5 py-2.5 ${MOCK_SECONDARY} ${INK_SOFT} ${LINE}`}
+          className={`${CRM_COLS} border-b px-3 md:px-5 py-2.5 ${MOCK_SECONDARY} ${INK_SOFT} ${LINE}`}
         >
           <span>Name</span>
           <span className="max-sm:hidden">Company</span>
@@ -295,7 +298,7 @@ function TeamView() {
           {CLIENTS.map((c, i) => (
             <li
               key={c.email}
-              className={`${CRM_COLS} border-b px-5 py-2.5 ${ROW_HOVER} ${LINE}`}
+              className={`${CRM_COLS} border-b px-3 md:px-5 py-2.5 ${ROW_HOVER} ${LINE}`}
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 <span
@@ -357,7 +360,10 @@ function ClientView() {
         <span
           className={`flex h-[24px] items-center whitespace-nowrap rounded-[4px] bg-[var(--mock-cta)] px-2.5 text-[color:var(--mock-window)] ${MOCK_SECONDARY}`}
         >
-          Request an update
+          {/* Shorter on a phone, where the full label pushed the app's
+              title to "Progres…". */}
+          <span className="md:hidden">Request</span>
+          <span className="hidden md:inline">Request an update</span>
         </span>
       }
     >
@@ -370,7 +376,7 @@ function ClientView() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
-          <div className={`rounded-lg border p-4 ${CARD_TINT} ${LINE}`}>
+          <div className={`rounded-lg border p-3 md:p-4 ${CARD_TINT} ${LINE}`}>
             <div className="flex items-center justify-between gap-3">
               <span className={`${MOCK_PRIMARY} ${INK}`}>
                 {STAGES[CURRENT_STAGE]}
@@ -404,10 +410,10 @@ function ClientView() {
           </div>
 
           <div className={`rounded-lg border ${CARD_TINT} ${LINE}`}>
-            <span className={`block px-4 pt-4 ${MOCK_PRIMARY} ${INK}`}>
+            <span className={`block px-3 pt-3 md:px-4 md:pt-4 ${MOCK_PRIMARY} ${INK}`}>
               Updates
             </span>
-            <ul className="mt-1 px-4 pb-1.5">
+            <ul className="mt-1 px-3 pb-1.5 md:px-4">
               {TIMELINE.map((entry, i) => (
                 <li
                   key={entry.when}
@@ -481,9 +487,10 @@ export function EnterpriseHeroVisual() {
   const [view, setView] = useState(0);
 
   return (
-    <div>
+    // Inter for everything inside the product shots, as the solutions pages' mocks use.
+    <div className="font-ui">
       <div
-        className={`overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 md:px-12 md:pt-8 ${WINDOW_TRAY_DARK}`}
+        className={`overflow-hidden rounded-3xl bg-[var(--surface)] px-4 pb-0 pt-6 md:px-12 md:pt-8 ${WINDOW_TRAY_DARK}`}
       >
         {/* From md, on the tray: pulled out of its padding to sit 16px off
             its corner. */}
@@ -496,9 +503,45 @@ export function EnterpriseHeroVisual() {
           />
         </div>
 
+        {/* ON A PHONE, A PHONE, as the client portal page's hero does: the
+            same device frame, cropped by the tray at its foot, rather than a
+            desktop window squeezed to 300px. Both screens stay mounted in
+            one cell, so switching never reflows the tray. */}
+        <div className="relative mx-auto h-[290px] overflow-hidden md:hidden">
+          <div className="mx-auto w-full max-w-[260px]">
+            <PhoneShell
+              melt={false}
+              sideButtons={false}
+              squareFoot
+              screenBg="bg-[var(--mock-window)]"
+            >
+              {/* The phone is the frame, so the window's own border and
+                  rounded top go: two frames nested read as a window in a
+                  window. */}
+              <div className="relative grid min-h-0 min-w-0 flex-1 grid-cols-[minmax(0,1fr)] [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0">
+                {[<TeamView key="team" />, <ClientView key="client" />].map(
+                  (shot, i) => (
+                    <div
+                      key={i}
+                      aria-hidden={i !== view}
+                      className={`min-h-0 min-w-0 [grid-area:1/1] transition-opacity motion-reduce:transition-none ${
+                        i === view
+                          ? "z-10 opacity-100 duration-300 ease-out"
+                          : "pointer-events-none z-0 opacity-0 delay-300 duration-0"
+                      }`}
+                    >
+                      {shot}
+                    </div>
+                  ),
+                )}
+              </div>
+            </PhoneShell>
+          </div>
+        </div>
+
         {/* Both views stay mounted, so switching never reflows the tray. The
           window runs past the tray's foot, as the solutions heroes do. */}
-        <div className="relative -mx-4 h-[300px] overflow-hidden md:mx-auto md:h-[400px] md:max-w-[1088px]">
+        <div className="relative mx-auto hidden h-[400px] max-w-[1088px] overflow-hidden md:block">
           {[<TeamView key="team" />, <ClientView key="client" />].map(
             (shot, i) => (
               <div

@@ -234,7 +234,7 @@ export function BuildBuyCards() {
         >
           {/* Fixed height, so the titles sit level across the row; on a phone the cards stack, so each can be as short as its visual allows. */}
           <div
-            className={`flex ${"phoneHeight" in card ? card.phoneHeight : "h-[200px]"} items-center justify-center md:h-[220px]`}
+            className={`flex font-ui ${"phoneHeight" in card ? card.phoneHeight : "h-[200px]"} items-center justify-center md:h-[220px]`}
           >
             {card.visual}
           </div>

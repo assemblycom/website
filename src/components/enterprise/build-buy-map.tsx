@@ -144,7 +144,7 @@ export function BuildBuyMap() {
   return (
     // The window runs past the tray's foot, the solutions heroes' crop. The
     // frame leaves room at the sides and top for the window's shadow.
-    <div className="relative -mx-4 h-[200px] overflow-hidden md:mx-auto md:h-[420px] md:max-w-[1088px]">
+    <div className="relative -mx-4 h-[200px] overflow-hidden font-ui md:mx-auto md:h-[420px] md:max-w-[1088px]">
       <div
         className={`absolute inset-x-4 top-4 h-[320px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
       >
