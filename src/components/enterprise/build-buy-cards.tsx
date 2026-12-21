@@ -119,7 +119,7 @@ function ArchitectVisual() {
   return (
     // One person, one pill: a contact chip rather than a roster around him.
     <div
-      className={`flex items-center gap-2.5 scale-125 rounded-full border bg-[var(--mock-window)] py-2 pl-2 pr-4 ${LINE} ${MOVE} group-hover/card:-translate-y-1`}
+      className={`flex items-center gap-2.5 scale-125 rounded-full bg-[var(--mock-window)] py-2 pl-2 pr-4 ${MOVE} group-hover/card:-translate-y-1`}
     >
       <Member member={ARCHITECT} assembly />
     </div>
@@ -169,7 +169,8 @@ function AppsVisual() {
       {APPS.map((app) => (
         <li
           key={app.label}
-          className={`flex items-center gap-2.5 px-3 py-2.5 ${PANEL} ${MOVE} ${app.shift}`}
+          // No border: the white rows read on the grey card on their own.
+          className={`flex items-center gap-2.5 rounded-xl bg-[var(--mock-window)] px-3 py-2.5 ${MOVE} ${app.shift}`}
         >
           <span
             className={`flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--mock-well-3)] ${INK_SOFT}`}
