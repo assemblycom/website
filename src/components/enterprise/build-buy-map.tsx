@@ -144,7 +144,7 @@ export function BuildBuyMap() {
   return (
     // The window runs past the tray's foot, the solutions heroes' crop. The
     // frame leaves room at the sides and top for the window's shadow.
-    <div className="relative -mx-4 h-[260px] overflow-hidden md:mx-auto md:h-[420px] md:max-w-[1088px]">
+    <div className="relative -mx-4 h-[200px] overflow-hidden md:mx-auto md:h-[420px] md:max-w-[1088px]">
       <div
         className={`absolute inset-x-4 top-4 h-[320px] md:inset-x-6 md:h-[480px] ${WINDOW_LIFT}`}
       >
@@ -171,6 +171,11 @@ export function BuildBuyMap() {
           <PatientIntake />
         </BrandedPortalVisual>
       </div>
+      {/* A soft blur where the window runs off the tray, so the crop eases out instead of cutting. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--surface)]/60 backdrop-blur-[3px] [mask-image:linear-gradient(to_bottom,transparent,black)] md:h-24"
+      />
     </div>
   );
 }

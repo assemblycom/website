@@ -218,14 +218,16 @@ function SplitHead({
   action?: React.ReactNode;
 }) {
   return (
+    // Phones read heading, body, then the link; wide screens keep the link
+    // under the heading and the body in the right column.
     <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-x-16">
-      <div>
-        <h2 className="type-h2 max-w-[20ch] text-balance">{heading}</h2>
-        {action}
-      </div>
-      <p className="max-w-[34rem] text-pretty text-muted-foreground lg:pt-2">
+      <h2 className="type-h2 max-w-[20ch] text-balance lg:col-start-1 lg:row-start-1">
+        {heading}
+      </h2>
+      <p className="max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-2">
         {body}
       </p>
+      {action && <div className="lg:col-start-1 lg:row-start-2">{action}</div>}
     </div>
   );
 }
@@ -309,7 +311,7 @@ export default function EnterprisePage() {
               heading="Managed security and ready-made apps included"
               body="Sign-in, permissions, and hosting we run for you, plus templates for the standard work."
               action={
-                <div className="mt-6">
+                <div className="mt-2">
                   <Link href="/templates" className={PAGE_PRIMARY}>
                     Browse all templates
                   </Link>
