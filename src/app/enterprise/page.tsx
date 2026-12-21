@@ -221,7 +221,9 @@ function SplitHead({
     // Phones read heading, body, then the link; wide screens keep the link
     // under the heading and the body in the right column.
     <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-x-16">
-      <h2 className="type-h2 max-w-[20ch] text-balance lg:col-start-1 lg:row-start-1">
+      {/* 20ch only beside the body. Stacked, the heading gets the body's
+          width, or it breaks into a narrow three-line stack above a wider line. */}
+      <h2 className="type-h2 max-w-[34rem] text-balance lg:col-start-1 lg:row-start-1 lg:max-w-[20ch]">
         {heading}
       </h2>
       <p className="max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-2">
