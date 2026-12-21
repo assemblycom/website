@@ -14,18 +14,23 @@ export function VisualSlot({
   description,
   ratio = "16 / 9",
   className = "",
+  fill = false,
 }: {
   label: string;
   description: string;
   ratio?: string;
   className?: string;
+  /** Fill the parent's height instead of holding a fixed aspect ratio. */
+  fill?: boolean;
 }) {
   return (
     <figure
       title={`${label} — ${description}`}
       aria-hidden
-      className={`rounded-xl border border-dashed bg-muted/40 ${GRID_LINE} ${className}`}
-      style={{ aspectRatio: ratio }}
+      className={`rounded-xl border border-dashed bg-muted/40 ${GRID_LINE} ${
+        fill ? "h-full min-h-[240px]" : ""
+      } ${className}`}
+      style={fill ? undefined : { aspectRatio: ratio }}
     />
   );
 }

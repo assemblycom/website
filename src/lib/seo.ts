@@ -82,6 +82,16 @@ export const PAGE_SEO = {
       "A client portal built around your business: a built-in CRM, custom apps, a dedicated solutions architect, SOC 2 Type II, and HIPAA. Book a demo.",
     path: "/enterprise",
   },
+  // The consulting cut of /client-portal, on the slug the CMS page used to
+  // serve. Title and description are the brief's, written for the search this
+  // page answers ("client portal for consultants") — a rebuild of a page that
+  // already ranks, not a new one.
+  consultingClientPortal: {
+    title: "Client Portal for Consultants",
+    description:
+      "A branded client portal for consultants: onboarding, deliverables, billing, a CRM of contacts and companies, and AI to build what your practice offers.",
+    path: "/solutions/consulting-client-portal",
+  },
   vsLovable: {
     title: "Assembly vs Lovable: The Client-Facing AI App Builder",
     description:
@@ -104,7 +114,7 @@ export const PAGE_SEO = {
     // " | Assembly" is added to every title, so this one doesn't repeat it.
     title: "AI assistant for client work, join the waitlist",
     description:
-      "Tag Assembly in Slack and its assistant follows up, collects payments and sends contracts to sign. Coming soon, join the waitlist.",
+      "Use Assembly's assistant in the mobile app or in Slack to follow up with clients, collect payments and send contracts for signature. Coming soon, join the waitlist.",
     path: "/waitlist",
   },
   brand: {
@@ -161,6 +171,12 @@ export const PAGE_SEO = {
       "Product announcements, notes from the team, and practical guides to building client-facing apps for professional service firms.",
     path: "/blog",
   },
+  resources: {
+    title: "Resources",
+    description:
+      "Guides, tool comparisons, and practical advice for professional service firms running client work.",
+    path: "/resources",
+  },
   updates: {
     title: "Updates",
     description:
@@ -200,6 +216,12 @@ export const PAGE_SEO = {
     description:
       "An app built for your firm, ready to open in your own workspace.",
     path: "/proposal",
+  },
+  partnerProgram: {
+    title: "Assembly Partners",
+    description:
+      "For consultants, developers, and agencies who build Assembly for clients. Charge for the build and upkeep, and earn 20% from Assembly in year one.",
+    path: "/partner-program",
   },
 } as const satisfies Record<string, PageSeo>;
 

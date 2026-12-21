@@ -41,5 +41,6 @@ const TOOLS: LoginTool[] = [
 ];
 
 export function AgencyLoginsVisual() {
-  return <LoginsVisual tools={TOOLS} />;
+  // Lifted: this page lays the stack on a dark green light study.
+  return <LoginsVisual tools={TOOLS} lift />;
 }

@@ -9,6 +9,7 @@ import {
   SHIPPED_LAYOUT,
   type Arm,
 } from "@/lib/hero-variants";
+import { getResourceSlugs, resourcePath } from "@/lib/resources";
 
 /**
  * Assigns the homepage hero arm (see src/lib/hero-variants.ts).
@@ -70,8 +71,8 @@ function isDirectVariantHit(pathname: string) {
  * lib/blog.ts); middleware serves page N from `<archive>/page/N`, a path the
  * page can be cached under.
  */
-const PAGED_ARCHIVE = /^\/(blog|updates|blog\/(?:tag|author)\/[^/]+)$/;
-const ARCHIVE_PAGE_PATH = /^(\/(?:blog|updates|blog\/(?:tag|author)\/[^/]+))\/page\/(\d+)$/;
+const PAGED_ARCHIVE = /^\/(blog|updates|resources|blog\/(?:tag|author)\/[^/]+)$/;
+const ARCHIVE_PAGE_PATH = /^(\/(?:blog|updates|resources|blog\/(?:tag|author)\/[^/]+))\/page\/(\d+)$/;
 
 /** Rewrites `?page=N` onto its path; any other request is left alone. */
 function archivePage(request: NextRequest): NextResponse | null {
@@ -91,6 +92,27 @@ function archivePage(request: NextRequest): NextResponse | null {
   // the same answer pageFromParam gives.
   if (!Number.isInteger(page) || page < 2) return null;
   return NextResponse.rewrite(new URL(`${pathname}/page/${page}`, request.url));
+}
+
+/** A single post's URL on the blog. Shelves and pages have deeper paths. */
+const BLOG_POST = /^\/blog\/([^/]+)$/;
+
+/**
+ * A post that moved to /resources answers its old /blog URL with a 301 there.
+ * Which posts moved is read from Ghost (see src/lib/resources.ts), so tagging a
+ * post #resources redirects it without a deploy. Query string kept, so a
+ * tracked link still carries its tracking.
+ */
+async function movedToResources(
+  request: NextRequest,
+): Promise<NextResponse | null> {
+  const slug = request.nextUrl.pathname.match(BLOG_POST)?.[1];
+  if (!slug) return null;
+  const slugs = await getResourceSlugs();
+  if (!slugs?.has(slug)) return null;
+  const url = new URL(resourcePath(slug), request.url);
+  url.search = request.nextUrl.search;
+  return NextResponse.redirect(url, 301);
 }
 
 /** `/` for a visitor who is not enrolled, honouring a `?v=` review link. */
@@ -121,7 +143,9 @@ function syncAuthHint(request: NextRequest, response: NextResponse) {
   return response;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
+  const moved = await movedToResources(request);
+  if (moved) return moved;
   return syncAuthHint(request, route(request));
 }
 

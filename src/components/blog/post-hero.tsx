@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { PostSection } from "@/lib/resources";
 import { formatPostDate, readingTime, type GhostPost } from "@/lib/ghost";
 import { isOptimizedHost } from "@/lib/image-hosts";
 import { unbreakable } from "@/components/ui/unbreakable";
@@ -23,9 +24,12 @@ export const GUIDE_COLUMNS =
  */
 export function PostHero({
   post,
+  section,
   imageSizes,
 }: {
   post: GhostPost;
+  /** The section the post lives in, which the breadcrumb leads back to. */
+  section: PostSection;
   /** What the article column gives an image, so the cover picks its file. */
   imageSizes: string;
 }) {
@@ -42,12 +46,12 @@ export function PostHero({
           className="mb-4 text-sm leading-6 text-muted-foreground lg:col-start-1 lg:row-start-1 lg:mb-0"
         >
           <Link
-            href="/blog"
+            href={section.path}
             className="transition-colors hover:text-foreground"
           >
-            Blog
+            {section.label}
           </Link>
-          {post.category && (
+          {section.showCategory && post.category && (
             <>
               <span aria-hidden className="px-2 text-foreground/30">
                 <span className="lg:hidden">›</span>

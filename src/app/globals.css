@@ -221,6 +221,12 @@
   --mock-accent-bg-3: #c4d6ff;
   --mock-accent-bg-4: #dfe8ff;
 
+  /* /pricing: the recommended plan's solid button. Off-black, the foundation
+     of the palette — Haze read as purple there and was taken out.
+     --pricing-brand-on is the text laid on a solid --pricing-brand fill. */
+  --pricing-brand: #101114;
+  --pricing-brand-on: #ffffff;
+
   /* The project tracker's bar colours, taken from the template itself.
      
      Categorical, not a scale: they distinguish one engagement from the next and
@@ -603,6 +609,11 @@
   --mock-accent-bg-3: rgba(125, 164, 255, 0.46);
   --mock-accent-bg-4: rgba(125, 164, 255, 0.28);
 
+  /* See --pricing-brand in :root. Dark: pure white, so the one solid button
+     reads as white rather than a gray next to the light text. */
+  --pricing-brand: #ffffff;
+  --pricing-brand-on: #0a0a0a;
+
   /* See --mock-gantt-1 in :root. Lifted about eight percent, because a mid-tone
      tuned against a near-white card sits heavy on #212121 — the bar stops
      reading as a filled shape and starts reading as a hole. The hues are
@@ -930,6 +941,8 @@
   /* The site has one monospace — ABC Diatype Mono. (Was pointing at an
      undefined --font-geist-mono, so `font-mono` fell back to the OS mono.) */
   --font-mono: var(--font-diatype-mono);
+  /* Inter, for mock product UI. Loaded in layout.tsx. */
+  --font-ui: var(--font-inter), system-ui, sans-serif;
 }
 
 @theme {
@@ -3490,6 +3503,10 @@ html[data-theme="dark"] .v63-ring-solid::before {
      Marked server-side by markStandaloneLinks (see lib/ghost.ts): CSS cannot see
      text nodes, so :has(> a:only-child) would also match "See our release page."
      and hang an arrow off the end of a sentence. */
+  /* No single word left alone on an entry's last line. */
+  .updates-entry :is(p, li) {
+    text-wrap: pretty;
+  }
   .updates-entry p.entry-link {
     color: var(--foreground);
   }
@@ -3532,7 +3549,7 @@ html[data-theme="dark"] .v63-ring-solid::before {
      and carried by ink alone, a sub-head read as a bolded sentence rather than as
      a heading. */
   .updates-entry :is(h3, h4) {
-    margin-top: 3rem;
+    margin-top: 2rem;
     font-size: 1.125rem; /* 18px */
     line-height: 1.35;
     letter-spacing: -0.012em;
@@ -3542,6 +3559,12 @@ html[data-theme="dark"] .v63-ring-solid::before {
      ABOVE the head, between one section and the last, where it marks the break. */
   .updates-entry :is(h3, h4) + * {
     margin-top: 0.75rem;
+  }
+  /* An entry whose title runs straight into its first sub-head keeps the same
+     gap a title keeps above a paragraph; the sub-head's section-break air above
+     made the title look detached from its own entry. */
+  .updates-entry h2 + :is(h3, h4) {
+    margin-top: 1rem;
   }
 
   /* Most of these are screenshots of other products' interfaces, which are white
@@ -6481,5 +6504,20 @@ html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
   }
   .waitlist-ripple {
     transition: none;
+  }
+}
+
+/* Typing indicator in the partner page's chat mock: each dot lifts and
+   brightens in turn, the way a messaging app shows someone replying. */
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
   }
 }
