@@ -357,13 +357,11 @@ function ClientView() {
       headerAction={
         // --mock-cta, the consulting CRM's button fill: ink in light, a soft
         // grey in dark rather than a pure white slab.
+        // Off on a phone: the title gets the header to itself.
         <span
-          className={`flex h-[24px] items-center whitespace-nowrap rounded-[4px] bg-[var(--mock-cta)] px-2.5 text-[color:var(--mock-window)] ${MOCK_SECONDARY}`}
+          className={`flex h-[24px] items-center whitespace-nowrap rounded-[4px] bg-[var(--mock-cta)] px-2.5 text-[color:var(--mock-window)] max-md:hidden ${MOCK_SECONDARY}`}
         >
-          {/* Shorter on a phone, where the full label pushed the app's
-              title to "Progres…". */}
-          <span className="md:hidden">Request</span>
-          <span className="hidden md:inline">Request an update</span>
+          Request an update
         </span>
       }
     >
