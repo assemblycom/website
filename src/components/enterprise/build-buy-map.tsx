@@ -173,10 +173,10 @@ export function BuildBuyMap() {
           <PatientIntake />
         </BrandedPortalVisual>
       </div>
-      {/* A soft blur where the window runs off the tray, so the crop eases out instead of cutting. */}
+      {/* A fade into the tray where the window runs off it, so the crop eases out instead of cutting. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--surface)]/60 backdrop-blur-[3px] [mask-image:linear-gradient(to_bottom,transparent,black)] md:h-24"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[var(--surface)] md:h-28"
       />
     </div>
   );
