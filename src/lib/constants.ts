@@ -468,10 +468,10 @@ export const FOOTER_COLUMNS: FooterGroup[][] = [
       links: [
         { label: "Templates", href: "/templates" },
         { label: "Security", href: "/security" },
+        { label: "Enterprise", href: "/enterprise" },
         { label: "Pricing", href: "/pricing" },
         { label: "Desktop app", href: "/download" },
         { label: "Partner program", href: "/partner-program" },
-        { label: "Sign up", href: SIGNUP_URL, external: true },
         { label: "Book a demo", href: DEMO_URL },
       ],
     },
