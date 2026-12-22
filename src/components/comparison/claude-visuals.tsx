@@ -858,10 +858,19 @@ export function McpVisual() {
 
   // The pill eases to each step's width instead of snapping to it, which is
   // what read as a glitch when the words changed.
+  // Watching the words' own size, not only the step, keeps them whole when
+  // the type steps up a size at md while the animation is stopped.
   useEffect(() => {
     const target = stepText.current[step];
-    if (pillText.current && target)
-      pillText.current.style.width = `${target.offsetWidth}px`;
+    const box = pillText.current;
+    if (!box || !target) return;
+    const fit = () => {
+      box.style.width = `${target.offsetWidth}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(target);
+    return () => observer.disconnect();
   }, [step]);
 
   const motion = paused ? "[animation-play-state:paused]" : "";
