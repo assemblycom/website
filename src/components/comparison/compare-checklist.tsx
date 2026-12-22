@@ -72,23 +72,30 @@ export function CompareChecklist({
   rows,
   competitor,
   caption,
+  fullWidth = false,
 }: {
   rows: ChecklistRow[];
   competitor: string;
   caption: string;
+  /** Runs to the section's full width, for a page whose cards above it do. */
+  fullWidth?: boolean;
 }) {
   return (
     // Outlined, not filled: the gray is kept for the header bar alone, so the
     // column names read as a heading and the rows sit on the page.
     <div
-      className={`mx-auto mt-10 max-w-[1000px] overflow-hidden rounded-2xl border md:mt-12 ${GRID_LINE}`}
+      className={`mx-auto mt-10 overflow-hidden rounded-2xl border md:mt-12 ${
+        fullWidth ? "" : "max-w-[1000px]"
+      } ${GRID_LINE}`}
     >
       <table className="w-full table-fixed text-left">
         <caption className="sr-only">{caption}</caption>
         <colgroup>
           <col />
-          <col className="w-[84px] md:w-[180px]" />
-          <col className="w-[84px] md:w-[180px]" />
+          {/* Narrow on phones so the feature names get the width: at 84px
+              each they wrapped one word to a line. */}
+          <col className="w-[68px] md:w-[180px]" />
+          <col className="w-[68px] md:w-[180px]" />
         </colgroup>
         <thead className="bg-muted [[data-theme=dark]_&]:bg-white/[0.04]">
           <tr>
@@ -117,7 +124,7 @@ export function CompareChecklist({
             <tr key={row.label} className={`border-t ${GRID_LINE}`}>
               <th
                 scope="row"
-                className="py-3.5 pl-4 pr-3 text-[15px] font-normal leading-snug text-foreground md:py-4 md:pl-8"
+                className="py-3.5 pl-4 pr-2 text-[14px] font-normal leading-snug text-foreground md:py-4 md:pl-8 md:pr-3 md:text-[15px]"
               >
                 {row.label}
               </th>

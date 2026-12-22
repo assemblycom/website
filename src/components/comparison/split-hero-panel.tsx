@@ -16,7 +16,12 @@ import { ViewToggle } from "@/components/ui/view-toggle";
 // In dark the card takes the mock family's window grey, not the page's
 // near-black: on the pale panel a #0a0a0a card read as a hole in it.
 const CARD =
-  "[grid-area:1/1] overflow-hidden rounded-[28px] max-lg:rounded-b-none bg-background [[data-theme=dark]_&]:bg-[var(--mock-window)] shadow-[inset_0_0_0_1px_rgba(16,24,40,0.05),inset_0_1px_3px_rgba(16,24,40,0.05)] transition-opacity duration-500 motion-reduce:transition-none";
+  "[grid-area:1/1] overflow-hidden rounded-[28px] max-lg:rounded-t-[12px] max-lg:rounded-b-none bg-background [[data-theme=dark]_&]:bg-[var(--mock-window)] shadow-[inset_0_0_0_1px_rgba(16,24,40,0.05),inset_0_1px_3px_rgba(16,24,40,0.05)] transition-opacity duration-500 motion-reduce:transition-none";
+
+// On a near-black backdrop the dark card's window grey sits a few points off
+// the artwork and loses its outline, so it takes the mock family's lit edge.
+const CARD_ON_DARK =
+  "[[data-theme=dark]_&]:shadow-[inset_0_0_0_1px_var(--mock-edge-lit)]";
 
 /**
  * The right half of a comparison page's split hero: a brand panel, a two-way
@@ -26,14 +31,22 @@ export function SplitHeroPanel({
   label,
   views,
   blurFoot = false,
+  background = PANEL_BG,
+  onDark = false,
 }: {
   /** What the switch chooses between, for screen readers. */
   label: string;
   /** Blurs the foot of the cropped window below lg. */
   blurFoot?: boolean;
+  /** A single view shows on its own, with no switch. */
   views: { label: string; content: ReactNode }[];
+  /** A CSS background for the panel, in place of the brand gradient. */
+  background?: string;
+  /** The background is dark, so the switch's unpicked label goes light. */
+  onDark?: boolean;
 }) {
   const [view, setView] = useState(0);
+  const switchable = views.length > 1;
 
   return (
     <div className="flex h-full flex-col">
@@ -41,8 +54,10 @@ export function SplitHeroPanel({
         // Rounded here below lg, not only by the hero's wrapper: the phone
         // toggle sits under this panel inside that wrapper, so the wrapper's
         // corners are no longer the panel's.
-        className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-8 max-lg:justify-start max-lg:overflow-hidden max-lg:rounded-[28px] lg:py-14"
-        style={{ background: PANEL_BG }}
+        // Phones inset the window an even 16px so its 12px corners run
+        // parallel to the panel's 28px ones (28 less the inset).
+        className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-8 max-lg:justify-start max-lg:px-4 max-lg:pt-4 max-lg:overflow-hidden max-lg:rounded-[28px] lg:py-14"
+        style={{ background }}
       >
         {/* A track around the pair, so the control reads as a switch with two
           positions rather than as one lit pill beside a loose word. The outline
@@ -53,30 +68,34 @@ export function SplitHeroPanel({
           does not flip with the theme (the labels already hardcode a dark-mode
           ink for the same reason), so a token that flips would go dark on a
           surface that stayed light. */}
-        <div
-          // A light island: the gradient does not flip with the theme, so the
-          // switch on it stays light too. Inverted, its picked pill went black.
-          className="light-island flex items-center gap-1 rounded-full border border-white/55 bg-white/15 p-1 max-lg:hidden"
-          role="tablist"
-          aria-label={label}
-        >
-          {views.map((v, i) => (
-            <button
-              key={v.label}
-              type="button"
-              role="tab"
-              aria-selected={i === view}
-              onClick={() => setView(i)}
-              className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-300 ${
-                i === view
-                  ? "bg-background text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.08)]"
-                  : "text-foreground/70 hover:bg-white/30"
-              }`}
-            >
-              {v.label}
-            </button>
-          ))}
-        </div>
+        {switchable && (
+          <div
+            // A light island: the gradient does not flip with the theme, so the
+            // switch on it stays light too. Inverted, its picked pill went black.
+            className="light-island flex items-center gap-1 rounded-full border border-white/55 bg-white/15 p-1 max-lg:hidden"
+            role="tablist"
+            aria-label={label}
+          >
+            {views.map((v, i) => (
+              <button
+                key={v.label}
+                type="button"
+                role="tab"
+                aria-selected={i === view}
+                onClick={() => setView(i)}
+                className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-300 ${
+                  i === view
+                    ? "bg-background text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.08)]"
+                    : onDark
+                      ? "text-white/75 hover:bg-white/15"
+                      : "text-foreground/70 hover:bg-white/30"
+                }`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* On a phone the card is a FIXED window and the screen inside it
           crops on the bottom edge, which is what /client-portal's hero does
@@ -100,13 +119,13 @@ export function SplitHeroPanel({
           overflow-clipped box Chrome drops the blur's mask and draws it at
           full strength from a hard edge. */}
         <div className="relative w-full max-w-[400px]">
-          <div className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-lg:rounded-b-none lg:h-auto lg:aspect-[4/5]">
+          <div className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-lg:rounded-t-[12px] max-lg:rounded-b-none lg:h-auto lg:aspect-[4/5]">
             <div className="absolute inset-x-0 top-0 grid lg:bottom-0">
               {views.map((v, i) => (
                 <div
                   key={v.label}
                   aria-hidden={view !== i}
-                  className={`${CARD} ${view === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
+                  className={`${CARD} ${onDark ? CARD_ON_DARK : ""} ${view === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
                 >
                   {v.content}
                 </div>
@@ -119,14 +138,16 @@ export function SplitHeroPanel({
       {/* BELOW THE PANEL ON A PHONE, as the accounting hero does: on the
           picture it took the top of a short panel, and outside it the shot
           gets that space back while the switch reads as a control for it. */}
-      <div className="mt-4 flex justify-center lg:hidden">
-        <ViewToggle
-          options={views.map((v) => v.label)}
-          view={view}
-          onSelect={setView}
-          label={label}
-        />
-      </div>
+      {switchable && (
+        <div className="mt-4 flex justify-center lg:hidden">
+          <ViewToggle
+            options={views.map((v) => v.label)}
+            view={view}
+            onSelect={setView}
+            label={label}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -131,7 +131,7 @@ export function VsComparisonPage({
   return (
     <>
       {heroVisual ? (
-        <SplitHero page={page} visual={heroVisual} />
+        <SplitHero h1={page.hero.h1} sub={page.hero.sub} visual={heroVisual} />
       ) : (
         <section className="px-6 pb-16 pt-24 text-center md:pb-24 md:pt-32">
           <div className="mx-auto max-w-3xl">
@@ -449,12 +449,16 @@ export function VsComparisonPage({
  * after the eye has taken in the product on the right. Stacked, the copy leads
  * and the visual follows.
  */
-function SplitHero({
-  page,
+export function SplitHero({
+  h1,
+  sub,
   visual,
+  primaryLabel = "Start building for free",
 }: {
-  page: VsPage;
+  h1: string;
+  sub: string;
   visual: React.ReactNode;
+  primaryLabel?: string;
 }) {
   return (
     // The site's hero container, so the copy starts on the same line as the
@@ -467,18 +471,16 @@ function SplitHero({
             a small grey restatement directly above it read as a label on the
             headline rather than as context for it. The centred hero below
             keeps its chip — that one carries a page with no other framing. */}
-        <h1 className="type-display max-w-[17ch] text-balance">
-          {page.hero.h1}
-        </h1>
+        <h1 className="type-display max-w-[17ch] text-balance">{h1}</h1>
         <p className="type-lead mt-6 max-w-lg text-pretty text-muted-foreground">
-          {page.hero.sub}
+          {sub}
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={SIGNUP_URL}
             className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
           >
-            Start building for free
+            {primaryLabel}
           </a>
           <a
             href={DEMO_URL}
