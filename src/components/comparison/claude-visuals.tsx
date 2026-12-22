@@ -183,7 +183,7 @@ export function ModelPlanVisual() {
     // the prompt wraps to more lines there, and a ratio box cut off the menu.
     // The bottom padding is the menu's drop below the composer plus the top's.
     // Phones swap the hanging menu for a switcher under the composer.
-    <div className="relative flex w-full select-none flex-col items-center justify-center overflow-hidden rounded-3xl bg-[var(--surface)] px-5 pb-6 pt-8 max-sm:px-3 max-sm:pt-10 sm:pb-[104px] lg:aspect-[5/2] lg:py-0">
+    <div className="relative flex w-full select-none flex-col items-center justify-center overflow-hidden rounded-3xl bg-[var(--surface)] px-5 pb-6 pt-8 max-sm:px-6 max-sm:pt-10 sm:pb-[104px] lg:aspect-[5/2] lg:py-0">
       {/* On wider screens the lift is half of what the open menu hangs below
           the composer, so the pair sits centred in the fixed-ratio panel. */}
       {/* The builder composer's own gradient ring (globals.css v63-*): still
@@ -420,8 +420,9 @@ export function WorkshopIdeaVisual() {
     <div
       aria-hidden
       // A plain black fill after the two gradient cards: the #111 their
-      // artwork sits on, in both themes, so the composer is all that shows.
-      className="absolute inset-0 bg-[#111]"
+      // artwork sits on, so the composer is all that shows. Dark takes the
+      // site's surface grey, since #111 vanished into the #0a0a0a page.
+      className="absolute inset-0 bg-[#111] [[data-theme=dark]_&]:bg-[var(--surface)]"
     >
       {/* Hover answers the way the artifact card beside it does: the box
           lifts and a caret blinks after the pasted prompt. */}
@@ -935,7 +936,9 @@ export function McpVisual() {
           {/* Every step sits in the same box; the words before the current
               one lift out and the ones after wait below, so a swap reads as
               one line replacing another rather than two overlapping. The old words
-              leave quickly and the new ones follow, so they never share the pill. */}
+              leave quickly and the new ones follow, so they never share the pill.
+              Centred, not left-aligned: the pill grows from its middle, so
+              centred words hold still while it resizes around them. */}
           <span
             ref={pillText}
             className="relative block h-[1.5em] overflow-hidden text-sm transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-lg"
@@ -946,9 +949,9 @@ export function McpVisual() {
                 ref={(el) => {
                   stepText.current[i] = el;
                 }}
-                className={`absolute left-0 top-0 whitespace-nowrap transition-[opacity,transform,filter] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap transition-[opacity,transform,filter] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   i === step
-                    ? "translate-y-0 opacity-100 blur-0 delay-150 duration-500"
+                    ? "translate-y-0 opacity-100 blur-0 delay-200 duration-500"
                     : i < step
                       ? "-translate-y-3 opacity-0 blur-[2px] duration-200"
                       : "translate-y-3 opacity-0 blur-[2px] duration-200"

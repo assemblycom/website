@@ -16,7 +16,7 @@ import { ViewToggle } from "@/components/ui/view-toggle";
 // In dark the card takes the mock family's window grey, not the page's
 // near-black: on the pale panel a #0a0a0a card read as a hole in it.
 const CARD =
-  "[grid-area:1/1] overflow-hidden rounded-[28px] max-lg:rounded-b-none bg-background [[data-theme=dark]_&]:bg-[var(--mock-window)] shadow-[inset_0_0_0_1px_rgba(16,24,40,0.05),inset_0_1px_3px_rgba(16,24,40,0.05)] transition-opacity duration-500 motion-reduce:transition-none";
+  "[grid-area:1/1] overflow-hidden rounded-[28px] max-lg:rounded-t-[12px] max-lg:rounded-b-none bg-background [[data-theme=dark]_&]:bg-[var(--mock-window)] shadow-[inset_0_0_0_1px_rgba(16,24,40,0.05),inset_0_1px_3px_rgba(16,24,40,0.05)] transition-opacity duration-500 motion-reduce:transition-none";
 
 // On a near-black backdrop the dark card's window grey sits a few points off
 // the artwork and loses its outline, so it takes the mock family's lit edge.
@@ -54,7 +54,9 @@ export function SplitHeroPanel({
         // Rounded here below lg, not only by the hero's wrapper: the phone
         // toggle sits under this panel inside that wrapper, so the wrapper's
         // corners are no longer the panel's.
-        className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-8 max-lg:justify-start max-lg:overflow-hidden max-lg:rounded-[28px] lg:py-14"
+        // Phones inset the window an even 16px so its 12px corners run
+        // parallel to the panel's 28px ones (28 less the inset).
+        className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-8 max-lg:justify-start max-lg:px-4 max-lg:pt-4 max-lg:overflow-hidden max-lg:rounded-[28px] lg:py-14"
         style={{ background }}
       >
         {/* A track around the pair, so the control reads as a switch with two
@@ -117,7 +119,7 @@ export function SplitHeroPanel({
           overflow-clipped box Chrome drops the blur's mask and draws it at
           full strength from a hard edge. */}
         <div className="relative w-full max-w-[400px]">
-          <div className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-lg:rounded-b-none lg:h-auto lg:aspect-[4/5]">
+          <div className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-lg:rounded-t-[12px] max-lg:rounded-b-none lg:h-auto lg:aspect-[4/5]">
             <div className="absolute inset-x-0 top-0 grid lg:bottom-0">
               {views.map((v, i) => (
                 <div
