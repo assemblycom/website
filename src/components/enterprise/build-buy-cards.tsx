@@ -208,7 +208,7 @@ const CARDS = [
   {
     visual: <PlatformVisual />,
     title: "Your platform",
-    body: "One client experience in your brand, powered by Assembly's foundation.",
+    body: "One client experience white-labeled to your brand, powered by Assembly's foundation.",
   },
   {
     visual: <ArchitectVisual />,
