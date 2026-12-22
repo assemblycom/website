@@ -173,11 +173,6 @@ export function BuildBuyMap() {
           <PatientIntake />
         </BrandedPortalVisual>
       </div>
-      {/* A fade into the tray where the window runs off it, so the crop eases out instead of cutting. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[var(--surface)] md:h-28"
-      />
     </div>
   );
 }
