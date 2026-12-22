@@ -63,7 +63,7 @@ type Contact = {
  * lightened for the ink — and neither theme can be changed by touching the
  * other.
  */
-const AVATAR_TINTS = [
+export const AVATAR_TINTS = [
   "bg-[#f1f2f4] text-[#3a3d42] [[data-theme=dark]_&]:bg-[#ffffff14] [[data-theme=dark]_&]:text-[#c9ccd1]",
   "bg-[#dfece6] text-[#2f7d6c] [[data-theme=dark]_&]:bg-[#2f7d6c3d] [[data-theme=dark]_&]:text-[#8ed2c1]",
   "bg-[#e7e3f7] text-[#6253bd] [[data-theme=dark]_&]:bg-[#6253bd3d] [[data-theme=dark]_&]:text-[#b4aaee]",

@@ -73,6 +73,15 @@ export const PAGE_SEO = {
       "A branded client portal for marketing agencies, with ready-made apps for approvals, reports, proposals, and files, plus AI that builds the rest. Book a demo.",
     path: "/solutions/marketing-agency-client-portal",
   },
+  // The enterprise landing page (MAR-1085). Title names the search it answers —
+  // "enterprise client portal" — rather than the product, the way the solutions
+  // pages above do. Copy is the brief's final title tag and meta description.
+  enterprise: {
+    title: "Enterprise Client Portal: Secure and Custom",
+    description:
+      "A client portal built around your business: a built-in CRM, custom apps, a dedicated solutions architect, SOC 2 Type II, and HIPAA. Book a demo.",
+    path: "/enterprise",
+  },
   // The consulting cut of /client-portal, on the slug the CMS page used to
   // serve. Title and description are the brief's, written for the search this
   // page answers ("client portal for consultants") — a rebuild of a page that
