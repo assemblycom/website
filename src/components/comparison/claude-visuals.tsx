@@ -320,7 +320,10 @@ function Composer({
             // slight fade, so the button answers the cursor like a real one.
             className="flex size-6 cursor-pointer items-center justify-center rounded-[6px] bg-[var(--mock-cta)] text-[color:var(--mock-window)] transition-opacity hover:opacity-85"
           >
-            <IconArrowUp className="size-3" />
+            {/* The small card's arrow rises on hover, ready to send. */}
+            <IconArrowUp
+              className={`size-3 ${compact ? "transition-transform duration-300 ease-out group-hover/card:-translate-y-0.5 motion-reduce:transition-none" : ""}`}
+            />
           </span>
         </span>
       </div>
@@ -341,10 +344,8 @@ const IMPORT_STEPS: { label: string; done: boolean }[] = [
 
 // The light artwork in both themes: the dark version's teal band read as a
 // different card from the rest of the rail.
-// The three use-case cards share the workshop card's teal, recoloured from
-// their own artwork so each keeps its shapes; one hue reads as one set.
 const IMPORT_BG =
-  "center / cover no-repeat url(/images/comparison/import-app-bg-teal.webp) #111";
+  "center / cover no-repeat url(/images/comparison/import-app-bg-light-v2.webp) #111";
 
 /** Card 1: a Claude Code project dropped into Assembly's import, mid-rebuild. */
 export function ImportAppVisual() {
@@ -384,7 +385,7 @@ export function ImportAppVisual() {
 // The periwinkle between the import card's lilac and the workshop card's teal,
 // so the three cards read as one set rather than two pictures and a blank.
 const ARTIFACT_BG =
-  "center / cover no-repeat url(/images/comparison/rebuild-artifact-bg-teal.webp) #111";
+  "center / cover no-repeat url(/images/comparison/assembly-fit-bg.webp) #111";
 
 /** Card 2: a Claude artifact link, pasted in to be rebuilt. */
 export function RebuildArtifactVisual() {
@@ -413,21 +414,29 @@ export function RebuildArtifactVisual() {
   );
 }
 
-const WORKSHOP_BG =
-  "center / cover no-repeat url(/images/comparison/workshop-idea-bg-v2.webp) #111";
-
 /** Card 3: a prompt shaped in Claude, pasted whole into Assembly's composer. */
 export function WorkshopIdeaVisual() {
   return (
     <div
       aria-hidden
-      className="absolute inset-0"
-      style={{ background: WORKSHOP_BG }}
+      // A plain black fill after the two gradient cards: the #111 their
+      // artwork sits on, in both themes, so the composer is all that shows.
+      className="absolute inset-0 bg-[#111]"
     >
-      <div className={BRING_INSET}>
+      {/* Hover answers the way the artifact card beside it does: the box
+          lifts and a caret blinks after the pasted prompt. */}
+      <div
+        className={`${BRING_INSET} transition-transform duration-300 ease-out group-hover/card:-translate-y-[calc(50%+2px)] motion-reduce:transition-none`}
+      >
         <Composer
           compact
-          prompt="Build a client onboarding tracker where each client sees only their own steps."
+          prompt={
+            <>
+              Build a client onboarding tracker where each client sees only
+              their own steps.
+              <span className="ml-px inline-block h-[1em] w-[1.5px] translate-y-[2px] bg-[var(--mock-ink)] opacity-0 group-hover/card:opacity-100 group-hover/card:motion-safe:animate-caret" />
+            </>
+          }
           model={
             <span className={`px-1 ${MOCK_SECONDARY} ${SOFT}`}>Opus 5.5</span>
           }
