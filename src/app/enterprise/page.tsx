@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GRID_LINE, GridDivider, GridRails } from "@/components/ui/grid-lines";
+import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import {
   Testimonials,
@@ -36,7 +36,7 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.enterprise);
 /**
  * /enterprise (MAR-1085) — the landing page for owners of client-facing programs
  * weighing a portal that won't fit against an in-house build. Built from the
- * Notion design-and-copy brief: nine sections, final copy, mostly reusing
+ * Notion design-and-copy brief: eight sections, final copy, mostly reusing
  * existing site components, with four new enterprise pieces (the hero shot, the
  * build-vs-buy org map, the managed-security icon row, the integrations grid,
  * and the single-column HIPAA table) under components/enterprise.
@@ -45,7 +45,7 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.enterprise);
  * throughout; the secondary is the Trust Center.
  */
 
-/** Section 5's stack: the brief's seven, developer routes first. */
+/** Section 4's stack: the brief's seven, developer routes first. */
 const STACK_TOOLS: IntegrationTool[] = [
   {
     initials: "API",
@@ -99,23 +99,7 @@ const STACK_TOOLS: IntegrationTool[] = [
   },
 ];
 
-/** Section 4's three programs — what the client experience becomes per industry. */
-const PROGRAMS: { title: string; body: string }[] = [
-  {
-    title: "Client onboarding",
-    body: "A guided onboarding flow that collects documents, signatures, and approvals in the right order.",
-  },
-  {
-    title: "Partner program",
-    body: "A partner review process with its own forms, status tracking, and support requests.",
-  },
-  {
-    title: "Patient intake",
-    body: "A patient intake flow and messaging experience designed around each visit.",
-  },
-];
-
-/** Section 6 — the Capital One story, with the brief's stats and quote. */
+/** Section 5 — the Capital One story, with the brief's stats and quote. */
 const CAPITAL_ONE: CustomerStory = {
   quote:
     "What excites me is how our partner data collected in Assembly flows directly into our internal quality control processes.",
@@ -131,7 +115,7 @@ const CAPITAL_ONE: CustomerStory = {
   linkLabel: "Read the full story",
 };
 
-/** Section 8 — the eleven FAQs, in the brief's order. */
+/** Section 7 — the eleven FAQs, in the brief's order. */
 const ENTERPRISE_FAQS: FAQEntry[] = [
   {
     question: "What comes with Enterprise?",
@@ -247,11 +231,11 @@ export default function EnterprisePage() {
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
             <h1 className="type-display max-w-[30ch] text-balance lg:col-start-1 lg:row-start-1">
-              Every client relationship, on one platform
+              Every client relationship, on one enterprise platform
             </h1>
             <p className="type-lead max-w-[34rem] text-pretty text-muted-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-2">
               Your clients get one branded place to work with you. Your
-              solutions architect builds it around your process.
+              solutions architect builds bespoke software around your process.
             </p>
             <div className="lg:col-start-1 lg:row-start-2">
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -282,7 +266,7 @@ export default function EnterprisePage() {
           <Reveal>
             <SplitHead
               heading="Stop choosing between build versus buy"
-              body="The platform comes ready. Your solutions architect builds what's unique to your business."
+              body="Assembly's platform comes ready. Enterprise solutions architects build what's unique to your business."
             />
             <div
               className={`mt-10 overflow-hidden rounded-3xl bg-[var(--surface)] ${WINDOW_TRAY_DARK}`}
@@ -293,8 +277,8 @@ export default function EnterprisePage() {
                   Ready on day one, built for you
                 </h3>
                 <p className={`max-w-xl ${CARD_BODY}`}>
-                  The essentials come standard. Your solutions architect adds
-                  the rest.
+                  Essential client management tools come standard. Your
+                  solutions architect adds custom apps for your use cases.
                 </p>
               </div>
               <div className="px-4 md:px-12">
@@ -323,35 +307,8 @@ export default function EnterprisePage() {
             <ManagedSecurityRow className="mt-10" />
           </Reveal>
         </section>
-        <GridDivider />
 
-        {/* 4. What you can customize — the three programs. */}
-        <section className="mx-auto max-w-[1200px] px-6 pt-16 md:px-10 md:pt-24">
-          <Reveal>
-            <SplitHead
-              heading="Make the whole client experience your own"
-              body="Shape every step around how your clients work with you. Your solutions architect builds it with you, and your team keeps building with AI."
-            />
-            {/* Open columns split by hairlines, one per program.
-                The row runs out to the rails and ends on the section's own
-                divider, so its rules meet the page grid. */}
-            <ul
-              className={`-mx-6 mt-10 grid grid-cols-1 border-t md:-mx-10 md:grid-cols-3 ${GRID_LINE}`}
-            >
-              {PROGRAMS.map((p) => (
-                <li
-                  key={p.title}
-                  className={`px-6 py-10 md:px-10 md:py-12 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0 ${GRID_LINE}`}
-                >
-                  <h3 className={CARD_TITLE}>{p.title}</h3>
-                  <p className={CARD_BODY}>{p.body}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </section>
-
-        {/* 5. Integrations — the site's stack section, with the brief's tools.
+        {/* 4. Integrations — the site's stack section, with the brief's tools.
             Its own band rules close the section above and open the one below. */}
         <PortalStack
           heading="Connect the systems you already run"
@@ -361,12 +318,12 @@ export default function EnterprisePage() {
           visual={<IntegrationGrid tools={STACK_TOOLS} />}
         />
 
-        {/* 6. Customer proof — the site's featured-story block, as the other
+        {/* 5. Customer proof — the site's featured-story block, as the other
             pages run it. */}
         <Testimonials story={CAPITAL_ONE} />
         <GridDivider />
 
-        {/* 7. HIPAA — the single-column PHI coverage table. */}
+        {/* 6. HIPAA — the single-column PHI coverage table. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <SplitHead
@@ -381,7 +338,7 @@ export default function EnterprisePage() {
 
       <div className="relative">
         <GridRails />
-        {/* 8. FAQ. */}
+        {/* 7. FAQ. */}
         <FAQ
           heading="Frequently asked questions"
           items={ENTERPRISE_FAQS}
@@ -392,7 +349,7 @@ export default function EnterprisePage() {
         <GridDivider fullBleed />
       </div>
 
-      {/* 9. Final CTA — the closing band with the three included-service chips. */}
+      {/* 8. Final CTA — the closing band with the three included-service chips. */}
       <CTA
         heading={
           <>
