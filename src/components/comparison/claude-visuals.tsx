@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import { SplitHeroPanel } from "@/components/comparison/split-hero-panel";
+import { PlayToggle } from "@/components/year-in-review/play-toggle";
 import { ViewToggle } from "@/components/ui/view-toggle";
 import {
   BrandedPortalVisual,
@@ -33,8 +34,9 @@ import {
 } from "@/components/ui/mock-type";
 
 /**
- * V1, the hero: a Claude chat under Claude's own square mark, with the prompt,
- * the reply, and the app it made. One view, so the panel shows no switch.
+ * V1, the hero: a Claude chat under Claude's own square mark, with the
+ * question, the reply, and Assembly as its recommendation. One view, so the
+ * panel shows no switch.
  */
 export function ClaudeHeroVisual() {
   return (
@@ -46,11 +48,11 @@ export function ClaudeHeroVisual() {
     // the image as it is.
     <div className="contents [--hero-lift:transparent] [[data-theme=dark]_&]:[--hero-lift:rgba(94,196,178,0.09)]">
       <SplitHeroPanel
-        label="Where the app lives"
+        label="What Claude recommends"
         blurFoot
         background="linear-gradient(var(--hero-lift), var(--hero-lift)), center / cover no-repeat url(/images/comparison/claude-hero-bg.webp) #111"
         onDark
-        views={[{ label: "Build in Claude", content: <ClaudeChat /> }]}
+        views={[{ label: "Ask Claude", content: <ClaudeChat /> }]}
       />
     </div>
   );
@@ -91,18 +93,20 @@ function ClaudeChat() {
         <p
           className={`max-w-[85%] self-end rounded-[10px] bg-[var(--mock-well-3)] px-4 py-2.5 ${MOCK_BODY} ${DARK_TILE}`}
         >
-          Build an onboarding tracker in{" "}
-          <span className="text-[color:var(--mock-info-fg)]">@Assembly</span>{" "}
-          where each client sees their own steps.
+          What software could I use to give my clients each their own version of
+          an artifact in a secure, branded portal?
         </p>
+        {/* The answer Claude actually gives today: it recommends Assembly. It
+            cannot yet build an app in Assembly, so the hero does not show it
+            doing that. */}
         <p className={`max-w-[90%] ${MOCK_BODY}`}>
-          Here is a first version. Each client signs in and sees only their own
-          steps.
+          Assembly is the closest fit I found. Each client signs in to your
+          branded portal and sees only their own version.
         </p>
-        {/* What Claude made, as it shows one in the thread: an icon tile, the
-            name, and where it lives. */}
-        {/* No outline: the fill alone sets it off the thread. Light needs that
-            fill to be a well, since --mock-window is the thread's own tone. */}
+        {/* The recommendation as a card: Assembly's tile, its name, and what
+            it is. No outline: the fill alone sets it off the thread. Light
+            needs that fill to be a well, since --mock-window is the thread's
+            own tone. */}
         <div
           className={`flex items-center gap-3 rounded-[10px] bg-[var(--mock-well-2)] p-2 pr-4`}
         >
@@ -114,9 +118,9 @@ function ClaudeChat() {
             <IconAssemblyMark className={`size-5 ${INK}`} />
           </span>
           <span className="flex min-w-0 flex-col gap-1">
-            <span className={`truncate ${MOCK_BODY}`}>Onboarding tracker</span>
+            <span className={`truncate ${MOCK_BODY}`}>Assembly</span>
             <span className={`truncate ${MOCK_PRIMARY_STACKED} ${SOFT}`}>
-              Assembly
+              Branded client portal
             </span>
           </span>
         </div>
@@ -193,8 +197,8 @@ export function ModelPlanVisual() {
               A calendar where each client books only their own sessions.
             </span>
             <span className="max-sm:hidden">
-              A client-facing calendar where my team schedules sessions and
-              each client books only their own.
+              A client-facing calendar where my team schedules sessions and each
+              client books only their own.
             </span>
           </>
         }
@@ -337,8 +341,10 @@ const IMPORT_STEPS: { label: string; done: boolean }[] = [
 
 // The light artwork in both themes: the dark version's teal band read as a
 // different card from the rest of the rail.
+// The three use-case cards share the workshop card's teal, recoloured from
+// their own artwork so each keeps its shapes; one hue reads as one set.
 const IMPORT_BG =
-  "center / cover no-repeat url(/images/comparison/import-app-bg-light-v2.webp) #111";
+  "center / cover no-repeat url(/images/comparison/import-app-bg-teal.webp) #111";
 
 /** Card 1: a Claude Code project dropped into Assembly's import, mid-rebuild. */
 export function ImportAppVisual() {
@@ -378,7 +384,7 @@ export function ImportAppVisual() {
 // The periwinkle between the import card's lilac and the workshop card's teal,
 // so the three cards read as one set rather than two pictures and a blank.
 const ARTIFACT_BG =
-  "center / cover no-repeat url(/images/comparison/assembly-fit-bg.webp) #111";
+  "center / cover no-repeat url(/images/comparison/rebuild-artifact-bg-teal.webp) #111";
 
 /** Card 2: a Claude artifact link, pasted in to be rebuilt. */
 export function RebuildArtifactVisual() {
@@ -433,7 +439,6 @@ export function WorkshopIdeaVisual() {
 
 // ── Where each fits: one screen per tool ─────────────────────────────────
 
-
 // Claude's own sidebar rows, quiet, so the home screen beside them carries
 // the shot.
 const CLAUDE_NAV = ["New chat", "Chats", "Projects", "Artifacts"];
@@ -451,7 +456,8 @@ const FIT_EDGE = "[--mock-edge-w:1400px] [--mock-edge-h:1000px]";
 
 // The portal sidebar is shared with other pages; on this card it sits beside a
 // narrow article pane, so it runs tighter than its 160px default.
-const FIT_RAIL = "[&_.mock-edge>div:first-child]:w-[144px] [&_.mock-edge>div:first-child]:px-2";
+const FIT_RAIL =
+  "[&_.mock-edge>div:first-child]:w-[144px] [&_.mock-edge>div:first-child]:px-2";
 
 export function ClaudeFitVisual() {
   return (
@@ -489,7 +495,9 @@ export function ClaudeFitVisual() {
           {/* Claude sets its greeting in a serif; the site loads none, so
               this takes the system's. Phones lay it out as Claude's mobile
               app does: the starburst on top, the question centred under it. */}
-          <p className={`flex items-center gap-2.5 whitespace-nowrap font-serif text-[22px] leading-none max-sm:flex-col max-sm:gap-2 max-sm:whitespace-normal max-sm:text-balance max-sm:text-center max-sm:text-[16px] max-sm:leading-[1.25] ${INK}`}>
+          <p
+            className={`flex items-center gap-2.5 whitespace-nowrap font-serif text-[22px] leading-none max-sm:flex-col max-sm:gap-2 max-sm:whitespace-normal max-sm:text-balance max-sm:text-center max-sm:text-[16px] max-sm:leading-[1.25] ${INK}`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/comparison/claude-starburst.svg"
@@ -497,12 +505,16 @@ export function ClaudeFitVisual() {
               className="size-[22px] shrink-0 max-sm:size-[20px]"
             />
             <span className="max-sm:hidden">Good afternoon</span>
-            <span className="sm:hidden">How can I help you this afternoon?</span>
+            <span className="sm:hidden">
+              How can I help you this afternoon?
+            </span>
           </p>
           <div
             className={`mt-5 w-full rounded-[12px] border bg-[var(--mock-raise)] px-3 pb-2 pt-2.5 shadow-[0_4px_16px_rgba(16,24,40,0.06)] [[data-theme=dark]_&]:shadow-none ${LINE}`}
           >
-            <p className={`flex items-center whitespace-nowrap ${MOCK_PRIMARY_STACKED} ${SOFT}`}>
+            <p
+              className={`flex items-center whitespace-nowrap ${MOCK_PRIMARY_STACKED} ${SOFT}`}
+            >
               {/* Raised a pixel: the font sits its capitals above the middle
                   of its line box, so a box-centred caret hung low. */}
               <span className="mr-px inline-block h-[1em] w-[1.5px] -translate-y-px bg-[var(--mock-ink)] motion-safe:animate-caret" />
@@ -511,7 +523,9 @@ export function ClaudeFitVisual() {
             </p>
             {/* Dark takes the placeholder's soft ink: at full ink the two
                 glyphs were the brightest marks in the box. */}
-            <div className={`mt-4 flex items-center justify-between ${INK} [[data-theme=dark]_&]:text-[color:var(--mock-ink-soft)]`}>
+            <div
+              className={`mt-4 flex items-center justify-between ${INK} [[data-theme=dark]_&]:text-[color:var(--mock-ink-soft)]`}
+            >
               <IconPlus className="size-[13px]" />
               <IconMic className="size-[13px]" />
             </div>
@@ -519,7 +533,9 @@ export function ClaudeFitVisual() {
           {/* Under the box, as Claude lays it out: where the chat lives on
               the left, the model on the right. Claude's mobile app has no
               such row, so phones leave it out. */}
-          <div className={`mt-2.5 flex w-full items-center justify-between gap-3 whitespace-nowrap px-3 max-sm:hidden ${MOCK_SECONDARY}`}>
+          <div
+            className={`mt-2.5 flex w-full items-center justify-between gap-3 whitespace-nowrap px-3 max-sm:hidden ${MOCK_SECONDARY}`}
+          >
             <span className={`flex items-center gap-1 ${INK}`}>
               Project or folder
               <IconChevronDown className={`size-[8px] ${SOFT}`} />
@@ -646,29 +662,32 @@ function HelpdeskArticle() {
           always know what comes next.
         </p>
         <p className={ARTICLE_HEAD}>Before your kickoff call</p>
-        <ol className={`flex list-decimal flex-col gap-0.5 pl-4 ${ARTICLE_BODY}`}>
+        <ol
+          className={`flex list-decimal flex-col gap-0.5 pl-4 ${ARTICLE_BODY}`}
+        >
           {KICKOFF_STEPS.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
         <p className={ARTICLE_HEAD}>During the kickoff call</p>
         <p className={ARTICLE_BODY}>
-          We&apos;ll confirm goals, timelines and who your main point of
-          contact is.
+          We&apos;ll confirm goals, timelines and who your main point of contact
+          is.
         </p>
         {/* Desktop only: the stacked panel is shorter and cut just its top
             edge off at the foot, a grey sliver with nothing in it. */}
-        <div className={`${ARTICLE_PANEL} mt-1.5 flex items-start gap-2 px-3 py-2 max-lg:hidden`}>
+        <div
+          className={`${ARTICLE_PANEL} mt-1.5 flex items-start gap-2 px-3 py-2 max-lg:hidden`}
+        >
           <IconBulb className="mt-[2px] size-[12px] shrink-0 text-[color:var(--mock-info-fg)] [[data-theme=dark]_&]:text-[color:var(--mock-ink-soft)]" />
           <p className={ARTICLE_BODY}>
-            Tip: bring your top three priorities so we can focus on what
-            matters most.
+            Tip: bring your top three priorities so we can focus on what matters
+            most.
           </p>
         </div>
         <p className={ARTICLE_HEAD}>After the call</p>
         <p className={ARTICLE_BODY}>
-          You&apos;ll get a summary and next steps here within one business
-          day.
+          You&apos;ll get a summary and next steps here within one business day.
         </p>
         <div
           className={`mt-2 flex items-center justify-between rounded-[6px] border px-3 py-2 ${LINE}`}
@@ -711,6 +730,235 @@ export function AssemblyFitVisual() {
       >
         <HelpdeskArticle />
       </BrandedPortalVisual>
+    </div>
+  );
+}
+
+// ── V6, the MCP section: Claude reading Assembly. The motion is the ElevenLabs
+// "Listening" card's (rows of text drifting behind one pill); the look is this
+// page's own. The rows are the workspace's billing as Claude would read it, and
+// the pill plays the exchange: the question, the lookup, the answer.
+
+/** One client's latest invoice, as a line Claude reads. `open` lifts the line. */
+type BillingLine = { text: string; open?: boolean };
+
+const BILLING_ROWS: BillingLine[][] = [
+  [
+    { text: "Symphony, $4,200 open", open: true },
+    { text: "Wave, paid Dec 2" },
+    { text: "Godo, $1,850 due Dec 30", open: true },
+    { text: "Northwind, paid Nov 28" },
+  ],
+  [
+    { text: "Bloomhouse, paid Dec 9" },
+    { text: "Fieldstone, $960 open", open: true },
+    { text: "Harbor & Co, paid Dec 1" },
+    { text: "Lumen, paid Nov 30" },
+  ],
+  [
+    { text: "Lumen, invoice #1038" },
+    { text: "Northwind, sent Dec 12" },
+    { text: "Cedar Labs, retainer paid" },
+    { text: "Bloomhouse, paid Nov 21" },
+  ],
+  [
+    { text: "Cedar Labs, paid Dec 4" },
+    { text: "Wave, retainer paid" },
+    { text: "Symphony, invoice #1042" },
+    { text: "Godo, sent Dec 16" },
+  ],
+  [
+    { text: "Harbor & Co, invoice #1051" },
+    { text: "Fieldstone, sent Dec 10" },
+    { text: "Wave, paid Nov 19" },
+    { text: "Symphony, paid Nov 14" },
+  ],
+];
+
+/** Each row drifts at its own pace, alternate rows the other way. */
+const ROW_MOTION = [
+  "[animation-duration:64s] [animation-direction:reverse]",
+  "[animation-duration:46s]",
+  "[animation-duration:58s] [animation-direction:reverse]",
+  "[animation-duration:52s]",
+  "[animation-duration:70s] [animation-direction:reverse]",
+];
+
+const MCP_STEPS = [
+  { text: "Which clients have open invoices?", glyph: "claude" },
+  { text: "Checking Assembly", glyph: "spinner" },
+  { text: "3 clients have open invoices", glyph: "assembly" },
+] as const;
+
+const MCP_STEP_MS = 2600;
+
+function DashedSpinner({
+  className,
+  spinning,
+}: {
+  className?: string;
+  spinning: boolean;
+}) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden className={className}>
+      <g
+        className={`origin-center motion-safe:animate-[spin_3s_linear_infinite] ${
+          spinning ? "" : "[animation-play-state:paused]"
+        }`}
+      >
+        <circle
+          cx="10"
+          cy="10"
+          r="8"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeDasharray="3 2.4"
+          strokeLinecap="round"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function McpVisual() {
+  // Reduced motion starts stopped on the answer; the toggle plays it.
+  const [step, setStep] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const pillText = useRef<HTMLSpanElement>(null);
+  const stepText = useRef<(HTMLSpanElement | null)[]>([]);
+
+  useEffect(() => {
+    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const id = window.setTimeout(() => {
+      setStep(MCP_STEPS.length - 1);
+      setPaused(true);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(
+      () => setStep((s) => (s + 1) % MCP_STEPS.length),
+      MCP_STEP_MS,
+    );
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  // The pill eases to each step's width instead of snapping to it, which is
+  // what read as a glitch when the words changed.
+  useEffect(() => {
+    const target = stepText.current[step];
+    if (pillText.current && target)
+      pillText.current.style.width = `${target.offsetWidth}px`;
+  }, [step]);
+
+  const motion = paused ? "[animation-play-state:paused]" : "";
+
+  return (
+    <div className="relative h-full select-none overflow-hidden rounded-3xl bg-[var(--surface)] [[data-theme=dark]_&]:bg-[var(--card)]">
+      {/* The rows fade out above and below, so the card keeps its edge. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 flex flex-col justify-center gap-5 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"
+      >
+        {BILLING_ROWS.map((row, r) => (
+          <div
+            key={r}
+            className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+          >
+            <div
+              className={`flex w-max animate-marquee motion-reduce:animate-none ${ROW_MOTION[r]} ${motion}`}
+            >
+              {/* Two copies, so the -50% loop lands on the same frame. */}
+              {[0, 1].map((copy) =>
+                row.map((line) => (
+                  <span
+                    key={`${copy}-${line.text}`}
+                    className={`whitespace-nowrap pr-14 text-2xl md:text-3xl ${
+                      line.open ? `opacity-45 ${INK}` : `opacity-30 ${SOFT}`
+                    }`}
+                  >
+                    {line.text}
+                  </span>
+                )),
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div
+        aria-hidden
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+      >
+        <div className="flex items-center gap-3 rounded-full bg-[var(--mock-ink)] py-3 pl-3 pr-6 text-[color:var(--mock-window)]">
+          <span className="grid size-7 shrink-0 place-items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/comparison/claude-mark.png"
+              alt=""
+              className={`size-7 rounded-full transition-[opacity,transform] duration-500 [grid-area:1/1] ${
+                MCP_STEPS[step].glyph === "claude"
+                  ? "scale-100 opacity-100"
+                  : "scale-75 opacity-0"
+              }`}
+            />
+            <DashedSpinner
+              className={`size-7 transition-[opacity,transform] duration-500 [grid-area:1/1] ${
+                MCP_STEPS[step].glyph === "spinner"
+                  ? "scale-100 opacity-100"
+                  : "scale-75 opacity-0"
+              }`}
+              spinning={!paused}
+            />
+            <span
+              className={`grid size-7 place-items-center rounded-full bg-[var(--mock-window)] text-[color:var(--mock-ink)] transition-[opacity,transform] duration-500 [grid-area:1/1] ${
+                MCP_STEPS[step].glyph === "assembly"
+                  ? "scale-100 opacity-100"
+                  : "scale-75 opacity-0"
+              }`}
+            >
+              <IconAssemblyMark className="size-3.5" />
+            </span>
+          </span>
+          {/* Every step sits in the same box; the words before the current
+              one lift out and the ones after wait below, so a swap reads as
+              one line replacing another rather than two overlapping. The old words
+              leave quickly and the new ones follow, so they never share the pill. */}
+          <span
+            ref={pillText}
+            className="relative block h-[1.5em] overflow-hidden text-sm transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-lg"
+          >
+            {MCP_STEPS.map((s, i) => (
+              <span
+                key={s.text}
+                ref={(el) => {
+                  stepText.current[i] = el;
+                }}
+                className={`absolute left-0 top-0 whitespace-nowrap transition-[opacity,transform,filter] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  i === step
+                    ? "translate-y-0 opacity-100 blur-0 delay-150 duration-500"
+                    : i < step
+                      ? "-translate-y-3 opacity-0 blur-[2px] duration-200"
+                      : "translate-y-3 opacity-0 blur-[2px] duration-200"
+                }`}
+              >
+                {s.text}
+              </span>
+            ))}
+          </span>
+        </div>
+      </div>
+
+      {/* The launch article's play toggle, so every animation on the site
+          stops the same way. */}
+      <PlayToggle
+        playing={!paused}
+        onPlay={() => setPaused(false)}
+        onStop={() => setPaused(true)}
+      />
     </div>
   );
 }

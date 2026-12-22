@@ -9,17 +9,20 @@ import {
   type ChecklistRow,
 } from "@/components/comparison/compare-checklist";
 import { SplitHero } from "@/components/comparison/vs-page";
-import { PlatformPair, type PlatformPairItem } from "@/components/comparison/platform-pair";
+import {
+  PlatformPair,
+  type PlatformPairItem,
+} from "@/components/comparison/platform-pair";
 import {
   AssemblyFitVisual,
   ClaudeFitVisual,
   ClaudeHeroVisual,
   ImportAppVisual,
+  McpVisual,
   ModelPlanVisual,
   RebuildArtifactVisual,
   WorkshopIdeaVisual,
 } from "@/components/comparison/claude-visuals";
-import { VisualSlot } from "@/components/ui/visual-slot";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
@@ -61,33 +64,24 @@ const WHERE_EACH_FITS: [PlatformPairItem, PlatformPairItem] = [
 ];
 
 /** Section 3 — bring it from Claude. Three rail cards, each with its own screen. */
-const BRING_CARDS: { title: string; body: string; visual: React.ReactNode }[] = [
-  {
-    title: "Import an app",
-    body: "Built it in Claude Code? Bring it in, and Assembly rebuilds it on the platform.",
-    visual: <ImportAppVisual />,
-  },
-  {
-    title: "Rebuild an artifact",
-    body: "Embed a Claude artifact, or rebuild it in the AI app builder before it touches client data.",
-    visual: <RebuildArtifactVisual />,
-  },
-  {
-    title: "Workshop your idea",
-    body: "Shape the prompt in Claude, then paste it into Assembly and build.",
-    visual: <WorkshopIdeaVisual />,
-  },
-];
-
-/**
- * TODO(design): Ana to replace with the finished visual before the page ships.
- * The brief for it is printed in the placeholder so it can be read on a preview.
- */
-const MCP_VISUAL = {
-  label: "Claude chat with Assembly connected",
-  description:
-    "A Claude chat with the Assembly plugin connected. The user asks Claude which of their clients in Assembly have open invoices.",
-};
+const BRING_CARDS: { title: string; body: string; visual: React.ReactNode }[] =
+  [
+    {
+      title: "Import an app",
+      body: "Built it in Claude Code? Bring it in, and Assembly rebuilds it on the platform.",
+      visual: <ImportAppVisual />,
+    },
+    {
+      title: "Rebuild an artifact",
+      body: "Embed a Claude artifact, or rebuild it in the AI app builder before it touches client data.",
+      visual: <RebuildArtifactVisual />,
+    },
+    {
+      title: "Workshop your idea",
+      body: "Shape the prompt in Claude, then paste it into Assembly and build.",
+      visual: <WorkshopIdeaVisual />,
+    },
+  ];
 
 /**
  * Section 6 — the comparison, as the tick-and-cross checklist the other
@@ -274,25 +268,15 @@ export default function ClaudeComparisonPage() {
         </section>
         <GridDivider />
 
-        {/* 5. MCP — Assembly from inside Claude. Placeholder art. */}
+        {/* 5. MCP — Assembly from inside Claude. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <SectionHead
               heading="Work wherever you want"
               body="Connect Assembly to Claude via MCP for comprehensive client management."
             />
-            <div className="relative mt-10 h-[320px] lg:aspect-[5/2] lg:h-auto">
-              <VisualSlot
-                fill
-                label={MCP_VISUAL.label}
-                description={MCP_VISUAL.description}
-              />
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm">
-                <p>{MCP_VISUAL.label}</p>
-                <p className="mt-2 max-w-md text-pretty text-muted-foreground">
-                  {MCP_VISUAL.description}
-                </p>
-              </div>
+            <div className="mt-10 h-[320px] lg:aspect-[5/2] lg:h-auto">
+              <McpVisual />
             </div>
           </Reveal>
         </section>
@@ -320,7 +304,7 @@ export default function ClaudeComparisonPage() {
         <GridRails />
         {/* 7. FAQ. */}
         <FAQ
-          heading="Questions about building client apps with Claude"
+          heading="Claude and Assembly questions"
           items={CLAUDE_FAQS}
           variant="divided"
           dottedRules
