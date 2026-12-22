@@ -19,6 +19,7 @@ import {
   RebuildArtifactVisual,
   WorkshopIdeaVisual,
 } from "@/components/comparison/claude-visuals";
+import { VisualSlot } from "@/components/ui/visual-slot";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
@@ -30,7 +31,7 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
  * it. The argument: Assembly is where that app goes live for clients, whether
  * brought from Claude or built in Assembly with Claude models.
  *
- * Built from the Notion design-and-copy brief: seven sections, final copy,
+ * Built from the Notion design-and-copy brief, plus an MCP section: eight sections,
  * reusing the Lovable comparison page's components (the shared split hero, checklist,
  * plan mockup, FAQ, CTA band) with Claude-specific labels. Nothing is net new on
  * the product side. Claude's mark appears once, at the top of the hero chat.
@@ -49,12 +50,12 @@ export const metadata: Metadata = pageMetadata(PAGE_SEO.vsClaude);
 const WHERE_EACH_FITS: [PlatformPairItem, PlatformPairItem] = [
   {
     title: "Claude",
-    body: "Explore ideas, prototype fast, and build tools for you and your team.",
+    body: "Explore ideas, build apps quickly, create tools for your internal team.",
     window: <ClaudeFitVisual />,
   },
   {
     title: "Assembly",
-    body: "Run apps your clients sign in to, with your brand and your contacts and companies behind them.",
+    body: "Run production apps that your clients can access, with your brand in front of them.",
     window: <AssemblyFitVisual />,
   },
 ];
@@ -79,7 +80,17 @@ const BRING_CARDS: { title: string; body: string; visual: React.ReactNode }[] = 
 ];
 
 /**
- * Section 5 — the comparison, as the tick-and-cross checklist the other
+ * TODO(design): Ana to replace with the finished visual before the page ships.
+ * The brief for it is printed in the placeholder so it can be read on a preview.
+ */
+const MCP_VISUAL = {
+  label: "Claude chat with Assembly connected",
+  description:
+    "A Claude chat with the Assembly plugin connected. The user asks Claude which of their clients in Assembly have open invoices.",
+};
+
+/**
+ * Section 6 — the comparison, as the tick-and-cross checklist the other
  * comparison pages run. Each row restates one of the brief's comparison lines
  * as a yes or no, kept to the Lovable table's length so it holds on a phone. The Claude side was checked Dec 4, 2026; re-check it the week
  * the page ships.
@@ -108,7 +119,7 @@ const COMPARISON_CHECKLIST: ChecklistRow[] = [
   },
 ];
 
-/** Section 6 — the FAQ, in the brief's order. */
+/** Section 7 — the FAQ, in the brief's order. */
 const CLAUDE_FAQS: FAQEntry[] = [
   {
     question: "Can I use Claude and Assembly together?",
@@ -201,7 +212,7 @@ export default function ClaudeComparisonPage() {
       {/* 1. Hero — the comparison pages' shared split hero. */}
       <SplitHero
         h1="Build with Claude. Deliver with Assembly"
-        sub="Bring your Claude app into Assembly and present it securely to clients. They sign in to your brand and see only their own data."
+        sub="Assembly allows you to present white-labeled Claude artifacts and apps securely to clients. Give clients a branded space to deliver value."
         primaryLabel="Get started free"
         visual={<ClaudeHeroVisual />}
       />
@@ -229,7 +240,7 @@ export default function ClaudeComparisonPage() {
           <Reveal>
             <SectionHead
               heading="Bring what you built in Claude"
-              body="Start where you already work. Assembly rebuilds your app so it uses your clients' identity, permissions, and security."
+              body="Start where you already work. Assembly rebuilds your apps and artifacts so each client can securely access only their own data."
             />
             <div className="mt-12">
               <CardRail label="Bring what you built in Claude">
@@ -254,7 +265,7 @@ export default function ClaudeComparisonPage() {
           <Reveal>
             <SectionHead
               heading="Or start in Assembly with Claude models"
-              body="Describe the app, approve the plan, and it ships inside your client experience. Choose the model that builds it, including Claude Opus 5.5 and Claude Sonnet 5.5."
+              body="Describe the app, approve the plan, and it ships inside your client experience. Use Claude models directly inside Assembly."
             />
             <div className="mt-10">
               <ModelPlanVisual />
@@ -263,7 +274,31 @@ export default function ClaudeComparisonPage() {
         </section>
         <GridDivider />
 
-        {/* 5. Comparison — what a client-facing app needs. */}
+        {/* 5. MCP — Assembly from inside Claude. Placeholder art. */}
+        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
+          <Reveal>
+            <SectionHead
+              heading="Work wherever you want"
+              body="Connect Assembly to Claude via MCP for comprehensive client management."
+            />
+            <div className="relative mt-10 h-[320px] lg:aspect-[5/2] lg:h-auto">
+              <VisualSlot
+                fill
+                label={MCP_VISUAL.label}
+                description={MCP_VISUAL.description}
+              />
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm">
+                <p>{MCP_VISUAL.label}</p>
+                <p className="mt-2 max-w-md text-pretty text-muted-foreground">
+                  {MCP_VISUAL.description}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+        <GridDivider />
+
+        {/* 6. Comparison — what a client-facing app needs. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
             <SectionHead
@@ -283,7 +318,7 @@ export default function ClaudeComparisonPage() {
 
       <div className="relative">
         <GridRails />
-        {/* 6. FAQ. */}
+        {/* 7. FAQ. */}
         <FAQ
           heading="Questions about building client apps with Claude"
           items={CLAUDE_FAQS}
@@ -294,7 +329,7 @@ export default function ClaudeComparisonPage() {
         <GridDivider fullBleed />
       </div>
 
-      {/* 7. Final CTA — the closing band. */}
+      {/* 8. Final CTA — the closing band. */}
       <CTA
         heading={
           <>
