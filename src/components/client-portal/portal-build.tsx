@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta";
+import { PRIMARY_CTA, SECONDARY_CTA } from "@/components/home/cta-styles";
 import { Reveal } from "@/components/ui/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SIGNUP_URL } from "@/lib/constants";

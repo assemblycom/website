@@ -7,7 +7,7 @@ import { useTheme } from "@/components/theme/theme-provider";
 import { APP_URL, DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { COPY_VARIANTS, FALLBACK_COPY } from "@/lib/hero-variants";
 import { PRIMARY_CTA } from "@/components/home/hero-big";
-import { SECONDARY_CTA } from "@/components/home/cta";
+import { SECONDARY_CTA } from "@/components/home/cta-styles";
 import { trackHeroCta } from "@/components/home/hero-experiment";
 import { HeroCredibility } from "@/components/home/v2/hero-credibility";
 import { ClientExperienceTile } from "@/components/home/v2/client-experience-tile";

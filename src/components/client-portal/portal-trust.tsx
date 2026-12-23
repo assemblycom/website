@@ -1,6 +1,6 @@
 import { Accordion, type FAQEntry } from "@/components/home/faq";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
-import { PRIMARY_CTA } from "@/components/home/cta";
+import { PRIMARY_CTA } from "@/components/home/cta-styles";
 import { GRID_LINE } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import { SecurityCompliance } from "@/components/security/security-compliance";

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CTA, PHOTO_SECONDARY_CTA } from "@/components/home/cta";
+import { CTA } from "@/components/home/cta";
+import { PHOTO_SECONDARY_CTA } from "@/components/home/cta-styles";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { PortalSocialProof } from "@/components/client-portal/portal-social-proof";

@@ -3146,7 +3146,9 @@ export function BuildCard({
           spoil, dimming the only column on screen from 82% of its width on. */}
       {/* Below sm the rail card swaps this scene for a phone (RailPhone). */}
       <Scene
-        className={plain ? undefined : "max-sm:hidden"}
+        // The sidebar-only picture keeps its own scene on phones: the tracker
+        // phone below would show a stock board instead of the chosen app.
+        className={plain || sidebarOnly ? undefined : "max-sm:hidden"}
         bleed
         // The tall scene's window overruns its box by more than a row, so the
         // `lg` flip to the foot would cut the screen's own header off the top.
@@ -3598,7 +3600,7 @@ export function BuildCard({
           </div>
         </div>
       </Scene>
-      {plain ? null : (
+      {plain || sidebarOnly ? null : (
         <RailPhone>
           {/* The homepage's Publish phone, keeping this vertical's board and
               name: the bar is BuildCard's own phone bar (menuBar). */}
