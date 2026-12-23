@@ -67,8 +67,10 @@ export function LoginsCardVisual() {
   return (
     <div
       aria-hidden
-      className="absolute inset-0 flex select-none items-center justify-center px-6"
-      style={{ background: PANEL_BG }}
+      // The panels' grey in dark: the pale gradient was the brightest thing
+      // on the dark page.
+      className="absolute inset-0 flex select-none items-center justify-center px-6 [background:var(--logins-bg)] [[data-theme=dark]_&]:[background:var(--surface)]"
+      style={{ "--logins-bg": PANEL_BG } as React.CSSProperties}
     >
       {/* No hairline: on the gradient the card's own white edge is enough,
           and the line drew a second frame round it. */}

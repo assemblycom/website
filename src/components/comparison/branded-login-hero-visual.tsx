@@ -28,6 +28,7 @@ export function BrandedLoginHeroVisual() {
     <SplitHeroPanel
       label="Which sign-in"
       blurFoot
+      darkBackground="url(/images/comparison/base44-hero-ground-dark.webp) center / cover no-repeat"
       views={[
         {
           label: "Your portal",

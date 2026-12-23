@@ -158,6 +158,8 @@ function LogoRow() {
  * trailing margin rather than a gap so both copies are the same width and the
  * loop restarts without a jump; with reduced motion the row scrolls by hand.
  */
+// Marks sized as the homepage's proof band draws them (proof-reel.tsx): a
+// 28px-tall box, 108 wide on a phone and at most 120 on desktop.
 function LogoMarquee() {
   return (
     <div className="overflow-hidden pt-10 motion-reduce:overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:hidden">
@@ -171,7 +173,7 @@ function LogoMarquee() {
               aria-label={`Read the ${getCaseStudyBySlug(slug)?.company ?? ""} case study`}
               aria-hidden={copy || undefined}
               tabIndex={copy ? -1 : undefined}
-              className="mr-10 flex h-8 w-[104px] shrink-0 items-center justify-center text-foreground/45"
+              className="mr-10 flex h-7 w-[108px] shrink-0 items-center justify-center text-foreground/45"
             >
               <CustomerLogo slug={slug} fit />
             </Link>
@@ -203,11 +205,11 @@ function LogoGrid() {
           key={slug}
           href={`/customers/${slug}`}
           aria-label={`Read the ${getCaseStudyBySlug(slug)?.company ?? ""} case study`}
-          className={`flex h-8 w-[38%] shrink-0 items-center justify-start text-foreground/45 sm:w-auto sm:justify-center transition-colors duration-200 hover:text-foreground ${
+          className={`flex h-7 w-[38%] shrink-0 items-center justify-start text-foreground/45 sm:w-auto sm:justify-center transition-colors duration-200 hover:text-foreground ${
             i >= DESKTOP_COUNT ? "lg:hidden" : ""
           }`}
         >
-          <div className="flex h-full w-full max-w-[140px] items-center justify-start sm:justify-center">
+          <div className="flex h-full w-full max-w-[120px] items-center justify-start sm:justify-center">
             <CustomerLogo slug={slug} fit />
           </div>
         </Link>

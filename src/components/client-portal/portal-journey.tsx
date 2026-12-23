@@ -110,7 +110,9 @@ export function PortalJourney({
             was before. */}
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
-          <h2 className="type-h2 text-balance">{heading}</h2>
+          {/* Capped so it balances onto two lines beside the lead rather than
+              running one long line into it. */}
+          <h2 className="type-h2 text-balance lg:max-w-[20ch]">{heading}</h2>
           <p className="text-pretty text-muted-foreground lg:pt-2">{body}</p>
         </div>
 

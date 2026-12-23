@@ -673,13 +673,16 @@ function PlanGrid({
               {/* Tinted edge to edge on the plans that pitch yearly, so the
                   offer reads as its own row rather than another feature group.
                   In dark it's one solid surface a step above every column,
-                  so it reads the same on the recommended column and beside it. */}
+                  so it reads the same on the recommended column and beside it;
+                  #1a1a1a, a soft step: #2a2a2a read as a heavy slab across the
+                  plans. */}
               {/* Ruled off edge to edge so the line joins across columns,
-                  and filled full bleed to the column's rails, with no inset
-                  or corners, a step lighter than the muted panels. */}
-              <div className="-mx-6 -mb-3 mt-6 hidden border-t border-border xl:flex xl:flex-col">
+                  and filled full bleed to the column's rails and down to its
+                  foot (-mb-6 cancels the card's p-6), with no inset or
+                  corners, a step lighter than the muted panels. */}
+              <div className="-mx-6 -mb-6 mt-6 hidden border-t border-border xl:flex xl:flex-col">
                 {yearlyList && (
-                  <div className="flex flex-1 flex-col bg-muted/60 px-6 py-6 text-sm [[data-theme=dark]_&]:bg-[var(--surface-2)]">
+                  <div className="flex flex-1 flex-col bg-muted/60 px-6 py-6 text-sm [[data-theme=dark]_&]:bg-[#1a1a1a]">
                     {yearlyList}
                   </div>
                 )}

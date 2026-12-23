@@ -36,8 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * These cards are links, so they keep a hover step the fact block has no need
  * for. It steps card -> muted, one notch of the same token pair in either theme.
  */
+// Dark takes the panels' grey with no outline, as the homepage's cards do,
+// and the template rail's hover step.
 const CARD =
-  "rounded-lg border border-border bg-card transition-colors hover:bg-muted";
+  "rounded-lg border border-border bg-card transition-colors hover:bg-muted [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-[var(--surface)] [[data-theme=dark]_&]:hover:bg-[var(--surface-2)]";
 
 /**
  * The comparisons built as pages of their own (/comparison/lovable,

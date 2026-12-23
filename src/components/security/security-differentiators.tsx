@@ -12,8 +12,9 @@ export interface Differentiator {
 }
 
 /**
- * The "what makes Studio different" rows. Desktop is unchanged: numbered rows
- * with every description showing. On a phone the four descriptions stacked into
+ * The "what makes Assembly different" rows. Desktop shows every description,
+ * unnumbered, with dashed rules between rows: the order means nothing, and a
+ * dashed rule separates without drawing a solid line through the column. On a phone the four descriptions stacked into
  * a wall of text, so there each row collapses to its title and opens on tap,
  * and the numbers go — a position in a list means little when you can only see
  * one row's worth at a time, and they were competing with the titles for the
@@ -38,18 +39,13 @@ export function SecurityDifferentiators({
     // Clip with a margin so the rounded corners still cut the rows on mobile
     // while a focused row's outline can sit just outside its edge.
     <ul className="overflow-clip [overflow-clip-margin:6px] rounded-xl border border-border md:rounded-none md:border-0">
-      {items.map((card, i) => {
+      {items.map((card) => {
         const open = openTitle === card.title;
         return (
           <li
             key={card.title}
-            className="border-t border-border px-4 py-4 first:border-t-0 md:grid md:grid-cols-[auto_1fr] md:gap-x-6 md:px-0 md:py-8 md:first:pt-0"
+            className="border-t border-border px-4 py-4 first:border-t-0 md:border-dashed md:px-0 md:py-8 md:first:pt-0"
           >
-            {/* Zero-padded, no brackets: the number is a position in a list,
-                and the brackets read as notation on top of it. */}
-            <span className="hidden font-mono text-sm tabular-nums text-muted-foreground md:block md:pt-0.5">
-              {String(i + 1).padStart(2, "0")}
-            </span>
             <div>
               <button
                 type="button"

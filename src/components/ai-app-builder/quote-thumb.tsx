@@ -9,10 +9,10 @@ import { CustomerLogo } from "@/components/customers/customer-logos";
  *
  * A LOGO GETS A WHITE TILE IN BOTH THEMES, with a fixed dark ink. bg-muted is
  * the card's own family, so a dark wordmark on it had no edge; and themed ink
- * on a fixed tile inverts to white on white in dark. Dark softens the white to
- * #d4d4d0, which still clears 12:1 for the ink, so the tile reads as an object
- * on a near-black page rather than glaring. The hairline holds its edge on a
- * light card.
+ * on a fixed tile inverts to white on white in dark. Dark takes the portraits'
+ * grey tile with a light mark instead of a paper one: an off-white tile was the
+ * one light object on a dark page. The hairline holds its edge on a light
+ * card.
  */
 /**
  * Portraits shot on a coloured studio ground (lime, blue), cut out so the tile
@@ -33,6 +33,10 @@ const CUTOUTS: Record<string, string> = {
   // a pixel and unmixed from the light studio ground so no white rim shows.
   "/images/customers/capital-one-hero.jpg":
     "/images/customers/cutouts/capital-one-hero.webp",
+  // Shot on periwinkle; cut with macOS Vision's subject mask, eroded and
+  // unmixed from the periwinkle so no light rim shows in dark.
+  "/images/customers/orca-accounting.jpg":
+    "/images/customers/cutouts/orca-accounting-v2.webp",
 };
 
 export function QuoteThumb({
@@ -57,7 +61,7 @@ export function QuoteThumb({
     <div
       className={`relative shrink-0 overflow-hidden ${className} ${
         logoSlug
-          ? "bg-white text-[#1B1F24] ring-1 ring-inset ring-black/[0.06] [[data-theme=dark]_&]:bg-[#d4d4d0]"
+          ? "bg-white text-[#1B1F24] ring-1 ring-inset ring-black/[0.06] [[data-theme=dark]_&]:bg-[var(--mock-raise)] [[data-theme=dark]_&]:text-[#e5e5e5] [[data-theme=dark]_&]:ring-0"
           : cutout
             ? "bg-[var(--surface-2)] [[data-theme=dark]_&]:bg-[var(--mock-raise)]"
             : "bg-muted [[data-theme=dark]_&]:bg-white/[0.06]"

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { QuoteThumb } from "@/components/ai-app-builder/quote-thumb";
 import Link from "next/link";
 import { Section } from "@/components/ui/section";
 
@@ -72,32 +72,24 @@ export function Testimonials({
             right-10, not right-0: absolute offsets resolve against the padding
             box, so right-0 parked it on the measure's outer edge — 40px past the
             column every other element in the section lines up on. */}
-        <div className="absolute right-10 top-0 hidden size-32 overflow-hidden rounded-xl bg-muted [[data-theme=dark]_&]:bg-white/[0.06] md:block lg:size-36">
-          <Image
-            src={story.image}
-            alt=""
-            fill
-            // Declared well above the 144px box: object-cover scales the source
-            // by its short side, so the file has to be wider than the frame
-            // before the crop, and a retina screen doubles that again. At 144
-            // the optimizer returned a file narrower than the crop needed and
-            // the portrait was visibly soft. Quality has to be one of the values
-            // in next.config's `qualities` — anything else falls back to 75.
+        {/* QuoteThumb, so a portrait shot on a coloured studio ground gets
+            its cutout on the neutral tile, as the quote cards draw it. */}
+        <div className="absolute right-10 top-0 hidden md:block">
+          <QuoteThumb
+            image={story.image}
+            className="size-32 rounded-xl lg:size-36"
+            logoPadding=""
             sizes="288px"
-            quality={90}
-            className="object-cover"
           />
         </div>
 
         {/* Avatar on mobile — sits inline above the attribution. */}
-        <div className="relative mb-5 size-32 overflow-hidden rounded-xl bg-muted [[data-theme=dark]_&]:bg-white/[0.06] md:hidden">
-          <Image
-            src={story.image}
-            alt=""
-            fill
+        <div className="mb-5 md:hidden">
+          <QuoteThumb
+            image={story.image}
+            className="size-32 rounded-xl"
+            logoPadding=""
             sizes="256px"
-            quality={90}
-            className="object-cover"
           />
         </div>
 

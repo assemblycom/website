@@ -82,7 +82,7 @@ const TIERS: Tier[] = [
  * vertical page makes the same plans look like different plans.
  */
 export function PortalPricing({
-  heading = "Start free. Build as you grow.",
+  heading = "Start free and build as you grow",
   eyebrow,
   body = "The free plan never expires and includes real, publishable apps. Paid plans add your own domain, more clients, and more apps. Monthly prices shown are billed annually.",
   link = { label: "See full pricing", href: "/pricing" },
@@ -167,7 +167,9 @@ export function PortalPricing({
               // a card. In light --card is #ffffff on a white page, so nothing
               // moves there — correct, because on white the hairline already
               // draws the box and a tint would be a second way of saying it.
-              className="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6 [[data-theme=dark]_&]:border-[#383838]"
+              // Dark now takes --surface, the panels' grey, and drops the
+              // outline: on a filled card the hairline was a second edge.
+              className="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6 [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-[var(--surface)]"
             >
               {/* No wash. Every card carried a grey one fading out by 120px,
                   which at this block's card height sat behind the plan name
@@ -247,7 +249,7 @@ export function PortalPricing({
           // everything but position, so a plain outline here while they sat on
           // a card would have made it look like a footnote about them rather
           // than one of them.
-          <div className="mt-4 flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left sm:flex-row sm:items-center sm:justify-between [[data-theme=dark]_&]:border-[#383838]">
+          <div className="mt-4 flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left sm:flex-row sm:items-center sm:justify-between [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-[var(--surface)]">
             <div>
               <h3 className="text-lg">{aside.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{aside.line}</p>

@@ -483,7 +483,9 @@ export function Accordion({
           // The hover fill bleeds left into the gutter beside the heading, but
           // not right: there it ate the page margin and ran the list nearer
           // the edge than the heading sits from the other side.
-          "-ml-3 max-sm:ml-0",
+          // Up to md, not sm: the list stacks under its heading until md, so a
+          // large phone or small tablet had the same lopsided bleed.
+          "-ml-3 max-md:ml-0",
           flushTop ? "[&>div:first-child>button]:pt-0" : "",
           // Opening rule, so the list reads as bounded rather than as a stack
           // that happens to start. Only with the dotted treatment: a solid one

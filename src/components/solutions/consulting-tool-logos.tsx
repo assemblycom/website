@@ -85,7 +85,7 @@ export function ConsultingToolLogos() {
   return (
     <div
       aria-hidden
-      className="flex select-none items-center justify-center rounded-3xl bg-[var(--surface)] px-6 py-10 md:px-12 md:py-14 [[data-theme=dark]_&]:bg-[var(--card)]"
+      className="flex select-none items-center justify-center rounded-3xl bg-[var(--surface)] px-6 py-10 md:px-12 md:py-14"
     >
       <ul
         className="relative w-full max-w-[420px]"

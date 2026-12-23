@@ -12,9 +12,8 @@ const SOFT = "text-[color:var(--mock-ink-soft)]";
 const COLUMN = "mx-auto w-full max-w-[520px]";
 /**
  * The window's frame. In dark it takes the lit edge (.mock-edge, dark-only) on
- * the steps' stretched ramp (.mock-edge-strong): the window is near-black on a near-black
- * picture, and the light along its rim is what sets it off the ground without
- * tinting the picture.
+ * the steps' ramp (.mock-edge-strong), the same one the platform section's
+ * screens use.
  */
 const WINDOW = `mock-edge mock-edge-strong flex size-full flex-col overflow-hidden rounded-t-[14px] border border-b-0 ${LINE} bg-[var(--mock-window)] px-8 pb-5 pt-5 ${INK}`;
 
@@ -82,7 +81,10 @@ export function PlanScreen() {
             Requirements
           </span>
           <span
-            className={`flex cursor-pointer items-center rounded-[4px] border ${LINE} bg-[var(--mock-window)] px-2.5 py-1 transition-colors hover:bg-[var(--mock-well)] ${MOCK_BODY}`}
+            // Dark lifts it off the #262626 tray rather than sinking it to
+            // the window's near-black; #303030 / #383838 are the builder's own
+            // raised cell and composer hover.
+            className={`flex cursor-pointer items-center rounded-[4px] border ${LINE} bg-[var(--mock-window)] px-2.5 py-1 transition-colors hover:bg-[var(--mock-well)] [[data-theme=dark]_&]:bg-[#303030] [[data-theme=dark]_&]:hover:bg-[#383838] ${MOCK_BODY}`}
           >
             Approve
           </span>

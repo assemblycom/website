@@ -83,7 +83,10 @@ export const CARD_TINT = "bg-[var(--mock-well-soft)]";
  * The firm's orange, sampled from its logo. The screens' one accent, kept to
  * small marks (a progress fill) on neutral surfaces.
  */
-export const FIRM_ACCENT = "bg-[#f84505]";
+// Dark mixes it into the window's near-black: at full strength it was the
+// hottest thing on the dark page.
+export const FIRM_ACCENT =
+  "bg-[#f84505] [[data-theme=dark]_&]:bg-[color-mix(in_oklab,#f84505_62%,#101010)]";
 
 /**
  * The client portals' nav colour on this page. The default slab is near-black,

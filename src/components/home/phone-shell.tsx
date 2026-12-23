@@ -1,3 +1,6 @@
+import { IconMenu } from "@/components/home/mock-icons";
+import { MOCK_BODY, MOCK_MICRO } from "@/components/ui/mock-type";
+
 // ─────────────────────────────────────────────────────────────────────────
 // PHONE SHELL — the shared iPhone-style device frame used across the landing
 // mocks (How it works + the production-gap comparison) so every phone reads
@@ -162,3 +165,40 @@ function StatusGlyphs() {
     </svg>
   );
 }
+
+/**
+ * The app's own bar under the island: a bordered menu button and the app's
+ * name, with an optional tag such as "Draft". Every step phone draws the same
+ * one, so the bars sit at one height and one size whichever screen is below.
+ */
+export function PhoneAppBar({ title, tag }: { title: string; tag?: string }) {
+  return (
+    <div className="flex shrink-0 items-center gap-2.5 border-b border-[var(--mock-line)] bg-[var(--mock-window)] px-4 py-2">
+      <span className="flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border border-[var(--mock-line)] text-[color:var(--mock-ink)]">
+        <IconMenu className="size-[11px]" />
+      </span>
+      <span className={`${MOCK_BODY} truncate text-[color:var(--mock-ink)]`}>
+        {title}
+      </span>
+      {tag ? (
+        <span
+          className={`shrink-0 rounded-[4px] bg-[var(--mock-well-2)] px-2 py-1 text-[color:var(--mock-ink-soft)] ${MOCK_MICRO}`}
+        >
+          {tag}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * For a MockFit screen inside a phone: a FIXED 12.5/11.5 scale rather than a
+ * fit, so a screen drawn at the mock scale's 11.5 prints at 12.5 at every
+ * phone width instead of growing with the device. Hung from its top and as
+ * wide as the screen at that scale; the foot is cropped by whatever holds it.
+ */
+export const PHONE_SCREEN_FIT =
+  "[&_.template-mock-fit]:[--template-mock-scale:1.087]! [&_.template-mock-fit>div]:top-0! [&_.template-mock-fit>div]:origin-top! [&_.template-mock-fit>div]:[translate:-50%_0]! [&_.template-mock-fit>div]:h-[300px]! [&_.template-mock-fit>div]:w-[calc(100cqw/1.087)]! [&_.template-mock-fit>div]:p-0!";
+
+/** The same 12.5/11.5 step for a screen laid out in flow rather than fitted. */
+export const PHONE_SCREEN_ZOOM = "[zoom:1.087]";

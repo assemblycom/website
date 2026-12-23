@@ -19,9 +19,21 @@ import {
 const LINE = "border-[var(--mock-line)]";
 const INK = "text-[color:var(--mock-ink)]";
 const SOFT = "text-[color:var(--mock-ink-soft)]";
-/** The panel's ground: a deep slate blue, the complement of the stone, so
-    the art and the stone button read as a pair rather than one brown block. */
-const SLATE = "#2F3F4A";
+/** The panel's ground: soft warm lights (sand, taupe, pale stone) on the
+    hero sidebar's stone, so the sign-in reads as Fieldstone's own. The flat
+    slate it replaced read as dull. */
+/** A light with a flat top and an eased falloff: a plain two-stop radial
+    peaks to a point, and the centre of each circle showed. */
+const light = (shape: string, rgb: string, a: number) =>
+  `radial-gradient(${shape}, rgba(${rgb},${a}) 0%, rgba(${rgb},${a * 0.9}) 25%, rgba(${rgb},${a * 0.55}) 45%, rgba(${rgb},${a * 0.2}) 62%, transparent 80%)`;
+
+const GLOW = [
+  light("ellipse 80% 70% at 15% 95%", "150,132,116", 0.45),
+  light("ellipse 85% 80% at 30% 25%", "200,170,140", 0.4),
+  light("ellipse 90% 85% at 90% 75%", "92,76,66", 0.6),
+  light("ellipse 70% 65% at 85% 5%", "225,205,180", 0.28),
+  "linear-gradient(160deg, #3D3530, #29231f)",
+].join(", ");
 
 /** Tileable grey noise, the same grain the build cards use. */
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
@@ -84,7 +96,7 @@ function BarField() {
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="xMidYMid slice"
     >
-      <g fill="#fff" opacity="0.1">
+      <g fill="#fff" opacity="0.14" style={{ mixBlendMode: "overlay" }}>
         {BARS.map((b, i) => (
           <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} />
         ))}
@@ -103,12 +115,18 @@ export function ConsultingSignInVisual() {
         {/* The practice's panel. */}
         <div
           className="relative flex w-1/2 shrink-0 items-center overflow-hidden justify-center text-white max-md:hidden"
-          style={{ backgroundColor: SLATE }}
+          style={{ background: "#3D3530" }}
         >
+          {/* Blurred past the panel's edges, so the lights melt together and
+              no centre or rim reads. */}
+          <div
+            className="pointer-events-none absolute -inset-[15%] blur-[48px]"
+            style={{ background: GLOW }}
+          />
           <BarField />
           {/* Grain over everything, so it reads as a surface, not a flat vector. */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
+            className="pointer-events-none absolute inset-0 opacity-[0.45] mix-blend-overlay"
             style={{ backgroundImage: GRAIN, backgroundSize: "160px 160px" }}
           />
         </div>

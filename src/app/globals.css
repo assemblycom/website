@@ -244,6 +244,11 @@
   --mock-gantt-3: #7c2f88;
   --mock-gantt-4: #7a6fc4;
 
+  /* Bloomhouse's nav, the agency page's firm: a deep plum from its own
+     timeline (--mock-gantt-3), so the portal wears the firm's colour as
+     Ledgerline and Fieldstone do rather than our near-black slab. */
+  --bloomhouse-nav: color-mix(in oklab, #7c2f88 55%, #171717);
+
   /* ── Mock chrome surfaces (LIGHT) ───────────────────────────────────────
      The product mocks drawn inside rail cards (portal-build-cards) used to
      reach for --background / --muted / raw white directly. That works in
@@ -405,13 +410,14 @@
 
      The rim does NOT move. It is white, saturation is not a thing it has, and
      raising its alpha only eats the lime next to it. */
-  /* A brand mint (#5ae4c1) edge falling off through a pale SKY blue into the
-     ground, as the brand's line artwork does. The brand periwinkle (#7da5ff)
-     was here and read as lavender against white; dark keeps it. */
-  --builder-glow-bloom: rgba(110, 196, 236, 0.3);
-  --builder-glow-mid: rgba(110, 196, 236, 0.42);
-  --builder-glow-halo: rgba(90, 228, 193, 0.7);
-  --builder-glow-lime: rgba(90, 228, 193, 0.85);
+  /* One cornflower blue, no mint: a saturated edge falling off through a
+     pale icy blue into the ground, after the brand's blue light-column
+     artwork. Bluer than the periwinkle (#7da5ff) that read as lavender here;
+     dark keeps its own. */
+  --builder-glow-bloom: rgba(160, 198, 248, 0.32);
+  --builder-glow-mid: rgba(150, 188, 250, 0.45);
+  --builder-glow-halo: rgba(128, 170, 255, 0.7);
+  --builder-glow-lime: rgba(128, 170, 255, 0.85);
   --builder-glow-rim: rgba(255, 255, 255, 0.7);
   --builder-glow-opacity: 1;
   /* WHERE THE ARC'S MASK LEAVES FULL OPACITY, as a % of the hero's height.
@@ -619,14 +625,19 @@
   --pricing-brand: #ffffff;
   --pricing-brand-on: #0a0a0a;
 
-  /* See --mock-gantt-1 in :root. Lifted about eight percent, because a mid-tone
-     tuned against a near-white card sits heavy on #212121 — the bar stops
-     reading as a filled shape and starts reading as a hole. The hues are
-     unchanged, so a row is the same colour in either theme. */
-  --mock-gantt-1: #4aa396;
-  --mock-gantt-2: #c4646f;
-  --mock-gantt-3: #9240a0;
-  --mock-gantt-4: #8a80d2;
+  /* See --mock-gantt-1 in :root. Light's mid-tones taken down toward the
+     mock window rather than lifted: at full strength they were the brightest
+     thing on a dark page and pulled the eye off the rest of the shot. Same
+     hues, so a row is the same colour in either theme, and white type still
+     clears on each. */
+  --mock-gantt-1: color-mix(in oklab, #3f9185 50%, #151515);
+  --mock-gantt-2: color-mix(in oklab, #b55561 50%, #151515);
+  --mock-gantt-3: color-mix(in oklab, #7c2f88 56%, #151515);
+  --mock-gantt-4: color-mix(in oklab, #7a6fc4 50%, #151515);
+
+  /* See --bloomhouse-nav in :root. Dark keeps the plum but sits it lower, as
+     the other firms' slabs do on this theme. */
+  --bloomhouse-nav: color-mix(in oklab, #7c2f88 32%, #121212);
 
   /* ── Mock chrome surfaces (DARK) ────────────────────────────────────────
      Rebuilt on the layering Linear uses in dark: surfaces step UP from the
@@ -817,7 +828,11 @@
      belongs together". It does that at a +20 step. Against #ededed ink there
      is contrast to spare either way, so nothing is lost by taking the fill
      down to where it stops being the loudest thing on the section. */
-  --builder-own-col: #1e1e1e;
+  /* Kept well below the grid line (#262626) so the table's dividers read as
+     lighter rules through this column; #2a2a2a/#303030 above the line kept
+     them visible too, but the column read as a heavy block. #151515 is a
+     hair above the #101010 page, the same step the mock windows take. */
+  --builder-own-col: #151515;
   /* The five answer cells sit a touch above the header — six points, the same
      step they have always had, just carried down with it. The header is a
      label and the answers are the content; lifting the content a notch stops
@@ -826,7 +841,7 @@
      nothing: any more and the header looks like a separate darker bar sitting
      on top of the column rather than part of it. Light keeps one tone — see
      :root. */
-  --builder-own-col-cell: #242424;
+  --builder-own-col-cell: #161616;
 }
 
 /* ── The mock window's edge, in DARK ─────────────────────────────────────
@@ -6577,14 +6592,25 @@ html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
   --band: #bce8f4;
 }
 
-/* A longer, brighter lit edge for the four step screens on the homepage: the
-   screens are near-black on near-black pictures, so the shared ramp is
-   stretched (the light runs further round the rim before it falls off) and
-   starts brighter. Only the dark .mock-edge rule reads these. */
+/* On a phone the homepage steps sit inside a phone frame (or, for Iterate,
+   straight on the panel), so a screen's lit edge and glow drew a second box
+   inside the phone. Below sm they drop it and take the screen's own flat
+   ground. */
+@media (width < 40rem) {
+  [data-theme="dark"] .steps-flat .mock-edge {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+/* The four step screens on the homepage take the platform section's edge
+   (platform-visuals.tsx): the steps lost their dark photographs for the flat
+   page ground, and the longer, brighter ramp they needed against those read
+   as a white rim at the top corner. Only the dark .mock-edge rule reads these. */
 .mock-edge-strong {
-  --mock-edge-w: 220%;
-  --mock-edge-h: 220%;
-  --mock-edge-1: #8a8a8a;
-  --mock-edge-2: #6e6e6e;
-  --mock-edge-3: #4a4a4a;
+  --mock-edge-w: 120%;
+  --mock-edge-h: 150%;
+  --mock-edge-1: #6e6e6e;
+  --mock-edge-2: #555555;
+  --mock-edge-3: #3e3e3e;
 }

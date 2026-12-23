@@ -250,11 +250,13 @@ function PanelLink({
     "-mx-3 block rounded-lg px-3 py-2 transition-colors hover:bg-foreground/[0.04]";
   const body = (
     <>
-      <span className="block text-[15px] leading-6 text-foreground">
+      {/* 14px, the bar's own size: at 15 the panel read larger than the
+          links that open it. */}
+      <span className="block text-[14px] leading-5 text-foreground">
         {item.label}
       </span>
       {item.description ? (
-        <span className="block whitespace-nowrap text-[15px] leading-6 text-muted-foreground">
+        <span className="block whitespace-nowrap text-[14px] leading-5 text-muted-foreground">
           {item.description}
         </span>
       ) : null}
@@ -375,7 +377,7 @@ export function NavMegaPanel({
             <Link
               href={ANNOUNCEMENT.href}
               onClick={menu.close}
-              className="group/news flex items-center justify-between gap-8 px-6 pb-3 pt-4 text-[15px]"
+              className="group/news flex items-center justify-between gap-8 px-6 pb-3 pt-4 text-[14px]"
             >
               <span className="flex min-w-0 items-baseline gap-2">
                 <span className="text-foreground">New</span>

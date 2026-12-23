@@ -206,7 +206,7 @@ export function Industries() {
           <p className="type-eyebrow text-muted-foreground">
             Built for your work
           </p>
-          <h2 className="type-h3 mt-3 text-balance text-foreground">
+          <h2 className="type-h3 mt-4 text-balance text-foreground">
             Set up for how your industry runs
           </h2>
         </div>
@@ -223,11 +223,13 @@ export function Industries() {
           <CardRail label="Industries" autoAdvanceMs={AUTO_ADVANCE_MS}>
             {INDUSTRIES.map((industry) => (
               // 200px holds the name on one line for every label here and
-              // leaves most of a third card showing at 390. From sm the
-              // widths are the rail's own: two up, then three from lg.
+              // leaves most of a third card showing at 390. sm to lg shows
+              // two and a half, so the rail's soft edge falls on the card
+              // peeking in: at exactly two it blurred the second card's side.
+              // Three from lg.
               <div
                 key={industry.slug}
-                className="w-[200px] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+                className="w-[200px] shrink-0 snap-start sm:w-[calc((100%-2rem)/2.5)] lg:w-[calc((100%-2rem)/3)]"
               >
                 <Link
                   href={`/solutions/${industry.slug}`}

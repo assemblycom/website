@@ -64,7 +64,13 @@ const STEPS: {
     step: "Step One",
     name: "Describe",
     body: "Say what you want, or start from a template.",
-    visual: <DescribeCard plain ring={false} />,
+    // From md at the homepage's size: its Describe step draws the composer
+    // at 1.14 (prompt 14.2px), and the same composer here sat at 1:1 (12.5).
+    visual: (
+      <div className="absolute inset-0 md:scale-[1.14]">
+        <DescribeCard plain ring={false} />
+      </div>
+    ),
     // 360x300
     phoneAspect: "aspect-[6/5]",
   },

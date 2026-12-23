@@ -263,21 +263,26 @@ const PILLARS: Pillar[] = [
     // added app, and a fourth stock row is one more thing between the top of
     // the nav and the row the claim is about. /solutions' agency hero keeps
     // the full set.
+    // Dark tints the nav with the hero slab's blue, at 14% rather than its 30%:
+    // the plain --mock-brand sat at the window's near-black and read as no
+    // brand, and the full slab glared at this card's size.
     visual: (
-      <BrandedPortalVisual
-        quietPane
-        appHeader={false}
-        stock={PORTAL_STOCK_CORE}
-        // Two more land under Year-end docs while the card is hovered. The
-        // heading says apps arrive already branded; one row shows that it
-        // happened, and these two show it keeps happening. Both are apps a
-        // firm on this page would plausibly build next — they are named in
-        // the templates section further down.
-        landOnHover={[
-          { icon: <IconList />, label: "Client onboarding" },
-          { icon: <IconClock />, label: "Time tracker" },
-        ]}
-      />
+      <div className="contents [[data-theme=dark]_&]:[--mock-brand:color-mix(in_oklab,var(--mock-accent-bg)_14%,#121212)]">
+        <BrandedPortalVisual
+          quietPane
+          appHeader={false}
+          stock={PORTAL_STOCK_CORE}
+          // Two more land under Year-end docs while the card is hovered. The
+          // heading says apps arrive already branded; one row shows that it
+          // happened, and these two show it keeps happening. Both are apps a
+          // firm on this page would plausibly build next — they are named in
+          // the templates section further down.
+          landOnHover={[
+            { icon: <IconList />, label: "Client onboarding" },
+            { icon: <IconClock />, label: "Time tracker" },
+          ]}
+        />
+      </div>
     ),
     // The firm's branded nav IS this claim; the app pane beside it only shows
     // the nav is attached to a real screen. So the pane dissolves into the card

@@ -124,9 +124,9 @@ export function BuilderPrompt({
           gradient border and the pane inside it stay on one curve.
           THE BUILDER HERO ONLY. The home hero and the bottom CTA run the same
           component at 18/22 and keep it. */}
-      {/* In light the ring is a pale wash of the arc's mint and sky blue: the shared
+      {/* In light the ring is a pale wash of the arc's blue: the shared
           periwinkle-to-lavender read as a purple outline on this page. */}
-      <div className="composer-outer-ring v63-gradient-border v63-ring-solid v63-spin-on-hover v63-still-on-focus relative rounded-xl [[data-theme=light]_&]:[--v63-ring-a:#cdeee6] [[data-theme=light]_&]:[--v63-ring-b:#d3e8f3] [--composer-submit:var(--color-neutral-900)] [[data-theme=dark]_&]:[--composer-placeholder:#FFFFFF8C] [[data-theme=dark]_&]:[--composer-ring-opacity:0.55] [[data-theme=dark]_&]:[--composer-submit:#EDEDED]">
+      <div className="composer-outer-ring v63-gradient-border v63-ring-solid v63-spin-on-hover v63-still-on-focus relative rounded-xl [[data-theme=light]_&]:[--v63-ring-a:#d4e2fb] [[data-theme=light]_&]:[--v63-ring-b:#dbe9f8] [--composer-submit:var(--color-neutral-900)] [[data-theme=dark]_&]:[--composer-placeholder:#FFFFFF8C] [[data-theme=dark]_&]:[--composer-ring-opacity:0.55] [[data-theme=dark]_&]:[--composer-submit:#EDEDED]">
         <V66Composer
           // The headline above already names what to type, so this box leads
           // with its own static placeholder rather than the cycling "Build …"
@@ -134,7 +134,7 @@ export function BuilderPrompt({
           placeholder={placeholder}
           // Always accented — the pill routes to onboarding even over an empty
           // box, so it never reads as disabled.
-          // 15px on a phone, the composer's default 16 from `sm`. The field
+          // 15px at every width now; 16 from `sm` still read large. The field
           // was the largest type in the hero after the headline — 16 against
           // the standfirst's 15 and the submit pill's 13 — so the box read as
           // zoomed next to the sentence that introduces it. 15 puts it level
@@ -146,7 +146,7 @@ export function BuilderPrompt({
           // phone only, and the box here is primarily a way into onboarding —
           // the pill routes whether or not anything is typed. Put this back to
           // "text-base" if the zoom proves worse than the size.
-          fieldText="text-[15px] sm:text-base"
+          fieldText="text-[15px]"
           submitDisabled={false}
           glow={false}
           tone={theme}

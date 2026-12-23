@@ -259,7 +259,7 @@ export default function MarketingAgencyClientPortalPage() {
               on the shot rather than the ground the shot sits on. */}
           {/* Dark sets the tray a step under the window, darkest at the back
               like the partner page's hero, so the window lifts off it. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0 [[data-theme=dark]_&]:bg-[var(--card)]">
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
             {/* Narrower than the tray and centred in it, running to the tray's
                 bottom edge: the grey is the ground on three sides and the
                 screen gives out on the fourth.

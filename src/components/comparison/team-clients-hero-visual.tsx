@@ -20,6 +20,7 @@ export function TeamClientsHeroVisual() {
     <SplitHeroPanel
       label="Whose side"
       blurFoot
+      darkBackground="url(/images/comparison/lovable-hero-ground-dark.webp) center / cover no-repeat"
       views={[
         { label: "Your team", content: <BuildChat /> },
         { label: "Your clients", content: <ClientApp /> },

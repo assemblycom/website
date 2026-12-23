@@ -212,7 +212,9 @@ export function RailArrows({
 // actually looking at. The case it was for, a free scroll resting between two
 // snap points, is transient and rare, and a hard edge there is a fairer price
 // than a permanently unwell front card.
-const FADE_AHEAD = 82;
+//
+// The AHEAD ramp (82%) has since been retired for the frosted edge below
+// (BLUR_RAMP, FADE_TAIL); its notes stay because the BEHIND half still holds.
 
 // Below Tailwind's `sm`, where RAIL_W is 78% and the peeking card is a sliver.
 const PHONE_MAX = 640;
@@ -235,7 +237,13 @@ const PHONE_MAX = 640;
 // starting at full force on a hard line — an abrupt backdrop-filter boundary
 // is its own visible edge. A little alpha rides along at the very end so the
 // last few pixels still give out instead of stopping dead against the gutter.
-const BLUR_EDGE = "w-[84px]";
+// Wider from sm, where the peeking card is a few hundred pixels rather than a
+// sliver and an 84px frost read as a smudge on its edge.
+const BLUR_EDGE = "w-[84px] sm:w-[160px]";
+
+// From sm the frost runs out at the column, not the screen, so the last few
+// percent also give out in alpha; alone, the blurred card stopped dead there.
+const FADE_TAIL = 90;
 const BLUR_RAMP =
   "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.72) 76%, rgba(0,0,0,0.92) 90%, #000 100%)";
 
@@ -256,7 +264,7 @@ const WHOLE_TRACK_MIN = 1024;
 // `snap-start` parks the current card's own left edge ON the rail's edge, so
 // at every snap point there is nothing cut there and a ramp would only dim
 // the card the reader is looking at — which is why the leading fade was
-// removed from this component once already. The notes above FADE_AHEAD have
+// removed from this component once already. The notes above PHONE_MAX have
 // the history.
 //
 // The LAST scroll position is the exception, and the one case that reasoning
@@ -340,7 +348,7 @@ export function CardRail({
   //
   // So the clip dissolves instead, on the site's own curve. AHEAD ONLY — the
   // trailing edge is where a card and its caption are genuinely cut, and the
-  // leading edge is where the in-focus card begins. See FADE_AHEAD.
+  // leading edge is where the in-focus card begins. See BLUR_RAMP.
   //
   // At the end of the rail there is nothing further ahead to suggest, so the
   // ramp goes and the last card meets the column cleanly. A set that fits gets
@@ -358,9 +366,11 @@ export function CardRail({
         ? // The frosted edge replaces it below sm — see BLUR_RAMP. Running
           // both would put the wash back over the blur.
           []
-        : [fadeMask("to right", FADE_AHEAD)];
+        : // The frost does the work at every width now; the long alpha ramp
+          // (82%) washed the peeking photo out to a grey smear.
+          [fadeMask("to right", FADE_TAIL)];
   // Whether the frosted edge is the thing covering the trailing cut.
-  const blurAhead = phone && !wholeTrack && !atEnd;
+  const blurAhead = !wholeTrack && !atEnd;
 
   // ── Drag to scroll ────────────────────────────────────────────────────
   // Touch and trackpad already drag this rail natively; a mouse did not, so on
@@ -667,17 +677,19 @@ export function CardRail({
           anything inside the scroller would scroll away with them.
           pointer-events-none so it never eats a drag or a tap on the card
           beneath it. */}
-        {blurAhead ? (
-          <div
-            aria-hidden
-            className={`pointer-events-none absolute inset-y-0 right-0 z-10 ${BLUR_EDGE} backdrop-blur-[5px]`}
-            style={{ WebkitMaskImage: BLUR_RAMP, maskImage: BLUR_RAMP }}
-          />
-        ) : null}
         <div
-          className="-my-4 overflow-hidden py-4"
+          className="relative -my-4 overflow-hidden py-4"
           style={edgeMasks.length ? fadeMaskStyle(edgeMasks) : undefined}
         >
+          {/* INSIDE the faded box, so the frost gives out with the cards
+              rather than ending on a hard line of its own at the column. */}
+          {blurAhead ? (
+            <div
+              aria-hidden
+              className={`pointer-events-none absolute inset-y-0 right-0 z-10 ${BLUR_EDGE} backdrop-blur-[5px]`}
+              style={{ WebkitMaskImage: BLUR_RAMP, maskImage: BLUR_RAMP }}
+            />
+          ) : null}
           <div
             ref={ref}
             onScroll={sync}

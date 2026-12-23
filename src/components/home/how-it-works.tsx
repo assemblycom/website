@@ -100,6 +100,7 @@ export function HowItWorks({
   manual = false,
   segmented = false,
   frameRadiusClass = "rounded-[20px]",
+  frameSurfaceClass = "border border-border bg-background [[data-theme=dark]_&]:border-white/15 [[data-theme=dark]_&]:bg-[#151515]",
 }: {
   /**
    * The steps as /ai-app-builder's segmented control standing ABOVE the
@@ -113,6 +114,8 @@ export function HowItWorks({
    * radius so the two blocks read as one family.
    */
   frameRadiusClass?: string;
+  /** The frame's outline and fill, for a page that draws its panel unframed. */
+  frameSurfaceClass?: string;
   /**
    * Steps change only when someone clicks one: no clock, and no progress rail
    * filling along the active tab.
@@ -342,7 +345,7 @@ export function HowItWorks({
             // the thing the light fill was added to stop. #151515 is what that
             // film resolved to over the page, and the panel tone the rest of
             // the page already uses.
-            className={`mx-auto ${segmented ? "mt-10 sm:mt-3 md:mt-4" : "mt-10 md:mt-12"} flex w-full max-w-[1100px] flex-col overflow-hidden ${frameRadiusClass} border border-border bg-background [[data-theme=dark]_&]:border-white/15 [[data-theme=dark]_&]:bg-[#151515]`}
+            className={`mx-auto ${segmented ? "mt-10 sm:mt-3 md:mt-4" : "mt-10 md:mt-12"} flex w-full max-w-[1100px] flex-col overflow-hidden ${frameRadiusClass} ${frameSurfaceClass}`}
             {...(segmented && {
               role: "tabpanel",
               id: `home-how-it-works-panel-${STEPS[active].id}`,

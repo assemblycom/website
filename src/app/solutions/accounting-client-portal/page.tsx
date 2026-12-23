@@ -29,7 +29,6 @@ import { PortalTrust } from "@/components/client-portal/portal-trust";
 import { PortalPricing } from "@/components/client-portal/portal-pricing";
 import { BuilderCustomerQuotes } from "@/components/ai-app-builder/builder-customer-quotes";
 import { DEMO_URL, SIGNUP_URL } from "@/lib/constants";
-import { PANEL_BG } from "@/components/comparison/brand-panel";
 import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/json-ld";
 
@@ -408,9 +407,9 @@ export default function AccountingClientPortalPage() {
           // answering them. That half is not drawn, because this page runs the
           // section `split` and the answer would land at thumbnail size beside
           // them — see accounting-logins-visual.tsx.
-          // The grained brand gradient behind the tiles, as the marketing
-          // agency page runs this section. It was a desk-drawer photograph.
-          trayBackground={PANEL_BG}
+          // Teal line art behind the tiles, a picture ground as the marketing
+          // agency page runs this section.
+          trayImage="/images/solutions/accounting-logins-ground.webp"
           screens={
             <div className="h-[340px] md:h-[480px]">
               <AccountingLoginsVisual />
@@ -526,10 +525,9 @@ export default function AccountingClientPortalPage() {
             it out of its own row for exactly this reason. ValueNode takes the
             third slot — an accounting firm, photographed, and its quote is the
             consolidation argument this page opens on. */}
-        {/* Logos, not portraits, for all three: this page sells to firms, so
-            the firm is the name to recognise. Same white tile and fixed ink as
-            the Sargent quote above, so each mark holds its contrast in both
-            themes. `image` stays as the fallback. */}
+        {/* Portraits for Collective and Orca; ValueNode shows its logo, as
+            its photograph is a wide room shot that reads poorly at tile size.
+            `image` stays as the fallback. */}
         <BuilderCustomerQuotes
           heading="Firms that built the practice they wanted"
           body="Advisory, tax, and bookkeeping firms run their client experience on Assembly."
@@ -539,7 +537,6 @@ export default function AccountingClientPortalPage() {
                 "We had more tax returns in the door, ready to start being prepped, earlier than ever this year than in our entire history.",
               name: "Kyle Pearson",
               firm: "Collective Advisors",
-              logoSlug: "collective-cpa",
               image: "/images/customers/collective-cpa.jpg",
               href: "/customers/collective-cpa",
             },
@@ -548,7 +545,6 @@ export default function AccountingClientPortalPage() {
                 "The client feedback has been overwhelmingly positive. My clients love the platform, and I love using it. The Tasks app and the entire process have been fantastic for our practice.",
               name: "Leah McCool",
               firm: "Orca Accounting",
-              logoSlug: "orca-accounting",
               image: "/images/customers/orca-accounting.jpg",
               href: "/customers/orca-accounting",
             },
@@ -559,9 +555,9 @@ export default function AccountingClientPortalPage() {
                 "It saves me so much time — just knowing exactly where to find things, and having everything streamlined in one secure place.",
               name: "Dr. Najlaa Kallousa",
               firm: "ValueNode Accounting",
-              logoSlug: "valuenode-accounting",
               image: "/images/customers/valuenode-accounting.jpg",
               href: "/customers/valuenode-accounting",
+              logoSlug: "valuenode-accounting",
             },
           ]}
         />

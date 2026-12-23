@@ -1,14 +1,19 @@
 "use client";
 
 import {
+  IconTemplateApprovals,
+  IconTemplateOnboarding,
   IconTemplatePayments,
   IconTemplateProjects,
   IconTemplateProposals,
 } from "@/components/templates/template-icons";
 import type { ReactNode } from "react";
 import { ProductionGap, type RegionId } from "@/components/home/production-gap";
-import { PhoneShell } from "@/components/home/phone-shell";
-import { IconMenu } from "@/components/home/mock-icons";
+import {
+  PHONE_SCREEN_ZOOM,
+  PhoneAppBar,
+  PhoneShell,
+} from "@/components/home/phone-shell";
 import { TeamCrmVisual } from "@/components/home/team-crm-visual";
 import {
   SECURITY_STANDARDS,
@@ -16,9 +21,10 @@ import {
 } from "@/components/security/security-compliance";
 import { DescribeCard } from "@/components/client-portal/portal-build-cards";
 import {
-  MOCK_PRIMARY_STACKED,
-  MOCK_TITLE,
   MOCK_BODY,
+  MOCK_SECONDARY,
+  MOCK_SECONDARY_STACKED,
+  MOCK_TITLE,
 } from "@/components/ui/mock-type";
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -59,14 +65,12 @@ import {
 const UI_BOX = "h-[300px] w-[520px] md:h-[480px] md:w-[900px]";
 
 /**
- * One of the ready-made apps arriving: Project tracker, installed. It is one
- * of the apps the tab's copy names, and installing then remixing is the claim
- * itself. The tile carries the template's own icon.
- *
- * FRAMED LIKE THE COMPOSER on the App builder tab (see DescribeCard's `plain`
- * frame): a 14px hairline ring, a 3px band of ground, then a 10px window with
- * its own border. The two tabs show the same kind of object on the same
- * ground, so they share one outline and one radius.
+ * The ready-made apps as the app list a workspace browses: one window, one row
+ * per app with its template icon, name, a line on what it does, and an Add
+ * button. ONE FRAME, NOT THREE: these were three stacked cards, each with a
+ * ring, a band of ground and a window of its own around a large icon tile, and
+ * the panel read crammed. A list in a single window shows more of the 30+ in
+ * less ink.
  */
 const READY_APPS: {
   name: string;
@@ -75,64 +79,68 @@ const READY_APPS: {
 }[] = [
   {
     name: "Project tracker",
-    body: "Every project, its stage, what’s due next.",
-    // Shifted so the dark document is centred rather than the whole mark: the
-    // pale pencil pulls the mark's box up and left.
-    icon: (
-      <IconTemplateProjects className="h-[34px] w-auto -translate-x-[3px] -translate-y-[2px] sm:h-[40px]" />
-    ),
+    body: "Every project, its stage, what’s due next",
+    icon: <IconTemplateProjects className="h-[20px] w-auto" />,
   },
   {
     name: "Proposals",
-    body: "Send proposals and get them signed.",
-    icon: <IconTemplateProposals className="h-[34px] w-auto sm:h-[40px]" />,
+    body: "Send proposals and get them signed",
+    icon: <IconTemplateProposals className="h-[20px] w-auto" />,
   },
   {
     name: "Payments",
-    body: "Invoice clients and get paid online.",
-    icon: <IconTemplatePayments className="h-[30px] w-auto sm:h-[34px]" />,
+    body: "Invoice clients and get paid online",
+    icon: <IconTemplatePayments className="h-[18px] w-auto" />,
+  },
+  {
+    name: "Onboarding",
+    body: "Intake forms and first steps for new clients",
+    icon: <IconTemplateOnboarding className="h-[20px] w-auto" />,
+  },
+  {
+    name: "Approvals",
+    body: "Clients sign off on work in one place",
+    icon: <IconTemplateApprovals className="h-[20px] w-auto" />,
   },
 ];
 
-/**
- * Three of the ready-made apps as template cards, stacked: the name and what
- * it does. Each wears the composer's frame (14px hairline ring, 3px band of
- * ground, 10px window). A phone shows only the first.
- */
 function AppNotification() {
   return (
-    // On a phone, drawn at 1.05: the step the other mobile mocks land on.
-    // Capped at 264 there, so the card sits on the photograph with room either
-    // side instead of running nearly edge to edge.
-    <div className="flex w-[332px] max-w-full origin-center flex-col gap-3 max-sm:max-w-[264px] max-sm:scale-[1.05]">
+    <div
+      // The composer's lit edge (see DescribeCard), so every tab's screen
+      // catches light the same way in dark.
+      className="mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e] w-[380px] max-w-full overflow-hidden rounded-[10px] border border-[var(--mock-line)] bg-[var(--mock-window)] max-sm:max-w-[290px]"
+    >
+      <div className="flex items-center justify-between border-b border-[var(--mock-line)] px-4 py-3">
+        <p className={`${MOCK_TITLE} text-[color:var(--mock-ink)]`}>Apps</p>
+        <p className={`${MOCK_SECONDARY} text-[color:var(--mock-ink-soft)]`}>
+          30+ ready to add
+        </p>
+      </div>
       {READY_APPS.map((app, i) => (
         <div
           key={app.name}
-          className={`rounded-[14px] bg-[var(--mock-line)] p-px ${i > 0 ? "max-sm:hidden" : ""}`}
+          // A phone keeps three rows, so the window stays a short list.
+          className={`flex items-center gap-3 border-b border-[var(--mock-line)] px-4 py-3 last:border-b-0 ${i > 2 ? "max-sm:hidden" : ""} ${i === 2 ? "max-sm:border-b-0" : ""}`}
         >
-          <div className="rounded-[13px] bg-[var(--surface)] p-[3px]">
-            <div
-              // The composer's lit edge (see DescribeCard), so every tab's
-              // screen catches light the same way in dark.
-              className="mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e] flex items-center gap-3 rounded-[10px] border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 pr-3.5 sm:gap-4"
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] bg-[#ECECEC] [[data-theme=dark]_&]:bg-[#868686]">
+            {app.icon}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className={`${MOCK_BODY} truncate text-[color:var(--mock-ink)]`}>
+              {app.name}
+            </p>
+            <p
+              className={`mt-0.5 truncate ${MOCK_SECONDARY_STACKED} text-[color:var(--mock-ink-soft)]`}
             >
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-[8px] bg-[#ECECEC] sm:size-16 [[data-theme=dark]_&]:bg-[#868686]">
-                {app.icon}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p
-                  className={`${MOCK_TITLE} truncate text-[color:var(--mock-ink)]`}
-                >
-                  {app.name}
-                </p>
-                <p
-                  className={`mt-1 line-clamp-2 ${MOCK_PRIMARY_STACKED} text-[color:var(--mock-ink-soft)]`}
-                >
-                  {app.body}
-                </p>
-              </div>
-            </div>
+              {app.body}
+            </p>
           </div>
+          <span
+            className={`shrink-0 rounded-[6px] border border-[var(--mock-line)] px-2.5 py-1.5 text-[color:var(--mock-ink)] ${MOCK_SECONDARY}`}
+          >
+            Add
+          </span>
         </div>
       ))}
     </div>
@@ -293,17 +301,12 @@ function Screen({ active }: { active: RegionId }) {
                 {/* The hero's phone bar: a bordered menu button and the
                     app's name, so the table reads as an app, not a crop. */}
                 <div className="flex h-full flex-col">
-                  <div className="flex shrink-0 items-center gap-2.5 border-b border-[var(--mock-line)] bg-[var(--mock-window)] px-4 py-2">
-                    <span className="flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border border-[var(--mock-line)] text-[color:var(--mock-ink)]">
-                      <IconMenu className="size-[11px]" />
-                    </span>
-                    <span
-                      className={`${MOCK_BODY} text-[color:var(--mock-ink)]`}
-                    >
-                      CRM
-                    </span>
-                  </div>
-                  <div className="relative min-h-0 flex-1">
+                  <PhoneAppBar title="CRM" />
+                  {/* The table is drawn at the mock scale's 11.5; zoomed to
+                      12.5, the size the homepage's other phones print at. */}
+                  <div
+                    className={`relative min-h-0 flex-1 ${PHONE_SCREEN_ZOOM}`}
+                  >
                     {screen.node}
                     {/* The table runs past the screen's right edge; soften it
                         there (a light blur under a fade to the window tone)
@@ -327,8 +330,9 @@ function Screen({ active }: { active: RegionId }) {
             <div
               // The composer's lit edge (see DescribeCard), with its glow
               // widened to this larger screen so the light still reaches past
-              // the corner.
-              className={`mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e] relative overflow-hidden rounded-tl-xl border-l border-t border-[var(--mock-line)] bg-[var(--mock-window)] [--mock-edge-glow:radial-gradient(110%_90%_at_0%_0%,rgba(255,255,255,0.06),transparent_70%)] ${UI_BOX}`}
+              // the corner. Its ramp runs quieter: on the page's black the
+              // brighter one lit the corner like a highlight.
+              className={`mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#444444] [--mock-edge-2:#363636] [--mock-edge-3:#2a2a2a] relative overflow-hidden rounded-tl-xl border-l border-t border-[var(--mock-line)] bg-[var(--mock-window)] [--mock-edge-glow:radial-gradient(110%_90%_at_0%_0%,rgba(255,255,255,0.06),transparent_70%)] ${UI_BOX}`}
             >
               {screen.node}
             </div>
@@ -364,11 +368,15 @@ function Screen({ active }: { active: RegionId }) {
 function Shot({ active }: { active: RegionId }) {
   return (
     <div className="relative h-full w-full overflow-hidden">
-      {/* Dark sits the tray flat on the page, with the screens a step lighter
-          so they read as surfaces, not holes. Light keeps the grey tray. */}
+      {/* The panels' grey in both themes, behind the screen only (the copy
+          column sits on the page's black in dark), still covering the blue
+          panel under it.
+          Below md the screen is a phone, whose dark bezel vanished into the
+          page's black, so there the tray keeps a faint grey (#1a1a1a, a step off
+          the page; a lighter field read as a raised slab) to set the device off. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[var(--surface)] [[data-theme=dark]_&]:bg-background"
+        className="absolute inset-0 bg-[var(--surface)] max-md:[[data-theme=dark]_&]:bg-[#1a1a1a]"
       />
       <div className="contents [[data-theme=dark]_&]:[--mock-window:#151515]">
         <Screen active={active} />

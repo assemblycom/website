@@ -110,7 +110,11 @@ const CARDS: {
     // CustomDomainMock.
     visual: <CustomDomainMock />,
     pictureClass: "h-[200px] md:h-[240px]",
-    fadeClass: "[mask-image:linear-gradient(to_right,#000_70%,transparent)]",
+    // Not in dark: there the fade spans only the few shades between the
+    // window and the card, and they showed as vertical bands. The window runs
+    // off the card's edge anyway, so the card's own crop ends it.
+    fadeClass:
+      "[mask-image:linear-gradient(to_right,#000_70%,transparent)] [[data-theme=dark]_&]:[mask-image:none]",
     span: "lg:col-span-3",
   },
 ];

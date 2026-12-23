@@ -135,7 +135,10 @@ export default function ClientPortalPage() {
               page sells the portal, so its first picture is one: the homepage's
               product UI tile, shared rather than redrawn, open on the client's
               Home instead of the assistant. */}
-          <div className="mt-12 md:mt-16">
+          {/* Dark tints the firm's nav as /ai-app-builder does: the plain
+              --mock-brand sat at the window's near-black and read as no
+              brand. */}
+          <div className="mt-12 md:mt-16 [[data-theme=dark]_&]:[--mock-brand:color-mix(in_oklab,var(--mock-accent-bg)_14%,#121212)]">
             <ClientExperienceTile screen="home" />
           </div>
           {/* Credibility right under the product shot, before the argument

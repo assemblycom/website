@@ -18,6 +18,12 @@ import { useEffect, useRef, useState } from "react";
 import { CompanyMark, hasCompanyMark } from "@/components/home/team-crm-visual";
 import Image from "next/image";
 import { MockFit } from "@/components/templates/mock-fit";
+import {
+  PHONE_SCREEN_FIT,
+  PHONE_SCREEN_ZOOM,
+  PhoneAppBar,
+  PhoneShell,
+} from "@/components/home/phone-shell";
 import { fadeMask } from "@/components/ui/fade-mask";
 import { FootBlur } from "@/components/ui/foot-blur";
 import {
@@ -284,8 +290,11 @@ function Scene({
   boxSizeClass,
   footFlush = false,
   bleedFromTop = false,
+  className = "",
 }: {
   children: React.ReactNode;
+  /** Extra classes on the fitted frame, e.g. to hide it where a phone takes over. */
+  className?: string;
   /**
    * The scene's design box. The rail's three scenes are all portrait (340x453)
    * because the rail's cards are, and MockFit fits the whole box — so in a
@@ -353,7 +362,7 @@ function Scene({
 }) {
   return (
     <MockFit
-      className={`absolute inset-0 ${boxClass ?? ""}`}
+      className={`absolute inset-0 ${boxClass ?? ""} ${className}`}
       style={
         boxClass
           ? undefined
@@ -537,13 +546,34 @@ type SceneProps = {
 //
 // The 400 box starts at 480, not sm: a phone card is 78% of the screen, so on
 // a wide phone it reached 460px and drew the 290 box at 1.59x.
+//
+// BELOW sm IT IS NOT FITTED AT ALL. Fitted, the type still printed at 0.88 —
+// a 12.5px prompt at 11 — beside the homepage's phones at 12.5. Held at 1:1 and
+// laid out at the card's own size, it prints at the size it is drawn. Plan and
+// Build swap to a phone there (RailPhone), so this now holds Describe and the
+// five-step rail's last two.
+// A rail card's colour ground in dark: one flat grey, the phones' ground, in
+// place of the lime and the brand gradient, which were the brightest things on
+// a dark page. !important so it wins over a ground passed as an inline style.
+const RAIL_GROUND_DARK =
+  "[[data-theme=dark]_&]:bg-[#1a1a1a]! [[data-theme=dark]_&]:bg-none!";
+
+// A rail card's picture ground in dark. The streak art is near-black (#111)
+// around a few bright bands, so on the dark page the card had no edge and only
+// the streaks showed. Lightening it over #1a1a1a lifts the black to the
+// phones' grey ground and leaves the streaks as they are.
+const GROUND_LIFT_WELL = "[[data-theme=dark]_&]:bg-[#1a1a1a]";
+const GROUND_LIFT_IMAGE = "[[data-theme=dark]_&]:mix-blend-lighten";
+
 const RAIL_SCENE_PHONE = {
   vars:
+    "max-sm:[--template-mock-scale:1]! " +
     "[--template-mock-w:290px] [--template-mock-h:var(--rail-phone-h,290px)] " +
     "min-[480px]:[--template-mock-w:400px] min-[480px]:[--template-mock-h:var(--rail-phone-h-wide,400px)] " +
     "sm:[--template-mock-w:400px] sm:[--template-mock-h:400px] " +
     "lg:[--template-mock-w:340px] lg:[--template-mock-h:453px]",
   size:
+    "max-sm:w-full! max-sm:h-full! " +
     "w-[290px] h-[var(--rail-phone-h,290px)] min-[480px]:w-[400px] min-[480px]:h-[var(--rail-phone-h-wide,400px)] " +
     "sm:w-[400px] sm:h-[400px] lg:w-[340px] lg:h-[453px]",
 };
@@ -552,6 +582,33 @@ const RAIL_SCENE_PHONE_PROPS = {
   boxClass: RAIL_SCENE_PHONE.vars,
   boxSizeClass: RAIL_SCENE_PHONE.size,
 };
+
+/**
+ * The rail's Plan and Build on a phone: the homepage's handset, set from the
+ * card's top and cropped by its foot, in place of a desktop scene shrunk to
+ * fit. The screen inside prints at the homepage phones' 12.5px.
+ */
+function RailPhone({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="absolute inset-x-0 top-0 flex justify-center px-6 pt-6 sm:hidden">
+      <div className="w-full max-w-[240px]">
+        <PhoneShell
+          melt={false}
+          squareFoot
+          device
+          screenBg="bg-[var(--mock-window)]"
+        >
+          {children}
+        </PhoneShell>
+      </div>
+    </div>
+  );
+}
+
+/** The app each vertical's rail builds, named the same on Plan and Build. */
+function railAppName(vertical: string) {
+  return vertical === "accounting" ? "Close tracker" : "Project tracker";
+}
 
 const PANEL_SCENE_PHONE = {
   vars: "[--template-mock-w:360px] [--template-mock-h:300px] sm:[--template-mock-w:620px] sm:[--template-mock-h:400px]",
@@ -1456,7 +1513,7 @@ function ChecklistWindow({
             step is read against a near-white panel, and nothing about the
             ground behind it changed. */}
       <div
-        className={`flex items-center gap-2.5 border-b bg-[var(--mock-well)] px-4 py-3 [[data-theme=dark]_&]:bg-[var(--mock-well-2)] ${LINE}`}
+        className={`flex items-center gap-2.5 border-b bg-[var(--mock-well)] px-4 py-3 [[data-theme=dark]_&]:bg-[var(--mock-well-3)] ${LINE}`}
       >
         {marker ? (
           loader ? (
@@ -1530,6 +1587,7 @@ export function PlanCard({
   doc = PLAN_DOC,
   tall = false,
   background,
+  darkBackground,
   scene,
   noApprove = false,
 }: SceneProps & {
@@ -1539,6 +1597,9 @@ export function PlanCard({
   scene?: React.ReactNode;
   /** The card's ground as a CSS `background`, for a page with its own picture. */
   background?: string;
+  /** Keeps `background` in dark too, for a page with a dark picture of its
+   * own, rather than the rails' flat grey. */
+  darkBackground?: boolean;
   /**
    * Draws the `plain` document 500px tall from `md` instead of 400.
    *
@@ -1561,6 +1622,16 @@ export function PlanCard({
 } = {}) {
   // The agency and accounting pages run the build-in-progress version.
   const building = vertical === "agency" || vertical === "accounting";
+  const checklist = {
+    title: building ? "Building…" : "Plan",
+    loader: building,
+    items:
+      vertical === "accounting"
+        ? PLAN_ITEMS_ACCOUNTING
+        : vertical === "agency"
+          ? PLAN_ITEMS_AGENCY
+          : PLAN_ITEMS,
+  };
   return (
     <>
       {/* The Plan card's ground — and the one ground in the set that DOES
@@ -1612,13 +1683,16 @@ export function PlanCard({
             />
           </div>
         ) : background ? (
-          <div className="absolute -inset-px" style={{ background }} />
+          <div
+            className={`absolute -inset-px ${darkBackground ? "" : RAIL_GROUND_DARK}`}
+            style={{ background }}
+          />
         ) : (
           <div
             className={`absolute -inset-px ${
               building
-                ? "bg-[#D1E59A]"
-                : "bg-[#3A3A3A] [[data-theme=dark]_&]:bg-[#FBFBF5]"
+                ? `bg-[#D1E59A] ${RAIL_GROUND_DARK}`
+                : `bg-[#3A3A3A] ${RAIL_GROUND_DARK}`
             }`}
           />
         ))}
@@ -1638,23 +1712,22 @@ export function PlanCard({
           <RequirementsPane doc={doc} noApprove={noApprove} />
         </Scene>
       ) : (
-        // The PHONE box, as Describe and Build take — see the note on
-        // Describe's Scene. One scale across the rail's three cards.
-        <Scene {...RAIL_SCENE_PHONE_PROPS}>
-          {scene ?? (
-            <ChecklistWindow
-              title={building ? "Building…" : "Plan"}
-              loader={building}
-              items={
-                vertical === "accounting"
-                  ? PLAN_ITEMS_ACCOUNTING
-                  : vertical === "agency"
-                    ? PLAN_ITEMS_AGENCY
-                    : PLAN_ITEMS
-              }
-            />
-          )}
-        </Scene>
+        <>
+          {/* From sm, the scene box, as Describe and Build take. Below it, a
+              phone (RailPhone): the checklist as the app's own screen. */}
+          <Scene {...RAIL_SCENE_PHONE_PROPS} className="max-sm:hidden">
+            {scene ?? <ChecklistWindow {...checklist} />}
+          </Scene>
+          <RailPhone>
+            <PhoneAppBar title={railAppName(vertical)} tag="Draft" />
+            {/* The window's own frame is dropped: the phone is the frame. */}
+            <div
+              className={`min-h-0 flex-1 overflow-hidden ${PHONE_SCREEN_ZOOM} [&>*]:m-0! [&>*]:max-w-none! [&>*]:rounded-none! [&>*]:border-0! [&>*]:shadow-none!`}
+            >
+              {scene ?? <ChecklistWindow {...checklist} />}
+            </div>
+          </RailPhone>
+        </>
       )}
     </>
   );
@@ -2911,9 +2984,11 @@ export function BuildCard({
   tall = false,
   closedRight = false,
   menuBar = false,
+  keepVertical = false,
   titleBar = false,
   background = PANEL_BG,
   sidebar,
+  brand,
   soften = false,
   footBlur = true,
   groundSrc,
@@ -2935,6 +3010,8 @@ export function BuildCard({
    * shows through as a pale line where the two antialiased edges meet.
    */
   sidebar?: string;
+  /** The firm the sidebar names, for a page whose hero shows its own brand. */
+  brand?: { name: string; mark: React.ReactNode };
   /** The screen's name as a top bar from sm too, where the sidebar shows. */
   titleBar?: boolean;
   /**
@@ -2942,6 +3019,8 @@ export function BuildCard({
    * beside the screen's name, for a board shown inside a phone frame.
    */
   menuBar?: boolean;
+  /** Keeps the vertical's board and firm on a `plain` screen (the rail's phone). */
+  keepVertical?: boolean;
   /**
    * Closes the window's right edge on a phone as well as from sm.
    *
@@ -2981,8 +3060,8 @@ export function BuildCard({
 } = {}) {
   // Ledgerline only off the panel: the wide `plain` scene is the calendar or
   // the tracker, neither of which a vertical changes.
-  const ledgerline = vertical === "accounting" && !plain;
-  const bloomhouse = vertical === "agency" && !plain;
+  const ledgerline = vertical === "accounting" && (!plain || keepVertical);
+  const bloomhouse = vertical === "agency" && (!plain || keepVertical);
   const board = ledgerline
     ? BOARD_ACCOUNTING
     : bloomhouse
@@ -3046,8 +3125,10 @@ export function BuildCard({
               The mask cuts it out of the last few pixels under the screen: both end
               on the card's rounded edge, and its antialiasing let the bright
               picture through as a hairline under the screen. */}
+          {/* Dark drops the picture for the rails' flat grey (RAIL_GROUND_DARK),
+              so the card matches Describe and Plan beside it. */}
           <div
-            className={`absolute -inset-px ${SILL_EDGE}`}
+            className={`absolute -inset-px ${SILL_EDGE} [[data-theme=dark]_&]:hidden`}
             style={{ maskImage: SILL_MASK, WebkitMaskImage: SILL_MASK }}
           >
             <Image
@@ -3074,16 +3155,18 @@ export function BuildCard({
               outside the card instead of showing as a pale rim. */}
           {groundSrc ? (
             // Unoptimized so the picture's grain survives.
-            <Image
-              src={groundSrc}
-              alt=""
-              fill
-              unoptimized
-              className="object-cover"
-            />
+            <div className={`absolute inset-0 ${GROUND_LIFT_WELL}`}>
+              <Image
+                src={groundSrc}
+                alt=""
+                fill
+                unoptimized
+                className={`object-cover ${GROUND_LIFT_IMAGE}`}
+              />
+            </div>
           ) : (
             <div
-              className={`absolute inset-0 ${soften ? "scale-[1.06] blur-[5px]" : ""}`}
+              className={`absolute inset-0 ${RAIL_GROUND_DARK} ${soften ? "scale-[1.06] blur-[5px]" : ""}`}
               style={{ background }}
             />
           )}
@@ -3100,7 +3183,9 @@ export function BuildCard({
           any more: the window is drawn at exactly the width the card shows.
           With a single column the fade had nothing to soften and everything to
           spoil, dimming the only column on screen from 82% of its width on. */}
+      {/* Below sm the rail card swaps this scene for a phone (RailPhone). */}
       <Scene
+        className={plain ? undefined : "max-sm:hidden"}
         bleed
         // The tall scene's window overruns its box by more than a row, so the
         // `lg` flip to the foot would cut the screen's own header off the top.
@@ -3248,7 +3333,9 @@ export function BuildCard({
           // grey ground than the rule it replaced. Clipping the background to
           // the padding box leaves the border area genuinely empty, so the
           // card's own ground shows through and there is no line at all.
-          className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
+          // No drop shadow on the picture ground: .mock-edge's dark lift read
+          // as a smudge on the coloured card, so the window sits flat on it.
+          className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px shadow-none! max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
             closedRight
               ? "border-r rounded-tr-[10px]"
               : "rounded-tr-none border-r-0 sm:rounded-tr-[10px] sm:border-r"
@@ -3343,7 +3430,11 @@ export function BuildCard({
             } shrink-0 flex-col px-2 py-2.5 ${
               ledgerline
                 ? "bg-[var(--ledgerline-clay)] text-white"
-                : (sidebar ?? BRAND_SIDEBAR)
+                : bloomhouse && !sidebar
+                  ? // The agency hero's plum (--bloomhouse-nav), so the
+                    // firm's portal is the same colour in both shots.
+                    "bg-[var(--bloomhouse-nav)] text-white"
+                  : (sidebar ?? BRAND_SIDEBAR)
             }`}
           >
             <span className="flex items-center gap-1.5 px-1.5 pb-3 pt-0.5">
@@ -3357,7 +3448,9 @@ export function BuildCard({
                 <span
                   className={`flex size-[14px] items-center justify-center ${R_CHROME} bg-white text-black`}
                 >
-                  {bloomhouse ? (
+                  {brand ? (
+                    brand.mark
+                  ) : bloomhouse ? (
                     <IconBloomhouseMark className="size-[10px]" />
                   ) : (
                     <IconBrandMark className="size-[8px]" />
@@ -3365,11 +3458,13 @@ export function BuildCard({
                 </span>
               )}
               <span className={`truncate text-white ${UI_PRIMARY}`}>
-                {ledgerline
-                  ? "Ledgerline"
-                  : bloomhouse
-                    ? "Bloomhouse"
-                    : "Brandmages"}
+                {brand
+                  ? brand.name
+                  : ledgerline
+                    ? "Ledgerline"
+                    : bloomhouse
+                      ? "Bloomhouse"
+                      : "Brandmages"}
               </span>
             </span>
             {(ledgerline
@@ -3484,7 +3579,9 @@ export function BuildCard({
                 which is the scale's own next rung rather than a value invented
                 here. */}
                   {(plain && tracker
-                    ? WIDE_BOARD
+                    ? keepVertical
+                      ? [board]
+                      : WIDE_BOARD
                     : [board, { ...WIDE_BOARD[0], phoneOnly: true }]
                   ).map((lane) => (
                     <div
@@ -3540,6 +3637,26 @@ export function BuildCard({
           </div>
         </div>
       </Scene>
+      {plain ? null : (
+        <RailPhone>
+          {/* The homepage's Publish phone, keeping this vertical's board and
+              name: the bar is BuildCard's own phone bar (menuBar). */}
+          <div
+            className={`relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 ${PHONE_SCREEN_FIT} [&_.template-mock-fit_.mock-edge]:w-full!`}
+          >
+            <BuildCard
+              plain
+              keepVertical
+              vertical={vertical}
+              appLabel={appLabel}
+              tracker
+              tall
+              closedRight
+              menuBar
+            />
+          </div>
+        </RailPhone>
+      )}
       {/* Phone only, in the rail: the board's rows run off the square card's
           foot, and a hard cut there read as the screen stopping. The shared
           progressive blur softens it into the edge, as the comparison pages'
@@ -4019,17 +4136,19 @@ export function ReviewCard({
         // Pale lime in light, the agency page's Plan ground; dark keeps its
         // paper.
         (groundSrc ? (
-          <div className="absolute -inset-px overflow-hidden">
+          <div
+            className={`absolute -inset-px overflow-hidden ${GROUND_LIFT_WELL}`}
+          >
             <Image
               src={groundSrc}
               alt=""
               fill
               unoptimized
-              className="object-cover"
+              className={`object-cover ${GROUND_LIFT_IMAGE}`}
             />
           </div>
         ) : (
-          <div className="absolute -inset-px bg-[#D1E59A] [[data-theme=dark]_&]:bg-[#FBFBF5]" />
+          <div className="absolute -inset-px bg-[#D1E59A] [[data-theme=dark]_&]:bg-[#1a1a1a]" />
         ))}
       <Scene
         boxClass={plain ? PANEL_SCENE_PHONE.vars : RAIL_SCENE_PHONE.vars}
@@ -4454,7 +4573,7 @@ export function InvoiceCard({ plain = false }: SceneProps = {}) {
           so Haze belongs to the Build card alone there. The two themes now
           each have exactly one Haze card in the rail, just not the same one. */}
       {!plain && (
-        <div className="absolute -inset-px bg-[#7DA4FF] [[data-theme=dark]_&]:bg-[#FBFBF5]" />
+        <div className="absolute -inset-px bg-[#7DA4FF] [[data-theme=dark]_&]:bg-[#1a1a1a]" />
       )}
       {/* IT SITS WHOLE AND CENTRED. It used to start partway down and run off
           the foot under a ramp, on the argument that a document is tall and

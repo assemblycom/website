@@ -32,6 +32,7 @@ export function SplitHeroPanel({
   views,
   blurFoot = false,
   background = PANEL_BG,
+  darkBackground,
   onDark = false,
 }: {
   /** What the switch chooses between, for screen readers. */
@@ -42,6 +43,9 @@ export function SplitHeroPanel({
   views: { label: string; content: ReactNode }[];
   /** A CSS background for the panel, in place of the brand gradient. */
   background?: string;
+  /** The panel's ground in dark: the pale brand gradient lit up the whole
+      hero there, so a page passes its own dark picture. */
+  darkBackground?: string;
   /** The background is dark, so the switch's unpicked label goes light. */
   onDark?: boolean;
 }) {
@@ -56,8 +60,13 @@ export function SplitHeroPanel({
         // corners are no longer the panel's.
         // Phones inset the window an even 16px so its 12px corners run
         // parallel to the panel's 28px ones (28 less the inset).
-        className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-8 max-lg:justify-start max-lg:px-4 max-lg:pt-4 max-lg:overflow-hidden max-lg:rounded-[28px] lg:py-14"
-        style={{ background }}
+        className={`flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-8 max-lg:justify-start max-lg:px-4 max-lg:pt-4 max-lg:overflow-hidden max-lg:rounded-[28px] lg:py-14 [background:var(--panel-bg)] ${darkBackground ? "[[data-theme=dark]_&]:[background:var(--panel-bg-dark)]" : ""}`}
+        style={
+          {
+            "--panel-bg": background,
+            "--panel-bg-dark": darkBackground,
+          } as React.CSSProperties
+        }
       >
         {/* A track around the pair, so the control reads as a switch with two
           positions rather than as one lit pill beside a loose word. The outline
@@ -88,7 +97,7 @@ export function SplitHeroPanel({
                     ? "bg-background text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.08)]"
                     : onDark
                       ? "text-white/75 hover:bg-white/15"
-                      : "text-foreground/70 hover:bg-white/30"
+                      : `text-foreground/70 hover:bg-white/30 ${darkBackground ? "[[data-theme=dark]_&]:text-white/75 [[data-theme=dark]_&]:hover:bg-white/15" : ""}`
                 }`}
               >
                 {v.label}

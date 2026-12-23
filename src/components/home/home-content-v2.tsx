@@ -1,6 +1,8 @@
-import { PhoneShell } from "@/components/home/phone-shell";
-import { IconMenu } from "@/components/home/mock-icons";
-import { MOCK_BODY, MOCK_MICRO } from "@/components/ui/mock-type";
+import {
+  PHONE_SCREEN_FIT,
+  PhoneAppBar,
+  PhoneShell,
+} from "@/components/home/phone-shell";
 import type { ReactNode } from "react";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { HomeFAQ } from "@/components/home/faq";
@@ -33,7 +35,11 @@ import { IterateScreen, PlanScreen } from "@/components/home/v2/plan-screen";
 // as the open step's tab, so the panel reads as a light tint of the page; 10%
 // (#E7E7E7) still read as a dark slab.
 const PANEL_GREY = "bg-[#f3f3f3]";
-const STEP_GROUND = `${PANEL_GREY} [[data-theme=dark]_&]:hidden`;
+// /ai-app-builder's How it works panel: --surface with, in dark, the same
+// lift at the head (.surface-ground's ramp), so the two pages' step panels are
+// one object.
+const STEP_GROUND =
+  "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[linear-gradient(to_bottom,var(--surface-lit-ground)_0%,var(--surface)_55%)]";
 
 /**
  * ROUND 4 — the homepage as the improvement brief asks for it.
@@ -163,7 +169,7 @@ export function HomeContentV2({
 
         <GridDivider lineClass={BUILDER_GRID_LINE} />
 
-        <Reveal variant="fade">
+        <Reveal variant="fade" className="steps-flat">
           {/* Shorter on a phone than the shipped 420: V2 opens on a tall
               hero with its own tile, so a half-screen visual here made the
               page read as two full-height panels in a row. */}
@@ -178,8 +184,10 @@ export function HomeContentV2({
             manual
             // /ai-app-builder's step control above the panel, not a strip in it.
             segmented
-            // Same corner as the platform panel above it.
-            frameRadiusClass="rounded-xl"
+            // /ai-app-builder's step panel: its corner, no outline, and the
+            // screens' softer shadow (.how-it-works-panel).
+            frameRadiusClass="rounded-3xl"
+            frameSurfaceClass="how-it-works-panel bg-[var(--surface)]"
             // 460 on desktop, not the shipped 560: the platform panel above
             // draws its photograph about 450 tall and /ai-app-builder's step
             // stage is 400, so at 560 this one read as the odd one out.
@@ -217,9 +225,8 @@ export function HomeContentV2({
             // Every step's ground is softened and grained, so the screen laid
             // on it stays the thing in focus.
             blurSteps={["describe", "plan", "build", "iterate"]}
-            // Light mode lays one flat grey over the dark line art: the
-            // near-black streaks read harsh under the white screens on a white
-            // page. Dark keeps the line art.
+            // One flat grey over the line art in both themes: the streaks
+            // read harsh under the screens (see STEP_GROUND).
             stepGrounds={Object.fromEntries(
               ["describe", "plan", "build", "iterate"].map((id) => [
                 id,
@@ -231,8 +238,7 @@ export function HomeContentV2({
               // is the arithmetic that drops it clear of the "Describe" heading
               // on /ai-app-builder's panel. There is no heading over it here,
               // so that offset just sat it high in the picture.
-              // The ring takes the blue of the lines behind it, not the
-              // aurora's lime, so the box belongs to its picture.
+              // No ring, as /ai-app-builder's composer.
               describe: (
                 // 620 WIDE FROM sm, WHICH IS THE SCENE'S OWN DESIGN WIDTH.
                 // MockFit scales a scene to the frame it is given, and this
@@ -246,13 +252,17 @@ export function HomeContentV2({
                 // ZOOMED 1.2 FROM md: with the panel at 460 the scene is held
                 // by its height, so a wider frame did not enlarge it; the
                 // composer read small on a desktop-wide photograph.
-                <div className="absolute inset-y-0 left-0 right-0 [--describe-ring-1:#b4bfe4] [--describe-ring-2:#8ea2f4] [--describe-ring-3:#7da4ff] [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-w:295px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:216px]! max-sm:[&_.template-mock-fit>div]:h-[216px]! max-sm:[&_.template-mock-fit>div]:w-[295px]!">
+                // ON A PHONE, AT 0.78: the composer is drawn at 16px, and
+                // fitted to the panel it printed at 16 beside phones at 12.5.
+                // Held at 12.5/16 and as wide as the panel at that scale.
+                <div className="absolute inset-y-0 left-0 right-0 [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-scale:0.78]! max-sm:[&_.template-mock-fit>div]:h-[216px]! max-sm:[&_.template-mock-fit>div]:w-[calc((100cqw-24px)/0.78)]!">
                   {/* The short prompt on a phone, where the long one wrapped; the
                       full sentence from sm. `contents`, so the scene still measures
                       against this frame. */}
                   <div className="contents sm:hidden">
                     <DescribeCard
                       plain
+                      ring={false}
                       typing
                       prompt="Add a project tracker for each client."
                     />
@@ -260,6 +270,7 @@ export function HomeContentV2({
                   <div className="hidden sm:contents">
                     <DescribeCard
                       plain
+                      ring={false}
                       typing
                       prompt="Add a project tracker each client sees for their own projects."
                     />
@@ -308,10 +319,11 @@ export function HomeContentV2({
                 <>
                   {/* ON A PHONE, IN THE PHONE: the plan document on the
                       same handset as Publish, so the phone steps read as one
-                      app. Drawn 250 wide so the document reflows to the
-                      screen; 232 so its body lands at 12.5px, the size every
-                      phone step's text is drawn at,
-                      and width-bound (see Publish) so it fills the screen. */}
+                      app. A FIXED SCALE, not a fit: fitted to the screen,
+                      the text grew with the phone (12.5px at a 375 viewport,
+                      13.4 from 390) while the bar above it did not. At 1:1
+                      the body is 12.5 at every width and the document simply
+                      reflows to the screen, hung from its top. */}
                   <div className="absolute inset-x-0 top-0 flex justify-center px-2 pt-4 sm:hidden">
                     <div className="w-full max-w-[290px]">
                       <PhoneShell
@@ -323,22 +335,8 @@ export function HomeContentV2({
                         {/* The app's own bar, as Publish and the CRM tab draw
                             it, with the app marked a draft: this is the plan
                             before anything is built. */}
-                        <div className="flex shrink-0 items-center gap-2.5 border-b border-[var(--mock-line)] bg-[var(--mock-window)] px-4 py-2">
-                          <span className="flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border border-[var(--mock-line)] text-[color:var(--mock-ink)]">
-                            <IconMenu className="size-[11px]" />
-                          </span>
-                          <span
-                            className={`${MOCK_BODY} truncate text-[color:var(--mock-ink)]`}
-                          >
-                            Project tracker
-                          </span>
-                          <span
-                            className={`shrink-0 rounded-[4px] bg-[var(--mock-well-2)] px-2 py-1 text-[color:var(--mock-ink-soft)] ${MOCK_MICRO}`}
-                          >
-                            Draft
-                          </span>
-                        </div>
-                        <div className="relative min-h-0 flex-1 pt-3 [&_.mock-edge]:rounded-none! [&_.mock-edge]:border-0! [&_.mock-edge]:shadow-none! [&_.template-mock-fit]:[--template-mock-w:232px]! [&_.template-mock-fit]:[--template-mock-h:240px]! [&_.template-mock-fit>div]:h-[240px]! [&_.template-mock-fit>div]:w-[232px]! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:mx-0! [&_.template-mock-fit_.mock-edge]:w-full!">
+                        <PhoneAppBar title="Project tracker" tag="Draft" />
+                        <div className="relative min-h-0 flex-1 pt-3 [&_.mock-edge]:rounded-none! [&_.mock-edge]:border-0! [&_.mock-edge]:shadow-none! [&_.template-mock-fit]:[--template-mock-scale:1]! [&_.template-mock-fit>div]:top-0! [&_.template-mock-fit>div]:origin-top! [&_.template-mock-fit>div]:[translate:-50%_0]! [&_.template-mock-fit>div]:h-[340px]! [&_.template-mock-fit>div]:w-full! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:mx-0! [&_.template-mock-fit_.mock-edge]:w-full!">
                           <PlanCard
                             plain
                             tall
@@ -388,11 +386,15 @@ export function HomeContentV2({
                         device
                         screenBg="bg-[var(--mock-window)]"
                       >
-                        {/* 244x250, shorter than the screen's own shape, so the
-                            fit is bound by WIDTH and the screen's rules run
-                            edge to edge; bound by height it sat 6px in from
-                            each side. The foot is cropped by the panel. */}
-                        <div className="relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 [&_.template-mock-fit]:[--template-mock-w:244px]! [&_.template-mock-fit]:[--template-mock-h:250px]! [&_.template-mock-fit>div]:h-[250px]! [&_.template-mock-fit>div]:w-[244px]! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:w-full!">
+                        {/* A FIXED 12.5/11.5 SCALE (see Plan): the board is
+                            drawn at the mock scale's 11.5 and lands at 12.5,
+                            Plan's size, at every phone width, its bar at
+                            Plan's 39px from the screen's top. Width is the
+                            screen's at that scale, so the rules still run
+                            edge to edge; the foot is cropped by the panel. */}
+                        <div
+                          className={`relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 ${PHONE_SCREEN_FIT} [&_.template-mock-fit_.mock-edge]:w-full!`}
+                        >
                           <BuildCard plain tracker tall closedRight menuBar />
                         </div>
                       </PhoneShell>
@@ -447,7 +449,10 @@ export function HomeContentV2({
             Now a fade rather than a blur, in both themes: the page ground at
             40% over the rails, so they recede behind the list but still read
             as the same grid as the sections around it. */}
-        <div className="relative">
+        {/* A shorter foot than the stack's own: with Security's top padding
+            on the other side of the rule, the full 96px left the widest gap
+            on the page (about 225px, against about 170 elsewhere). */}
+        <div className="relative md:[&_#whole-stack]:pb-12">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-background/40"
@@ -579,7 +584,12 @@ export function HomeContentV2({
             of the page that is plain reading. An opaque ground interrupts
             them, and the halo fades them out either side of it instead of
             cutting all six on one scanline. */}
-        <div className={`relative bg-background ${BUILDER_RAIL_HALO_WIDE}`}>
+        {/* md:pt-12: the security band above has no foot of its own, so
+            without it the FAQ opened about 50px closer than any other
+            section does to the one before it. */}
+        <div
+          className={`relative bg-background md:pt-12 ${BUILDER_RAIL_HALO_WIDE}`}
+        >
           {/* THE MEASURE'S OWN SIDES, redrawn. The ground above is what stops
               six rails running down through the questions, but it takes the
               OUTER two with them — and those are the ones holding the block

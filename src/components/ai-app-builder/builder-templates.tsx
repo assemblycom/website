@@ -2,8 +2,8 @@ import {
   BUILDER_RAIL_HALO,
   BUILDER_RAIL_HALO_WIDE,
 } from "./builder-grid-rails";
+import { PRIMARY_CTA } from "@/components/home/cta";
 import Link from "next/link";
-import { QUIET_BUTTON } from "@/components/ui/quiet-button";
 import { TemplateRail } from "@/components/templates/template-rail";
 import {
   IconTemplateApprovals,
@@ -131,7 +131,7 @@ export function BuilderTemplates() {
             {/* No ground of its own any more — the band above covers it.
                 It used to carry `bg-background` plus the card halo, from when
                 the rails were stopped per element rather than per band. */}
-            <Link href="/templates" className={`mt-6 ${QUIET_BUTTON}`}>
+            <Link href="/templates" className={`mt-6 ${PRIMARY_CTA}`}>
               Browse all templates
             </Link>
           </div>

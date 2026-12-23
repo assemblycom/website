@@ -519,9 +519,13 @@ export function PortalProblem({
 
               --muted-foreground is light's own #6b7079 here, not the navy the
               hero needs: that card is a mid blue, this tray is near-white, so
-              the grey tuned against white is correct again. */}
+              the grey tuned against white is correct again.
+
+              DARK NO LONGER FLIPS IT. The near-white tray was the one paper
+              panel on a dark page and read as a light-mode leftover, so dark
+              now takes its own --surface and page tokens like the rest. */}
             <div
-              className={`relative overflow-hidden rounded-2xl px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 ${trayBackground || trayImage ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}
+              className={`relative overflow-hidden rounded-2xl px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 ${trayBackground || trayImage ? "" : "bg-[var(--surface)]"}`}
             >
               {/* THEIRS / OURS, inside the tray and above the screens — FROM md.
               On a phone it moves out from under the tray; see the copy below.
@@ -576,7 +580,9 @@ export function PortalProblem({
                     src={trayImage}
                     alt=""
                     fill
-                    sizes="(min-width: 768px) 600px, 100vw"
+                    // Served as drawn: a resize re-encodes its long dark
+                    // gradients and they band.
+                    unoptimized
                     className="object-cover"
                   />
                 </div>
@@ -584,11 +590,6 @@ export function PortalProblem({
               {!screens ? (
                 <div className="hidden justify-end md:mb-3 md:flex">
                   <ViewToggle
-                    // The tray is paper in dark (see above), so the control's
-                    // dark variants — a white hairline and a white-wash thumb —
-                    // would paint white on white. onPaper drops them and lets
-                    // the base classes resolve the tray's own ladder.
-                    onPaper
                     options={["Theirs", "Ours"]}
                     view={selected}
                     onSelect={setSelected}
@@ -653,7 +654,7 @@ export function PortalProblem({
             // No fill of its own under a background: the two rounded edges
             // antialias together and the fill shows as a pale rim at the corners.
             <div
-              className={`relative h-full overflow-hidden rounded-2xl md:rounded-3xl ${afterBackground ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}
+              className={`relative h-full overflow-hidden rounded-2xl md:rounded-3xl ${afterBackground ? "" : "bg-[var(--surface)]"}`}
             >
               {afterBackground ? (
                 <div
@@ -691,7 +692,7 @@ export function PortalProblem({
                   quote cards use (BuilderCustomerQuotes) — the same treatment
                   for a firm with no portrait. The quote drops to the foot. */}
               {split && quote.logoSlug ? (
-                <div className="flex size-[72px] shrink-0 items-center justify-center rounded-lg bg-white p-3.5 text-[#1B1F24] [[data-theme=dark]_&]:bg-[#d4d4d0] ring-1 ring-inset ring-black/[0.06]">
+                <div className="flex size-[72px] shrink-0 items-center justify-center rounded-lg bg-white p-3.5 text-[#1B1F24] [[data-theme=dark]_&]:bg-[var(--mock-raise)] [[data-theme=dark]_&]:text-[#e5e5e5] [[data-theme=dark]_&]:ring-0 ring-1 ring-inset ring-black/[0.06]">
                   <CustomerLogo slug={quote.logoSlug} fit />
                 </div>
               ) : null}
