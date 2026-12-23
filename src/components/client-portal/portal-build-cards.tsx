@@ -26,10 +26,6 @@ import {
 } from "@/components/home/phone-shell";
 import { fadeMask } from "@/components/ui/fade-mask";
 import { FootBlur } from "@/components/ui/foot-blur";
-import {
-  GRAIN as PANEL_GRAIN,
-  PANEL_BG,
-} from "@/components/comparison/brand-panel";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import {
   IconApp,
@@ -2968,13 +2964,6 @@ function ProjectCard({
   );
 }
 
-const AGENCY_BUILD_GROUND = "/images/solutions/agency-build-ground-arm.png";
-/** Everything but a thin foot from the screen's left edge, `--sill`. */
-const SILL_MASK =
-  "linear-gradient(to top, transparent 4px, black 4px), linear-gradient(to right, black var(--sill), transparent var(--sill))";
-/** The screen's left edge as a share of the card, which it scales with. */
-const SILL_EDGE = "[--sill:15.7%] min-[480px]:[--sill:10.1%] lg:[--sill:11.9%]";
-
 export function BuildCard({
   plain = false,
   vertical = "default",
@@ -2986,7 +2975,9 @@ export function BuildCard({
   menuBar = false,
   keepVertical = false,
   titleBar = false,
-  background = PANEL_BG,
+  // The panels' plain grey, not the comparison pages' pale gradient, which
+  // read as off-brand beside the photographs in the same rails.
+  background = "var(--surface)",
   sidebar,
   brand,
   soften = false,
@@ -3115,39 +3106,9 @@ export function BuildCard({
           and reads as a pale hairline drawn under the card. Over-covering by a
           pixel removes it; the parent is overflow-hidden, so the extra is
           clipped and the radius is unaffected. */}
-      {bloomhouse ? (
-        <>
-          {/* The agency page has its own ground: a teal light study, served
-              unoptimized so its grain survives. Cropped to one clean arm of
-              the X and left-anchored, so the strips of ground around the
-              screen run teal to blue with no dark mud.
-
-              The mask cuts it out of the last few pixels under the screen: both end
-              on the card's rounded edge, and its antialiasing let the bright
-              picture through as a hairline under the screen. */}
-          {/* Dark drops the picture for the rails' flat grey (RAIL_GROUND_DARK),
-              so the card matches Describe and Plan beside it. */}
-          <div
-            className={`absolute -inset-px ${SILL_EDGE} [[data-theme=dark]_&]:hidden`}
-            style={{ maskImage: SILL_MASK, WebkitMaskImage: SILL_MASK }}
-          >
-            <Image
-              src={AGENCY_BUILD_GROUND}
-              alt=""
-              fill
-              unoptimized
-              // Softened and scaled past the blur's edge: the crop is drawn
-              // about three times its size, which made its own grain coarse,
-              // so the site's fine grain goes on top instead.
-              className="scale-110 object-cover object-left blur-[6px]"
-            />
-            <div
-              className="absolute inset-0"
-              style={{ backgroundImage: PANEL_GRAIN }}
-            />
-          </div>
-        </>
-      ) : !plain ? (
+      {/* The agency page's card sits on the panels' plain grey (the card
+          box's own --surface) in both themes, beside the two photographs. */}
+      {bloomhouse ? null : !plain ? (
         // The comparison pages' grained brand panel, so the rail's picture
         // grounds match theirs.
         <div className="absolute -inset-px overflow-hidden">

@@ -44,6 +44,11 @@ import {
  * scroll-driven sequence cannot be checked there, where a reader-driven rail
  * has nothing the pane cannot show.
  */
+// The firm's navy from this page's hero (client-portal/page.tsx), so the
+// portal reads as the same firm's further down. Light keeps the shared slab.
+const JOURNEY_SIDEBAR =
+  "bg-[var(--mock-brand-slab)] text-white [[data-theme=dark]_&]:bg-[color-mix(in_oklab,var(--mock-accent-bg)_14%,#121212)]";
+
 const STAGES: {
   name: string;
   body: string;
@@ -64,7 +69,12 @@ const STAGES: {
   {
     name: "Track",
     body: "Every client sees status, milestones, and key dates on their engagement without asking.",
-    visual: <BuildCard groundSrc="/images/mocks/grounds/track-blue.webp" />,
+    visual: (
+      <BuildCard
+        groundSrc="/images/mocks/grounds/track-blue.webp"
+        sidebar={JOURNEY_SIDEBAR}
+      />
+    ),
   },
   {
     name: "Transact",

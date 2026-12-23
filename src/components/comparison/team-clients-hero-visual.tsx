@@ -20,7 +20,10 @@ export function TeamClientsHeroVisual() {
     <SplitHeroPanel
       label="Whose side"
       blurFoot
-      darkBackground="url(/images/comparison/lovable-hero-ground-dark.webp) center / cover no-repeat"
+      // The page's own art in both themes, in place of the shared pale
+      // brand gradient.
+      background="url(/images/comparison/lovable-hero-ground-dark.webp) center / cover no-repeat"
+      onDark
       views={[
         { label: "Your team", content: <BuildChat /> },
         { label: "Your clients", content: <ClientApp /> },

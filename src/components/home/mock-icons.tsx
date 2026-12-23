@@ -255,6 +255,17 @@ export function IconAreaChart({ className }: IconProps) {
   );
 }
 
+// A stroked line chart for rows set beside the other line glyphs, where the
+// filled IconAreaChart read as a solid blob.
+export function IconLineChart({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} {...STROKE}>
+      <path d="M2.5 2.5v11h11" />
+      <path d="m5 10.5 2.5-3 2 1.75 3.5-4.75" />
+    </svg>
+  );
+}
+
 export function IconClock({ className }: IconProps) {
   return (
     <svg viewBox="0 0 16 16" className={className} {...STROKE}>

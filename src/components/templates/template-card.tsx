@@ -90,9 +90,10 @@ const AMBIENT = {
   },
 } as const;
 type AmbientSkin = keyof typeof AMBIENT;
-// The dark page's covers: the same dark skin as the light page's, on a mid
-// grey rather than near-black, so they stand off the page.
-const DARK_PAGE_GROUND = "#2C2C2C";
+// The dark page's covers: the same dark skin as the light page's, on the
+// panels' grey (--surface), so they stand off the page without the washed-out
+// mid grey they had.
+const DARK_PAGE_GROUND = "#191919";
 // Quarter turns and a mirror, so neighbouring cards don't repeat a layout.
 const AMBIENT_TURNS = [
   "",

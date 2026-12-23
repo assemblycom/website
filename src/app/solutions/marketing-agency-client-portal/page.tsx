@@ -336,7 +336,7 @@ export default function MarketingAgencyClientPortalPage() {
             paragraph, actions and the picture. */}
         <PortalBuild
           eyebrow="App builder"
-          heading="Retire a subscription. Build the app instead."
+          heading="Retire a subscription and build the app instead"
           body="Describe what you want. The builder asks a few questions, shows a one-page plan, and builds after you approve. Every app knows your clients from the built-in CRM."
           // The accounting page's three-step rail, and the three steps this
           // body names in order: describe, answer and see the plan, approve.
@@ -419,7 +419,7 @@ export default function MarketingAgencyClientPortalPage() {
             no plan set of its own, and pricing is one object across the site. */}
         <PortalPricing
           eyebrow="Pricing"
-          heading="Start free. No per-client charges."
+          heading="Start free with no per-client charges"
           body="The free plan includes 5 active contacts and 3 apps. Your own domain starts on Professional, and badge removal on Advanced. Monthly prices shown are billed annually."
           link={{ label: "See pricing", href: "/pricing" }}
         />
