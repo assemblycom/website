@@ -109,7 +109,7 @@ function AppNotification() {
     <div
       // The composer's lit edge (see DescribeCard), so every tab's screen
       // catches light the same way in dark.
-      className="mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e] w-[380px] max-w-full overflow-hidden rounded-[10px] border border-[var(--mock-line)] bg-[var(--mock-window)] max-sm:max-w-[290px]"
+      className="mock-edge shadow-none! [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e] w-[380px] max-w-full overflow-hidden rounded-[10px] border border-[var(--mock-line)] bg-[var(--mock-window)] max-sm:max-w-[290px]"
     >
       <div className="flex items-center justify-between border-b border-[var(--mock-line)] px-4 py-3">
         <p className={`${MOCK_TITLE} text-[color:var(--mock-ink)]`}>Apps</p>
@@ -330,9 +330,10 @@ function Screen({ active }: { active: RegionId }) {
             <div
               // The composer's lit edge (see DescribeCard), with its glow
               // widened to this larger screen so the light still reaches past
-              // the corner. Its ramp runs quieter: on the page's black the
-              // brighter one lit the corner like a highlight.
-              className={`mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#444444] [--mock-edge-2:#363636] [--mock-edge-3:#2a2a2a] relative overflow-hidden rounded-tl-xl border-l border-t border-[var(--mock-line)] bg-[var(--mock-window)] [--mock-edge-glow:radial-gradient(110%_90%_at_0%_0%,rgba(255,255,255,0.06),transparent_70%)] ${UI_BOX}`}
+              // the corner. Its ramp runs quieter and it drops the shadow: on
+              // the panel's grey the brighter edge lit the corner and the
+              // shadow pooled round it.
+              className={`mock-edge shadow-none! [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#444444] [--mock-edge-2:#363636] [--mock-edge-3:#2a2a2a] relative overflow-hidden rounded-tl-xl border-l border-t border-[var(--mock-line)] bg-[var(--mock-window)] [--mock-edge-glow:radial-gradient(110%_90%_at_0%_0%,rgba(255,255,255,0.06),transparent_70%)] ${UI_BOX}`}
             >
               {screen.node}
             </div>
