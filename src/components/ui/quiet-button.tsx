@@ -22,23 +22,10 @@
 // stragglers onto a pattern the site had already settled.
 // ─────────────────────────────────────────────────────────────────────────
 
-// THE OUTLINE is --foreground at 20%, not --border.
-//
-// --border is #e8e9ec, the hairline that DIVIDES things — right for a rule a
-// reader should not notice, and much too faint for a control. It left these
-// buttons visibly paler than "Book a demo" and "Get started" sitting in the nav
-// directly above them, which draw at foreground/20 (about #cfcfd0 in light).
-// Two outlined buttons on one screen that disagree about their own edge read
-// as one of them being disabled.
-//
-// Dark takes white/25, the same pair the hero's secondary button already runs —
-// --foreground resolves light there, so the same token would have inverted the
-// relationship rather than preserved it.
-//
-// THE INK matches too: --foreground, not --muted-foreground. The same two
-// buttons in the nav set their label at full strength, and a control whose own
-// text is dimmed reads as unavailable rather than as secondary — the rank is
-// carried by having no fill, which is already enough. Hover fills faintly
-// instead of changing the ink, which is again what the nav pair does.
+// THE FILL, not an outline, in light. An outlined pill read as a ghost of a
+// button on the warm page; ink at 5% lands a soft step under the page tone, so
+// it keeps the page's warmth and ranks below the solid primary without
+// looking disabled. The 3% edge only stops it melting into a panel of the
+// same tone. Dark keeps the outline, where a fill reads as a grey slab.
 export const QUIET_BUTTON =
-  "block w-full rounded-full border border-foreground/20 px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.06] sm:inline-block sm:w-auto sm:py-1.5 sm:text-left [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/[0.06]";
+  "block w-full rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] sm:inline-block sm:w-auto sm:py-1.5 sm:text-left [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/[0.06] [[data-theme=dark]_&]:bg-transparent";

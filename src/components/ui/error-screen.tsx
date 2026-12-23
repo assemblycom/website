@@ -15,7 +15,10 @@ export function ErrorScreen({ title, description, children }: ErrorScreenProps) 
     // Taller and with less padding on a phone: at 70vh the block centres inside
     // its own box, which — with the nav above it — landed the words about a
     // third of the way down the screen rather than in the middle of it.
-    <div className="flex min-h-[82dvh] flex-col items-center justify-center px-6 py-16 text-center lg:min-h-[70vh] lg:py-24">
+    // The screen under the nav (announcement bar plus nav bar, 7rem), so the
+    // message sits in the middle of the space the reader sees. At 70vh it was
+    // centred in the upper part of the page and read high.
+    <div className="flex min-h-[calc(100dvh-7rem)] flex-col items-center justify-center px-6 py-16 text-center lg:py-24">
       <h1 className="type-h2 max-w-xl">
         {title}
       </h1>
@@ -32,4 +35,4 @@ export function ErrorScreen({ title, description, children }: ErrorScreenProps) 
 
 /** Primary button/link — solid foreground fill. */
 export const primaryAction =
-  "rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90";
+  "rounded-full border border-transparent bg-foreground px-4 py-1.5 text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900";

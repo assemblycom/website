@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { StudioNav } from "@/components/home/studio-nav";
 import {
   AnnouncementBar,
+  BAND_COLOR,
   BAND_GRAIN,
 } from "@/components/layout/announcement-bar";
 import { ANNOUNCEMENT } from "@/lib/announcement";
@@ -22,12 +23,12 @@ const OWN_NAV_PAGES = new Set(["/", "/solutions/accounting-client-portal"]);
 // The ground behind the sheet, which is also the band's: grained while the band
 // is up, so the band and the corners under it are one surface.
 const GROUND = ANNOUNCEMENT
-  ? { backgroundImage: `url("${BAND_GRAIN}")` }
+  ? { backgroundImage: `url("${BAND_GRAIN}")`, backgroundColor: BAND_COLOR }
   : undefined;
 
 // The page sheet. Its top corners are rounded while the announcement band is up,
 // so the page reads as rising out of the band; with the band down they would
-// only expose two slivers of --muted, so the sheet meets the top edge square.
+// only expose two slivers of ground, so the sheet meets the top edge square.
 // No overflow clip, since that would stop the nav inside from sticking.
 const SHEET = `relative flex flex-1 flex-col bg-background ${
   ANNOUNCEMENT ? "rounded-t-2xl" : ""
@@ -38,7 +39,7 @@ const SHEET = `relative flex flex-1 flex-col bg-background ${
 // the sheet's top corners and paint the band's ground outside the curve, so
 // the corners read as turned whatever is drawn under them. They scroll away
 // with the sheet, like the band.
-const CORNER = "pointer-events-none absolute top-0 z-[60] size-4 bg-muted";
+const CORNER = "pointer-events-none absolute top-0 z-[60] size-4";
 function SheetCorners() {
   if (!ANNOUNCEMENT) return null;
   return (

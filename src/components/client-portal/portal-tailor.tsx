@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import {
   ApprovalsMock,
   DocumentsStatsMock,
@@ -25,11 +26,14 @@ const BODY = "mt-2 text-sm leading-relaxed text-muted-foreground";
 /** Heading and lead are props; the four cards are the same picture either way. */
 export function PortalTailor({
   heading = "One portal. A different experience for every client.",
+  eyebrow,
   body = "Control which apps each client and company sees, brand it on your own domain, and give each segment the workflow it actually needs.",
   visual,
   split = false,
   aside,
 }: {
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   body?: string;
   /** A short line under the heading, in the split layout only. */
@@ -54,6 +58,7 @@ export function PortalTailor({
         {split ? (
           <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
             <div>
+              {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
               <h2 className="type-h2 max-w-2xl text-balance">{heading}</h2>
               {aside}
             </div>
@@ -61,7 +66,10 @@ export function PortalTailor({
           </div>
         ) : (
           <div className="text-center">
-            <h2 className="type-h2 mx-auto max-w-3xl text-balance">{heading}</h2>
+            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+            <h2 className="type-h2 mx-auto max-w-3xl text-balance">
+              {heading}
+            </h2>
             <p className="mx-auto mt-4 max-w-2xl text-balance text-muted-foreground">
               {body}
             </p>
@@ -164,9 +172,7 @@ export function PortalTailor({
                 pale rather than as the frame cropping it. A straight cut says
                 "this continues" without touching the art — which is the
                 argument the build card's bottom edge already settled. */}
-                <div
-                  className="-mb-6 -mr-6 mt-6 h-[289px] overflow-hidden md:-mb-10 md:-mr-10 md:h-[305px]"
-                >
+                <div className="-mb-6 -mr-6 mt-6 h-[289px] overflow-hidden md:-mb-10 md:-mr-10 md:h-[305px]">
                   <ProgressMock />
                 </div>
               </div>

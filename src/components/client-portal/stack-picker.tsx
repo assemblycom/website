@@ -164,7 +164,10 @@ export function StackPicker({
       // right border at lg left the panel with no edge at all on the three
       // sides that did exist; with the border back on all four there is
       // nothing for it to stand in for.
-      className="relative flex h-[300px] flex-col justify-center gap-1 rounded-2xl border border-border bg-[var(--surface)] p-4 md:h-[380px] md:p-5 lg:h-[440px] [[data-theme=dark]_&]:border-[#383838]"
+      //
+      // Dark drops the outline: the --surface fill draws the panel there, as
+      // on the homepage's panels, and the hairline was a second edge.
+      className="relative flex h-[300px] flex-col justify-center gap-1 rounded-2xl border border-border bg-[var(--surface)] p-4 md:h-[380px] md:p-5 lg:h-[440px] [[data-theme=dark]_&]:border-transparent"
       // THE SELECTION STAYS WHERE YOU LEFT IT.
       //
       // Leaving the panel used to snap it back to the first row, on the

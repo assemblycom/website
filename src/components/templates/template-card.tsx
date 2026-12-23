@@ -90,9 +90,10 @@ const AMBIENT = {
   },
 } as const;
 type AmbientSkin = keyof typeof AMBIENT;
-// The dark page's covers: the same dark skin as the light page's, on a mid
-// grey rather than near-black, so they stand off the page.
-const DARK_PAGE_GROUND = "#2C2C2C";
+// The dark page's covers: the same dark skin as the light page's, on the
+// panels' grey (--surface), so they stand off the page without the washed-out
+// mid grey they had.
+const DARK_PAGE_GROUND = "#191919";
 // Quarter turns and a mirror, so neighbouring cards don't repeat a layout.
 const AMBIENT_TURNS = [
   "",
@@ -538,7 +539,7 @@ export function TemplateCard({
           {template.description}
         </p>
         {chip && (
-          <span className="mt-3 inline-flex rounded-md bg-muted px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
+          <span className="mt-3 inline-flex rounded-md bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
             {chip}
           </span>
         )}

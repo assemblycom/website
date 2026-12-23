@@ -45,7 +45,7 @@ function StoryTableRow({ study }: { study: CaseStudy }) {
         {TABLE_TITLES[study.slug] ?? study.headline}
       </span>
       <span className="hidden lg:block">
-        <span className="inline-block whitespace-nowrap rounded-md bg-muted px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
+        <span className="inline-block whitespace-nowrap rounded-md bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
           {sector}
         </span>
       </span>

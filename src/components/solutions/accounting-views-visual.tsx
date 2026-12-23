@@ -504,27 +504,25 @@ export function AccountingViewsVisual() {
           label="Which client's portal to show"
         />
       </div>
-      {/* THE PROBLEM SECTION'S TRAY, class for class — including its dark
-          branch, where the tray turns paper and re-points the five page tokens
-          its subtree reads so the toggle is not white on white. The --mock-*
-          tokens are deliberately untouched, so the screen standing on it stays
-          dark-themed. See portal-problem.tsx for the reasoning; this is a
-          second caller of that treatment, not a second version of it. */}
+      {/* THE PROBLEM SECTION'S TRAY, class for class: --surface in both
+          themes. Dark no longer turns it paper, which read as a light-mode
+          leftover on a dark page. See portal-problem.tsx. */}
       <div
         // A HEIGHT, not the handoff's 4:3. The ratio was written for a picture
         // in half a rail; across the whole measure 4:3 is 840px of tray, which
         // is a section and a half of scrolling for one screen. The window keeps
         // its own proportions and crops at the foot, which is what it does in
         // every other section on this page.
-        className="relative h-[420px] overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-6 md:h-[470px] md:rounded-3xl md:px-6 md:pb-0 md:pt-4 [[data-theme=dark]_&]:bg-[#F5F5F0] [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]"
+        className="relative h-[420px] overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-6 md:h-[470px] md:rounded-3xl md:px-6 md:pb-0 md:pt-4"
       >
         {/* Top right, from md: a control on a picture rather than a heading for
             one. At the left it sits under the section's own copy and reads as
             the next line of it. The gap over the screen is this row, not a
             margin — see the same note in portal-problem. */}
-        <div className="hidden justify-end md:mx-auto md:mb-3 md:flex md:max-w-[1040px]">
+        {/* In the tray's corner and clear of the window, as on the agency
+            page. */}
+        <div className="hidden justify-end md:-mr-2 md:mb-8 md:flex">
           <ViewToggle
-            onPaper
             options={names}
             view={selected}
             onSelect={setSelected}
@@ -537,6 +535,8 @@ export function AccountingViewsVisual() {
             it is what lets the pane hold a dozen rows at a readable size. */}
         <div
           aria-hidden
+          // No drop shadow: the window sits flat on the tray, as on the
+          // agency page.
           // .mock-edge on the set's own shape: a lit hairline in dark, where a
           // flat --mock-line the whole way round reads as an outline drawn on
           // the picture rather than as a window catching light. Open at the
@@ -555,7 +555,7 @@ export function AccountingViewsVisual() {
           // in a lot of window. Dark lifts --mock-ink-soft a step for this
           // window only: the secondary lines were the hardest thing to read
           // on the dark screen against the paper tray.
-          className={`mock-edge flex h-full select-none overflow-hidden rounded-t-xl border border-b-0 bg-[var(--mock-window)] text-[color:var(--mock-ink)] max-md:mx-auto max-md:w-[260px] max-md:rounded-t-[22px] md:mx-auto md:max-w-[1040px] [[data-theme=dark]_&]:[--mock-ink-soft:#b4b4b4] ${LINE}`}
+          className={`mock-edge flex h-full select-none overflow-hidden rounded-t-xl border border-b-0 bg-[var(--mock-window)] text-[color:var(--mock-ink)] max-md:mx-auto max-md:w-[260px] max-md:rounded-t-[22px] shadow-none! md:mx-auto md:max-w-[1040px] [[data-theme=dark]_&]:[--mock-ink-soft:#b4b4b4] ${LINE}`}
         >
           <ClientNav client={client} />
           {client.requests ? (

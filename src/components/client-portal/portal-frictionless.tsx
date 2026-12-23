@@ -1,5 +1,6 @@
 import { PANEL_BG } from "@/components/comparison/brand-panel";
 import { Reveal } from "@/components/ui/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import {
   EmailReplyMock,
   SignInButtonMock,
@@ -92,9 +93,12 @@ const CARDS: {
 
 export function PortalFrictionless({
   heading = "Finally, a frictionless client experience",
+  eyebrow,
   body = "Don’t force clients to remember another password or fumble with links.",
   cards = CARDS,
 }: {
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   body?: string;
   cards?: typeof CARDS;
@@ -108,6 +112,7 @@ export function PortalFrictionless({
             single pending panel the height of the whole section: one large
             empty rectangle, where two card-sized ones read as slots waiting
             for art. */}
+        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
           {/* Two lines from lg, where the column is wide enough to set this
               on one and it ran the full measure as a single long line. A

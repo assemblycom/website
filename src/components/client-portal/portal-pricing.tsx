@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { CheckIcon } from "@/components/ui/check-icon";
 import { DOTTED_RULE } from "@/components/ui/dotted-rule";
 import { Reveal } from "@/components/ui/reveal";
@@ -81,12 +82,15 @@ const TIERS: Tier[] = [
  * vertical page makes the same plans look like different plans.
  */
 export function PortalPricing({
-  heading = "Start free. Build as you grow.",
+  heading = "Start free and build as you grow",
+  eyebrow,
   body = "The free plan never expires and includes real, publishable apps. Paid plans add your own domain, more clients, and more apps. Monthly prices shown are billed annually.",
   link = { label: "See full pricing", href: "/pricing" },
   tiers = TIERS,
   aside,
 }: {
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   body?: string;
   link?: { label: string; href: string };
@@ -120,6 +124,7 @@ export function PortalPricing({
             the column is what does the centring, so it only applies where the
             text is centred. Same pattern the hero uses for the same reason. */}
         <div className="text-left sm:text-center">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           <h2 className="type-h2 max-w-3xl text-balance sm:mx-auto">
             {heading}
           </h2>
@@ -162,7 +167,9 @@ export function PortalPricing({
               // a card. In light --card is #ffffff on a white page, so nothing
               // moves there — correct, because on white the hairline already
               // draws the box and a tint would be a second way of saying it.
-              className="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6 [[data-theme=dark]_&]:border-[#383838]"
+              // Dark now takes --surface, the panels' grey, and drops the
+              // outline: on a filled card the hairline was a second edge.
+              className="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6 [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-[var(--surface)]"
             >
               {/* No wash. Every card carried a grey one fading out by 120px,
                   which at this block's card height sat behind the plan name
@@ -225,9 +232,9 @@ export function PortalPricing({
                   against a white card, where an outline would have gone soft. */}
               <a
                 href={tier.href}
-                className={`mt-auto rounded-full px-5 py-2 text-center text-sm ${
+                className={`mt-auto rounded-full px-4 py-1.5 text-center text-sm ${
                   tier.recommended
-                    ? "border border-transparent bg-foreground text-background transition-opacity hover:opacity-90"
+                    ? "border border-transparent bg-foreground text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
                     : "border border-foreground/20 bg-transparent text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25"
                 }`}
               >
@@ -242,14 +249,14 @@ export function PortalPricing({
           // everything but position, so a plain outline here while they sat on
           // a card would have made it look like a footnote about them rather
           // than one of them.
-          <div className="mt-4 flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left sm:flex-row sm:items-center sm:justify-between [[data-theme=dark]_&]:border-[#383838]">
+          <div className="mt-4 flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 text-left sm:flex-row sm:items-center sm:justify-between [[data-theme=dark]_&]:border-transparent [[data-theme=dark]_&]:bg-[var(--surface)]">
             <div>
               <h3 className="text-lg">{aside.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{aside.line}</p>
             </div>
             <a
               href={aside.cta.href}
-              className="w-full shrink-0 rounded-full border border-foreground/20 bg-transparent px-5 py-2 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto [[data-theme=dark]_&]:border-white/25"
+              className="w-full shrink-0 rounded-full border border-foreground/20 bg-transparent px-4 py-1.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto [[data-theme=dark]_&]:border-white/25"
             >
               {aside.cta.label}
             </a>

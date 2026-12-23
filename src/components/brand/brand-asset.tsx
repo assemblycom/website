@@ -57,7 +57,8 @@ export function BrandAsset({ title, description, files }: BrandAssetProps) {
             <a
               href={file.src}
               download
-              className="type-caption mt-3 inline-block text-muted-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+              // The site's link style: grey text that darkens on hover, no underline.
+              className="type-caption mt-3 inline-block text-muted-foreground transition-colors hover:text-foreground"
             >
               Download
             </a>

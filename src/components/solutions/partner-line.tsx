@@ -1,20 +1,19 @@
 import Link from "next/link";
+import { SECONDARY_CTA } from "@/components/home/cta";
 
 const PARTNER_PROGRAM_HREF = "/partner-program";
 
 /**
- * A quiet pointer to the partner program for visitors who build for their own
- * clients. A line of body text rather than a button, so it doesn't compete with
- * the page's own call to action.
+ * The partner program's way in, for visitors who build for their own clients.
+ * The site's secondary button rather than a line of small text: as a sentence
+ * under the heading it read as a footnote, not as something to click.
  */
 export function PartnerLine({ className = "" }: { className?: string }) {
   return (
-    <Link
-      href={PARTNER_PROGRAM_HREF}
-      className={`inline-block text-sm text-muted-foreground transition-colors hover:text-foreground ${className}`}
-    >
-      Building on behalf of your clients?{" "}
-      <span className="text-foreground">Become a partner</span>
-    </Link>
+    <div className={className}>
+      <Link href={PARTNER_PROGRAM_HREF} className={SECONDARY_CTA}>
+        Become a partner
+      </Link>
+    </div>
   );
 }

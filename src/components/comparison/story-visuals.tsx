@@ -3,7 +3,7 @@ import { IconBrandMark, IconCheck } from "@/components/home/mock-icons";
 import { GoogleGlyph } from "@/components/client-portal/frictionless-mocks";
 import { MOCK_PRIMARY } from "@/components/ui/mock-type";
 import { AppMarkGlyph, type AppMark } from "@/components/home/app-marks";
-import { PANEL_BG, PERIWINKLE } from "@/components/comparison/brand-panel";
+import { PERIWINKLE } from "@/components/comparison/brand-panel";
 
 // The comparison pages' small card visuals: a photo or the brand gradient
 // behind one piece of product UI. Monotone on purpose, so the claim is in the
@@ -67,8 +67,9 @@ export function LoginsCardVisual() {
   return (
     <div
       aria-hidden
-      className="absolute inset-0 flex select-none items-center justify-center px-6"
-      style={{ background: PANEL_BG }}
+      // The panels' grey in both themes: the pale gradient read as
+      // off-brand beside the photographs either side.
+      className="absolute inset-0 flex select-none items-center justify-center bg-[var(--surface)] px-6"
     >
       {/* No hairline: on the gradient the card's own white edge is enough,
           and the line drew a second frame round it. */}

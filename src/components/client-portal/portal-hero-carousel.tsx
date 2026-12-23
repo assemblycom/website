@@ -900,7 +900,10 @@ function PromptMock({ prompt }: { prompt: string }) {
     // Pinned below the header on a phone rather than centred: the shot's
     // height follows the viewport's, so on a short screen a centred composer
     // rode up under the subtitle. Top-aligned, the gap is fixed.
-    <div aria-hidden className="flex h-full select-none items-center max-lg:items-start max-lg:pt-5">
+    <div
+      aria-hidden
+      className="flex h-full select-none items-center max-lg:items-start max-lg:pt-5"
+    >
       {/* Capped and centred rather than full width. The window grew to 880px,
           and a composer stretched across all of it stopped reading as a box you
           type a sentence into — one line of text left most of it empty. This is

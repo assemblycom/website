@@ -328,7 +328,10 @@ function FAQItem({
             viewBox="0 0 20 20"
             fill="none"
             aria-hidden
-            className={`shrink-0 text-muted-foreground transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-foreground motion-reduce:transition-none ${
+            // The drawn chevron sits 7px inside its 20px box, so the box is
+            // pulled out by that much and the mark lands on the row's 12px
+            // inset, level with the question's on the left.
+            className={`-mr-[7px] shrink-0 text-muted-foreground transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-foreground motion-reduce:transition-none ${
               open ? "rotate-0" : "-rotate-90"
             }`}
           >
@@ -477,7 +480,12 @@ export function Accordion({
           // the walls. The cost is that the questions are inset from the
           // heading above them, and the plate having room is worth more than
           // that alignment, since the plate is the thing you see move.
-          "-mx-3 max-sm:mx-0",
+          // The hover fill bleeds left into the gutter beside the heading, but
+          // not right: there it ate the page margin and ran the list nearer
+          // the edge than the heading sits from the other side.
+          // Up to md, not sm: the list stacks under its heading until md, so a
+          // large phone or small tablet had the same lopsided bleed.
+          "-ml-3 max-md:ml-0",
           flushTop ? "[&>div:first-child>button]:pt-0" : "",
           // Opening rule, so the list reads as bounded rather than as a stack
           // that happens to start. Only with the dotted treatment: a solid one

@@ -53,17 +53,19 @@
   /* Light palette tuned toward Linear's calm, slightly-cool neutral scale:
      a soft near-black (not pure #000), cooler mid-grays for secondary text,
      and faint hairline borders so surfaces read as layered rather than boxed. */
+  /* Black and greys are the brand palette's: #101010 ink, #707070 and
+     #a0a0a0 for quieter text. Hairlines and trays stay neutral (equal RGB). */
   --background: #ffffff;
-  --foreground: #101114;
-  --muted: #f6f7f9;
-  --muted-foreground: #6b7079;
-  --border: #e8e9ec;
-  --accent: #101114;
+  --foreground: #101010;
+  --muted: #f5f5f5;
+  --muted-foreground: #707070;
+  --border: #e8e8e8;
+  --accent: #101010;
   --accent-foreground: #ffffff;
   /* Design-system Card tokens (light defaults); the hero's template row
      overrides --card/--card-foreground inline per theme. */
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #101010;
   /* The one grey every picture slot sits on — the tray under a product shot,
      a rail card's panel, a placeholder holding a slot open. These had drifted
      apart (bg-muted, bg-neutral-100, --portal-ground, and four different
@@ -224,7 +226,7 @@
   /* /pricing: the recommended plan's solid button. Off-black, the foundation
      of the palette — Haze read as purple there and was taken out.
      --pricing-brand-on is the text laid on a solid --pricing-brand fill. */
-  --pricing-brand: #101114;
+  --pricing-brand: #101010;
   --pricing-brand-on: #ffffff;
 
   /* The project tracker's bar colours, taken from the template itself.
@@ -241,6 +243,11 @@
   --mock-gantt-2: #b55561;
   --mock-gantt-3: #7c2f88;
   --mock-gantt-4: #7a6fc4;
+
+  /* Bloomhouse's nav, the agency page's firm: a deep plum from its own
+     timeline (--mock-gantt-3), so the portal wears the firm's colour as
+     Ledgerline and Fieldstone do rather than our near-black slab. */
+  --bloomhouse-nav: color-mix(in oklab, #7c2f88 55%, #171717);
 
   /* ── Mock chrome surfaces (LIGHT) ───────────────────────────────────────
      The product mocks drawn inside rail cards (portal-build-cards) used to
@@ -403,10 +410,14 @@
 
      The rim does NOT move. It is white, saturation is not a thing it has, and
      raising its alpha only eats the lime next to it. */
-  --builder-glow-bloom: rgba(46, 74, 255, 0.48);
-  --builder-glow-mid: rgba(56, 90, 255, 0.66);
-  --builder-glow-halo: rgba(74, 214, 170, 0.78);
-  --builder-glow-lime: rgba(188, 240, 30, 0.92);
+  /* One cornflower blue, no mint: a saturated edge falling off through a
+     pale icy blue into the ground, after the brand's blue light-column
+     artwork. Bluer than the periwinkle (#7da5ff) that read as lavender here;
+     dark keeps its own. */
+  --builder-glow-bloom: rgba(160, 198, 248, 0.32);
+  --builder-glow-mid: rgba(150, 188, 250, 0.45);
+  --builder-glow-halo: rgba(128, 170, 255, 0.7);
+  --builder-glow-lime: rgba(128, 170, 255, 0.85);
   --builder-glow-rim: rgba(255, 255, 255, 0.7);
   --builder-glow-opacity: 1;
   /* WHERE THE ARC'S MASK LEAVES FULL OPACITY, as a % of the hero's height.
@@ -470,15 +481,15 @@
   /* Dark scale: strictly NEUTRAL grays (equal RGB — any blue cast reads cheap
      on OLED, à la Cursor's dark mode) stepping up from the ground in only two
      surface levels, with hairlines kept quiet. */
-  --background: #0a0a0a;
+  --background: #101010;
   /* Softened off-white (not pure white) — full-bright text/icons read harsh on
      the neutral dark ground. */
   --foreground: #d9d9d9;
   --muted: #1c1c1c;
-  --muted-foreground: #8f8f8f;
+  --muted-foreground: #a0a0a0;
   /* Hairlines lifted off the near-black ground so dividers and card outlines
      stay legible in dark mode (a lower value vanished against the surfaces). */
-  --border: #383838;
+  --border: #404040;
   --accent: #d9d9d9;
   --accent-foreground: #f2f2f2;
   --card: #151515;
@@ -614,14 +625,19 @@
   --pricing-brand: #ffffff;
   --pricing-brand-on: #0a0a0a;
 
-  /* See --mock-gantt-1 in :root. Lifted about eight percent, because a mid-tone
-     tuned against a near-white card sits heavy on #212121 — the bar stops
-     reading as a filled shape and starts reading as a hole. The hues are
-     unchanged, so a row is the same colour in either theme. */
-  --mock-gantt-1: #4aa396;
-  --mock-gantt-2: #c4646f;
-  --mock-gantt-3: #9240a0;
-  --mock-gantt-4: #8a80d2;
+  /* See --mock-gantt-1 in :root. Light's mid-tones taken down toward the
+     mock window rather than lifted: at full strength they were the brightest
+     thing on a dark page and pulled the eye off the rest of the shot. Same
+     hues, so a row is the same colour in either theme, and white type still
+     clears on each. */
+  --mock-gantt-1: color-mix(in oklab, #3f9185 50%, #151515);
+  --mock-gantt-2: color-mix(in oklab, #b55561 50%, #151515);
+  --mock-gantt-3: color-mix(in oklab, #7c2f88 56%, #151515);
+  --mock-gantt-4: color-mix(in oklab, #7a6fc4 50%, #151515);
+
+  /* See --bloomhouse-nav in :root. Dark keeps the plum but sits it lower, as
+     the other firms' slabs do on this theme. */
+  --bloomhouse-nav: color-mix(in oklab, #7c2f88 32%, #121212);
 
   /* ── Mock chrome surfaces (DARK) ────────────────────────────────────────
      Rebuilt on the layering Linear uses in dark: surfaces step UP from the
@@ -640,18 +656,24 @@
      reads cheap on OLED). Ink is lifted off the body --foreground #d9d9d9,
      which went muddy once it sat on a lifted panel instead of the near-black
      ground. */
-  --mock-window: #212121;
+  /* LINEAR'S DARK UI, IN NEUTRAL GREY. Near-black layers about seven points
+     apart (#101010 panel, #141414 and #1a1a1a raised), edges as an 8% white
+     hairline rather than a grey line, after linear.app's own product shots.
+     Their values carry a faint blue; these keep equal RGB, as the rest of the
+     site's dark greys do. The notes below were written for the earlier
+     #212121 set and describe the roles, not these numbers. */
+  --mock-window: #101010;
   /* See --mock-well-soft in :root. Dark's own midpoint, between #212121 and
      the well's #292929. */
-  --mock-well-soft: #252525;
-  --mock-well: #292929;
-  --mock-well-2: #303030;
+  --mock-well-soft: #121212;
+  --mock-well: #141414;
+  --mock-well-2: #1a1a1a;
   /* See --mock-well-3 in :root. #3a3a3a, a bigger step than the ~7 points
      between the rungs below it, and on purpose: this tone's whole job is to
      clear the event blocks sitting in its column, which are themselves drawn
      on a well. At #303030 the today column and the event under it were two
      values close enough to read as one shape. */
-  --mock-well-3: #3a3a3a;
+  --mock-well-3: #222222;
   /* #2e2e2e, not #3a3a3a. The hairline is a SEPARATION, not a feature, and
      at #3a on a #212121 panel it was a 25-point step — brighter against its
      own surface than Linear's #34343a is against #232326, which is the scale
@@ -661,12 +683,12 @@
      Light is unchanged: #e8e9ec on white is already the quiet version of the
      same idea, and a step DOWN in light is not the same number as a step up
      in dark. */
-  --mock-line: #2e2e2e;
+  --mock-line: rgba(255, 255, 255, 0.08);
   /* In dark it is a real highlight. A near-black screen on a near-black card
      has no edge of its own, and the hairline alone states one without the
      screen looking like an object — light catching a top edge is what makes a
      panel read as sitting in front of the thing behind it. */
-  --mock-edge-lit: rgba(255, 255, 255, 0.16);
+  --mock-edge-lit: rgba(255, 255, 255, 0.1);
   /* In dark the foot has to be drawn. The card is #191919 and the shot's own
      ground is #212121, so where a contained screen meets the card's bottom
      edge there is an eight-point step running flat across the full width — a
@@ -685,8 +707,8 @@
     rgba(0, 0, 0, 0.55) 88%,
     transparent 100%
   );
-  --mock-ink: #ededed;
-  --mock-ink-soft: #9a9a9a;
+  --mock-ink: #f7f7f7;
+  --mock-ink-soft: #8f8f8f;
   /* A FILL IS NOT TYPE, and it cannot take type's value. --mock-ink is
      #ededed because that is what body copy needs to read on near-black; the
      same value spread across a 320x44 button is a panel of near-white on a
@@ -700,7 +722,7 @@
      2.9:1 — which in dark is a bigger drop in number than it looks, because
      the rail is nearly black and every step away from the ink is a long one. */
   --mock-nav-rest: #686868;
-  --mock-raise: #3d3d3d;
+  --mock-raise: #262626;
   /* Below the window, not above it: the brand slab is the firm's colour and
      has to stay a distinct object, which it cannot do at #171717 against a
      #212121 panel. */
@@ -752,20 +774,17 @@
      Alphas run lower here than they would otherwise, because adding four rings
      accumulates where normal blending would not. */
   --builder-glow-blend: plus-lighter;
-  --builder-glow-bloom: rgba(36, 60, 158, 0.62);
-  /* #7FA7FE — the brand blue this arc is meant to be, replacing the deeper
-     #4F6BF9 it was drawn with. It is the ring that carries the visible blue
-     band (the bloom outside it is the darker falloff), so this is the stop
-     that decides what colour the horizon reads as. */
-  --builder-glow-mid: rgba(127, 167, 254, 0.5);
-  /* The mint and lime stops come DOWN with the rim, and for the same reason:
-     all three rings overlap at the arc's hottest point and plus-lighter sums
-     them. At the old alphas the sum was (290, 337, 201) — red and green both
-     clipped to 255, which is what turned the hot line into a pale band no
-     matter what hue the stops carried. At these it lands on (214, 249, 148):
-     under the clip in every channel, so the line keeps its hue. */
-  --builder-glow-halo: rgba(159, 214, 196, 0.24);
-  --builder-glow-lime: rgba(198, 232, 79, 0.32);
+  /* Brand blue at a low alpha: it adds onto near-black, so it lands as the
+     dark blue falloff outside the lit band. */
+  --builder-glow-bloom: rgba(125, 165, 255, 0.16);
+  /* #7da5ff — the brand palette's blue, kept low so on near-black it reads as
+     the dark slate the mint edge falls off into rather than a blue band. */
+  --builder-glow-mid: rgba(125, 165, 255, 0.22);
+  /* The two inner stops stay low with the rim: all three rings overlap at the
+     arc's hottest point and plus-lighter sums them, and a channel that clips
+     at 255 turns the line into a pale band. At these the sum stays under it. */
+  --builder-glow-halo: rgba(90, 228, 193, 0.3);
+  --builder-glow-lime: rgba(90, 228, 193, 0.4);
   /* THE RIM CARRIES A HUE NOW. It was pure white at 0.8, on the reasoning
      that a light source is white and the colour belongs to what it lights.
      That reasoning ignores the blend: these rings composite plus-lighter, so
@@ -774,8 +793,7 @@
      white band across its hottest part instead of a lime one, and why the
      lime and mint rings under it were invisible exactly where they were
      brightest.
-     #d9ed92 is BRAND_AURORA's lime-light stop, the same value the footer
-     band peaks on and the composer's ring opens with. Additively it is still
+     #9eeeda is the brand palette's mint, one tint up. Additively it is still
      the brightest thing in the arc — two channels at full, which reads as a
      hot line — but it reads as OUR hot line, and the ramp now runs lime to
      mint to blue out of the hole the way the footer does.
@@ -784,7 +802,7 @@
      averages toward sage — the trap this file already records — so the stop
      has to cover most of what is under it to stay lime. At 0.85 the line
      resolves near (194, 214, 143); at half that it came out olive. */
-  --builder-glow-rim: rgba(217, 237, 146, 0.85);
+  --builder-glow-rim: rgba(158, 238, 218, 0.85);
   --builder-glow-opacity: 1;
   /* Dark keeps the original ramp and bloom — see the light block for why the
      two differ. These are the values this arc was drawn with. */
@@ -810,7 +828,11 @@
      belongs together". It does that at a +20 step. Against #ededed ink there
      is contrast to spare either way, so nothing is lost by taking the fill
      down to where it stops being the loudest thing on the section. */
-  --builder-own-col: #1e1e1e;
+  /* Kept well below the grid line (#262626) so the table's dividers read as
+     lighter rules through this column; #2a2a2a/#303030 above the line kept
+     them visible too, but the column read as a heavy block. #151515 is a
+     hair above the #101010 page, the same step the mock windows take. */
+  --builder-own-col: #151515;
   /* The five answer cells sit a touch above the header — six points, the same
      step they have always had, just carried down with it. The header is a
      label and the answers are the content; lifting the content a notch stops
@@ -819,7 +841,7 @@
      nothing: any more and the header looks like a separate darker bar sitting
      on top of the column rather than part of it. Light keeps one tone — see
      :root. */
-  --builder-own-col-cell: #242424;
+  --builder-own-col-cell: #161616;
 }
 
 /* ── The mock window's edge, in DARK ─────────────────────────────────────
@@ -871,7 +893,21 @@
    --mock-well passes --mock-well and keeps its own tone. */
 [data-theme="dark"] .mock-edge {
   border-color: transparent;
+  /* Linear's panel: lifted off the page by a deep shadow in the page's own
+     black rather than by a lighter fill. */
+  box-shadow: 0 11px 30px 0 rgba(0, 0, 0, 0.6);
   background-image:
+    /* A faint glow from the top-left inside the panel, as linear.app's. It
+       sits over the fill and is clipped with it, so the border ramp below is
+       untouched. */
+    var(
+      --mock-edge-glow,
+      radial-gradient(
+        276px circle at 0 0,
+        rgba(255, 255, 255, 0.03),
+        transparent
+      )
+    ),
     linear-gradient(
       var(--mock-edge-fill, var(--mock-window)),
       var(--mock-edge-fill, var(--mock-window))
@@ -902,15 +938,33 @@
        window's own ground and is shared by all of them. */
     radial-gradient(
         ellipse var(--mock-edge-w, 540px) var(--mock-edge-h, 400px) at 0% 0%,
-        var(--mock-edge-1, #484848) 0%,
-        var(--mock-edge-2, #3a3a3a) 14%,
-        var(--mock-edge-3, #2f2f2f) 32%,
-        #272727 55%,
-        #232323 78%,
-        #212121 100%
+        var(--mock-edge-1, #363636) 0%,
+        var(--mock-edge-2, #2a2a2a) 14%,
+        var(--mock-edge-3, #222222) 32%,
+        #1a1a1a 55%,
+        #151515 78%,
+        #121212 100%
       );
   background-origin: border-box;
-  background-clip: padding-box, border-box, border-box;
+  background-clip: padding-box, padding-box, border-box, border-box;
+}
+
+/* A contained pillar shot draws its own lit window, so it takes the same top
+   light the cropped shots get from their overlay in builder-pillars, through
+   the glow layer rather than a second box over it. */
+[data-theme="dark"] .pillar-shot-contained .mock-edge {
+  --mock-edge-glow: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.055),
+    transparent 65%
+  );
+}
+
+/* The scenes in How it works sit on the panel rather than over the page, so
+   .mock-edge's deep page-black shadow read as a dark pool around each window.
+   A short, light one keeps the lift without the stain. */
+[data-theme="dark"] .how-it-works-panel .mock-edge {
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
 }
 
 /* One extra breakpoint, at 1152px. The Build step's shot is `ml-auto` and
@@ -1051,14 +1105,14 @@ textarea:-webkit-autofill:focus {
   --background: #101010;
   --foreground: #ededed;
   --muted: #1c1c1c;
-  --muted-foreground: #a3a3a3;
+  --muted-foreground: #a0a0a0;
   --border: #2a2a2a;
 }
 [data-theme="dark"] .section-contrast {
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #101010;
   --muted: #f5f5f5;
-  --muted-foreground: #737373;
+  --muted-foreground: #707070;
   --border: #e5e5e5;
 }
 
@@ -1068,12 +1122,12 @@ textarea:-webkit-autofill:focus {
    the dark-ui variant below for anything that hardcodes a dark override. */
 .light-island {
   --background: #ffffff;
-  --foreground: #101114;
-  --muted: #f6f7f9;
-  --muted-foreground: #6b7079;
-  --border: #e8e9ec;
+  --foreground: #101010;
+  --muted: #f5f5f5;
+  --muted-foreground: #707070;
+  --border: #e8e8e8;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #101010;
   /* The light ground a card or tray sits on (:root's), so a light island can
      carry its own grey tray as well as white cards. */
   --surface: #f5f5f5;
@@ -1104,11 +1158,11 @@ textarea:-webkit-autofill:focus {
    design tokens so every token-based component inside flips with no per-
    component restyling. Uses the same token set as the hero's dark row. */
 .page-dark {
-  --background: #0a0a0b;
+  --background: #101010;
   --foreground: #ededed;
-  --muted: #1a1a1c;
-  --muted-foreground: #a3a3a3;
-  --border: #262629;
+  --muted: #1c1c1c;
+  --muted-foreground: #a0a0a0;
+  --border: #262626;
   --accent: #ededed;
   --accent-foreground: #ffffff;
   /* Set color too (not just the token) so untinted text that inherits `color`
@@ -1624,8 +1678,8 @@ html[data-theme="dark"] body {
   background: conic-gradient(
       from var(--v63-angle),
       transparent 0deg,
-      #b4bfe4 130deg,
-      #d9ed92 230deg,
+      #7da5ff 130deg,
+      #9eeeda 230deg,
       transparent 360deg
     )
     border-box;
@@ -1701,7 +1755,7 @@ html[data-theme="dark"] .v63-gradient-border:focus-within:hover::before {
   }
 }
 /* Light mode: the pale pastel ring washes out on white — and worse while
-   typing, when it dims to 50%. Deepen to punchier on-brand blue→green so the
+   typing, when it dims to 50%. Deepen to the brand blue→lavender so the
    live gradient edge stays visible, and keep it readable at focus. Only the
    color/opacity are overridden so the rest/hover/focus thickness still apply.
    Every override MUST repeat the `border-box` origin: without it the gradient
@@ -1711,8 +1765,8 @@ html:not([data-theme="dark"]) .v63-gradient-border::before {
   background: conic-gradient(
       from var(--v63-angle),
       transparent 0deg,
-      #6f96f0 120deg,
-      #93c53a 240deg,
+      #7da5ff 120deg,
+      #c6b3ff 240deg,
       transparent 360deg
     )
     border-box;
@@ -1724,9 +1778,9 @@ html:not([data-theme="dark"]) .v63-gradient-border:focus-within::before {
    small mock's border always reads as coloured and never washes out to white.
    Scoped like the light override above so it wins on specificity + order.
 
-   THE TWO STOPS ARE TOKENS, with each theme's own pair as the default. The
-   values are unchanged — deep blue/green on a light ground, pale blue/lime on
-   a dark one, which is the same hue at the value its ground can carry.
+   THE TWO STOPS ARE TOKENS, with each theme's own pair as the default, all
+   from the brand palette and no lime: blue into lavender on a light ground,
+   blue into the band's light blue on a dark one.
 
    They are tokens because one box now breaks the rule that "dark theme" and
    "dark ground" are the same thing: the hero's prompt card is #FBFBF5 paper in
@@ -1737,18 +1791,18 @@ html:not([data-theme="dark"]) .v63-gradient-border:focus-within::before {
 html:not([data-theme="dark"]) .v63-ring-solid::before {
   background: conic-gradient(
       from var(--v63-angle),
-      var(--v63-ring-a, #6f96f0) 0deg,
-      var(--v63-ring-b, #93c53a) 180deg,
-      var(--v63-ring-a, #6f96f0) 360deg
+      var(--v63-ring-a, #7da5ff) 0deg,
+      var(--v63-ring-b, #c6b3ff) 180deg,
+      var(--v63-ring-a, #7da5ff) 360deg
     )
     border-box;
 }
 html[data-theme="dark"] .v63-ring-solid::before {
   background: conic-gradient(
       from var(--v63-angle),
-      var(--v63-ring-a, #9fb0e4) 0deg,
-      var(--v63-ring-b, #cfe985) 180deg,
-      var(--v63-ring-a, #9fb0e4) 360deg
+      var(--v63-ring-a, #7da5ff) 0deg,
+      var(--v63-ring-b, #bce8f4) 180deg,
+      var(--v63-ring-a, #7da5ff) 360deg
     )
     border-box;
 }
@@ -5199,7 +5253,13 @@ html:not([data-authed]) .auth-only {
    whose gradient IS its ground — keeps its own. */
 [data-theme="dark"] .builder-pillar-card.surface-lit:not(.pillar-brand-wash) {
   background-color: var(--background);
-  background-image: none;
+  /* A faint lift at the head, back to the page by 70%: fully flat, the card
+     read as a hole the screens were floating in rather than a surface. */
+  background-image: linear-gradient(
+    to bottom,
+    var(--mock-well) 0%,
+    var(--background) 70%
+  );
 
   /* AND THE LIT EDGE HAS TO CLOSE, now that it is the only thing drawing the
      card. The ring ramps 15% white at the head down to 3.5% from 60% on, and
@@ -5352,7 +5412,10 @@ html:not([data-authed]) .auth-only {
   position: absolute;
   inset: -5px;
   z-index: -1;
-  border-radius: calc(var(--radius-lg, 0.5rem) + 5px);
+  /* The composer's own corner (rounded-xl, 12px) plus the 5px gap, so the
+     two curves are concentric; at radius-lg + 5 the outer corner was tighter
+     than the ring inside it. */
+  border-radius: calc(var(--radius-xl, 0.75rem) + 5px);
   border: 1px solid rgba(0, 0, 0, 0.07);
   pointer-events: none;
 }
@@ -6520,4 +6583,34 @@ html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
     transform: translateY(-3px);
     opacity: 1;
   }
+}
+
+/* The announcement band's ground (BAND_COLOR, announcement-bar.tsx): the
+   brand palette's light blue, in both themes, so the band is one light strip
+   over the page whichever way it is set. */
+:root {
+  --band: #bce8f4;
+}
+
+/* On a phone the homepage steps sit inside a phone frame (or, for Iterate,
+   straight on the panel), so a screen's lit edge and glow drew a second box
+   inside the phone. Below sm they drop it and take the screen's own flat
+   ground. */
+@media (width < 40rem) {
+  [data-theme="dark"] .steps-flat .mock-edge {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+/* The four step screens on the homepage take the platform section's edge
+   (platform-visuals.tsx): the steps lost their dark photographs for the flat
+   page ground, and the longer, brighter ramp they needed against those read
+   as a white rim at the top corner. Only the dark .mock-edge rule reads these. */
+.mock-edge-strong {
+  --mock-edge-w: 120%;
+  --mock-edge-h: 150%;
+  --mock-edge-1: #6e6e6e;
+  --mock-edge-2: #555555;
+  --mock-edge-3: #3e3e3e;
 }

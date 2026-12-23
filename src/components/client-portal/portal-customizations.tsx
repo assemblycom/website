@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 import {
   ApprovalsMock,
@@ -109,7 +110,11 @@ const CARDS: {
     // CustomDomainMock.
     visual: <CustomDomainMock />,
     pictureClass: "h-[200px] md:h-[240px]",
-    fadeClass: "[mask-image:linear-gradient(to_right,#000_70%,transparent)]",
+    // Not in dark: there the fade spans only the few shades between the
+    // window and the card, and they showed as vertical bands. The window runs
+    // off the card's edge anyway, so the card's own crop ends it.
+    fadeClass:
+      "[mask-image:linear-gradient(to_right,#000_70%,transparent)] [[data-theme=dark]_&]:[mask-image:none]",
     span: "lg:col-span-3",
   },
 ];
@@ -126,6 +131,7 @@ const QUOTE = {
 export function PortalCustomizations({
   id,
   heading = "Customize everything, from your brand to your apps",
+  eyebrow,
   // The handoff writes this as a one-line lead plus a separate support line
   // under the cards. Both say what the section customizes, so split they read
   // as the same claim made twice, a grid apart.
@@ -140,6 +146,8 @@ export function PortalCustomizations({
   cta = { label: "Describe your first app", href: SIGNUP_URL },
 }: {
   id?: string;
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   body?: string;
   cards?: typeof CARDS;
@@ -168,14 +176,23 @@ export function PortalCustomizations({
             inherits, per-client visibility, which plan the domain is on), and
             read after the grid it landed as a footnote to a section that had
             already finished. */}
-        <div className="max-w-2xl">
-          <h2 className="type-h2 text-balance">{heading}</h2>
-          <p className="mt-4 text-pretty text-muted-foreground">{body}</p>
-          {cta ? (
-            <a href={cta.href} className={`mt-6 ${QUIET_BUTTON}`}>
-              {cta.label}
-            </a>
-          ) : null}
+        {/* SPLIT FROM md: heading left, copy and button right, the
+            homepage section heads' shape. Stacked, the lead ran most of the
+            way across under a two-line heading and left the right half of
+            the head empty. */}
+        <div>
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+          <div className="grid gap-y-4 md:grid-cols-2 md:items-start md:gap-x-12">
+            <h2 className="type-h2 max-w-lg text-balance">{heading}</h2>
+            <div className="max-w-lg">
+              <p className="text-pretty text-muted-foreground">{body}</p>
+              {cta ? (
+                <a href={cta.href} className={`mt-6 ${QUIET_BUTTON}`}>
+                  {cta.label}
+                </a>
+              ) : null}
+            </div>
+          </div>
         </div>
 
         {/* TWO UP, TWO DOWN. Three across made each card a narrow column, and

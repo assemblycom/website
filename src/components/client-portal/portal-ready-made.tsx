@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 import { TemplateRail } from "@/components/templates/template-rail";
 import {
@@ -90,11 +91,12 @@ const PICKS: {
  */
 /** The filled pill, sized to match QUIET_BUTTON so swapping one for the other keeps the layout. */
 const PRIMARY_LINK =
-  "block w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:inline-block sm:w-auto sm:py-1.5 sm:text-left";
+  "block w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:inline-block sm:w-auto sm:py-1.5 sm:text-left [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900";
 
 export function PortalReadyMade({
   id,
   heading = "Start with what every firm needs",
+  eyebrow,
   body = "Choose from 30+ pre-made app templates, all added to a branded portal ready for your clients to use. Every one is a working app: install it, use it, or tell the builder what to change.",
   picks = PICKS,
   link = { label: "Browse templates", href: "/templates" },
@@ -102,6 +104,8 @@ export function PortalReadyMade({
 }: {
   /** An anchor, for a section above that jumps here. */
   id?: string;
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   /** A node, so a vertical page can set a two-tone (primary / muted) heading. */
   heading?: React.ReactNode;
   body?: string;
@@ -127,12 +131,18 @@ export function PortalReadyMade({
             control belonging to the section's edge rather than as the
             sentence's own next step. */}
         <div className="max-w-2xl">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           <h2 className="type-h2 text-balance">{heading}</h2>
           {/* Balanced, as the build and stack sections' intros are: left to
               wrap greedily, a short line filled the first row and dropped one
               word onto the second. */}
-          <p className="mt-4 max-w-2xl text-balance text-muted-foreground">{body}</p>
-          <Link href={link.href} className={`mt-6 ${primaryLink ? PRIMARY_LINK : QUIET_BUTTON}`}>
+          <p className="mt-4 max-w-2xl text-balance text-muted-foreground">
+            {body}
+          </p>
+          <Link
+            href={link.href}
+            className={`mt-6 ${primaryLink ? PRIMARY_LINK : QUIET_BUTTON}`}
+          >
             {link.label}
           </Link>
         </div>

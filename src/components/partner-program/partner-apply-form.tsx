@@ -102,7 +102,7 @@ export function PartnerApplyForm() {
       />
       <button
         type="submit"
-        className="mt-1 w-full rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90"
+        className="mt-1 w-full rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
       >
         Apply
       </button>

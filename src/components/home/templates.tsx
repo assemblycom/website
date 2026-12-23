@@ -38,7 +38,7 @@ export function Templates() {
               <p className="mt-1.5 text-sm text-muted-foreground">
                 {template.description}
               </p>
-              <span className="mt-3 inline-block rounded-md bg-muted px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              <span className="mt-3 inline-block rounded-md bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-muted">
                 {template.category}
               </span>
             </div>

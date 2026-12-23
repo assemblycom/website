@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/ui/section";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { SecurityTestimonials } from "@/components/security/security-testimonials";
@@ -125,7 +126,7 @@ export default function SecurityPage() {
           <div className="mx-auto mt-8 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
             <a
               href={SIGNUP_URL}
-              className="rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90"
+              className="rounded-full border border-transparent bg-foreground px-4 py-1.5 text-center text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
             >
               Get started
             </a>
@@ -133,7 +134,7 @@ export default function SecurityPage() {
               href={TRUST_CENTER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5"
+              className="rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-1.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5"
             >
               Trust center
             </a>
@@ -156,30 +157,31 @@ export default function SecurityPage() {
         {/* Full-bleed line above the first section. */}
         <div className="border-t border-border [[data-theme=dark]_&]:border-[#383838]" />
 
-      {/* What makes Assembly different — uses the site content rail
+        {/* What makes Assembly different — uses the site content rail
           (mx-auto max-w-[1600px], px-6 md:px-10) rather than the narrower
           Section default, so the left column lines up with the nav logo. */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
-        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-          {/* Left — heading sits with its column (no sticky follow; the page
+        <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
+          <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+            {/* Left — heading sits with its column (no sticky follow; the page
               stays still). */}
-          <div className="md:self-start">
-            {/* Broken deliberately rather than left to wrap: "What makes" over
+            <div className="md:self-start">
+              {/* Broken deliberately rather than left to wrap: "What makes" over
                 "Assembly different" puts the product name at the head of its own
                 line instead of stranding "different" alone on the second. */}
-            <h2 className="type-h2">
-              What makes <span className="block">Assembly different</span>
-            </h2>
-            <p className="mt-6 max-w-md text-muted-foreground">
-              Apps you build inherit our platform&apos;s security model, so you
-              don&apos;t wire it up yourself.
-            </p>
-          </div>
+              <Eyebrow>Why Assembly</Eyebrow>
+              <h2 className="type-h2">
+                What makes <span className="block">Assembly different</span>
+              </h2>
+              <p className="mt-6 max-w-md text-muted-foreground">
+                Apps you build inherit our platform&apos;s security model, so
+                you don&apos;t wire it up yourself.
+              </p>
+            </div>
 
-          {/* Right — numbered primitives on desktop, tap-to-open rows on mobile */}
-          <SecurityDifferentiators items={DIFFERENTIATORS} />
-        </div>
-      </section>
+            {/* Right — numbered primitives on desktop, tap-to-open rows on mobile */}
+            <SecurityDifferentiators items={DIFFERENTIATORS} />
+          </div>
+        </section>
 
         {/* Closes the "different" section. Capped to the rail width, not
             full-bleed: both ends land on a vertical rail. */}
@@ -193,7 +195,6 @@ export default function SecurityPage() {
         {/* Closes the customer story, and the rails region with it. */}
         <GridDivider />
       </div>
-
 
       {/* Certifications + FAQ — the seal row sits right before the questions. */}
       {/* Extra room under the questions: the FAQ's own padding is the same top

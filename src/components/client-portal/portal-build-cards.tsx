@@ -18,9 +18,14 @@ import { useEffect, useRef, useState } from "react";
 import { CompanyMark, hasCompanyMark } from "@/components/home/team-crm-visual";
 import Image from "next/image";
 import { MockFit } from "@/components/templates/mock-fit";
+import {
+  PHONE_SCREEN_FIT,
+  PHONE_SCREEN_ZOOM,
+  PhoneAppBar,
+  PhoneShell,
+} from "@/components/home/phone-shell";
 import { fadeMask } from "@/components/ui/fade-mask";
 import { FootBlur } from "@/components/ui/foot-blur";
-import { GRAIN as PANEL_GRAIN, PANEL_BG } from "@/components/comparison/brand-panel";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import {
   IconApp,
@@ -189,8 +194,11 @@ const WINDOW = `overflow-hidden ${R_WINDOW} border bg-[var(--mock-window)] text-
 // been moved onto it. Light is untouched: there both tokens are #171717.
 // Dark swaps the Haze-tinted slab for a neutral grey from the mock palette:
 // the blue cast read as a colour cast rather than the firm's brand.
+// Dark takes --mock-raise, not --mock-well-2: once the dark wells dropped to
+// Linear's near-black, well-2 sat one hair off the pane and the rail stopped
+// reading as a rail.
 const BRAND_SIDEBAR =
-  "bg-[var(--mock-brand-slab)] text-white [[data-theme=dark]_&]:bg-[var(--mock-well-2)]";
+  "bg-[var(--mock-brand-slab)] text-white [[data-theme=dark]_&]:bg-[var(--mock-raise)]";
 const TABLE_HEAD = `flex items-center gap-3 border-b bg-[var(--mock-well)] px-3.5 py-2 text-[color:var(--mock-ink-soft)] ${UI_SECONDARY} ${LINE}`;
 const CHIP = `rounded px-1.5 py-[4px] ${UI_SECONDARY}`;
 const NEUTRAL = `${CHIP} bg-[var(--mock-well-2)] text-[color:var(--mock-ink-soft)]`;
@@ -278,8 +286,11 @@ function Scene({
   boxSizeClass,
   footFlush = false,
   bleedFromTop = false,
+  className = "",
 }: {
   children: React.ReactNode;
+  /** Extra classes on the fitted frame, e.g. to hide it where a phone takes over. */
+  className?: string;
   /**
    * The scene's design box. The rail's three scenes are all portrait (340x453)
    * because the rail's cards are, and MockFit fits the whole box — so in a
@@ -347,7 +358,7 @@ function Scene({
 }) {
   return (
     <MockFit
-      className={`absolute inset-0 ${boxClass ?? ""}`}
+      className={`absolute inset-0 ${boxClass ?? ""} ${className}`}
       style={
         boxClass
           ? undefined
@@ -531,13 +542,34 @@ type SceneProps = {
 //
 // The 400 box starts at 480, not sm: a phone card is 78% of the screen, so on
 // a wide phone it reached 460px and drew the 290 box at 1.59x.
+//
+// BELOW sm IT IS NOT FITTED AT ALL. Fitted, the type still printed at 0.88 —
+// a 12.5px prompt at 11 — beside the homepage's phones at 12.5. Held at 1:1 and
+// laid out at the card's own size, it prints at the size it is drawn. Plan and
+// Build swap to a phone there (RailPhone), so this now holds Describe and the
+// five-step rail's last two.
+// A rail card's colour ground in dark: one flat grey, the phones' ground, in
+// place of the lime and the brand gradient, which were the brightest things on
+// a dark page. !important so it wins over a ground passed as an inline style.
+const RAIL_GROUND_DARK =
+  "[[data-theme=dark]_&]:bg-[#1a1a1a]! [[data-theme=dark]_&]:bg-none!";
+
+// A rail card's picture ground in dark. The streak art is near-black (#111)
+// around a few bright bands, so on the dark page the card had no edge and only
+// the streaks showed. Lightening it over #1a1a1a lifts the black to the
+// phones' grey ground and leaves the streaks as they are.
+const GROUND_LIFT_WELL = "[[data-theme=dark]_&]:bg-[#1a1a1a]";
+const GROUND_LIFT_IMAGE = "[[data-theme=dark]_&]:mix-blend-lighten";
+
 const RAIL_SCENE_PHONE = {
   vars:
+    "max-sm:[--template-mock-scale:1]! " +
     "[--template-mock-w:290px] [--template-mock-h:var(--rail-phone-h,290px)] " +
     "min-[480px]:[--template-mock-w:400px] min-[480px]:[--template-mock-h:var(--rail-phone-h-wide,400px)] " +
     "sm:[--template-mock-w:400px] sm:[--template-mock-h:400px] " +
     "lg:[--template-mock-w:340px] lg:[--template-mock-h:453px]",
   size:
+    "max-sm:w-full! max-sm:h-full! " +
     "w-[290px] h-[var(--rail-phone-h,290px)] min-[480px]:w-[400px] min-[480px]:h-[var(--rail-phone-h-wide,400px)] " +
     "sm:w-[400px] sm:h-[400px] lg:w-[340px] lg:h-[453px]",
 };
@@ -546,6 +578,33 @@ const RAIL_SCENE_PHONE_PROPS = {
   boxClass: RAIL_SCENE_PHONE.vars,
   boxSizeClass: RAIL_SCENE_PHONE.size,
 };
+
+/**
+ * The rail's Plan and Build on a phone: the homepage's handset, set from the
+ * card's top and cropped by its foot, in place of a desktop scene shrunk to
+ * fit. The screen inside prints at the homepage phones' 12.5px.
+ */
+function RailPhone({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="absolute inset-x-0 top-0 flex justify-center px-6 pt-6 sm:hidden">
+      <div className="w-full max-w-[240px]">
+        <PhoneShell
+          melt={false}
+          squareFoot
+          device
+          screenBg="bg-[var(--mock-window)]"
+        >
+          {children}
+        </PhoneShell>
+      </div>
+    </div>
+  );
+}
+
+/** The app each vertical's rail builds, named the same on Plan and Build. */
+function railAppName(vertical: string) {
+  return vertical === "accounting" ? "Close tracker" : "Project tracker";
+}
 
 const PANEL_SCENE_PHONE = {
   vars: "[--template-mock-w:360px] [--template-mock-h:300px] sm:[--template-mock-w:620px] sm:[--template-mock-h:400px]",
@@ -904,6 +963,9 @@ export function DescribeCard({
             150ms a control would use it snapped — which asks to be noticed, on
             the one object the step is already pointing at.
 
+            The three stops are tokens, defaulting to the aurora's, so a box set
+            on a picture of another colour can take its ring from that picture.
+
             THE RAIL IS UNCHANGED. There the box sits on a photograph, where a
             band of --surface is a grey stripe over the picture rather than a
             gap in it; `contents` makes both wrappers vanish from the layout so
@@ -917,7 +979,7 @@ export function DescribeCard({
                 // only the paint is conditional (see `ring`).
                 `max-sm:-translate-y-[13px] rounded-[14px] p-px sm:mb-auto sm:mt-[66px] ${
                   ring
-                    ? "bg-[linear-gradient(to_bottom,#d9ed92_0%,#9fd6c4_45%,#8ea2f4_100%)] bg-[length:100%_200%] bg-[position:0%_0%] transition-[background-position] duration-700 ease-out group-hover/card:bg-[position:0%_100%] motion-reduce:transition-none"
+                    ? "bg-[linear-gradient(to_bottom,var(--describe-ring-1,#d9ed92)_0%,var(--describe-ring-2,#9fd6c4)_45%,var(--describe-ring-3,#8ea2f4)_100%)] bg-[length:100%_200%] bg-[position:0%_0%] transition-[background-position] duration-700 ease-out group-hover/card:bg-[position:0%_100%] motion-reduce:transition-none"
                     : // The same ring as a plain hairline. `ring` decides
                       // the PAINT, not the shape: the outer line, the band
                       // of ground inside it and the box's own border are
@@ -1087,7 +1149,9 @@ export function DescribeCard({
                 )}
                 <span
                   ref={typedRef}
-                  className={phonePrompt && !typing ? "max-sm:hidden" : undefined}
+                  className={
+                    phonePrompt && !typing ? "max-sm:hidden" : undefined
+                  }
                 >
                   {line}
                 </span>
@@ -1371,7 +1435,9 @@ export function QuestionWindow({
                     <IconCheck className="size-[8px]" />
                   </span>
                 ) : (
-                  <span className={`size-[13px] rounded-full border ${CIRCLE_TRACK}`} />
+                  <span
+                    className={`size-[13px] rounded-full border ${CIRCLE_TRACK}`}
+                  />
                 )}
               </span>
               <span
@@ -1443,7 +1509,7 @@ function ChecklistWindow({
             step is read against a near-white panel, and nothing about the
             ground behind it changed. */}
       <div
-        className={`flex items-center gap-2.5 border-b bg-[var(--mock-well)] px-4 py-3 [[data-theme=dark]_&]:bg-[var(--mock-well-2)] ${LINE}`}
+        className={`flex items-center gap-2.5 border-b bg-[var(--mock-well)] px-4 py-3 [[data-theme=dark]_&]:bg-[var(--mock-well-3)] ${LINE}`}
       >
         {marker ? (
           loader ? (
@@ -1517,12 +1583,19 @@ export function PlanCard({
   doc = PLAN_DOC,
   tall = false,
   background,
+  darkBackground,
   scene,
+  noApprove = false,
 }: SceneProps & {
+  /** Drops the Approve row, for a screen whose own top bar heads the plan. */
+  noApprove?: boolean;
   /** Replaces the plan checklist on the card, for a page with its own picture of the step. */
   scene?: React.ReactNode;
   /** The card's ground as a CSS `background`, for a page with its own picture. */
   background?: string;
+  /** Keeps `background` in dark too, for a page with a dark picture of its
+   * own, rather than the rails' flat grey. */
+  darkBackground?: boolean;
   /**
    * Draws the `plain` document 500px tall from `md` instead of 400.
    *
@@ -1545,6 +1618,16 @@ export function PlanCard({
 } = {}) {
   // The agency and accounting pages run the build-in-progress version.
   const building = vertical === "agency" || vertical === "accounting";
+  const checklist = {
+    title: building ? "Building…" : "Plan",
+    loader: building,
+    items:
+      vertical === "accounting"
+        ? PLAN_ITEMS_ACCOUNTING
+        : vertical === "agency"
+          ? PLAN_ITEMS_AGENCY
+          : PLAN_ITEMS,
+  };
   return (
     <>
       {/* The Plan card's ground — and the one ground in the set that DOES
@@ -1578,9 +1661,9 @@ export function PlanCard({
           and reads as a pale hairline drawn under the card. Over-covering by a
           pixel removes it; the parent is overflow-hidden, so the extra is
           clipped and the radius is unaffected. */}
-      {/* The vertical pages' Plan sits on a pale lime, in both themes, and
-          shows the build in progress: a light ground the white panel reads on
-          without restyling, and the Assembly mark as its loader. */}
+      {/* The vertical pages' Plan sits on the panels' grey, as Build beside
+          it does, and shows the build in progress with the Assembly mark as
+          its loader. */}
       {!plain &&
         (vertical === "agency" ? (
           // The agency page's Plan sits on a photograph — a creative at work
@@ -1596,13 +1679,16 @@ export function PlanCard({
             />
           </div>
         ) : background ? (
-          <div className="absolute -inset-px" style={{ background }} />
+          <div
+            className={`absolute -inset-px ${darkBackground ? "" : RAIL_GROUND_DARK}`}
+            style={{ background }}
+          />
         ) : (
           <div
             className={`absolute -inset-px ${
               building
-                ? "bg-[#D1E59A]"
-                : "bg-[#3A3A3A] [[data-theme=dark]_&]:bg-[#FBFBF5]"
+                ? `bg-[var(--surface)] ${RAIL_GROUND_DARK}`
+                : `bg-[#3A3A3A] ${RAIL_GROUND_DARK}`
             }`}
           />
         ))}
@@ -1619,24 +1705,25 @@ export function PlanCard({
           // footFlush, and the deeper foot ramp inside RequirementsPane.
           footFlush
         >
-          <RequirementsPane doc={doc} />
+          <RequirementsPane doc={doc} noApprove={noApprove} />
         </Scene>
       ) : (
-        // The PHONE box, as Describe and Build take — see the note on
-        // Describe's Scene. One scale across the rail's three cards.
-        <Scene {...RAIL_SCENE_PHONE_PROPS}>
-          {scene ?? <ChecklistWindow
-            title={building ? "Building…" : "Plan"}
-            loader={building}
-            items={
-              vertical === "accounting"
-                ? PLAN_ITEMS_ACCOUNTING
-                : vertical === "agency"
-                  ? PLAN_ITEMS_AGENCY
-                  : PLAN_ITEMS
-            }
-          />}
-        </Scene>
+        <>
+          {/* From sm, the scene box, as Describe and Build take. Below it, a
+              phone (RailPhone): the checklist as the app's own screen. */}
+          <Scene {...RAIL_SCENE_PHONE_PROPS} className="max-sm:hidden">
+            {scene ?? <ChecklistWindow {...checklist} />}
+          </Scene>
+          <RailPhone>
+            <PhoneAppBar title={railAppName(vertical)} tag="Draft" />
+            {/* The window's own frame is dropped: the phone is the frame. */}
+            <div
+              className={`min-h-0 flex-1 overflow-hidden ${PHONE_SCREEN_ZOOM} [&>*]:m-0! [&>*]:max-w-none! [&>*]:rounded-none! [&>*]:border-0! [&>*]:shadow-none!`}
+            >
+              {scene ?? <ChecklistWindow {...checklist} />}
+            </div>
+          </RailPhone>
+        </>
       )}
     </>
   );
@@ -1921,7 +2008,11 @@ export const TRACKER_PLAN_DOC = {
  */
 function RequirementsPane({
   doc = PLAN_DOC,
-}: { doc?: typeof PLAN_DOC & { overviewMarks?: string[] } } = {}) {
+  noApprove = false,
+}: {
+  doc?: typeof PLAN_DOC & { overviewMarks?: string[] };
+  noApprove?: boolean;
+} = {}) {
   return (
     <div className="flex size-full flex-col gap-2.5">
       {/* NO PROMPT BUBBLE AND NO COMPOSER. The scene used to run the whole
@@ -2022,7 +2113,7 @@ function RequirementsPane({
               The sm-only shape — ranged right, no rule under it — is the shape
               at every width for the same reason. */}
           <div
-            className={`flex shrink-0 items-center justify-end gap-2 px-4 pb-0 pt-3`}
+            className={`flex shrink-0 items-center justify-end gap-2 px-4 pb-0 pt-3 ${noApprove ? "hidden" : ""}`}
           >
             {/* IT ANSWERS THE CURSOR, like the rows in the other mocks do
                 (ROW_HOVER above, same two tokens). The shot is a picture of a
@@ -2750,7 +2841,10 @@ function ProjectCard({
   of,
   lead = false,
   tint = 0,
+  row = false,
 }: {
+  /** A list row rather than a boxed card: the phone screen's list. */
+  row?: boolean;
   who: string;
   initials: string;
   title: string;
@@ -2761,9 +2855,51 @@ function ProjectCard({
   /** Which identity tint this record's avatar wears. See AVATAR_TINT. */
   tint?: number;
 }) {
+  if (row) {
+    // A phone list row: the client's mark leading, the project and client
+    // stacked beside it, progress as a quiet count at the trailing edge. The
+    // board card's bar, run across a full-width row, read as a stray rule.
+    // The divider runs edge to edge, as an iOS list's does; the row's own
+    // padding keeps the content in from the screen's sides.
+    const mark = hasCompanyMark(who.split(" ")[0]);
+    return (
+      <div className={`flex items-center gap-2.5 border-b px-3 py-2.5 ${LINE}`}>
+        {mark ? (
+          <CompanyMark
+            company={who.split(" ")[0]}
+            className="size-[26px]! rounded-[6px]"
+            markClassName="size-[14px]"
+          />
+        ) : (
+          <span
+            className={`flex size-[26px] shrink-0 items-center justify-center rounded-[6px] text-[9.5px] font-medium leading-none tracking-[0.02em] ${AVATAR_TINT[tint % AVATAR_TINT.length]}`}
+          >
+            {initials}
+          </span>
+        )}
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span
+            className={`truncate text-[color:var(--mock-ink)] [[data-theme=dark]_&]:text-[#b8b8b8] ${UI_PRIMARY}`}
+          >
+            {title}
+          </span>
+          <span
+            className={`truncate text-[color:var(--mock-ink-soft)] ${UI_SECONDARY}`}
+          >
+            {who}
+          </span>
+        </span>
+        <span
+          className={`shrink-0 tabular-nums text-[color:var(--mock-ink-soft)] ${UI_SECONDARY}`}
+        >
+          {done}/{of}
+        </span>
+      </div>
+    );
+  }
   return (
     <div
-      className={`overflow-hidden ${R_CHROME} border bg-[var(--mock-window)] px-2 py-[7px] ${LINE}`}
+      className={`overflow-hidden ${R_CHROME} border bg-[var(--mock-window)] px-2 py-[7px] ${LINE} [[data-theme=dark]_&]:bg-[var(--mock-raise)]`}
     >
       {/* Stepped back in dark. --mock-ink is #ededed there, so a column of
           project names was the brightest type on the card — brighter than the
@@ -2828,13 +2964,6 @@ function ProjectCard({
   );
 }
 
-const AGENCY_BUILD_GROUND = "/images/solutions/agency-build-ground-arm.png";
-/** Everything but a thin foot from the screen's left edge, `--sill`. */
-const SILL_MASK =
-  "linear-gradient(to top, transparent 4px, black 4px), linear-gradient(to right, black var(--sill), transparent var(--sill))";
-/** The screen's left edge as a share of the card, which it scales with. */
-const SILL_EDGE = "[--sill:15.7%] min-[480px]:[--sill:10.1%] lg:[--sill:11.9%]";
-
 export function BuildCard({
   plain = false,
   vertical = "default",
@@ -2844,14 +2973,21 @@ export function BuildCard({
   tall = false,
   closedRight = false,
   menuBar = false,
+  keepVertical = false,
   titleBar = false,
-  background = PANEL_BG,
+  // The panels' plain grey, not the comparison pages' pale gradient, which
+  // read as off-brand beside the photographs in the same rails.
+  background = "var(--surface)",
   sidebar,
+  brand,
   soften = false,
   footBlur = true,
+  groundSrc,
 }: SceneProps & {
   /** The phone foot blur in the rail. Off for a page that wants a clean cut. */
   footBlur?: boolean;
+  /** A picture for the rail card's ground, in place of `background`. */
+  groundSrc?: string;
   /**
    * Blurs the ground slightly and lays a finer grain over it. For a page whose
    * picture carries a coarse baked-in grain that reads as noise at card size.
@@ -2865,6 +3001,8 @@ export function BuildCard({
    * shows through as a pale line where the two antialiased edges meet.
    */
   sidebar?: string;
+  /** The firm the sidebar names, for a page whose hero shows its own brand. */
+  brand?: { name: string; mark: React.ReactNode };
   /** The screen's name as a top bar from sm too, where the sidebar shows. */
   titleBar?: boolean;
   /**
@@ -2872,6 +3010,8 @@ export function BuildCard({
    * beside the screen's name, for a board shown inside a phone frame.
    */
   menuBar?: boolean;
+  /** Keeps the vertical's board and firm on a `plain` screen (the rail's phone). */
+  keepVertical?: boolean;
   /**
    * Closes the window's right edge on a phone as well as from sm.
    *
@@ -2911,8 +3051,8 @@ export function BuildCard({
 } = {}) {
   // Ledgerline only off the panel: the wide `plain` scene is the calendar or
   // the tracker, neither of which a vertical changes.
-  const ledgerline = vertical === "accounting" && !plain;
-  const bloomhouse = vertical === "agency" && !plain;
+  const ledgerline = vertical === "accounting" && (!plain || keepVertical);
+  const bloomhouse = vertical === "agency" && (!plain || keepVertical);
   const board = ledgerline
     ? BOARD_ACCOUNTING
     : bloomhouse
@@ -2966,46 +3106,31 @@ export function BuildCard({
           and reads as a pale hairline drawn under the card. Over-covering by a
           pixel removes it; the parent is overflow-hidden, so the extra is
           clipped and the radius is unaffected. */}
-      {bloomhouse ? (
-        <>
-          {/* The agency page has its own ground: a teal light study, served
-              unoptimized so its grain survives. Cropped to one clean arm of
-              the X and left-anchored, so the strips of ground around the
-              screen run teal to blue with no dark mud.
-
-              The mask cuts it out of the last few pixels under the screen: both end
-              on the card's rounded edge, and its antialiasing let the bright
-              picture through as a hairline under the screen. */}
-          <div
-            className={`absolute -inset-px ${SILL_EDGE}`}
-            style={{ maskImage: SILL_MASK, WebkitMaskImage: SILL_MASK }}
-          >
-            <Image
-              src={AGENCY_BUILD_GROUND}
-              alt=""
-              fill
-              unoptimized
-              // Softened and scaled past the blur's edge: the crop is drawn
-              // about three times its size, which made its own grain coarse,
-              // so the site's fine grain goes on top instead.
-              className="scale-110 object-cover object-left blur-[6px]"
-            />
-            <div
-              className="absolute inset-0"
-              style={{ backgroundImage: PANEL_GRAIN }}
-            />
-          </div>
-        </>
-      ) : !plain ? (
+      {/* The agency page's card sits on the panels' plain grey (the card
+          box's own --surface) in both themes, beside the two photographs. */}
+      {bloomhouse ? null : !plain ? (
         // The comparison pages' grained brand panel, so the rail's picture
         // grounds match theirs.
         <div className="absolute -inset-px overflow-hidden">
           {/* Scaled up a touch while blurred, so the blur's soft edge falls
               outside the card instead of showing as a pale rim. */}
-          <div
-            className={`absolute inset-0 ${soften ? "scale-[1.06] blur-[5px]" : ""}`}
-            style={{ background }}
-          />
+          {groundSrc ? (
+            // Unoptimized so the picture's grain survives.
+            <div className={`absolute inset-0 ${GROUND_LIFT_WELL}`}>
+              <Image
+                src={groundSrc}
+                alt=""
+                fill
+                unoptimized
+                className={`object-cover ${GROUND_LIFT_IMAGE}`}
+              />
+            </div>
+          ) : (
+            <div
+              className={`absolute inset-0 ${RAIL_GROUND_DARK} ${soften ? "scale-[1.06] blur-[5px]" : ""}`}
+              style={{ background }}
+            />
+          )}
           {soften && (
             <div
               className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
@@ -3019,7 +3144,9 @@ export function BuildCard({
           any more: the window is drawn at exactly the width the card shows.
           With a single column the fade had nothing to soften and everything to
           spoil, dimming the only column on screen from 82% of its width on. */}
+      {/* Below sm the rail card swaps this scene for a phone (RailPhone). */}
       <Scene
+        className={plain ? undefined : "max-sm:hidden"}
         bleed
         // The tall scene's window overruns its box by more than a row, so the
         // `lg` flip to the foot would cut the screen's own header off the top.
@@ -3167,7 +3294,9 @@ export function BuildCard({
           // grey ground than the rule it replaced. Clipping the background to
           // the padding box leaves the border area genuinely empty, so the
           // card's own ground shows through and there is no line at all.
-className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
+          // No drop shadow on the picture ground: .mock-edge's dark lift read
+          // as a smudge on the coloured card, so the window sits flat on it.
+          className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px shadow-none! max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
             closedRight
               ? "border-r rounded-tr-[10px]"
               : "rounded-tr-none border-r-0 sm:rounded-tr-[10px] sm:border-r"
@@ -3262,7 +3391,11 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
             } shrink-0 flex-col px-2 py-2.5 ${
               ledgerline
                 ? "bg-[var(--ledgerline-clay)] text-white"
-                : (sidebar ?? BRAND_SIDEBAR)
+                : bloomhouse && !sidebar
+                  ? // The agency hero's plum (--bloomhouse-nav), so the
+                    // firm's portal is the same colour in both shots.
+                    "bg-[var(--bloomhouse-nav)] text-white"
+                  : (sidebar ?? BRAND_SIDEBAR)
             }`}
           >
             <span className="flex items-center gap-1.5 px-1.5 pb-3 pt-0.5">
@@ -3276,7 +3409,9 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
                 <span
                   className={`flex size-[14px] items-center justify-center ${R_CHROME} bg-white text-black`}
                 >
-                  {bloomhouse ? (
+                  {brand ? (
+                    brand.mark
+                  ) : bloomhouse ? (
                     <IconBloomhouseMark className="size-[10px]" />
                   ) : (
                     <IconBrandMark className="size-[8px]" />
@@ -3284,11 +3419,13 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
                 </span>
               )}
               <span className={`truncate text-white ${UI_PRIMARY}`}>
-                {ledgerline
-                  ? "Ledgerline"
-                  : bloomhouse
-                    ? "Bloomhouse"
-                    : "Brandmages"}
+                {brand
+                  ? brand.name
+                  : ledgerline
+                    ? "Ledgerline"
+                    : bloomhouse
+                      ? "Bloomhouse"
+                      : "Brandmages"}
               </span>
             </span>
             {(ledgerline
@@ -3340,28 +3477,37 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
               it read as a window whose top had been cut off. The bar comes
               back at exactly the width the nav goes away, carrying the same
               name the lit row would have. */}
-            {sidebarOnly ? null : menuBar ? (
-              <div
-                className={`flex shrink-0 items-center gap-2.5 border-b px-4 py-2 ${LINE} text-[color:var(--mock-ink)] sm:hidden`}
-              >
-                <span
-                  className={`flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border ${LINE}`}
+            {
+              sidebarOnly ? null : menuBar ? (
+                <div
+                  className={`flex shrink-0 items-center gap-2.5 border-b px-4 py-2 ${LINE} text-[color:var(--mock-ink)] sm:hidden`}
                 >
-                  <IconMenu className="size-[11px]" />
-                </span>
-                <span className="truncate text-[12.5px] leading-[1.4]">
-                  {screenName}
-                </span>
-              </div>
-            ) : null /* On a phone the plain card opens straight on the lane:
+                  {/* Drawn a step small: the phone scene is scaled up about
+                      1.09x, and this lands the bar at the 12.5px and 22px
+                      the unscaled Plan bar beside it uses. */}
+                  <span
+                    className={`flex size-[20px] shrink-0 items-center justify-center rounded-[4px] border ${LINE}`}
+                  >
+                    <IconMenu className="size-[10px]" />
+                  </span>
+                  <span className="truncate text-[11.5px] leading-[1.4]">
+                    {screenName}
+                  </span>
+                </div>
+              ) : null /* On a phone the plain card opens straight on the lane:
                          a title bar and search over one column was more
-                         chrome than screen. */}
+                         chrome than screen. */
+            }
             {titleBar && !sidebarOnly ? (
               <div
-                className={`hidden h-[37px] shrink-0 items-center gap-2 border-b px-3 ${LINE} text-[color:var(--mock-ink)] sm:flex`}
+                className={`hidden h-[37px] shrink-0 items-center gap-2 border-b px-3 ${LINE} text-[color:var(--mock-ink-soft)] sm:flex [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)]/75`}
               >
                 {/* The board's own primary size, as the workspace name and
-                    column heads: a larger title read as a second type scale. */}
+                    column heads: a larger title read as a second type scale.
+                    Soft ink, as Search under it: at full ink it competed with
+                    the column heads for the first read. In dark the bar takes
+                    a step of fill and the title sits between soft and full
+                    ink: on the near-black pane soft ink all but disappeared. */}
                 <span className={`truncate ${UI_PRIMARY}`}>{screenName}</span>
               </div>
             ) : null}
@@ -3371,7 +3517,9 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
               <>
                 {/* Search alone. Filters sat beside it and was the first thing the
               crop took, so the row ended on half a control. */}
-                <div className={`flex shrink-0 items-center px-3 pt-2.5 ${menuBar ? "" : "max-sm:hidden"}`}>
+                <div
+                  className={`flex shrink-0 items-center px-3 pt-2.5 ${menuBar ? "" : "max-sm:hidden"}`}
+                >
                   <span
                     className={`flex h-[22px] ${menuBar ? "w-full" : "w-[120px]"} items-center gap-1.5 ${R_CHROME} border px-2 text-[color:var(--mock-ink-soft)] ${UI_SECONDARY} ${LINE}`}
                   >
@@ -3380,7 +3528,9 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
                   </span>
                 </div>
 
-                <div className="flex min-h-0 flex-1 px-3 pt-2.5">
+                <div
+                  className={`flex min-h-0 flex-1 px-3 pt-2.5 ${menuBar ? "px-0! pt-3!" : ""}`}
+                >
                   {/* --mock-well-2, not --mock-well. The lane holds white project
                 cards, so it has to read as the recess they sit in — and in
                 light --mock-well is #f7f8fa against a #fcfcfd window, a step of
@@ -3390,7 +3540,9 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
                 which is the scale's own next rung rather than a value invented
                 here. */}
                   {(plain && tracker
-                    ? WIDE_BOARD
+                    ? keepVertical
+                      ? [board]
+                      : WIDE_BOARD
                     : [board, { ...WIDE_BOARD[0], phoneOnly: true }]
                   ).map((lane) => (
                     <div
@@ -3400,7 +3552,10 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
                       // lane at full width read as a stretched list rather
                       // than a board. The plain card keeps the Active lane
                       // alone there.
-                      className={`min-w-0 flex-1 flex-col gap-1.5 rounded-t-[4px] bg-[var(--mock-well-2)] p-1.5 transition-colors duration-150 hover:bg-[var(--mock-well-3)] [&+&]:ml-2 ${
+                      // On the phone screen the lane is a plain list: a grey
+                      // well of boxed cards is a desktop board, and on a
+                      // phone it nested three insets inside a narrow screen.
+                      className={`min-w-0 flex-1 flex-col ${menuBar ? "ml-0! gap-0" : "gap-1.5 rounded-t-[4px] bg-[var(--mock-well-2)] p-1.5 transition-colors duration-150 hover:bg-[var(--mock-well-3)]"} [&+&]:ml-2 ${
                         plain ? "" : "max-sm:w-[62%] max-sm:flex-none"
                       } ${
                         lane === board
@@ -3412,7 +3567,9 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
                               : "hidden sm:flex"
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 px-0.5 pt-0.5">
+                      <div
+                        className={`flex items-center gap-1.5 ${menuBar ? "px-3 pb-0.5" : "px-0.5 pt-0.5"}`}
+                      >
                         <span
                           className={`text-[color:var(--mock-ink)] ${UI_PRIMARY}`}
                         >
@@ -3430,6 +3587,7 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
                           {...card}
                           lead={lane === board && i === 0}
                           tint={i}
+                          row={menuBar}
                         />
                       ))}
                     </div>
@@ -3440,6 +3598,26 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
           </div>
         </div>
       </Scene>
+      {plain ? null : (
+        <RailPhone>
+          {/* The homepage's Publish phone, keeping this vertical's board and
+              name: the bar is BuildCard's own phone bar (menuBar). */}
+          <div
+            className={`relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 ${PHONE_SCREEN_FIT} [&_.template-mock-fit_.mock-edge]:w-full!`}
+          >
+            <BuildCard
+              plain
+              keepVertical
+              vertical={vertical}
+              appLabel={appLabel}
+              tracker
+              tall
+              closedRight
+              menuBar
+            />
+          </div>
+        </RailPhone>
+      )}
       {/* Phone only, in the rail: the board's rows run off the square card's
           foot, and a hard cut there read as the screen stopping. The shared
           progressive blur softens it into the edge, as the comparison pages'
@@ -3899,7 +4077,13 @@ const PIN_FACE = "bg-[#5c78b9]";
 // a photograph, inside a bubble whose ground is already theme-scoped.
 const COMMENT_FACE = "bg-[#b34b5f]";
 
-export function ReviewCard({ plain = false }: SceneProps = {}) {
+export function ReviewCard({
+  plain = false,
+  groundSrc,
+}: SceneProps & {
+  /** A picture for the rail card's ground, in place of the flat tone. */
+  groundSrc?: string;
+} = {}) {
   // The tick toggles, like the approvals card's covers: the one live control
   // on a card about signing off.
   const [approved, setApproved] = useState(true);
@@ -3909,11 +4093,24 @@ export function ReviewCard({ plain = false }: SceneProps = {}) {
           plate is a bright object and a near-black card is what lifts it.
           Flipped in dark, where a near-black card under a photograph loses the
           plate's own edge — see the Plan card's note on this pair. */}
-      {!plain && (
+      {!plain &&
         // Pale lime in light, the agency page's Plan ground; dark keeps its
         // paper.
-        <div className="absolute -inset-px bg-[#D1E59A] [[data-theme=dark]_&]:bg-[#FBFBF5]" />
-      )}
+        (groundSrc ? (
+          <div
+            className={`absolute -inset-px overflow-hidden ${GROUND_LIFT_WELL}`}
+          >
+            <Image
+              src={groundSrc}
+              alt=""
+              fill
+              unoptimized
+              className={`object-cover ${GROUND_LIFT_IMAGE}`}
+            />
+          </div>
+        ) : (
+          <div className="absolute -inset-px bg-[#D1E59A] [[data-theme=dark]_&]:bg-[#1a1a1a]" />
+        ))}
       <Scene
         boxClass={plain ? PANEL_SCENE_PHONE.vars : RAIL_SCENE_PHONE.vars}
         boxSizeClass={plain ? PANEL_SCENE_PHONE.size : RAIL_SCENE_PHONE.size}
@@ -4337,7 +4534,7 @@ export function InvoiceCard({ plain = false }: SceneProps = {}) {
           so Haze belongs to the Build card alone there. The two themes now
           each have exactly one Haze card in the rail, just not the same one. */}
       {!plain && (
-        <div className="absolute -inset-px bg-[#7DA4FF] [[data-theme=dark]_&]:bg-[#FBFBF5]" />
+        <div className="absolute -inset-px bg-[#7DA4FF] [[data-theme=dark]_&]:bg-[#1a1a1a]" />
       )}
       {/* IT SITS WHOLE AND CENTRED. It used to start partway down and run off
           the foot under a ramp, on the argument that a document is tall and

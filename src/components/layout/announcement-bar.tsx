@@ -2,14 +2,24 @@ import Link from "next/link";
 import { ANNOUNCEMENT, MAX_ANNOUNCEMENT_WORDS } from "@/lib/announcement";
 
 // Fine noise for the band's grain, drawn once as an SVG rather than shipped as
-// an image file. Exported because the band paints no ground of its own: the
-// shell's wrapper behind it carries this, so the grain runs on unbroken into
-// the corners the page sheet turns under the band.
+// an image file. Exported because the shell's wrapper behind the band carries
+// it too, so the grain runs on unbroken into the corners the page sheet turns
+// under the band.
 export const BAND_GRAIN =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.09 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>',
   );
+
+// The band's ground: the brand palette's light blue (--band in globals.css),
+// in both themes. Its type is pinned dark to match, since in dark mode the
+// page's own foreground is light.
+export const BAND_COLOR = "var(--band)";
+
+const BAND_GROUND = {
+  backgroundImage: `url("${BAND_GRAIN}")`,
+  backgroundColor: BAND_COLOR,
+};
 
 /** Keeps an over-long announcement to the band's one line. */
 function trim(text: string): string {
@@ -25,8 +35,7 @@ function trim(text: string): string {
  *
  * The page sheet below it has its top corners turned (SHEET in root-shell.tsx),
  * so the page reads as rising out of the band rather than a strip stacked on
- * it. The band's ground is the shell's grainy --muted (BAND_GRAIN), one step off
- * the page in either theme.
+ * it. The band's ground is BAND_COLOR, grained (BAND_GRAIN).
  */
 export function AnnouncementBar() {
   if (!ANNOUNCEMENT) return null;
@@ -34,7 +43,11 @@ export function AnnouncementBar() {
   return (
     <Link
       href={ANNOUNCEMENT.href}
-      className="group relative block text-foreground"
+      // Its own ground, stacked over the sheet: the nav shrinks as the page
+      // scrolls, which lifts a hero tucked under it by the difference, and
+      // that edge would otherwise paint across the band's foot.
+      className="group relative z-[1] block text-[#101010]"
+      style={BAND_GROUND}
     >
       <div className="relative mx-auto flex h-12 max-w-[1600px] items-center justify-center gap-2 px-6 md:px-10">
         <span className="type-caption truncate leading-5">
@@ -50,7 +63,7 @@ export function AnnouncementBar() {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
-          className="shrink-0 text-foreground/55 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-foreground"
+          className="shrink-0 text-[#101010]/55 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-[#101010]"
         >
           <path d="M4 12h15" />
           <path d="m13 6 6 6-6 6" />

@@ -102,6 +102,8 @@ export interface NavItem extends NavLink {
 export interface NavGroup {
   label: string;
   items: NavItem[];
+  /** Shows the current announcement as a footer row under this group's panel. */
+  announce?: boolean;
 }
 
 export type NavEntry = NavItem | NavGroup;
@@ -136,32 +138,31 @@ export const NAV_ENTRIES: NavEntry[] = [
         label: "AI app builder",
         href: "/ai-app-builder",
         section: "Features",
-        description: "Describe the app you need and get a working one",
+        description: "Describe an app, get a working one",
       },
       {
         label: "Client portal",
         href: "/client-portal",
         section: "Features",
-        description:
-          "Messaging, billing, files and contracts, under your brand",
+        description: "Messaging, billing and files, branded",
       },
       {
         label: "For accounting firms",
         href: "/solutions/accounting-client-portal",
         section: "Use cases",
-        description: "Onboarding, document collection and year-end work",
+        description: "Onboarding, documents and tax season",
       },
       {
         label: "For marketing agencies",
         href: "/solutions/marketing-agency-client-portal",
         section: "Use cases",
-        description: "Approvals, reporting and client sign-off",
+        description: "Approvals and reporting",
       },
       {
         label: "For consulting firms",
         href: "/solutions/consulting-client-portal",
         section: "Use cases",
-        description: "Onboarding, deliverables and billing",
+        description: "Deliverables and billing",
       },
     ],
   },
@@ -170,6 +171,7 @@ export const NAV_ENTRIES: NavEntry[] = [
   { label: "Security", href: "/security" },
   {
     label: "Resources",
+    announce: true,
     // Two columns rather than one list of five: the reference product navs all
     // split theirs, and the split says what each link is before you read it —
     // the things we publish on one side, the two reference manuals on the other.
@@ -198,7 +200,7 @@ export const NAV_ENTRIES: NavEntry[] = [
         external: true,
         newTab: true,
         section: "Read",
-        description: "Ask questions and compare notes with other firms",
+        description: "Swap notes with other firms",
       },
       // External docs, but opening in the same tab (newTab omitted) — a new tab
       // read as a jarring context switch from a primary nav item.

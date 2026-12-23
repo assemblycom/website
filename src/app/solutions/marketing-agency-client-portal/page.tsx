@@ -229,13 +229,13 @@ export default function MarketingAgencyClientPortalPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={SIGNUP_URL}
-                  className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
                 >
                   Get started free
                 </a>
                 <a
                   href={DEMO_URL}
-                  className="w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5"
                 >
                   Book a demo
                 </a>
@@ -259,7 +259,7 @@ export default function MarketingAgencyClientPortalPage() {
               on the shot rather than the ground the shot sits on. */}
           {/* Dark sets the tray a step under the window, darkest at the back
               like the partner page's hero, so the window lifts off it. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0 [[data-theme=dark]_&]:bg-[var(--card)]">
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
             {/* Narrower than the tray and centred in it, running to the tray's
                 bottom edge: the grey is the ground on three sides and the
                 screen gives out on the fourth.
@@ -295,6 +295,7 @@ export default function MarketingAgencyClientPortalPage() {
 
         {/* 2. Problem. */}
         <PortalProblem
+          eyebrow="Why Assembly"
           // Picture and quote as one row, same as the accounting page.
           split
           heading="Stop scattering your deliverables across tools"
@@ -321,6 +322,7 @@ export default function MarketingAgencyClientPortalPage() {
 
         {/* 3. Ready-made apps. */}
         <PortalReadyMade
+          eyebrow="Ready-made apps"
           id="ready-made-apps"
           heading="Ready-made apps for how agencies deliver"
           body="Start with 30+ working apps, from design approvals to proposals clients sign and pay. Install one, then reshape it by describing the change."
@@ -333,7 +335,8 @@ export default function MarketingAgencyClientPortalPage() {
             paragraph rather than stepping through it, so the section is claim,
             paragraph, actions and the picture. */}
         <PortalBuild
-          heading="Retire a subscription. Build the app instead."
+          eyebrow="App builder"
+          heading="Retire a subscription and build the app instead"
           body="Describe what you want. The builder asks a few questions, shows a one-page plan, and builds after you approve. Every app knows your clients from the built-in CRM."
           // The accounting page's three-step rail, and the three steps this
           // body names in order: describe, answer and see the plan, approve.
@@ -362,6 +365,7 @@ export default function MarketingAgencyClientPortalPage() {
         {/* 5. Tailor. One picture, as in the handoff — not /client-portal's
             four cards, which are that page's own apps and its own argument. */}
         <PortalTailor
+          eyebrow="Client portal"
           heading="Every client gets their own branded view"
           body="Custom fields decide which apps each client sees — your top tier books strategy sessions, everyone gets the monthly report. Every app carries your logo and colors."
           // Heading left, lead right, the picture below: the two tiers the
@@ -376,6 +380,7 @@ export default function MarketingAgencyClientPortalPage() {
             do on the accounting page: this copy names the tools outright
             rather than handing the reader on to three destinations. */}
         <PortalStack
+          eyebrow="Integrations"
           heading="Your stack plugs in behind your brand"
           body="Embed Figma, Canva, Looker Studio, ClickUp, and Calendly so clients see them inside your client experience. Connect the rest with Zapier, Make, the API, or MCP."
           ways={[]}
@@ -387,6 +392,7 @@ export default function MarketingAgencyClientPortalPage() {
             carries the picture instead. The seal band keeps all four marks —
             unlike the accounting page, this copy claims the HIPAA BAA. */}
         <PortalTrust
+          eyebrow="Security"
           heading="Every app you build ships with guardrails"
           body="Logins, permissions, and who sees what come from the platform, so each client sees only their own data. SOC 2 Type II, with a HIPAA BAA on the Advanced plan."
           // The same four rows the accounting page opens, in this page's
@@ -412,7 +418,8 @@ export default function MarketingAgencyClientPortalPage() {
         {/* 9. Pricing. The site's priced cards, unchanged — this handoff names
             no plan set of its own, and pricing is one object across the site. */}
         <PortalPricing
-          heading="Start free. No per-client charges."
+          eyebrow="Pricing"
+          heading="Start free with no per-client charges"
           body="The free plan includes 5 active contacts and 3 apps. Your own domain starts on Professional, and badge removal on Advanced. Monthly prices shown are billed annually."
           link={{ label: "See pricing", href: "/pricing" }}
         />

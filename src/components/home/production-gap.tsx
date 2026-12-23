@@ -43,7 +43,7 @@ const REGIONS = [
     header: "Built-in CRM and client portal",
     body: "Contacts and companies live in one CRM. Clients get a branded experience on your domain to message your team, share files, sign contracts, pay, and more.",
     shortBody:
-      "Contacts and companies in one CRM. On your branded domain, clients message your team, share files, sign contracts, pay, and more.",
+      "Contacts and companies in one CRM. On your branded domain, clients message you, share files, sign, pay, and more.",
   },
   {
     id: "sidebar",
@@ -586,7 +586,14 @@ function ProductionGapExplorer({
             // size a 12px corner reads as a soft tile, and the page's other
             // large blocks are squarer than that. 8px keeps the corner from
             // being a hard miter without rounding the panel into a card.
-            "overflow-hidden rounded-xl bg-background ring-1 ring-inset ring-border [[data-theme=dark]_&]:ring-white/15 md:h-[452px]"
+            // The outline is an overlay above both columns, not a ring on
+            // this box: an inset ring paints under the visual's ground, so
+            // the visual had to redraw its own half and the two strokes met
+            // with a step at the divider.
+            // In dark the copy column stays on the page's black and the
+            // screen's side takes the panels' grey (see platform-visuals);
+            // the outline draws the whole section round both.
+            "relative overflow-hidden rounded-xl bg-background after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-border after:content-[''] [[data-theme=dark]_&]:after:ring-white/15 md:h-[452px]"
           : "md:gap-x-12"
       }`}
     >
@@ -617,8 +624,12 @@ function ProductionGapExplorer({
               onFocus={() => activate(i)}
               // No horizontal inset: with the frame gone the copy aligns to the
               // section heading above instead of sitting inside a phantom edge.
-              className={`group relative border-t border-border py-5 text-left outline-none first:border-t-0 focus-visible:bg-foreground/[0.03] [[data-theme=dark]_&]:border-white/15 ${
-                framed ? "px-5 md:px-6" : "pr-5 md:pr-8"
+              // The last step takes the column's slack (see the fixed height
+              // on the frame), so its focus fill reaches the panel's foot
+              // instead of stopping short of it. flex-col keeps its text at
+              // the top rather than centred in the taller button.
+              className={`group relative flex flex-col border-t border-border py-5 text-left outline-none first:border-t-0 focus-visible:bg-foreground/[0.03] [[data-theme=dark]_&]:border-white/15 ${
+                framed ? "px-5 md:px-6 last:flex-1" : "pr-5 md:pr-8"
               }`}
             >
               {/* The rail runs on the line BELOW the active step, filling

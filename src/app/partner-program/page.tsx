@@ -231,7 +231,7 @@ export default function PartnerProgramPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
                 <a
                   href="#apply"
-                  className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto"
+                  className="w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-4 py-3 sm:py-1.5 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
                 >
                   Apply
                 </a>
@@ -313,13 +313,13 @@ export default function PartnerProgramPage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/docs/getting-started/welcome"
-                    className="rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90"
+                    className="rounded-full border border-transparent bg-foreground px-4 py-1.5 text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
                   >
                     Docs
                   </Link>
                   <Link
                     href="/docs/api-reference/introduction"
-                    className="rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5"
+                    className="rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-1.5 text-sm text-foreground transition-colors hover:bg-foreground/[0.08] [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:hover:bg-white/5 [[data-theme=dark]_&]:bg-transparent"
                   >
                     API reference
                   </Link>
@@ -392,7 +392,7 @@ export default function PartnerProgramPage() {
                 <div className="mt-6">
                   <a
                     href={DEMO_URL}
-                    className="inline-block rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90"
+                    className="inline-block rounded-full border border-transparent bg-foreground px-4 py-1.5 text-center text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
                   >
                     {DEMO_LINK}
                   </a>

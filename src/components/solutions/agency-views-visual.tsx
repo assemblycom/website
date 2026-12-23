@@ -77,7 +77,7 @@ function SessionsPane() {
       >
         <span className="relative size-[32px] overflow-hidden rounded-full bg-[var(--mock-well-2)]">
           <Image
-            src="/images/mocks/avatar-dana.webp"
+            src="/images/mocks/avatar-marcus.webp"
             alt=""
             fill
             sizes="64px"
@@ -87,7 +87,7 @@ function SessionsPane() {
         <span
           className={`mt-3 text-[color:var(--mock-ink-soft)] ${MOCK_SECONDARY}`}
         >
-          Dana Whitfield
+          Marcus Bell
         </span>
         <span className={`mt-1.5 text-[color:var(--mock-ink)] ${MOCK_BODY}`}>
           Strategy session
@@ -190,22 +190,22 @@ const CHANNELS = [
   {
     name: "Paid social",
     share: 46,
-    tone: "color-mix(in srgb, var(--mock-ink) 85%, transparent)",
+    tone: "color-mix(in srgb, var(--channel-ink) 85%, transparent)",
   },
   {
     name: "Search",
     share: 28,
-    tone: "color-mix(in srgb, var(--mock-ink) 55%, transparent)",
+    tone: "color-mix(in srgb, var(--channel-ink) 55%, transparent)",
   },
   {
     name: "Email",
     share: 16,
-    tone: "color-mix(in srgb, var(--mock-ink) 32%, transparent)",
+    tone: "color-mix(in srgb, var(--channel-ink) 32%, transparent)",
   },
   {
     name: "Organic",
     share: 10,
-    tone: "color-mix(in srgb, var(--mock-ink) 16%, transparent)",
+    tone: "color-mix(in srgb, var(--channel-ink) 16%, transparent)",
   },
 ];
 
@@ -378,7 +378,9 @@ function ReportPane() {
             stacked bars: a share is a part of a whole, and four separate
             tracks each read as its own scale. */}
         <div
-          className={`flex flex-col rounded-[6px] border p-3 max-md:hidden ${LINE}`}
+          // The ramp's top step is mixed from a softer ink in dark: off
+          // --mock-ink it came out near white, the brightest thing in the shot.
+          className={`flex flex-col rounded-[6px] border p-3 [--channel-ink:var(--mock-ink)] max-md:hidden [[data-theme=dark]_&]:[--channel-ink:#a3a3a3] ${LINE}`}
         >
           <span className={`text-[color:var(--mock-ink)] ${MOCK_PRIMARY}`}>
             By channel
@@ -474,11 +476,13 @@ export function AgencyViewsVisual() {
           label="Which client's portal to show"
         />
       </div>
-      {/* The accounting page's tray, except in dark: there it takes the
-          darkest step, as this page's hero tray does, so the dark window
-          lifts off it instead of sitting on off-white paper. */}
-      <div className="relative h-[420px] overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-6 md:h-[470px] md:rounded-3xl md:px-6 md:pb-0 md:pt-4 [[data-theme=dark]_&]:bg-[var(--card)]">
-        <div className="hidden justify-end md:mb-3 md:flex">
+      {/* The accounting page's tray: --surface in both themes, the grey the
+          How it works panel sits on. The window keeps the accounting tray's
+          1040px measure. */}
+      <div className="relative h-[420px] overflow-hidden rounded-2xl bg-[var(--surface)] px-4 pb-0 pt-6 md:h-[470px] md:rounded-3xl md:px-6 md:pb-0 md:pt-4">
+        {/* In the tray's corner, 16px in each way (-mr-2 against the tray's
+            24px side padding), and well clear of the window below it. */}
+        <div className="hidden justify-end md:-mr-2 md:mb-8 md:flex">
           <ViewToggle
             options={names}
             view={selected}
@@ -488,10 +492,13 @@ export function AgencyViewsVisual() {
         </div>
         {/* A phone-width window on a phone, as the accounting page draws it:
             centred, 260px, the nav stepped aside so the open app has it. */}
-        <div className="h-full max-md:mx-auto max-md:w-[260px] [&>div]:max-md:rounded-t-[22px]">
+        {/* Flat on the tray: .mock-edge's dark lift read as a smudge on it. */}
+        <div className="h-full max-md:mx-auto max-md:w-[260px] [&>div]:max-md:rounded-t-[22px] [&_.mock-edge]:shadow-none! md:mx-auto md:max-w-[1040px]">
           <BrandedPortalVisual
             brand="Bloomhouse"
             brandMark={<IconBloomhouseMark className="size-[12px]" />}
+            // The hero's plum, so the firm's portal is one colour on the page.
+            brandColor="var(--bloomhouse-nav)"
             apps={[...tier.apps]}
             // A step under the shared title size, as the hero's tracker sets
             // it: 13.5px read as a page heading over a card this busy.
@@ -523,8 +530,12 @@ export function AgencyViewsVisual() {
                   ? // A light ground under the booking card, out to the pane's
                     // edges, so the white card sits ON something instead of
                     // white on white. Desktop only: on a phone the card drops
-                    // its frame and the window is the card.
-                    "flex w-full min-h-0 flex-1 flex-col md:-mx-5 md:-my-4 md:w-auto md:bg-[var(--mock-well-2)] md:px-5 md:py-4"
+                    // its frame and the window is the card. Light only: in dark
+                    // the grey pane under a near-black title bar split the
+                    // window in two, so the window stays one dark surface,
+                    // as on the accounting page, and the card's hairline
+                    // carries it.
+                    "flex w-full min-h-0 flex-1 flex-col md:-mx-5 md:-my-4 md:w-auto md:bg-[var(--mock-well-2)] md:px-5 md:py-4 md:[[data-theme=dark]_&]:bg-transparent"
                   : "w-full"
               }
             >

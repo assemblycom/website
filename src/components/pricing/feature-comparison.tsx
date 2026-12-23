@@ -256,7 +256,7 @@ function PlanCta({ i, className = "" }: { i: number; className?: string }) {
       href={cta.href}
       className={`block rounded-lg border px-3 py-2 text-center text-sm transition-colors ${
         i === RECOMMENDED_INDEX
-          ? "border-transparent bg-foreground text-background hover:opacity-90"
+          ? "border-transparent bg-foreground text-background hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
           : "border-foreground/20 text-foreground hover:bg-foreground/5"
       } ${className}`}
     >
@@ -404,7 +404,7 @@ export function FeatureComparison() {
           type="button"
           onClick={toggle}
           aria-expanded={expanded}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-muted sm:w-auto [[data-theme=dark]_&]:border-[#383838]"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-4 py-3 sm:py-1.5 text-sm text-foreground transition-colors hover:bg-muted sm:w-auto [[data-theme=dark]_&]:border-[#383838]"
         >
           {expanded ? "Hide comparison" : "Compare all features"}
           {/* The site's chevron rule (see the FAQ rows): 90° of travel, not a

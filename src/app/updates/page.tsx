@@ -77,7 +77,7 @@ export default async function UpdatesPage({
                 >
                   <time
                     dateTime={entry.date}
-                    className="block whitespace-nowrap rounded-md bg-muted px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-wide text-muted-foreground transition-colors hover:bg-border hover:text-foreground [[data-theme=dark]_&]:bg-white/[0.08]"
+                    className="block whitespace-nowrap rounded-md bg-[var(--surface-2)] px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-wide text-muted-foreground transition-colors hover:bg-[var(--surface-3)] hover:text-foreground [[data-theme=dark]_&]:bg-white/[0.08]"
                   >
                     {formatEntryDate(entry.date)}
                   </time>

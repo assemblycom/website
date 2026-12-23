@@ -876,7 +876,7 @@ export function McpVisual() {
   const motion = paused ? "[animation-play-state:paused]" : "";
 
   return (
-    <div className="relative h-full select-none overflow-hidden rounded-3xl bg-[var(--surface)] [[data-theme=dark]_&]:bg-[var(--card)]">
+    <div className="relative h-full select-none overflow-hidden rounded-3xl bg-[var(--surface)]">
       {/* The rows fade out above and below, so the card keeps its edge. */}
       <div
         aria-hidden

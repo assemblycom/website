@@ -28,6 +28,10 @@ export function BrandedLoginHeroVisual() {
     <SplitHeroPanel
       label="Which sign-in"
       blurFoot
+      // The page's own art in both themes, in place of the shared pale
+      // brand gradient.
+      background="url(/images/comparison/base44-hero-ground-dark.webp) center / cover no-repeat"
+      onDark
       views={[
         {
           label: "Your portal",

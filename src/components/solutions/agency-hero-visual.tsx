@@ -290,6 +290,7 @@ export function AgencyHeroVisual() {
     <BrandedPortalVisual
       brand="Bloomhouse"
       brandMark={<IconBloomhouseMark className="size-[12px]" />}
+      brandColor="var(--bloomhouse-nav)"
       apps={AGENCY_APPS}
       title={
         // The nav row's name, so the two agree, and a step under the shared

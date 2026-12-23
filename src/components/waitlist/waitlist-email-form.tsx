@@ -12,7 +12,7 @@ const INVALID_EMAIL_ERROR = "Enter a valid email";
 const SEND_ERROR = "Something went wrong, try again";
 
 const SUBMIT =
-  "w-full whitespace-nowrap rounded-full border border-transparent bg-foreground h-11 px-5 py-0 text-sm text-background transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto";
+  "w-full whitespace-nowrap rounded-full border border-transparent bg-foreground h-11 px-5 py-0 text-sm text-background transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900";
 
 /** The field shares the button's height and pill shape, like the page's other
     controls, rather than the site's squarer form field. */

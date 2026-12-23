@@ -13,10 +13,10 @@ import { Reveal } from "@/components/ui/reveal";
  */
 
 const PRIMARY_BUTTON =
-  "inline-block w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto";
+  "inline-block w-full whitespace-nowrap rounded-full border border-transparent bg-foreground px-4 py-3 sm:py-1.5 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900";
 
 const SECONDARY_BUTTON =
-  "inline-block w-full whitespace-nowrap rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto";
+  "inline-block w-full whitespace-nowrap rounded-full border border-foreground/20 bg-transparent px-4 py-3 sm:py-1.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto";
 
 export interface ProgramCategory {
   title: string;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { ConsultingCrmVisual } from "@/components/solutions/consulting-crm-visual";
 import { ConsultingHeroVisual } from "@/components/solutions/consulting-hero-visual";
 import { HeroDevice } from "@/components/solutions/hero-device";
@@ -19,6 +20,7 @@ import { PortalReadyMade } from "@/components/client-portal/portal-ready-made";
 import {
   IconApp,
   IconCreditCard,
+  IconFieldstoneMark,
   IconPen,
 } from "@/components/home/mock-icons";
 import {
@@ -84,15 +86,17 @@ const GROUNDS =
   "[--ground-plan:url(/images/solutions/consulting-plan-ground.webp)] [--ground-build:url(/images/solutions/consulting-build-ground.webp)] " +
   "[[data-theme=dark]_&]:[--ground-plan:url(/images/solutions/consulting-plan-ground-dark.webp)] [[data-theme=dark]_&]:[--ground-build:url(/images/solutions/consulting-build-ground-dark.webp)]";
 
-const PLAN_GROUND =
-  "var(--ground-plan) center / cover no-repeat";
+const PLAN_GROUND = "var(--ground-plan) center / cover no-repeat";
 /** Section 5's Describe card: its own photograph in place of the shared phone shot. */
 const DESCRIBE_PHOTO = "/images/solutions/consulting-describe-tee.webp";
-const BUILD_GROUND =
-  "var(--ground-build) center / cover no-repeat";
-/** A quiet plum-grey: a hint of the teal's complement, held close to neutral
- *  so it sets the ground off without a strong colour of its own. */
-const BUILD_SIDEBAR = "bg-[#36303B] text-white";
+const BUILD_GROUND = "var(--ground-build) center / cover no-repeat";
+// The hero sidebar's stone and the firm's own name and mark, so the app it
+// builds lands in the same Fieldstone portal the hero shows.
+const BUILD_SIDEBAR = "bg-[#3D3530] text-white";
+const BUILD_BRAND = {
+  name: "Fieldstone",
+  mark: <IconFieldstoneMark className="w-[8px]" />,
+};
 
 /** Section 8. The brief's five, each named for the job it does in a portal. */
 const CONSULTING_APPS = [
@@ -247,13 +251,13 @@ export default function ConsultingClientPortalPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={SIGNUP_URL}
-                  className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
                 >
                   Get started free
                 </a>
                 <a
                   href={DEMO_URL}
-                  className="w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5"
                 >
                   Book a demo
                 </a>
@@ -263,7 +267,7 @@ export default function ConsultingClientPortalPage() {
 
           {/* V1 — Fieldstone's branded client experience, onboarding open; the same tray the
               marketing-agency and accounting heroes run. */}
-          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0 [[data-theme=dark]_&]:bg-[var(--card)]">
+          <div className="mt-12 overflow-hidden rounded-3xl bg-[var(--surface)] p-6 pb-0 md:mt-16 md:p-12 md:pb-0">
             <HeroDevice>
               <div className="contents font-ui">
                 <ConsultingHeroVisual />
@@ -285,13 +289,14 @@ export default function ConsultingClientPortalPage() {
           <Reveal>
             <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
               <div>
+                <Eyebrow>Why Assembly</Eyebrow>
                 <h2 className="type-h2 max-w-xl md:text-balance">
                   Stop running clients across five tools
                 </h2>
                 <p className="mt-5 max-w-md text-muted-foreground">
-                  Files in a shared drive, decisions in email, updates in
-                  Slack, invoices somewhere else. Busy clients won&apos;t log
-                  in to five tools, so they email you instead.
+                  Files in a shared drive, decisions in email, updates in Slack,
+                  invoices somewhere else. Busy clients won&apos;t log in to
+                  five tools, so they email you instead.
                 </p>
               </div>
               <ConsultingToolLogos />
@@ -303,6 +308,7 @@ export default function ConsultingClientPortalPage() {
         {/* 4. One place per client (V4 held). Split header, picture below. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
+            <Eyebrow>Client portal</Eyebrow>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
               <div>
                 <h2 className="type-h2 max-w-2xl text-balance">
@@ -320,7 +326,7 @@ export default function ConsultingClientPortalPage() {
             </div>
             <div className="mt-12 md:mt-14">
               {/* V4. Fieldstone's own sign-in, in the same frame as V6. */}
-              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12 [[data-theme=dark]_&]:bg-[var(--card)]">
+              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
                 <div className="mx-auto h-[300px] max-w-[1040px] font-ui md:h-[400px]">
                   <ConsultingSignInVisual />
                 </div>
@@ -333,6 +339,7 @@ export default function ConsultingClientPortalPage() {
         {/* 5. Build. Three steps. The shared cards run in neutral branding;
             the consulting frames (V5) are the restyle. */}
         <PortalBuild
+          eyebrow="App builder"
           heading="Build what makes your firm unique"
           body="Describe the tool your practice needs and approve the plan. It shows up in your branded client experience."
           steps={BUILD_STEPS.map((step, i) => ({
@@ -355,6 +362,7 @@ export default function ConsultingClientPortalPage() {
                     <PlanCard
                       key="p"
                       background={PLAN_GROUND}
+                      darkBackground
                       scene={
                         <QuestionWindow
                           question="Who should see each project?"
@@ -376,6 +384,7 @@ export default function ConsultingClientPortalPage() {
                       key="b"
                       background={BUILD_GROUND}
                       sidebar={BUILD_SIDEBAR}
+                      brand={BUILD_BRAND}
                       footBlur={false}
                       soften
                     />,
@@ -398,6 +407,7 @@ export default function ConsultingClientPortalPage() {
             people, each seeing their own slice. */}
         <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
+            <Eyebrow>CRM</Eyebrow>
             <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
               <h2 className="type-h2 max-w-2xl text-balance">
                 A CRM for consultants, built around companies
@@ -411,7 +421,7 @@ export default function ConsultingClientPortalPage() {
             <div className="mt-12 md:mt-14">
               {/* V6. Fieldstone's CRM, in the hero's frame: a grey tray with
                   the window running off its foot. */}
-              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12 [[data-theme=dark]_&]:bg-[var(--card)]">
+              <div className="overflow-hidden rounded-3xl bg-[var(--surface)] px-6 pt-6 md:px-12 md:pt-12">
                 <div className="mx-auto h-[300px] max-w-[1040px] font-ui md:h-[400px]">
                   <ConsultingCrmVisual />
                 </div>
@@ -425,18 +435,26 @@ export default function ConsultingClientPortalPage() {
             section's own hairlines, each with a small icon tile. */}
         <section className="mx-auto max-w-[1200px]">
           <Reveal>
-            <div className="grid gap-6 px-6 py-16 md:grid-cols-2 md:items-start md:gap-12 md:px-10 md:pb-16 md:pt-24">
-              <h2 className="type-h2 max-w-2xl text-balance">
-                Sell, sign and get paid in one place
-              </h2>
-              <p className="max-w-xl text-muted-foreground md:mt-2">
-                Bill retainers, send statements of work, and sell packaged
-                services from the portal your clients already use.
-              </p>
+            {/* Eyebrow above the row, as the homepage does, so the heading
+                and the body start on the same line. */}
+            <div className="px-6 py-16 md:px-10 md:pb-16 md:pt-24">
+              <Eyebrow>Payments</Eyebrow>
+              <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-12">
+                <h2 className="type-h2 max-w-2xl text-balance">
+                  Sell, sign and get paid in one place
+                </h2>
+                <p className="max-w-xl text-muted-foreground md:mt-2">
+                  Bill retainers, send statements of work, and sell packaged
+                  services from the portal your clients already use.
+                </p>
+              </div>
             </div>
             <div className="grid divide-y divide-[#eeeff1] border-t border-[#eeeff1] md:grid-cols-3 md:divide-x md:divide-y-0 [[data-theme=dark]_&]:divide-[#262626] [[data-theme=dark]_&]:border-[#262626]">
               {SELL_BILL_CARDS.map(({ icon: Icon, iconSize, title, body }) => (
-                <div key={title} className="flex flex-col px-6 py-10 md:px-10 md:py-12">
+                <div
+                  key={title}
+                  className="flex flex-col px-6 py-10 md:px-10 md:py-12"
+                >
                   <span className="flex size-10 items-center justify-center rounded-[10px] border border-[#eeeff1] bg-[var(--surface)] text-muted-foreground [[data-theme=dark]_&]:border-[#262626] [[data-theme=dark]_&]:bg-[#141414]">
                     <Icon className={iconSize} />
                   </span>
@@ -453,6 +471,7 @@ export default function ConsultingClientPortalPage() {
 
         {/* 8. Templates. */}
         <PortalReadyMade
+          eyebrow="Ready-made apps"
           heading={<>Ready-made apps for how consultants deliver</>}
           body="Start with 30+ apps and templates. Install one, then reshape it by describing the change."
           picks={CONSULTING_APPS}

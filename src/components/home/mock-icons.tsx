@@ -36,7 +36,12 @@ export function IconBrandMark({ className }: IconProps) {
 /** Assembly's own mark, in the text colour. */
 export function IconAssemblyMark({ className }: IconProps) {
   return (
-    <svg viewBox="22 22 170 170" fill="currentColor" className={className} aria-hidden>
+    <svg
+      viewBox="22 22 170 170"
+      fill="currentColor"
+      className={className}
+      aria-hidden
+    >
       <path d="M191.339 144.473V172.909C191.339 182.964 183.166 191.121 173.084 191.121H27.8735C23.4026 191.121 21.1615 185.726 24.3237 182.572L58.3615 148.629C61.0294 145.968 64.6523 144.473 68.4267 144.473H191.35H191.339Z" />
       <path d="M191.341 80.2397V108.67C191.341 118.726 183.168 126.882 173.081 126.882H80.1621L122.765 84.3965C125.433 81.7355 129.051 80.2397 132.825 80.2397H191.346H191.341Z" />
       <path d="M191.341 28.0889V44.4413C191.341 54.497 183.169 62.6536 173.081 62.6536H144.564L182.77 24.5484C185.932 21.3944 191.341 23.6296 191.341 28.0889Z" />
@@ -250,6 +255,17 @@ export function IconAreaChart({ className }: IconProps) {
   );
 }
 
+// A stroked line chart for rows set beside the other line glyphs, where the
+// filled IconAreaChart read as a solid blob.
+export function IconLineChart({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} {...STROKE}>
+      <path d="M2.5 2.5v11h11" />
+      <path d="m5 10.5 2.5-3 2 1.75 3.5-4.75" />
+    </svg>
+  );
+}
+
 export function IconClock({ className }: IconProps) {
   return (
     <svg viewBox="0 0 16 16" className={className} {...STROKE}>
@@ -276,11 +292,14 @@ export function IconLock({ className }: IconProps) {
   );
 }
 
+/** The product's own magnifying glass (filled), as the design system draws it. */
 export function IconSearch({ className }: IconProps) {
   return (
-    <svg viewBox="0 0 16 16" className={className} {...STROKE}>
-      <circle cx="7" cy="7" r="4.25" />
-      <path d="m10.5 10.5 3 3" />
+    <svg viewBox="0 0 20 20" fill="none" className={className}>
+      <path
+        fill="currentColor"
+        d="M14.375 8.125C14.375 6.4674 13.7165 4.87769 12.5444 3.70558C11.3723 2.53348 9.7826 1.875 8.125 1.875C6.4674 1.875 4.87769 2.53348 3.70558 3.70558C2.53348 4.87769 1.875 6.4674 1.875 8.125C1.875 9.7826 2.53348 11.3723 3.70558 12.5444C4.87769 13.7165 6.4674 14.375 8.125 14.375C9.7826 14.375 11.3723 13.7165 12.5444 12.5444C13.7165 11.3723 14.375 9.7826 14.375 8.125ZM13.168 14.4961C11.7852 15.5938 10.0312 16.25 8.125 16.25C3.63672 16.25 0 12.6133 0 8.125C0 3.63672 3.63672 0 8.125 0C12.6133 0 16.25 3.63672 16.25 8.125C16.25 10.0312 15.5938 11.7852 14.4961 13.168L19.7266 18.3984C20.0938 18.7656 20.0938 19.3594 19.7266 19.7227C19.3594 20.0859 18.7656 20.0898 18.4023 19.7227L13.168 14.4961Z"
+      />
     </svg>
   );
 }
@@ -857,7 +876,12 @@ export function IconBloomhouseMark({ className }: IconProps) {
 // is left out; currentColor so the tile sets the ink.
 export function IconFieldstoneMark({ className }: IconProps) {
   return (
-    <svg viewBox="0 0 408 300" fill="currentColor" className={className} aria-hidden>
+    <svg
+      viewBox="0 0 408 300"
+      fill="currentColor"
+      className={className}
+      aria-hidden
+    >
       <path d="M407.034 103.437L225.677 217.294L407.034 217.294V299.109H0L0 217.294H182.524L0 103.437L0 4.67517L201.768 138.401L407.034 3.05176e-05V103.437Z" />
     </svg>
   );

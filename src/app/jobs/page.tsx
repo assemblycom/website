@@ -48,7 +48,7 @@ function shortDate(date: string) {
 // these side by side with a gap and no separator between them.
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [word-spacing:-1.5px] [[data-theme=dark]_&]:bg-white/[0.08]">
+    <span className="inline-flex items-center rounded-md bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [word-spacing:-1.5px] [[data-theme=dark]_&]:bg-white/[0.08]">
       {children}
     </span>
   );

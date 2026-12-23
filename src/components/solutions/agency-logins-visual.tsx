@@ -1,7 +1,7 @@
 import {
-  IconAreaChart,
   IconChecks,
   IconFolder,
+  IconLineChart,
 } from "@/components/home/mock-icons";
 import {
   LoginsVisual,
@@ -36,7 +36,7 @@ const TOOLS: LoginTool[] = [
   {
     name: "Keyword.com",
     host: "app.keyword.com",
-    icon: <IconAreaChart className="size-[16px]" />,
+    icon: <IconLineChart className="size-[16px]" />,
   },
 ];
 

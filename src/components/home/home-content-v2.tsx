@@ -1,4 +1,8 @@
-import { PhoneShell } from "@/components/home/phone-shell";
+import {
+  PHONE_SCREEN_FIT,
+  PhoneAppBar,
+  PhoneShell,
+} from "@/components/home/phone-shell";
 import type { ReactNode } from "react";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { HomeFAQ } from "@/components/home/faq";
@@ -21,11 +25,21 @@ import {
   DescribeCard,
   PlanCard,
   BuildCard,
-  IterateCard,
   TRACKER_PLAN_DOC,
 } from "@/components/client-portal/portal-build-cards";
 import { UnifiedPlatform } from "@/components/home/v2/platform-visuals";
 import { IterateScreen, PlanScreen } from "@/components/home/v2/plan-screen";
+
+// The one grey the homepage's product panels sit on: the brand's off-black
+// ramp (#101010 at 80/60/40/20%) extended down to 5% on white, the same tone
+// as the open step's tab, so the panel reads as a light tint of the page; 10%
+// (#E7E7E7) still read as a dark slab.
+const PANEL_GREY = "bg-[#f3f3f3]";
+// /ai-app-builder's How it works panel: --surface with, in dark, the same
+// lift at the head (.surface-ground's ramp), so the two pages' step panels are
+// one object.
+const STEP_GROUND =
+  "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[linear-gradient(to_bottom,var(--surface-lit-ground)_0%,var(--surface)_55%)]";
 
 /**
  * ROUND 4 — the homepage as the improvement brief asks for it.
@@ -67,6 +81,7 @@ import { IterateScreen, PlanScreen } from "@/components/home/v2/plan-screen";
  * Exported so a page composing its own hero can put the same band under it,
  * with the same reveal, rather than restating the pairing.
  */
+
 export function HomeProofBand({
   rails = false,
   headroom = false,
@@ -128,7 +143,7 @@ export function HomeContentV2({
           which are an OVERLAY at z-30 that the content had to be lifted
           against; this grid is behind everything by construction. */}
       <div className="relative isolate bg-background">
-        <BuilderGridRails fadeTop={!heroRails} />
+        <BuilderGridRails fadeTop={!heroRails} soft />
 
         {/* Only where the page asks for it: V2 and V3 close their hero on
             the logo band, and a rule marks where the band ends and the
@@ -154,7 +169,7 @@ export function HomeContentV2({
 
         <GridDivider lineClass={BUILDER_GRID_LINE} />
 
-        <Reveal variant="fade">
+        <Reveal variant="fade" className="steps-flat">
           {/* Shorter on a phone than the shipped 420: V2 opens on a tall
               hero with its own tile, so a half-screen visual here made the
               page read as two full-height panels in a row. */}
@@ -167,32 +182,34 @@ export function HomeContentV2({
             // with its own product shot, and a second panel advancing by
             // itself a screen below it competes with it.
             manual
-            // Same corner as the platform panel above it.
-            frameRadiusClass="rounded-xl"
+            // /ai-app-builder's step control above the panel, not a strip in it.
+            segmented
+            // /ai-app-builder's step panel: its corner, no outline, and the
+            // screens' softer shadow (.how-it-works-panel).
+            frameRadiusClass="rounded-3xl"
+            frameSurfaceClass="how-it-works-panel bg-[var(--surface)]"
             // 460 on desktop, not the shipped 560: the platform panel above
             // draws its photograph about 450 tall and /ai-app-builder's step
             // stage is 400, so at 560 this one read as the odd one out.
             visualHeightClass="h-[320px] sm:h-[400px] md:h-[460px]"
-            // The site's own photography, one per step, standing in while the
-            // step screens are redone. Named for what they are of: the phone
-            // in hand for describing, the laptop for the plan, two people
-            // reviewing a screen for publish.
+            // Abstract glowing-line art, one piece per step, so the four read as
+            // one set and the screen on each stays the subject.
             stepImages={{
               describe: {
-                src: "/images/mocks/describe-phone.webp",
-                alt: "Someone holding a phone on a sofa",
+                src: "/images/mocks/describe-lines.webp",
+                alt: "Glowing blue lines on a dark ground",
               },
               plan: {
-                src: "/images/mocks/describe-laptop.webp",
-                alt: "Someone reading at a laptop in afternoon light",
+                src: "/images/mocks/plan-lines.webp",
+                alt: "Glowing teal lines on a dark ground",
               },
               build: {
-                src: "/images/mocks/public-store-bg.jpg",
-                alt: "Two people reviewing a screen together",
+                src: "/images/mocks/publish-lines.webp",
+                alt: "Glowing violet lines on a dark ground",
               },
               iterate: {
-                src: "/images/mocks/describe-sneakers.webp",
-                alt: "Someone talking in a sunlit sitting room",
+                src: "/images/mocks/iterate-lines.webp",
+                alt: "Glowing blue lines on a dark ground",
               },
             }}
             // The product pages' own step scenes, laid over the photographs:
@@ -205,28 +222,23 @@ export function HomeContentV2({
             // session — what you typed, what came back, what got built — so
             // the prompt, the plan document and the published app all have to
             // name the same thing. /ai-app-builder keeps the calendar.
-            // THE PLAN STEP SITS ON A GRADIENT, not on its photograph. Its
-            // screen is a DOCUMENT — a white page — and a white page on a
-            // photograph is still a white page, with the picture behind it
-            // doing no work. The ramp is the builder's own lime-to-blue, read
-            // top to bottom, so the one step that is about what the AI came
-            // back with wears the AI's colours. The other three keep their
-            // pictures: each of those is a screen, and a screen on a desk is
-            // a thing someone is doing.
-            // THE PUBLISHED APP'S PHOTOGRAPH IS SOFTENED. That step lays a
-            // whole portal screen over its picture — a sidebar, a list and
-            // three progress bars against two people at a desk — and the two
-            // competed, both in focus. The others put one object on a shot
-            // that is still the picture.
-            blurSteps={["describe", "build", "iterate"]}
-            stepGrounds={{
-              plan: "bg-[linear-gradient(to_bottom,#c3cae7_0%,#bcc6e6_35%,#c6d6bd_65%,#d4e79f_85%,#dcee92_100%)]",
-            }}
+            // Every step's ground is softened and grained, so the screen laid
+            // on it stays the thing in focus.
+            blurSteps={["describe", "plan", "build", "iterate"]}
+            // One flat grey over the line art in both themes: the streaks
+            // read harsh under the screens (see STEP_GROUND).
+            stepGrounds={Object.fromEntries(
+              ["describe", "plan", "build", "iterate"].map((id) => [
+                id,
+                STEP_GROUND,
+              ]),
+            )}
             stepUi={{
               // CENTRED. The composer carries `sm:mt-[66px] sm:mb-auto`, which
               // is the arithmetic that drops it clear of the "Describe" heading
               // on /ai-app-builder's panel. There is no heading over it here,
               // so that offset just sat it high in the picture.
+              // No ring, as /ai-app-builder's composer.
               describe: (
                 // 620 WIDE FROM sm, WHICH IS THE SCENE'S OWN DESIGN WIDTH.
                 // MockFit scales a scene to the frame it is given, and this
@@ -240,13 +252,17 @@ export function HomeContentV2({
                 // ZOOMED 1.2 FROM md: with the panel at 460 the scene is held
                 // by its height, so a wider frame did not enlarge it; the
                 // composer read small on a desktop-wide photograph.
-                <div className="absolute inset-y-0 left-0 right-0 [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-w:335px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:246px]! max-sm:[&_.template-mock-fit>div]:h-[246px]! max-sm:[&_.template-mock-fit>div]:w-[335px]!">
+                // ON A PHONE, AT 0.78: the composer is drawn at 16px, and
+                // fitted to the panel it printed at 16 beside phones at 12.5.
+                // Held at 12.5/16 and as wide as the panel at that scale.
+                <div className="absolute inset-y-0 left-0 right-0 [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-scale:0.78]! max-sm:[&_.template-mock-fit>div]:h-[216px]! max-sm:[&_.template-mock-fit>div]:w-[calc((100cqw-24px)/0.78)]!">
                   {/* The short prompt on a phone, where the long one wrapped; the
                       full sentence from sm. `contents`, so the scene still measures
                       against this frame. */}
                   <div className="contents sm:hidden">
                     <DescribeCard
                       plain
+                      ring={false}
                       typing
                       prompt="Add a project tracker for each client."
                     />
@@ -254,6 +270,7 @@ export function HomeContentV2({
                   <div className="hidden sm:contents">
                     <DescribeCard
                       plain
+                      ring={false}
                       typing
                       prompt="Add a project tracker each client sees for their own projects."
                     />
@@ -300,14 +317,35 @@ export function HomeContentV2({
                 // design height and hung off the bottom, it is cut by the
                 // panel again.
                 <>
-                  {/* The phone frame takes the scene's own 309:280 rather than a
-                      fixed top. With a fixed top its shape changed with the
-                      phone's width, MockFit centred the card in the slack, and
-                      a band of gradient showed under it. Capped at 331 wide
-                      (300 tall) so on a wide phone or narrow window the
-                      frame can't outgrow the 320px panel and lose its top. */}
-                  <div className="absolute sm:hidden inset-x-3 -bottom-4 mx-auto aspect-[309/280] max-w-[331px] max-sm:[&_.template-mock-fit]:[--template-mock-w:309px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:280px]! max-sm:[&_.template-mock-fit>div]:h-[280px]! max-sm:[&_.template-mock-fit>div]:w-[309px]! [&_.mock-edge]:rounded-t-[14px]! max-sm:[&_.template-mock-fit>div]:px-2! max-sm:[&_.template-mock-fit>div]:pt-3! max-sm:[&_.mock-edge]:mx-0! sm:left-1/2 sm:right-auto sm:top-auto sm:h-[400px] sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 sm:bottom-0 sm:aspect-auto md:h-[460px] md:-bottom-10">
-                    <PlanCard plain tall doc={TRACKER_PLAN_DOC} />
+                  {/* ON A PHONE, IN THE PHONE: the plan document on the
+                      same handset as Publish, so the phone steps read as one
+                      app. A FIXED SCALE, not a fit: fitted to the screen,
+                      the text grew with the phone (12.5px at a 375 viewport,
+                      13.4 from 390) while the bar above it did not. At 1:1
+                      the body is 12.5 at every width and the document simply
+                      reflows to the screen, hung from its top. */}
+                  <div className="absolute inset-x-0 top-0 flex justify-center px-2 pt-4 sm:hidden">
+                    <div className="w-full max-w-[290px]">
+                      <PhoneShell
+                        melt={false}
+                        squareFoot
+                        device
+                        screenBg="bg-[var(--mock-window)]"
+                      >
+                        {/* The app's own bar, as Publish and the CRM tab draw
+                            it, with the app marked a draft: this is the plan
+                            before anything is built. */}
+                        <PhoneAppBar title="Project tracker" tag="Draft" />
+                        <div className="relative min-h-0 flex-1 pt-3 [&_.mock-edge]:rounded-none! [&_.mock-edge]:border-0! [&_.mock-edge]:shadow-none! [&_.template-mock-fit]:[--template-mock-scale:1]! [&_.template-mock-fit>div]:top-0! [&_.template-mock-fit>div]:origin-top! [&_.template-mock-fit>div]:[translate:-50%_0]! [&_.template-mock-fit>div]:h-[340px]! [&_.template-mock-fit>div]:w-full! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:mx-0! [&_.template-mock-fit_.mock-edge]:w-full!">
+                          <PlanCard
+                            plain
+                            tall
+                            noApprove
+                            doc={TRACKER_PLAN_DOC}
+                          />
+                        </div>
+                      </PhoneShell>
+                    </div>
                   </div>
                   {/* From sm, the builder's own plan view filling the panel:
                       the thread, the requirements card, and the composer with
@@ -338,24 +376,32 @@ export function HomeContentV2({
                       (scale 1) instead of a 360px box shrunk to 0.7. Anchored
                       48px under the panel's floor so the crop always lands on
                       the screen, with a solid bezel over the photograph. */}
-                  <div className="absolute inset-x-0 -bottom-12 top-0 flex items-end justify-center px-8 sm:hidden">
-                    <div className="w-full max-w-[260px]">
+                  <div className="absolute inset-x-0 top-0 flex justify-center px-2 pt-4 sm:hidden">
+                    {/* The CRM tab's handset (see platform-visuals): solid,
+                        set from the top, run off the panel's foot. */}
+                    <div className="w-full max-w-[290px]">
                       <PhoneShell
                         melt={false}
-                        sideButtons={false}
                         squareFoot
+                        device
                         screenBg="bg-[var(--mock-window)]"
-                        bezelBg="bg-[#f5f5f5] [[data-theme=dark]_&]:bg-[#191919]"
-                        outline={false}
                       >
-                        <div className="relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 [&_.template-mock-fit]:[--template-mock-w:244px]! [&_.template-mock-fit]:[--template-mock-h:270px]! [&_.template-mock-fit>div]:h-[270px]! [&_.template-mock-fit>div]:w-[244px]! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:w-full!">
+                        {/* A FIXED 12.5/11.5 SCALE (see Plan): the board is
+                            drawn at the mock scale's 11.5 and lands at 12.5,
+                            Plan's size, at every phone width, its bar at
+                            Plan's 39px from the screen's top. Width is the
+                            screen's at that scale, so the rules still run
+                            edge to edge; the foot is cropped by the panel. */}
+                        <div
+                          className={`relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 ${PHONE_SCREEN_FIT} [&_.template-mock-fit_.mock-edge]:w-full!`}
+                        >
                           <BuildCard plain tracker tall closedRight menuBar />
                         </div>
                       </PhoneShell>
                     </div>
                   </div>
-                  <div className="absolute hidden sm:block sm:inset-x-0 sm:aspect-auto sm:-bottom-6 sm:top-0 md:-bottom-36">
-                    <BuildCard plain tracker tall closedRight titleBar />
+                  <div className="mock-edge-strong absolute hidden sm:block sm:inset-x-0 sm:aspect-auto sm:-bottom-6 sm:top-0 sm:-translate-y-8 md:-bottom-36">
+                    <BuildCard plain tracker tall closedRight />
                   </div>
                 </>
               ),
@@ -367,15 +413,15 @@ export function HomeContentV2({
                 // the whole panel it was drawn at 1.5, which put a 13.5px
                 // message at 19 — larger than the section's own body copy, on
                 // the one step whose subject is a chat window.
-                <>
-                  <div className="absolute inset-y-0 left-0 right-0 sm:hidden">
-                    <IterateCard reply />
-                  </div>
-                  {/* From sm, the chat inside the builder window, as Plan. */}
-                  <div className="absolute left-1/2 top-0 hidden w-[760px] max-w-full -translate-x-1/2 sm:-bottom-6 sm:block md:-bottom-10">
-                    <IterateScreen />
-                  </div>
-                </>
+                // The builder window on phones too, inset and with a tighter
+                // gutter: white chat bubbles on the artwork were the one step
+                // on a phone that wasn't a dark screen.
+                // ON A PHONE, NO COMPOSER: the window takes the height of the
+                // exchange and sits centred in the panel as a whole card,
+                // rounded at the foot too, rather than cropped by the floor.
+                <div className="absolute inset-0 flex items-center [&>div]:px-4 sm:block sm:inset-x-auto sm:left-1/2 sm:top-0 sm:w-[760px] sm:max-w-full sm:-translate-x-1/2 sm:-bottom-6 sm:[&>div]:px-8 md:-bottom-10">
+                  <IterateScreen />
+                </div>
               ),
             }}
           />
@@ -401,11 +447,15 @@ export function HomeContentV2({
             keeps the grid present and takes it out of focus, so it reads as
             the surface the list sits on rather than as lines over the text.
             Now a fade rather than a blur, in both themes: the page ground at
-            70% over the rails, so they recede behind the list. */}
-        <div className="relative">
+            40% over the rails, so they recede behind the list but still read
+            as the same grid as the sections around it. */}
+        {/* A shorter foot than the stack's own: with Security's top padding
+            on the other side of the rule, the full 96px left the widest gap
+            on the page (about 225px, against about 170 elsewhere). */}
+        <div className="relative md:[&_#whole-stack]:pb-12">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-background/70"
+            className="pointer-events-none absolute inset-0 bg-background/40"
           />
           <div className="relative">
             <Reveal variant="fade">
@@ -415,8 +465,10 @@ export function HomeContentV2({
                   second time, and the weaker of the two. */}
               <WholeStack
                 omit={["Security"]}
-                // The Plan step's lavender-to-lime ramp, not the flat blue.
-                fieldClass="bg-[linear-gradient(to_bottom,#c3cae7_0%,#bcc6e6_35%,#c6d6bd_65%,#d4e79f_85%,#dcee92_100%)]"
+                // The same grey as the four-steps panel below. Dark takes
+                // the raised-surface grey, one quiet step off the drawer so
+                // the darker mocks still stand off it.
+                fieldClass={`${PANEL_GREY} [[data-theme=dark]_&]:bg-[#262626]`}
               />
             </Reveal>
           </div>
@@ -452,6 +504,7 @@ export function HomeContentV2({
           heading="Client data your clients can trust you with"
           body="Your apps inherit the platform's security rather than reinventing it. SOC 2 Type II certified, with HIPAA, GDPR and CCPA support."
           link={{ label: "How Assembly keeps data safe", href: "/security" }}
+          linkPrimary
           // NO ROWS TO OPEN. The four claims are drawn with the FAQ's own
           // accordion, which is exactly what made this stretch of the page
           // read as three identical lists in a row. The seals say the same
@@ -531,7 +584,12 @@ export function HomeContentV2({
             of the page that is plain reading. An opaque ground interrupts
             them, and the halo fades them out either side of it instead of
             cutting all six on one scanline. */}
-        <div className={`relative bg-background ${BUILDER_RAIL_HALO_WIDE}`}>
+        {/* md:pt-12: the security band above has no foot of its own, so
+            without it the FAQ opened about 50px closer than any other
+            section does to the one before it. */}
+        <div
+          className={`relative bg-background md:pt-12 ${BUILDER_RAIL_HALO_WIDE}`}
+        >
           {/* THE MEASURE'S OWN SIDES, redrawn. The ground above is what stops
               six rails running down through the questions, but it takes the
               OUTER two with them — and those are the ones holding the block
@@ -560,9 +618,10 @@ export function HomeContentV2({
             />
           </div>
           <Reveal variant="fade">
-            {/* -mx-3 so the questions start on the measure, level with the
-                heading and with the ruled list in the section above. */}
-            <HomeFAQ listClassName="-mx-3" />
+            {/* -ml-3 so the questions start on the measure, level with the
+                heading and with the ruled list in the section above. Left
+                only: the right edge stays on the page margin. */}
+            <HomeFAQ listClassName="-ml-3" />
           </Reveal>
         </div>
 

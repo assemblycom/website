@@ -1,5 +1,6 @@
 import { CardRail, RailCard } from "@/components/ui/card-rail";
 import { Reveal } from "@/components/ui/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import {
   BuildCard,
   InvoiceCard,
@@ -43,6 +44,11 @@ import {
  * scroll-driven sequence cannot be checked there, where a reader-driven rail
  * has nothing the pane cannot show.
  */
+// The firm's navy from this page's hero (client-portal/page.tsx), so the
+// portal reads as the same firm's further down. Light keeps the shared slab.
+const JOURNEY_SIDEBAR =
+  "bg-[var(--mock-brand-slab)] text-white [[data-theme=dark]_&]:bg-[color-mix(in_oklab,var(--mock-accent-bg)_14%,#121212)]";
+
 const STAGES: {
   name: string;
   body: string;
@@ -56,12 +62,19 @@ const STAGES: {
   {
     name: "Collaborate",
     body: "Clients review work, leave feedback, and sign off round by round, with files in one place.",
-    visual: <ReviewCard />,
+    visual: (
+      <ReviewCard groundSrc="/images/mocks/grounds/collaborate-green.webp" />
+    ),
   },
   {
     name: "Track",
     body: "Every client sees status, milestones, and key dates on their engagement without asking.",
-    visual: <BuildCard />,
+    visual: (
+      <BuildCard
+        groundSrc="/images/mocks/grounds/track-blue.webp"
+        sidebar={JOURNEY_SIDEBAR}
+      />
+    ),
   },
   {
     name: "Transact",
@@ -78,12 +91,15 @@ const STAGES: {
 export function PortalJourney({
   id,
   heading = "Give your clients a unified experience",
+  eyebrow,
   body = "Onboarding, collaboration, and ongoing support: nothing in the whole client journey falls through the cracks.",
   stages = STAGES,
   railLabel = "The client journey",
 }: {
   /** An anchor, for a section above that jumps here. */
   id?: string;
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   body?: string;
   stages?: typeof STAGES;
@@ -102,8 +118,11 @@ export function PortalJourney({
             It stacks below lg, where there is no second column for the lead
             to stand in — and stacked it is the plain heading-then-lead this
             was before. */}
+        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-x-16">
-          <h2 className="type-h2 text-balance">{heading}</h2>
+          {/* Capped so it balances onto two lines beside the lead rather than
+              running one long line into it. */}
+          <h2 className="type-h2 text-balance lg:max-w-[20ch]">{heading}</h2>
           <p className="text-pretty text-muted-foreground lg:pt-2">{body}</p>
         </div>
 

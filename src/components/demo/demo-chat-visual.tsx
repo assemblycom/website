@@ -79,7 +79,11 @@ export function DemoChatVisual({ className = "" }: { className?: string }) {
       ref={ref}
       // aria-hidden: decorative. The page's copy already says what it shows.
       aria-hidden
-      className={`relative overflow-hidden rounded-2xl bg-[#7da4ff] [container-type:size] ${className}`}
+      // The off-white the customer portraits sit on (#F0F1EB), so the panel
+      // reads as a quiet ground for the chat rather than a block of colour.
+      // On a ground this pale the white pieces need hairlines and soft
+      // shadows to keep their edges; the glass alone vanished into it.
+      className={`relative overflow-hidden rounded-2xl bg-[#f0f1eb] [container-type:size] ${className}`}
     >
       <div
         style={{
@@ -91,7 +95,7 @@ export function DemoChatVisual({ className = "" }: { className?: string }) {
           translate: "-50% -50%",
           scale: `var(--demo-chat-scale, ${CSS_FIT_SCALE})`,
         }}
-        className="absolute left-1/2 top-1/2 flex flex-col items-end rounded-[40px] border border-white bg-white/40 px-[31px] py-[34.5px] backdrop-blur-[15.7px]"
+        className="absolute left-1/2 top-1/2 flex flex-col items-end rounded-[40px] border border-black/[0.06] bg-white/60 px-[31px] py-[34.5px] shadow-[0_24px_60px_-24px_rgba(16,16,16,0.14)] backdrop-blur-[15.7px]"
       >
         {/* Client message — square corner on the side the avatar sits. */}
         <div className="flex w-full items-start gap-[11px]">
@@ -132,7 +136,7 @@ export function DemoChatVisual({ className = "" }: { className?: string }) {
           {/* Laid out in flow rather than at the design's absolute offsets: the
               gap under "Got it!" is a margin, so it holds at the real line box
               instead of closing up the way trimmed Figma text implies. */}
-          <div className="relative flex w-[527px] shrink-0 flex-col rounded-[34px] rounded-bl-none bg-white px-[34px] pb-[45px] pt-[30px]">
+          <div className="relative flex w-[527px] shrink-0 flex-col rounded-[34px] rounded-bl-none bg-white px-[34px] pb-[45px] pt-[30px] shadow-[0_1px_2px_rgba(16,16,16,0.04),0_12px_32px_-16px_rgba(16,16,16,0.14)] ring-1 ring-black/[0.04]">
             <div className="flex w-[353px] flex-col gap-[25.5px] text-[20.4px] text-black">
               <MessageHeader name="Assembly" />
               <p className="leading-normal">Got it! I&rsquo;ll outline the plan:</p>
@@ -165,7 +169,7 @@ export function DemoChatVisual({ className = "" }: { className?: string }) {
           </div>
         </div>
 
-        <div className="flex h-[85.5px] w-[608px] items-center justify-between rounded-full bg-white/50 py-[15.76px] pl-[29.5px] pr-[15.76px] backdrop-blur-[36px]">
+        <div className="flex h-[85.5px] w-[608px] items-center justify-between rounded-full bg-white py-[15.76px] pl-[29.5px] pr-[15.76px] shadow-[0_1px_2px_rgba(16,16,16,0.04)] ring-1 ring-black/[0.06]">
           <span className="text-[26.3px] tracking-[-0.79px] text-black opacity-60">
             How can I help?
           </span>
@@ -177,7 +181,7 @@ export function DemoChatVisual({ className = "" }: { className?: string }) {
             className="shrink-0"
             aria-hidden
           >
-            <rect width="53.9604" height="53.9604" rx="26.9802" fill="white" />
+            <rect width="53.9604" height="53.9604" rx="26.9802" fill="#f0f1eb" />
             <path
               d="M15.7627 26.9802L35.9979 26.9802M27.4102 37.0977L35.9979 26.9802L27.4102 16.8626"
               stroke="black"

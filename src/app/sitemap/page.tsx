@@ -53,7 +53,7 @@ function Section({
         {/* The site's tag chip — same one the customers and case-study pages
           use — so a section label reads as a marker rather than a heading
           competing with the page title. */}
-        <h2 className="inline-flex items-center rounded-md bg-muted px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
+        <h2 className="inline-flex items-center rounded-md bg-[var(--surface-2)] px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
           {heading}
         </h2>
         {/* Two or three columns of links rather than one long ladder: these are

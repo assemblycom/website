@@ -263,21 +263,26 @@ const PILLARS: Pillar[] = [
     // added app, and a fourth stock row is one more thing between the top of
     // the nav and the row the claim is about. /solutions' agency hero keeps
     // the full set.
+    // Dark tints the nav with the hero slab's blue, at 14% rather than its 30%:
+    // the plain --mock-brand sat at the window's near-black and read as no
+    // brand, and the full slab glared at this card's size.
     visual: (
-      <BrandedPortalVisual
-        quietPane
-        appHeader={false}
-        stock={PORTAL_STOCK_CORE}
-        // Two more land under Year-end docs while the card is hovered. The
-        // heading says apps arrive already branded; one row shows that it
-        // happened, and these two show it keeps happening. Both are apps a
-        // firm on this page would plausibly build next — they are named in
-        // the templates section further down.
-        landOnHover={[
-          { icon: <IconList />, label: "Client onboarding" },
-          { icon: <IconClock />, label: "Time tracker" },
-        ]}
-      />
+      <div className="contents [[data-theme=dark]_&]:[--mock-brand:color-mix(in_oklab,var(--mock-accent-bg)_14%,#121212)]">
+        <BrandedPortalVisual
+          quietPane
+          appHeader={false}
+          stock={PORTAL_STOCK_CORE}
+          // Two more land under Year-end docs while the card is hovered. The
+          // heading says apps arrive already branded; one row shows that it
+          // happened, and these two show it keeps happening. Both are apps a
+          // firm on this page would plausibly build next — they are named in
+          // the templates section further down.
+          landOnHover={[
+            { icon: <IconList />, label: "Client onboarding" },
+            { icon: <IconClock />, label: "Time tracker" },
+          ]}
+        />
+      </div>
     ),
     // The firm's branded nav IS this claim; the app pane beside it only shows
     // the nav is attached to a real screen. So the pane dissolves into the card
@@ -393,14 +398,11 @@ export default function AiAppBuilderPage() {
           lands on instead of being tuned for one; svh rather than vh, because
           on mobile vh is the tallest the viewport ever gets and the browser
           chrome then eats the bottom of it. 5rem is the sticky nav above. */}
-      {/* RANGED TO THE TOP ON A PHONE, centred from `md`. Centring in a
-          viewport-tall section is right on a desktop, where the claim lands on
-          the optical middle of a wide screen. On a phone the same rule put a
-          third of the screen above the headline before anything was said, and
-          pushed the composer — the one thing on this page you can actually use
-          — most of the way down the first screen. The glow below is unchanged:
-          it is drawn to the section's foot, which has not moved. */}
-      <section className="relative flex min-h-[calc(100svh-5rem)] items-start overflow-hidden pb-20 pt-10 md:items-center md:pb-28 md:pt-20">
+      {/* CENTRED ON A PHONE TOO. Ranged to the top, the block sat high
+          with the arc alone in the lower half of the first screen, reading
+          as an empty page under the composer rather than as a hero. The
+          glow below is unchanged: it is drawn to the section's foot. */}
+      <section className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden pb-20 pt-10 md:pb-28 md:pt-20">
         {/* The horizon arc behind the headline. It clips to this section and
             fades out before its bottom edge, so the region below still opens
             on the page's own ground. `overflow-hidden` above is what crops the
@@ -483,7 +485,7 @@ export default function AiAppBuilderPage() {
             rather than an overlay, so it starts and ends with the chapters.
             The wrapper stays `relative` because the dividers below still cap
             to the measure. */}
-        <BuilderGridRails />
+        <BuilderGridRails soft />
         {/* NO RULE OPENING THE REGION. There was a full-bleed one here, from
             when the region's only grid was two framing rails and a rule was
             the single thing marking where the chapters began. The rails now
@@ -495,6 +497,7 @@ export default function AiAppBuilderPage() {
 
         {/* Chapter 1 — the four claims. */}
         <BuilderChapter
+          eyebrow="Why Assembly"
           heading="What AI app builders promise. What Assembly proves."
           intro="Plenty of tools can generate something that looks like an app. Assembly builds one your clients and your team can actually use."
           // The hero's split, not a centred block: this chapter heads the
@@ -512,7 +515,12 @@ export default function AiAppBuilderPage() {
         {/* Split, so this title ranges left like the chapter above it and like
             the control and panel below it. Centred, it was the one thing in
             the region that did not start on the page's left line. */}
-        <BuilderChapter heading="How it works" tightBottom split />
+        <BuilderChapter
+          eyebrow="Four steps"
+          heading="How it works"
+          tightBottom
+          split
+        />
         <BuilderHowItWorks />
 
         {/* Separates the mechanism from the comparison it sets up. */}
@@ -533,7 +541,7 @@ export default function AiAppBuilderPage() {
 
         <GridDivider lineClass={BUILDER_GRID_LINE} />
 
-        <BuilderCustomerQuotes />
+        <BuilderCustomerQuotes eyebrow="Customers" />
 
         <GridDivider lineClass={BUILDER_GRID_LINE} />
 

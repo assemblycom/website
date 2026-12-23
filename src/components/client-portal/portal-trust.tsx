@@ -1,5 +1,6 @@
 import { Accordion, type FAQEntry } from "@/components/home/faq";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
+import { PRIMARY_CTA } from "@/components/home/cta";
 import { GRID_LINE } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 import { SecurityCompliance } from "@/components/security/security-compliance";
@@ -48,6 +49,7 @@ export function PortalTrust({
   body = "SOC 2 Type II certified, with HIPAA, GDPR, and CCPA support. Encrypted in transit and at rest, with client-level permissions and MFA on every plan.",
   claims = CLAIMS,
   link = { label: "Visit the Trust Center", href: TRUST_CENTER_URL },
+  linkPrimary = false,
   omitSeals,
   visual,
   bandClassName,
@@ -65,6 +67,8 @@ export function PortalTrust({
   body?: string;
   claims?: FAQEntry[];
   link?: { label: string; href: string };
+  /** Set the link as the solid primary button rather than the quiet one. */
+  linkPrimary?: boolean;
   /** Seal titles to leave out of the compliance band. */
   omitSeals?: string[];
   /**
@@ -149,15 +153,20 @@ export function PortalTrust({
             >
               {body}
             </p>
-            <a
-              href={link.href}
-              {...(external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              className={`mt-6 bg-background ${QUIET_BUTTON}`}
-            >
-              {link.label}
-            </a>
+            {/* An opaque page-toned backing, so the grid rails behind this
+                column stop at the button instead of showing through its
+                translucent fill. */}
+            <div className="mt-6 rounded-full bg-background sm:inline-block">
+              <a
+                href={link.href}
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className={linkPrimary ? PRIMARY_CTA : QUIET_BUTTON}
+              >
+                {link.label}
+              </a>
+            </div>
           </div>
 
           {/* The same accordion treatment as the stack section above, so the

@@ -830,10 +830,14 @@ function FocusedAppsVisual() {
 // the settings rows they actually are. Real artwork would mean inventing a
 // firm's logo; the tile and the swatch are the mark and colour we already use
 // for "Your brand" everywhere else in these mocks.
+// Every row as tall as the ones holding the 28px logo and swatch: the two text
+// rows at their own height sat cramped between them.
+const BRAND_ROW = "flex min-h-[48px] items-center gap-2 px-3.5 py-2.5";
+
 function BrandingVisual() {
   return (
     <div className={SETTINGS_CARD}>
-      <div className="flex items-center gap-2 border-b border-[var(--mk-hairline)] px-3.5 py-2.5">
+      <div className={`${BRAND_ROW} border-b border-[var(--mk-hairline)]`}>
         <span className="min-w-0 flex-1 truncate pb-[3px] -mb-[3px] text-[12px] leading-none text-[var(--mk-fg)]">
           Domain
         </span>
@@ -842,7 +846,7 @@ function BrandingVisual() {
         </span>
       </div>
 
-      <div className="flex items-center gap-2 border-b border-[var(--mk-hairline)] px-3.5 py-2.5">
+      <div className={`${BRAND_ROW} border-b border-[var(--mk-hairline)]`}>
         <span className="min-w-0 flex-1 truncate pb-[3px] -mb-[3px] text-[12px] leading-none text-[var(--mk-fg)]">
           Logo
         </span>
@@ -852,7 +856,7 @@ function BrandingVisual() {
         <BrandMark className="size-[28px] rounded-[6px]! text-[12px]" />
       </div>
 
-      <div className="flex items-center gap-2 border-b border-[var(--mk-hairline)] px-3.5 py-2.5">
+      <div className={`${BRAND_ROW} border-b border-[var(--mk-hairline)]`}>
         <span className="min-w-0 flex-1 truncate pb-[3px] -mb-[3px] text-[12px] leading-none text-[var(--mk-fg)]">
           Brand color
         </span>
@@ -870,7 +874,7 @@ function BrandingVisual() {
         />
       </div>
 
-      <div className="flex items-center gap-2 px-3.5 py-2.5">
+      <div className={BRAND_ROW}>
         <span className="min-w-0 flex-1 truncate pb-[3px] -mb-[3px] text-[12px] leading-none text-[var(--mk-fg)]">
           Notification sender
         </span>
@@ -984,7 +988,9 @@ const CARD_HEADER =
 // data under it and the card read as a list whose first line happened to be a
 // word. Headers that carry a subject instead of a label — a person's name, an
 // endpoint — keep the foreground colour and set it themselves.
-const CARD_HEADER_TEXT = `${CARD_HEADER} text-[13px] leading-none text-[var(--mk-muted)]`;
+// At the rows' 12px: a step larger, the label read as a heading over the list
+// instead of the card's own chrome.
+const CARD_HEADER_TEXT = `${CARD_HEADER} text-[12px] leading-none text-[var(--mk-muted)]`;
 
 // The small status/suggestion pill these mocks use. Outlined as well as filled:
 // at --mk-fill alone the chip was four values off the card behind it and read as
@@ -1581,15 +1587,15 @@ function AppEventsVisual() {
 
 // ── 07 READY-MADE APPS ──────────────────────────────────────────────────────
 
-// The workspace's app list with both kinds in it, deliberately interleaved: a
-// built app sits between two ready-made ones, because a list that groups them
-// would argue the opposite of "no seams".
-const INSTALLED_APPS: { name: string; glyph: AppGlyph; built?: boolean }[] = [
+// The workspace's app list with both kinds in it, deliberately interleaved and
+// unlabelled: a built app sits between two ready-made ones and looks the same,
+// which is the "no seams" point.
+const INSTALLED_APPS: { name: string; glyph: AppGlyph }[] = [
   { name: "Messages", glyph: "chat" },
   { name: "Files", glyph: "folder" },
-  { name: "Time tracker", glyph: "clock", built: true },
+  { name: "Time tracker", glyph: "clock" },
   { name: "Invoices", glyph: "card" },
-  { name: "Onboarding wizard", glyph: "pen", built: true },
+  { name: "Onboarding wizard", glyph: "pen" },
 ];
 
 function SameFoundationVisual() {
@@ -1612,14 +1618,6 @@ function SameFoundationVisual() {
           />
           <span className="min-w-0 flex-1 truncate pb-[3px] -mb-[3px] text-[12px] leading-none text-[var(--mk-fg)]">
             {app.name}
-          </span>
-          {/* The only difference between the two kinds is this label, which is
-              the point — everything else about the rows is identical. The two
-              read as a pair because they share a word: "built in" against
-              "built by you" is one distinction, where "ready-made" against
-              "built by you" was two unrelated descriptions. */}
-          <span className="shrink-0 text-[11px] leading-none text-[var(--mk-muted)]">
-            {app.built ? "Built by you" : "Built-in"}
           </span>
         </div>
       ))}
@@ -1648,8 +1646,13 @@ function EmbedToolsVisual() {
         {/* No label over the chips: in a form that already has a URL field,
             "Works with" read as a second instruction rather than as examples. */}
         <div className="mt-3 flex flex-wrap gap-1.5">
+          {/* Suggestion pills, not status tags: outlined and unfilled, so
+              they read as options to pick rather than labels on the form. */}
           {EMBED_SUGGESTIONS.map((tool) => (
-            <span key={tool} className={MOCK_TAG}>
+            <span
+              key={tool}
+              className="rounded-full border border-[var(--mk-border)] px-2.5 py-[5px] text-[11px] leading-none text-[var(--mk-muted)]"
+            >
               {tool}
             </span>
           ))}
@@ -2209,7 +2212,7 @@ const PILLARS: Pillar[] = [
   {
     num: "01",
     short: "Integrated CRM",
-    tagline: "One CRM behind every app.",
+    tagline: "One CRM behind every app",
     overview:
       "Contacts and companies live once, in the platform. Every app reads and writes to that shared CRM, so client data stays consistent across the workspace. No per-app silos to reconcile.",
     sections: [
@@ -2229,7 +2232,7 @@ const PILLARS: Pillar[] = [
   {
     num: "02",
     short: "Client portal",
-    tagline: "Your brand, out of the box.",
+    tagline: "Your brand, out of the box",
     overview:
       "A branded client experience on your own domain comes standard. It's where clients log in to work with your firm, and publishing an app puts it there instantly. No hosting to set up, no URLs to wrangle.",
     sections: [
@@ -2254,7 +2257,7 @@ const PILLARS: Pillar[] = [
   {
     num: "03",
     short: "Ready-made apps",
-    tagline: "Install in one click.",
+    tagline: "Install in one click",
     overview:
       "The everyday tools of client work ship pre-built: messaging, file sharing, contracts and eSignature, forms, invoicing, tasks, helpdesk. You build what's unique to your firm; the rest is already done.",
     sections: [
@@ -2279,7 +2282,7 @@ const PILLARS: Pillar[] = [
   {
     num: "04",
     short: "API & MCP",
-    tagline: "Connect any AI agent.",
+    tagline: "Connect any AI agent",
     overview:
       "Contacts, companies, custom fields, apps: your whole workspace is reachable through a REST API. Assembly plugs into the systems your firm already runs instead of becoming another silo.",
     sections: [
@@ -2299,7 +2302,7 @@ const PILLARS: Pillar[] = [
   {
     num: "05",
     short: "Workflow builder",
-    tagline: "Automate without the glue.",
+    tagline: "Automate without the glue",
     overview:
       "When something happens in your workspace, an automation handles the follow-up: assign the task, send the notification, update the record. No scripts, no glue tools.",
     sections: [
@@ -2319,7 +2322,7 @@ const PILLARS: Pillar[] = [
   {
     num: "06",
     short: "Roles and permissions",
-    tagline: "Control who sees what.",
+    tagline: "Control who sees what",
     overview:
       "A structural boundary separates your internal team from your clients, and every app respects it automatically. Permissions are enforced by the platform, not re-implemented per app.",
     sections: [
@@ -2344,7 +2347,7 @@ const PILLARS: Pillar[] = [
   {
     num: "07",
     short: "Notification center",
-    tagline: "Every event, one place.",
+    tagline: "Every event, one place",
     overview:
       "Every app can notify the right person at the right moment, in-product and by email, through the same system the rest of the platform uses. Nothing to wire up.",
     sections: [
@@ -2369,7 +2372,7 @@ const PILLARS: Pillar[] = [
   {
     num: "08",
     short: "Integrated payments",
-    tagline: "Get paid, built in.",
+    tagline: "Get paid, built in",
     overview:
       "Invoices, subscriptions, services, and payment links are built into the platform. Clients pay inside the same experience where they work with you, and every payment ties back to the CRM.",
     sections: [
@@ -2394,7 +2397,7 @@ const PILLARS: Pillar[] = [
   {
     num: "09",
     short: "Authentication",
-    tagline: "Secure login, day one.",
+    tagline: "Secure login, day one",
     overview:
       "Sign-in is platform infrastructure. Your team and your clients authenticate once, and every app, built or ready-made, inherits that session automatically.",
     sections: [
@@ -2419,7 +2422,7 @@ const PILLARS: Pillar[] = [
   {
     num: "10",
     short: "Security",
-    tagline: "Encrypted, SOC 2, always.",
+    tagline: "Encrypted, SOC 2, always",
     overview:
       "Encryption, access controls, and certifications are engineered, audited, and on by default. The app builder writes features; it never writes the security layer.",
     sections: [
@@ -2635,9 +2638,11 @@ function DetailPanel({
             <div key={s.heading} className={SECTION_GAP}>
               <h4 className="type-h4 text-foreground">{s.heading}</h4>
               <p className={BODY}>{s.body}</p>
+              {/* A picture of the product, not the product: the cursor stays
+                  an arrow and the mock's text can't be selected. */}
               <div
                 aria-hidden
-                className={`mt-6 flex w-full overflow-hidden rounded-xl border border-border ${VISUAL_FIELD_H} ${
+                className={`mt-6 flex w-full cursor-default select-none overflow-hidden rounded-xl ${VISUAL_FIELD_H} ${
                   s.visual && BLEED_VISUALS.has(s.visual)
                     ? "items-stretch justify-end pl-4 pt-4 sm:pl-6 sm:pt-6"
                     : s.visual && BOTTOM_BLEED_VISUALS.has(s.visual)
@@ -2694,9 +2699,14 @@ export function WholeStack({
     <section id="whole-stack" className="py-16 md:py-24">
       <div className="mx-auto grid max-w-[1200px] gap-x-16 gap-y-10 px-6 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)] md:px-10">
         {/* Heading — left column (sticky on desktop), matching the FAQ layout. */}
-        <div className="md:sticky md:top-28 md:self-start">
-          <p className="type-eyebrow text-muted-foreground">The platform</p>
-          <h2 className="type-h2 mt-4 text-foreground">
+        {/* From md the eyebrow hangs above the column, so the heading's first
+            line sits level with the first row beside it rather than an
+            eyebrow's height below it. */}
+        <div className="md:sticky md:top-28 md:self-start md:pt-2">
+          <p className="type-eyebrow text-muted-foreground md:absolute md:bottom-full md:mb-2">
+            The platform
+          </p>
+          <h2 className="type-h2 mt-4 text-foreground md:mt-0">
             Everything you need to run your business
           </h2>
           {/* The heading states the claim; this says why it matters before the
@@ -2735,10 +2745,10 @@ export function WholeStack({
               // rather than a border: `border-dotted` at 1px sets its dots one
               // pixel apart and reads as a broken hairline. The site's shared
               // dotted rule, so it is the FAQ's own dot and tone; the lighter
-              // --border dots it had were near invisible on a phone. Inset to the row's own padding, so
-              // the rule starts where the label does and the hover fill still
-              // breathes past it.
-              className={`group relative flex w-full items-baseline gap-5 px-3 py-4 text-left transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-px ${DOTTED_RULE_AFTER} after:content-[''] last:after:hidden hover:bg-foreground/[0.035] [[data-theme=dark]_&]:hover:bg-foreground/[0.06]`}
+              // --border dots it had were near invisible on a phone. The rule and
+              // the hover fill span the same full row width, so the fill ends at
+              // the rules, and the row's padding keeps the label off its edge.
+              className={`group relative flex w-full items-baseline gap-5 px-3 py-4 text-left transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px ${DOTTED_RULE_AFTER} after:content-[''] last:after:hidden isolate before:absolute before:inset-x-0 before:inset-y-0 before:-z-10 before:transition-colors before:content-[''] hover:before:bg-foreground/[0.035] [[data-theme=dark]_&]:hover:before:bg-foreground/[0.06]`}
             >
               <span className="type-body flex-1 text-foreground">
                 {p.short}
