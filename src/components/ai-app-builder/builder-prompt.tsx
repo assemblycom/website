@@ -124,7 +124,9 @@ export function BuilderPrompt({
           gradient border and the pane inside it stay on one curve.
           THE BUILDER HERO ONLY. The home hero and the bottom CTA run the same
           component at 18/22 and keep it. */}
-      <div className="composer-outer-ring v63-gradient-border v63-ring-solid v63-spin-on-hover v63-still-on-focus relative rounded-xl [--composer-submit:var(--color-neutral-900)] [[data-theme=dark]_&]:[--composer-placeholder:#FFFFFF8C] [[data-theme=dark]_&]:[--composer-ring-opacity:0.55] [[data-theme=dark]_&]:[--composer-submit:#EDEDED]">
+      {/* In light the ring is a pale wash of the arc's mint and sky blue: the shared
+          periwinkle-to-lavender read as a purple outline on this page. */}
+      <div className="composer-outer-ring v63-gradient-border v63-ring-solid v63-spin-on-hover v63-still-on-focus relative rounded-xl [[data-theme=light]_&]:[--v63-ring-a:#cdeee6] [[data-theme=light]_&]:[--v63-ring-b:#d3e8f3] [--composer-submit:var(--color-neutral-900)] [[data-theme=dark]_&]:[--composer-placeholder:#FFFFFF8C] [[data-theme=dark]_&]:[--composer-ring-opacity:0.55] [[data-theme=dark]_&]:[--composer-submit:#EDEDED]">
         <V66Composer
           // The headline above already names what to type, so this box leads
           // with its own static placeholder rather than the cycling "Build …"
@@ -220,7 +222,7 @@ export function BuilderPrompt({
           // instead of to the gap between them. Tried at 20% (the band is
           // still visibly lighter than the field) and 35% (close); 45% is
           // where the box reads as one object.
-          surfaceClassName="bg-background/60 shadow-[0_1px_2px_rgba(16,24,40,0.04)] backdrop-blur-2xl [[data-theme=dark]_&]:bg-black/45 [[data-theme=dark]_&]:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]"
+          surfaceClassName="bg-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_24px_rgba(255,255,255,0.35),0_1px_2px_rgba(16,24,40,0.04),0_12px_32px_-16px_rgba(16,24,40,0.12)] backdrop-blur-xl backdrop-saturate-150 [[data-theme=dark]_&]:bg-black/45 [[data-theme=dark]_&]:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]"
         />
       </div>
     </div>

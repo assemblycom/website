@@ -1,4 +1,6 @@
 import { PhoneShell } from "@/components/home/phone-shell";
+import { IconMenu } from "@/components/home/mock-icons";
+import { MOCK_BODY, MOCK_MICRO } from "@/components/ui/mock-type";
 import type { ReactNode } from "react";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { HomeFAQ } from "@/components/home/faq";
@@ -25,6 +27,13 @@ import {
 } from "@/components/client-portal/portal-build-cards";
 import { UnifiedPlatform } from "@/components/home/v2/platform-visuals";
 import { IterateScreen, PlanScreen } from "@/components/home/v2/plan-screen";
+
+// The one grey the homepage's product panels sit on: the brand's off-black
+// ramp (#101010 at 80/60/40/20%) extended down to 5% on white, the same tone
+// as the open step's tab, so the panel reads as a light tint of the page; 10%
+// (#E7E7E7) still read as a dark slab.
+const PANEL_GREY = "bg-[#f3f3f3]";
+const STEP_GROUND = `${PANEL_GREY} [[data-theme=dark]_&]:hidden`;
 
 /**
  * ROUND 4 — the homepage as the improvement brief asks for it.
@@ -167,6 +176,8 @@ export function HomeContentV2({
             // with its own product shot, and a second panel advancing by
             // itself a screen below it competes with it.
             manual
+            // /ai-app-builder's step control above the panel, not a strip in it.
+            segmented
             // Same corner as the platform panel above it.
             frameRadiusClass="rounded-xl"
             // 460 on desktop, not the shipped 560: the platform panel above
@@ -206,6 +217,15 @@ export function HomeContentV2({
             // Every step's ground is softened and grained, so the screen laid
             // on it stays the thing in focus.
             blurSteps={["describe", "plan", "build", "iterate"]}
+            // Light mode lays one flat grey over the dark line art: the
+            // near-black streaks read harsh under the white screens on a white
+            // page. Dark keeps the line art.
+            stepGrounds={Object.fromEntries(
+              ["describe", "plan", "build", "iterate"].map((id) => [
+                id,
+                STEP_GROUND,
+              ]),
+            )}
             stepUi={{
               // CENTRED. The composer carries `sm:mt-[66px] sm:mb-auto`, which
               // is the arithmetic that drops it clear of the "Describe" heading
@@ -226,7 +246,7 @@ export function HomeContentV2({
                 // ZOOMED 1.2 FROM md: with the panel at 460 the scene is held
                 // by its height, so a wider frame did not enlarge it; the
                 // composer read small on a desktop-wide photograph.
-                <div className="absolute inset-y-0 left-0 right-0 [--describe-ring-1:#b4bfe4] [--describe-ring-2:#8ea2f4] [--describe-ring-3:#7da4ff] [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-w:335px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:246px]! max-sm:[&_.template-mock-fit>div]:h-[246px]! max-sm:[&_.template-mock-fit>div]:w-[335px]!">
+                <div className="absolute inset-y-0 left-0 right-0 [--describe-ring-1:#b4bfe4] [--describe-ring-2:#8ea2f4] [--describe-ring-3:#7da4ff] [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-w:295px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:216px]! max-sm:[&_.template-mock-fit>div]:h-[216px]! max-sm:[&_.template-mock-fit>div]:w-[295px]!">
                   {/* The short prompt on a phone, where the long one wrapped; the
                       full sentence from sm. `contents`, so the scene still measures
                       against this frame. */}
@@ -286,14 +306,48 @@ export function HomeContentV2({
                 // design height and hung off the bottom, it is cut by the
                 // panel again.
                 <>
-                  {/* The phone frame takes the scene's own 309:280 rather than a
-                      fixed top. With a fixed top its shape changed with the
-                      phone's width, MockFit centred the card in the slack, and
-                      a band of gradient showed under it. Capped at 331 wide
-                      (300 tall) so on a wide phone or narrow window the
-                      frame can't outgrow the 320px panel and lose its top. */}
-                  <div className="absolute sm:hidden inset-x-3 -bottom-4 mx-auto aspect-[309/280] max-w-[331px] max-sm:[&_.template-mock-fit]:[--template-mock-w:309px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:280px]! max-sm:[&_.template-mock-fit>div]:h-[280px]! max-sm:[&_.template-mock-fit>div]:w-[309px]! [&_.mock-edge]:rounded-t-[14px]! max-sm:[&_.template-mock-fit>div]:px-2! max-sm:[&_.template-mock-fit>div]:pt-3! max-sm:[&_.mock-edge]:mx-0! sm:left-1/2 sm:right-auto sm:top-auto sm:h-[400px] sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 sm:bottom-0 sm:aspect-auto md:h-[460px] md:-bottom-10">
-                    <PlanCard plain tall doc={TRACKER_PLAN_DOC} />
+                  {/* ON A PHONE, IN THE PHONE: the plan document on the
+                      same handset as Publish, so the phone steps read as one
+                      app. Drawn 250 wide so the document reflows to the
+                      screen; 232 so its body lands at 12.5px, the size every
+                      phone step's text is drawn at,
+                      and width-bound (see Publish) so it fills the screen. */}
+                  <div className="absolute inset-x-0 top-0 flex justify-center px-2 pt-4 sm:hidden">
+                    <div className="w-full max-w-[290px]">
+                      <PhoneShell
+                        melt={false}
+                        squareFoot
+                        device
+                        screenBg="bg-[var(--mock-window)]"
+                      >
+                        {/* The app's own bar, as Publish and the CRM tab draw
+                            it, with the app marked a draft: this is the plan
+                            before anything is built. */}
+                        <div className="flex shrink-0 items-center gap-2.5 border-b border-[var(--mock-line)] bg-[var(--mock-window)] px-4 py-2">
+                          <span className="flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border border-[var(--mock-line)] text-[color:var(--mock-ink)]">
+                            <IconMenu className="size-[11px]" />
+                          </span>
+                          <span
+                            className={`${MOCK_BODY} truncate text-[color:var(--mock-ink)]`}
+                          >
+                            Project tracker
+                          </span>
+                          <span
+                            className={`shrink-0 rounded-[4px] bg-[var(--mock-well-2)] px-2 py-1 text-[color:var(--mock-ink-soft)] ${MOCK_MICRO}`}
+                          >
+                            Draft
+                          </span>
+                        </div>
+                        <div className="relative min-h-0 flex-1 pt-3 [&_.mock-edge]:rounded-none! [&_.mock-edge]:border-0! [&_.mock-edge]:shadow-none! [&_.template-mock-fit]:[--template-mock-w:232px]! [&_.template-mock-fit]:[--template-mock-h:240px]! [&_.template-mock-fit>div]:h-[240px]! [&_.template-mock-fit>div]:w-[232px]! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:mx-0! [&_.template-mock-fit_.mock-edge]:w-full!">
+                          <PlanCard
+                            plain
+                            tall
+                            noApprove
+                            doc={TRACKER_PLAN_DOC}
+                          />
+                        </div>
+                      </PhoneShell>
+                    </div>
                   </div>
                   {/* From sm, the builder's own plan view filling the panel:
                       the thread, the requirements card, and the composer with
@@ -324,17 +378,21 @@ export function HomeContentV2({
                       (scale 1) instead of a 360px box shrunk to 0.7. Anchored
                       48px under the panel's floor so the crop always lands on
                       the screen, with a solid bezel over the photograph. */}
-                  <div className="absolute inset-x-0 -bottom-12 top-0 flex items-end justify-center px-8 sm:hidden">
-                    <div className="w-full max-w-[260px]">
+                  <div className="absolute inset-x-0 top-0 flex justify-center px-2 pt-4 sm:hidden">
+                    {/* The CRM tab's handset (see platform-visuals): solid,
+                        set from the top, run off the panel's foot. */}
+                    <div className="w-full max-w-[290px]">
                       <PhoneShell
                         melt={false}
-                        sideButtons={false}
                         squareFoot
+                        device
                         screenBg="bg-[var(--mock-window)]"
-                        bezelBg="bg-[#f5f5f5] [[data-theme=dark]_&]:bg-[#191919]"
-                        outline={false}
                       >
-                        <div className="relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 [&_.template-mock-fit]:[--template-mock-w:244px]! [&_.template-mock-fit]:[--template-mock-h:270px]! [&_.template-mock-fit>div]:h-[270px]! [&_.template-mock-fit>div]:w-[244px]! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:w-full!">
+                        {/* 244x250, shorter than the screen's own shape, so the
+                            fit is bound by WIDTH and the screen's rules run
+                            edge to edge; bound by height it sat 6px in from
+                            each side. The foot is cropped by the panel. */}
+                        <div className="relative min-h-0 flex-1 [&_.mock-edge]:rounded-none [&_.mock-edge]:border-0 [&_.template-mock-fit]:[--template-mock-w:244px]! [&_.template-mock-fit]:[--template-mock-h:250px]! [&_.template-mock-fit>div]:h-[250px]! [&_.template-mock-fit>div]:w-[244px]! [&_.template-mock-fit>div]:p-0! [&_.template-mock-fit_.mock-edge]:w-full!">
                           <BuildCard plain tracker tall closedRight menuBar />
                         </div>
                       </PhoneShell>
@@ -356,7 +414,10 @@ export function HomeContentV2({
                 // The builder window on phones too, inset and with a tighter
                 // gutter: white chat bubbles on the artwork were the one step
                 // on a phone that wasn't a dark screen.
-                <div className="absolute inset-x-4 top-6 -bottom-2 [&>div]:px-4 sm:inset-x-auto sm:left-1/2 sm:top-0 sm:w-[760px] sm:max-w-full sm:-translate-x-1/2 sm:-bottom-6 sm:[&>div]:px-8 md:-bottom-10">
+                // ON A PHONE, NO COMPOSER: the window takes the height of the
+                // exchange and sits centred in the panel as a whole card,
+                // rounded at the foot too, rather than cropped by the floor.
+                <div className="absolute inset-0 flex items-center [&>div]:px-4 sm:block sm:inset-x-auto sm:left-1/2 sm:top-0 sm:w-[760px] sm:max-w-full sm:-translate-x-1/2 sm:-bottom-6 sm:[&>div]:px-8 md:-bottom-10">
                   <IterateScreen />
                 </div>
               ),
@@ -399,11 +460,10 @@ export function HomeContentV2({
                   second time, and the weaker of the two. */}
               <WholeStack
                 omit={["Security"]}
-                // The site's recess grey, so the white mocks sit on a neutral
-                // field with no lime; #cfcfcf read as a heavy slab. Dark takes
+                // The same grey as the four-steps panel below. Dark takes
                 // the raised-surface grey, one quiet step off the drawer so
                 // the darker mocks still stand off it.
-                fieldClass="bg-[var(--surface-2)] [[data-theme=dark]_&]:bg-[#262626]"
+                fieldClass={`${PANEL_GREY} [[data-theme=dark]_&]:bg-[#262626]`}
               />
             </Reveal>
           </div>

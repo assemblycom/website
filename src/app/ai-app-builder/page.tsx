@@ -393,14 +393,11 @@ export default function AiAppBuilderPage() {
           lands on instead of being tuned for one; svh rather than vh, because
           on mobile vh is the tallest the viewport ever gets and the browser
           chrome then eats the bottom of it. 5rem is the sticky nav above. */}
-      {/* RANGED TO THE TOP ON A PHONE, centred from `md`. Centring in a
-          viewport-tall section is right on a desktop, where the claim lands on
-          the optical middle of a wide screen. On a phone the same rule put a
-          third of the screen above the headline before anything was said, and
-          pushed the composer — the one thing on this page you can actually use
-          — most of the way down the first screen. The glow below is unchanged:
-          it is drawn to the section's foot, which has not moved. */}
-      <section className="relative flex min-h-[calc(100svh-5rem)] items-start overflow-hidden pb-20 pt-10 md:items-center md:pb-28 md:pt-20">
+      {/* CENTRED ON A PHONE TOO. Ranged to the top, the block sat high
+          with the arc alone in the lower half of the first screen, reading
+          as an empty page under the composer rather than as a hero. The
+          glow below is unchanged: it is drawn to the section's foot. */}
+      <section className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden pb-20 pt-10 md:pb-28 md:pt-20">
         {/* The horizon arc behind the headline. It clips to this section and
             fades out before its bottom edge, so the region below still opens
             on the page's own ground. `overflow-hidden` above is what crops the

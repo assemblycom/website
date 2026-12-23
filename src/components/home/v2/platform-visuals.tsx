@@ -163,14 +163,17 @@ function SecuritySeals() {
     // the homepage and the security page show one object rather than two
     // drawings of the same claim.
     //
-    // ON A WHITE DISC (the window tone, so dark mode follows), with no shadow:
+    // ON A PURE WHITE DISC (the window tone in dark), with no shadow:
     // on the panel's flat gray the seals read as white objects, not outlines.
     // Their hairlines a step darker than the page's --border, which on the
     // panel's gray left the seals blending into it. Redefined here only, as
     // a foreground tint so dark mode follows.
     <div className="flex flex-wrap items-center justify-center gap-3 [--border:color-mix(in_oklab,var(--foreground)_14%,transparent)] sm:gap-5">
       {SECURITY_STANDARDS.map((s) => (
-        <span key={s.title} className="rounded-full bg-[var(--mock-window)]">
+        <span
+          key={s.title}
+          className="rounded-full bg-white [[data-theme=dark]_&]:bg-[var(--mock-window)]"
+        >
           <Seal label={s.seal} size="size-20 sm:size-24 md:size-28" lit />
         </span>
       ))}
@@ -268,7 +271,7 @@ function Screen({ active }: { active: RegionId }) {
               last columns on its own), so all it needed was the right frame
               around it: `PhoneShell`, the device the rest of the landing
               page's phone mocks are drawn in. */}
-          <div className="absolute inset-x-0 -bottom-12 top-0 flex items-end justify-center px-8 md:hidden">
+          <div className="absolute inset-x-0 top-0 flex justify-center px-6 pt-8 md:hidden">
             {/* THE DEVICE IS CROPPED BY THE PANEL, NOT FADED OUT. PhoneShell
                 melts its lower half into the page by default, which is right
                 on the page's own ground and wrong here: the mask takes the
@@ -277,11 +280,14 @@ function Screen({ active }: { active: RegionId }) {
                 under the panel's floor so it always runs past it, it is the same
                 move the desktop window makes: a screen the frame cuts off,
                 which says there is more of it. */}
-            <div className="w-full max-w-[260px]">
+            {/* After cursor.com's phone mocks: a solid dark handset, set
+                from the panel's top with a little air and run off its foot,
+                large enough to read the screen at a glance. */}
+            <div className="w-full max-w-[290px]">
               <PhoneShell
                 melt={false}
-                sideButtons={false}
                 squareFoot
+                device
                 screenBg="bg-[var(--mock-window)]"
               >
                 {/* The hero's phone bar: a bordered menu button and the

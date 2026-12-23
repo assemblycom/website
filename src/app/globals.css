@@ -405,10 +405,11 @@
 
      The rim does NOT move. It is white, saturation is not a thing it has, and
      raising its alpha only eats the lime next to it. */
-  /* A brand mint (#5ae4c1) edge falling off through the brand blue
-     (#7da5ff) into the ground, with no lime. */
-  --builder-glow-bloom: rgba(125, 165, 255, 0.3);
-  --builder-glow-mid: rgba(125, 165, 255, 0.42);
+  /* A brand mint (#5ae4c1) edge falling off through a pale SKY blue into the
+     ground, as the brand's line artwork does. The brand periwinkle (#7da5ff)
+     was here and read as lavender against white; dark keeps it. */
+  --builder-glow-bloom: rgba(110, 196, 236, 0.3);
+  --builder-glow-mid: rgba(110, 196, 236, 0.42);
   --builder-glow-halo: rgba(90, 228, 193, 0.7);
   --builder-glow-lime: rgba(90, 228, 193, 0.85);
   --builder-glow-rim: rgba(255, 255, 255, 0.7);
@@ -5396,7 +5397,10 @@ html:not([data-authed]) .auth-only {
   position: absolute;
   inset: -5px;
   z-index: -1;
-  border-radius: calc(var(--radius-lg, 0.5rem) + 5px);
+  /* The composer's own corner (rounded-xl, 12px) plus the 5px gap, so the
+     two curves are concentric; at radius-lg + 5 the outer corner was tighter
+     than the ring inside it. */
+  border-radius: calc(var(--radius-xl, 0.75rem) + 5px);
   border: 1px solid rgba(0, 0, 0, 0.07);
   pointer-events: none;
 }

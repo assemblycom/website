@@ -2638,9 +2638,11 @@ function DetailPanel({
             <div key={s.heading} className={SECTION_GAP}>
               <h4 className="type-h4 text-foreground">{s.heading}</h4>
               <p className={BODY}>{s.body}</p>
+              {/* A picture of the product, not the product: the cursor stays
+                  an arrow and the mock's text can't be selected. */}
               <div
                 aria-hidden
-                className={`mt-6 flex w-full overflow-hidden rounded-xl ${VISUAL_FIELD_H} ${
+                className={`mt-6 flex w-full cursor-default select-none overflow-hidden rounded-xl ${VISUAL_FIELD_H} ${
                   s.visual && BLEED_VISUALS.has(s.visual)
                     ? "items-stretch justify-end pl-4 pt-4 sm:pl-6 sm:pt-6"
                     : s.visual && BOTTOM_BLEED_VISUALS.has(s.visual)

@@ -172,15 +172,23 @@ export function PortalCustomizations({
             inherits, per-client visibility, which plan the domain is on), and
             read after the grid it landed as a footnote to a section that had
             already finished. */}
-        <div className="max-w-2xl">
+        {/* SPLIT FROM md: heading left, copy and button right, the
+            homepage section heads' shape. Stacked, the lead ran most of the
+            way across under a two-line heading and left the right half of
+            the head empty. */}
+        <div>
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h2 className="type-h2 text-balance">{heading}</h2>
-          <p className="mt-4 text-pretty text-muted-foreground">{body}</p>
-          {cta ? (
-            <a href={cta.href} className={`mt-6 ${QUIET_BUTTON}`}>
-              {cta.label}
-            </a>
-          ) : null}
+          <div className="grid gap-y-4 md:grid-cols-2 md:items-start md:gap-x-12">
+            <h2 className="type-h2 max-w-lg text-balance">{heading}</h2>
+            <div className="max-w-lg">
+              <p className="text-pretty text-muted-foreground">{body}</p>
+              {cta ? (
+                <a href={cta.href} className={`mt-6 ${QUIET_BUTTON}`}>
+                  {cta.label}
+                </a>
+              ) : null}
+            </div>
+          </div>
         </div>
 
         {/* TWO UP, TWO DOWN. Three across made each card a narrow column, and

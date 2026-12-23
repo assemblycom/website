@@ -1531,7 +1531,10 @@ export function PlanCard({
   tall = false,
   background,
   scene,
+  noApprove = false,
 }: SceneProps & {
+  /** Drops the Approve row, for a screen whose own top bar heads the plan. */
+  noApprove?: boolean;
   /** Replaces the plan checklist on the card, for a page with its own picture of the step. */
   scene?: React.ReactNode;
   /** The card's ground as a CSS `background`, for a page with its own picture. */
@@ -1632,7 +1635,7 @@ export function PlanCard({
           // footFlush, and the deeper foot ramp inside RequirementsPane.
           footFlush
         >
-          <RequirementsPane doc={doc} />
+          <RequirementsPane doc={doc} noApprove={noApprove} />
         </Scene>
       ) : (
         // The PHONE box, as Describe and Build take — see the note on
@@ -1936,7 +1939,11 @@ export const TRACKER_PLAN_DOC = {
  */
 function RequirementsPane({
   doc = PLAN_DOC,
-}: { doc?: typeof PLAN_DOC & { overviewMarks?: string[] } } = {}) {
+  noApprove = false,
+}: {
+  doc?: typeof PLAN_DOC & { overviewMarks?: string[] };
+  noApprove?: boolean;
+} = {}) {
   return (
     <div className="flex size-full flex-col gap-2.5">
       {/* NO PROMPT BUBBLE AND NO COMPOSER. The scene used to run the whole
@@ -2037,7 +2044,7 @@ function RequirementsPane({
               The sm-only shape — ranged right, no rule under it — is the shape
               at every width for the same reason. */}
           <div
-            className={`flex shrink-0 items-center justify-end gap-2 px-4 pb-0 pt-3`}
+            className={`flex shrink-0 items-center justify-end gap-2 px-4 pb-0 pt-3 ${noApprove ? "hidden" : ""}`}
           >
             {/* IT ANSWERS THE CURSOR, like the rows in the other mocks do
                 (ROW_HOVER above, same two tokens). The shot is a picture of a
@@ -2765,7 +2772,10 @@ function ProjectCard({
   of,
   lead = false,
   tint = 0,
+  row = false,
 }: {
+  /** A list row rather than a boxed card: the phone screen's list. */
+  row?: boolean;
   who: string;
   initials: string;
   title: string;
@@ -2776,6 +2786,48 @@ function ProjectCard({
   /** Which identity tint this record's avatar wears. See AVATAR_TINT. */
   tint?: number;
 }) {
+  if (row) {
+    // A phone list row: the client's mark leading, the project and client
+    // stacked beside it, progress as a quiet count at the trailing edge. The
+    // board card's bar, run across a full-width row, read as a stray rule.
+    // The divider runs edge to edge, as an iOS list's does; the row's own
+    // padding keeps the content in from the screen's sides.
+    const mark = hasCompanyMark(who.split(" ")[0]);
+    return (
+      <div className={`flex items-center gap-2.5 border-b px-3 py-2.5 ${LINE}`}>
+        {mark ? (
+          <CompanyMark
+            company={who.split(" ")[0]}
+            className="size-[26px]! rounded-[6px]"
+            markClassName="size-[14px]"
+          />
+        ) : (
+          <span
+            className={`flex size-[26px] shrink-0 items-center justify-center rounded-[6px] text-[9.5px] font-medium leading-none tracking-[0.02em] ${AVATAR_TINT[tint % AVATAR_TINT.length]}`}
+          >
+            {initials}
+          </span>
+        )}
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span
+            className={`truncate text-[color:var(--mock-ink)] [[data-theme=dark]_&]:text-[#b8b8b8] ${UI_PRIMARY}`}
+          >
+            {title}
+          </span>
+          <span
+            className={`truncate text-[color:var(--mock-ink-soft)] ${UI_SECONDARY}`}
+          >
+            {who}
+          </span>
+        </span>
+        <span
+          className={`shrink-0 tabular-nums text-[color:var(--mock-ink-soft)] ${UI_SECONDARY}`}
+        >
+          {done}/{of}
+        </span>
+      </div>
+    );
+  }
   return (
     <div
       className={`overflow-hidden ${R_CHROME} border bg-[var(--mock-window)] px-2 py-[7px] ${LINE} [[data-theme=dark]_&]:bg-[var(--mock-raise)]`}
@@ -3374,12 +3426,15 @@ export function BuildCard({
                 <div
                   className={`flex shrink-0 items-center gap-2.5 border-b px-4 py-2 ${LINE} text-[color:var(--mock-ink)] sm:hidden`}
                 >
+                  {/* Drawn a step small: the phone scene is scaled up about
+                      1.09x, and this lands the bar at the 12.5px and 22px
+                      the unscaled Plan bar beside it uses. */}
                   <span
-                    className={`flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border ${LINE}`}
+                    className={`flex size-[20px] shrink-0 items-center justify-center rounded-[4px] border ${LINE}`}
                   >
-                    <IconMenu className="size-[11px]" />
+                    <IconMenu className="size-[10px]" />
                   </span>
-                  <span className="truncate text-[12.5px] leading-[1.4]">
+                  <span className="truncate text-[11.5px] leading-[1.4]">
                     {screenName}
                   </span>
                 </div>
@@ -3417,7 +3472,9 @@ export function BuildCard({
                   </span>
                 </div>
 
-                <div className="flex min-h-0 flex-1 px-3 pt-2.5">
+                <div
+                  className={`flex min-h-0 flex-1 px-3 pt-2.5 ${menuBar ? "px-0! pt-3!" : ""}`}
+                >
                   {/* --mock-well-2, not --mock-well. The lane holds white project
                 cards, so it has to read as the recess they sit in — and in
                 light --mock-well is #f7f8fa against a #fcfcfd window, a step of
@@ -3437,7 +3494,10 @@ export function BuildCard({
                       // lane at full width read as a stretched list rather
                       // than a board. The plain card keeps the Active lane
                       // alone there.
-                      className={`min-w-0 flex-1 flex-col gap-1.5 rounded-t-[4px] bg-[var(--mock-well-2)] p-1.5 transition-colors duration-150 hover:bg-[var(--mock-well-3)] [&+&]:ml-2 ${
+                      // On the phone screen the lane is a plain list: a grey
+                      // well of boxed cards is a desktop board, and on a
+                      // phone it nested three insets inside a narrow screen.
+                      className={`min-w-0 flex-1 flex-col ${menuBar ? "ml-0! gap-0" : "gap-1.5 rounded-t-[4px] bg-[var(--mock-well-2)] p-1.5 transition-colors duration-150 hover:bg-[var(--mock-well-3)]"} [&+&]:ml-2 ${
                         plain ? "" : "max-sm:w-[62%] max-sm:flex-none"
                       } ${
                         lane === board
@@ -3449,7 +3509,9 @@ export function BuildCard({
                               : "hidden sm:flex"
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 px-0.5 pt-0.5">
+                      <div
+                        className={`flex items-center gap-1.5 ${menuBar ? "px-3 pb-0.5" : "px-0.5 pt-0.5"}`}
+                      >
                         <span
                           className={`text-[color:var(--mock-ink)] ${UI_PRIMARY}`}
                         >
@@ -3467,6 +3529,7 @@ export function BuildCard({
                           {...card}
                           lead={lane === board && i === 0}
                           tint={i}
+                          row={menuBar}
                         />
                       ))}
                     </div>

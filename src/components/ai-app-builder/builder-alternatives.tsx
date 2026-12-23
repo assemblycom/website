@@ -124,7 +124,9 @@ const ROWS: {
 // one sitting in it — and it was the only block on the page doing that. The
 // outer cells keep a little extra inset so their text clears the frame.
 const BLEED = "";
-const EDGE_L = "md:pl-2 lg:pl-3";
+// The label column takes the cells' own 24px, so every column's text starts
+// the same distance in from its rule; at 8-12px the labels hugged the frame.
+const EDGE_L = "pl-6";
 const EDGE_R = "md:pr-2 lg:pr-3";
 
 /**
@@ -420,7 +422,7 @@ export function BuilderAlternatives() {
                   scope="row"
                   className={`py-6 pr-8 align-top font-normal ${EDGE_L}`}
                 >
-                  <span className="block text-sm">{row.label}</span>
+                  <span className="block text-sm leading-relaxed">{row.label}</span>
                 </th>
                 {row.cells.map((cell, i) => (
                   <td
