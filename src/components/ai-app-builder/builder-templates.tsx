@@ -2,7 +2,7 @@ import {
   BUILDER_RAIL_HALO,
   BUILDER_RAIL_HALO_WIDE,
 } from "./builder-grid-rails";
-import { PRIMARY_CTA } from "@/components/home/cta";
+import { PRIMARY_CTA } from "@/components/home/cta-styles";
 import Link from "next/link";
 import { TemplateRail } from "@/components/templates/template-rail";
 import {

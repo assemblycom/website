@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SECONDARY_CTA } from "@/components/home/cta";
+import { SECONDARY_CTA } from "@/components/home/cta-styles";
 
 const PARTNER_PROGRAM_HREF = "/partner-program";
 

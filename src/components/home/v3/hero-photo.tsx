@@ -15,7 +15,7 @@ import { useTheme } from "@/components/theme/theme-provider";
 import { APP_URL, DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { COPY_VARIANTS, FALLBACK_COPY } from "@/lib/hero-variants";
 import { PRIMARY_CTA } from "@/components/home/hero-big";
-import { PHOTO_SECONDARY_CTA } from "@/components/home/cta";
+import { PHOTO_SECONDARY_CTA } from "@/components/home/cta-styles";
 import { trackHeroCta } from "@/components/home/hero-experiment";
 import { STATS } from "@/components/home/trust-ticker";
 import { PROTO_HERO_BODY } from "@/components/proto/hero-copy";

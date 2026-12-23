@@ -377,6 +377,10 @@ export function NavMegaPanel({
             <Link
               href={ANNOUNCEMENT.href}
               onClick={menu.close}
+              // The panel only fades when closed, so the link would stay a
+              // hidden tab stop without this.
+              tabIndex={open ? undefined : -1}
+              aria-hidden={!open}
               className="group/news flex items-center justify-between gap-8 px-6 pb-3 pt-4 text-[14px]"
             >
               <span className="flex min-w-0 items-baseline gap-2">
