@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLayoutEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { StudioNav } from "@/components/home/studio-nav";
 import { useTheme } from "@/components/theme/theme-provider";
 import { APP_URL, DEMO_URL, SIGNUP_URL } from "@/lib/constants";
@@ -26,11 +33,12 @@ import { PROTO_HERO_BODY } from "@/components/proto/hero-copy";
 // the shared buttons and tokens resolve to their dark forms over the photo
 // instead of this file restating them in white.
 //
-// IT NO LONGER ZOOMS OUT ON SCROLL. The page's own frame does the moving now:
-// the sheet opens from an inset, rounded card to full width over the first
-// scroll, after linear.app (see SheetFrame in root-shell.tsx). A hero pulling
-// in to a card at the same moment the page opened out was two motions
-// arguing, so the hero holds still and the frame carries it.
+// IT ZOOMS OUT ON SCROLL. The photograph starts full-bleed and pulls in to a
+// rounded card as you scroll, after analogueagency.com: one CSS variable, --p
+// (0 to 1), drives the inset and the radius, and the scroll handler only
+// writes that number. It never pins the page, so the section below arrives on
+// schedule. Reduced motion keeps the plain full-bleed hero: the handler
+// returns before it writes --p, and p=0 is the full-bleed state.
 //
 // IT TAKES THE WHOLE FIRST SCREEN. It was capped at 820px so a tall display
 // would not leave a band of empty picture between the nav and the type, and
@@ -127,8 +135,9 @@ const SITE_FIGURES: HeroFigure[] = STATS.filter(
  * photograph keeps its own size and is cropped rather than re-fitted. The two
  * must keep the same numbers.
  */
-const FRAME =
-  "inset-0 wide:[inset:80px_calc(max(0px,(100%_-_1600px)*0.5)_+_40px)_16px] wide:[border-radius:24px]";
+const MOVE =
+  "[inset:calc(var(--p)*56px)_calc(var(--p)*24px)_calc(var(--p)*24px)] [border-radius:calc(var(--p)*20px)] md:[inset:calc(var(--p)*72px)_calc(var(--p)*40px)_calc(var(--p)*40px)] md:[border-radius:calc(var(--p)*24px)]";
+const FRAME = `${MOVE} wide:[inset:80px_calc(max(0px,(100%_-_1600px)*0.5)_+_40px)_16px] wide:[border-radius:24px]`;
 const CLIP =
   "wide:[clip-path:inset(80px_calc(max(0px,(100%_-_1600px)*0.5)_+_40px)_16px_round_24px)]";
 
@@ -148,6 +157,17 @@ const CLIP =
  * one and won at every width above it — the card silently did nothing.
  */
 const CARD_FROM = "(min-width: 90rem)"; // `wide`, the site's own breakpoint
+
+/**
+ * Scroll, as a fraction of the viewport height, over which the photo pulls in:
+ * most of the move is done by the time the card leaves the top of the screen.
+ */
+const SHRINK_VH = 0.45;
+
+/** The scrolled nav's height, and the card's top and bottom insets (FRAME). */
+const NAV_SCROLLED_PX = 56;
+const CARD_TOP_PX = 80;
+const CARD_FOOT_PX = 16;
 
 /**
  * The words and buttons the photograph carries. Every prop defaults to the
@@ -188,17 +208,69 @@ export function HeroPhoto({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  // The scroll range in which the nav sits on the photograph, so it stays
+  // clear over the picture instead of laying its solid strip across it.
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [clearOver, setClearOver] = useState<[number, number]>();
+  useLayoutEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const measure = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const bottom = top + el.offsetHeight;
+      const from = carded ? top + CARD_TOP_PX - NAV_SCROLLED_PX : 0;
+      const until = bottom - (carded ? CARD_FOOT_PX : 0) - NAV_SCROLLED_PX;
+      setClearOver((prev) =>
+        prev && prev[0] === from && prev[1] === until ? prev : [from, until],
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [carded]);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const p = Math.min(
+        1,
+        Math.max(0, window.scrollY / (window.innerHeight * SHRINK_VH)),
+      );
+      el.style.setProperty("--p", p.toFixed(4));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
     <>
       <StudioNav
         darkTop={theme === "dark"}
         lightAtRest={!carded}
+        clearOver={clearOver}
+        steadyHeight
         maxWidthClass="max-w-[1600px]"
         restPaddingClass="px-6 md:px-10"
       />
 
       {/* The hero's box. From `wide` the card sits inside it at fixed margins. */}
       <div
+        ref={heroRef}
+        style={{ "--p": 0 } as CSSProperties}
         // min-h-[780px] is the phone's floor, not a design number: the card
         // is absolute now, so it cannot grow with its own copy the way the
         // in-flow section did, and on a 667px-tall phone the headline, lead,
@@ -213,15 +285,17 @@ export function HeroPhoto({
         // deep band rather than a whole screen, the lockup sits nearer its
         // middle, and what follows comes into view. It is a max, so a short
         // wide window still takes 100svh and nothing is cropped.
-        // The announcement band (64px) sits above, so the hero takes the
+        // The announcement band (48px) sits above, so the hero takes the
         // screen less the band and the figures land above the fold. The
         // phone header is 56px plus its 1px rule, so the hero rises 57px:
         // 56 left a 1px strip of page showing over the photo.
-        className="relative -mt-[57px] h-[calc(100svh-4rem)] min-h-[640px] md:-mt-16 md:min-h-[600px] wide:max-h-[820px]"
+        className="relative -mt-[57px] h-[calc(100svh-3rem)] min-h-[640px] md:min-h-[600px] lg:-mt-16 wide:max-h-[820px]"
       >
         <section data-theme="dark" className="absolute inset-0">
           <div
-            className={`absolute inset-0 overflow-hidden bg-neutral-950 ${CLIP}`}
+            // Below `wide` the card's own edges move, so the photograph
+            // re-fits as it pulls in; from `wide` it is cropped by CLIP.
+            className={`absolute overflow-hidden bg-neutral-950 ${MOVE} wide:inset-0 wide:[border-radius:0] ${CLIP}`}
           >
             <Image
               src={photo.src}
@@ -297,7 +371,10 @@ export function HeroPhoto({
                 {body}
               </p>
 
-              <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+              {/* Top-aligned at lg: aligned on their feet, the taller figures
+                  pushed the buttons down and opened the gap under the lead
+                  past the mt-8 every other width gets. */}
+              <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
                 {/* THE PAIR IS THE SITE'S OWN MOBILE PAIR. PRIMARY_CTA and
                   SECONDARY_CTA carry `w-full sm:w-auto` themselves — full
                   width stacked on a phone, sized to their labels from sm —
@@ -322,7 +399,9 @@ export function HeroPhoto({
                       </a>
                       <Link
                         href={DEMO_URL}
-                        className={SECONDARY_CTA}
+                        // The same frosted tint as the nav's Book a demo, so the
+                        // two over-photo secondaries read as one button.
+                        className={`${SECONDARY_CTA} border-white/20! bg-white/10! backdrop-blur-md hover:bg-white/15!`}
                         onClick={() => trackHeroCta("photo-demo")}
                       >
                         Book a demo

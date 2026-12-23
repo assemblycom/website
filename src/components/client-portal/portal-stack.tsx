@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { CollapsibleRow } from "./collapsible-row";
-import { BUILDER_GRID_LINE, BUILDER_RAIL_HALO } from "@/components/ai-app-builder/builder-grid-rails";
+import { WithEyebrow } from "@/components/ui/eyebrow";
+import {
+  BUILDER_GRID_LINE,
+  BUILDER_RAIL_HALO,
+} from "@/components/ai-app-builder/builder-grid-rails";
 import {
   IconTemplateAutomations,
   IconTemplateEmbeds,
@@ -71,6 +75,7 @@ const WAYS: Way[] = [
  */
 export function PortalStack({
   heading = "Keep the tools you already use",
+  eyebrow,
   // The handoff's wording names API, MCP connector, Zapier, Make and the
   // automation builder in the lead — and every one of them is in the three
   // rows directly beneath it, so the paragraph was the list read out before
@@ -81,6 +86,8 @@ export function PortalStack({
   tinted = true,
   visualTitle = "Stack visual — an outside tool running as an app inside the portal: Assembly's sidebar with a scheduler open in the content area, marked Embedded, cropped right so the screen continues past the rail.",
 }: {
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   /** null drops the line under the heading. */
   body?: string | null;
@@ -162,7 +169,9 @@ export function PortalStack({
             No right padding from lg up: the picture runs off the rail and past
             the viewport's edge, so it reads as a portal that continues rather
             than a screenshot centred in a band. */}
-        <div className={`mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-16 md:px-10 md:py-24 lg:grid lg:grid-cols-2 lg:gap-x-16 ${listBeside ? "lg:items-start lg:gap-y-0" : "lg:items-center lg:gap-y-16"}`}>
+        <div
+          className={`mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-16 md:px-10 md:py-24 lg:grid lg:grid-cols-2 lg:gap-x-16 ${listBeside ? "lg:items-start lg:gap-y-0" : "lg:items-center lg:gap-y-16"}`}
+        >
           {/* `contents` BELOW lg, a block from lg. The picture goes directly
               under the body copy on a phone — it is what the sentence is
               describing, and three rows of list in between meant a reader met
@@ -173,9 +182,23 @@ export function PortalStack({
               heading block and the list straight into the flex column where
               `order` can interleave them with the picker. No duplicated
               markup, and the lg layout is untouched. */}
-          <div className={listBeside ? "contents" : "contents lg:block lg:max-w-xl"}>
-            <div className={listBeside && !bodyBeside ? "order-1 lg:order-none" : "order-1 lg:contents"}>
-              <h2 className={`type-h2 text-balance ${place.heading}`}>{heading}</h2>
+          <div
+            className={
+              listBeside ? "contents" : "contents lg:block lg:max-w-xl"
+            }
+          >
+            <div
+              className={
+                listBeside && !bodyBeside
+                  ? "order-1 lg:order-none"
+                  : "order-1 lg:contents"
+              }
+            >
+              <WithEyebrow eyebrow={eyebrow} className={place.heading}>
+                <h2 className={`type-h2 text-balance ${place.heading}`}>
+                  {heading}
+                </h2>
+              </WithEyebrow>
               {body ? (
                 <p className={`text-muted-foreground ${place.body}`}>{body}</p>
               ) : null}
@@ -211,7 +234,9 @@ export function PortalStack({
               // the wrapper is a block again and order means nothing. The top
               // margin goes with it: as a flex item the column's gap-10
               // already separates it, and mt-10 on top of that was 80px.
-              <ul className={`order-3 mt-0 flex min-w-0 flex-col lg:order-none ${place.list}`}>
+              <ul
+                className={`order-3 mt-0 flex min-w-0 flex-col lg:order-none ${place.list}`}
+              >
                 {ways.map(({ label, body, href }, i) => {
                   // Beside the heading the list opens without a rule, so its
                   // first line sits level with the heading's top.
@@ -242,7 +267,14 @@ export function PortalStack({
                   // no hover and no arrow: an arrow on a row that goes nowhere
                   // promises a destination the row doesn't have.
                   if (!href && body) {
-                    return <CollapsibleRow key={label} label={label} body={body} className={rule} />;
+                    return (
+                      <CollapsibleRow
+                        key={label}
+                        label={label}
+                        body={body}
+                        className={rule}
+                      />
+                    );
                   }
                   if (!href) {
                     return (

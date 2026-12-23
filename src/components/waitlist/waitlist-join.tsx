@@ -64,7 +64,7 @@ export function WaitlistJoin() {
       type="button"
       aria-expanded={false}
       onClick={open}
-      className="w-full max-w-xs cursor-pointer rounded-full border border-transparent bg-foreground px-4 py-[7px] text-sm text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:w-auto"
+      className="w-full max-w-xs cursor-pointer rounded-full border border-transparent bg-foreground px-4 py-[7px] text-sm text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:w-auto [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
     >
       Join the waitlist
     </button>

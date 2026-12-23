@@ -13,9 +13,9 @@ import type {
 } from "@/lib/cms-page";
 
 const PRIMARY_BUTTON =
-  "rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90";
+  "rounded-full border border-transparent bg-foreground px-4 py-1.5 text-center text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900";
 const SECONDARY_BUTTON =
-  "rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5";
+  "rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-1.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5";
 
 // Every section sits in the 1200px column the grid rails frame, with the same
 // gutters /security and the FAQ use. Section (max-w-7xl) is wider than the
@@ -294,7 +294,7 @@ function StorySection({ section }: { section: PageStorySection }) {
             // in foreground and label muted. Same as /customers.
             <span
               key={stat.label}
-              className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 font-mono text-xs uppercase tracking-wide"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-3 py-1.5 font-mono text-xs uppercase tracking-wide [[data-theme=dark]_&]:bg-muted"
             >
               <span className="text-foreground">{stat.value}</span>
               <span className="text-muted-foreground">{stat.label}</span>

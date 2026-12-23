@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 import {
   ApprovalsMock,
@@ -126,6 +127,7 @@ const QUOTE = {
 export function PortalCustomizations({
   id,
   heading = "Customize everything, from your brand to your apps",
+  eyebrow,
   // The handoff writes this as a one-line lead plus a separate support line
   // under the cards. Both say what the section customizes, so split they read
   // as the same claim made twice, a grid apart.
@@ -140,6 +142,8 @@ export function PortalCustomizations({
   cta = { label: "Describe your first app", href: SIGNUP_URL },
 }: {
   id?: string;
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   body?: string;
   cards?: typeof CARDS;
@@ -169,6 +173,7 @@ export function PortalCustomizations({
             read after the grid it landed as a footnote to a section that had
             already finished. */}
         <div className="max-w-2xl">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           <h2 className="type-h2 text-balance">{heading}</h2>
           <p className="mt-4 text-pretty text-muted-foreground">{body}</p>
           {cta ? (

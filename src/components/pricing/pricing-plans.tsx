@@ -503,7 +503,7 @@ function PlanGrid({
                   <button
                     type="button"
                     onClick={onYearly}
-                    className={`w-full rounded-full border px-5 py-2 text-center text-sm transition ${BUTTON_OUTLINE}`}
+                    className={`w-full rounded-full border px-4 py-1.5 text-center text-sm transition ${BUTTON_OUTLINE}`}
                   >
                     Switch to yearly
                   </button>
@@ -599,7 +599,7 @@ function PlanGrid({
                 <div className="mt-4 flex flex-col gap-2">
                   <a
                     href={plan.ctaHref}
-                    className={`rounded-full border px-5 py-2 text-center text-sm transition ${
+                    className={`rounded-full border px-4 py-1.5 text-center text-sm transition ${
                       plan.highlighted ? BUTTON_SOLID : BUTTON_OUTLINE
                     }`}
                   >
@@ -608,7 +608,7 @@ function PlanGrid({
                   {plan.secondaryDemo && (
                     <a
                       href={DEMO_URL}
-                      className={`rounded-full border px-5 py-2 text-center text-sm transition ${BUTTON_OUTLINE}`}
+                      className={`rounded-full border px-4 py-1.5 text-center text-sm transition ${BUTTON_OUTLINE}`}
                     >
                       {DEMO_CTA_LABEL}
                     </a>
@@ -674,12 +674,12 @@ function PlanGrid({
                   offer reads as its own row rather than another feature group.
                   In dark it's one solid surface a step above every column,
                   so it reads the same on the recommended column and beside it. */}
-              {/* Ruled off edge to edge so the line joins across columns;
-                  the panel below takes the header panel's inset, fill and
-                  corners. */}
-              <div className="-mx-6 -mb-3 mt-6 hidden border-t border-border px-3 pt-3 xl:flex xl:flex-col">
+              {/* Ruled off edge to edge so the line joins across columns,
+                  and filled full bleed to the column's rails, with no inset
+                  or corners, a step lighter than the muted panels. */}
+              <div className="-mx-6 -mb-3 mt-6 hidden border-t border-border xl:flex xl:flex-col">
                 {yearlyList && (
-                  <div className="flex flex-1 flex-col rounded-xl bg-muted p-5 text-sm [[data-theme=dark]_&]:bg-[var(--surface-2)]">
+                  <div className="flex flex-1 flex-col bg-muted/60 px-6 py-6 text-sm [[data-theme=dark]_&]:bg-[var(--surface-2)]">
                     {yearlyList}
                   </div>
                 )}

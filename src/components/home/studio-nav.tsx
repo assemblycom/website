@@ -18,7 +18,6 @@ import {
   type NavItem,
 } from "@/lib/constants";
 import {
-  NavBarFill,
   NavBarBorder,
   NavDropdown,
   NavDropdownGroup,
@@ -29,6 +28,12 @@ import { useTheme } from "@/components/theme/theme-provider";
 // Past this scroll distance the sticky header swaps from transparent to a
 // frosted surface.
 const SCROLL_THRESHOLD = 40;
+
+// Behind the bar while it is scrolled over a hero photograph (clearOver): the
+// same top shade the photo carries at rest, so the light links stay legible
+// over a bright patch without a solid strip cutting across the picture.
+const PHOTO_SCRIM =
+  "pointer-events-none absolute inset-x-0 top-0 h-[160%] bg-[linear-gradient(to_bottom,rgba(0,0,0,0.4),rgba(0,0,0,0.18)_55%,transparent)] transition-opacity";
 
 // The mobile nav glyph, one 3x3 dot grid in both states. Open, the four
 // edge-centre dots drop out and the five on the diagonals are left standing as
@@ -70,6 +75,8 @@ export function StudioNav({
   darkTop = false,
   lightAtRest = false,
   glassUntil,
+  clearOver,
+  steadyHeight,
   softGlass = false,
   maxWidthClass,
   restPaddingClass,
@@ -88,6 +95,14 @@ export function StudioNav({
   // frosted glass until this scroll position (px), so it reads over the
   // picture and the page alike mid-animation, then settles to the solid strip.
   glassUntil?: number;
+  // For a hero photograph the page scrolls past: the scroll range (px) in
+  // which the bar sits on the picture. Inside it the bar stays clear with
+  // light contents instead of laying a solid strip across the photo.
+  clearOver?: [number, number];
+  // For a hero tucked under the bar by its resting height: the bar keeps that
+  // height in the page's flow while it shrinks on scroll, so the hero holds
+  // still instead of jumping up by the difference.
+  steadyHeight?: boolean;
   // For soft, light heroes (V64): the scrolled pill is a light frosted capsule
   // rather than the dark slab, so its contents stay dark throughout.
   softGlass?: boolean;
@@ -109,8 +124,8 @@ export function StudioNav({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(false);
   const [pastGlass, setPastGlass] = useState(false);
+  const [overPhoto, setOverPhoto] = useState(false);
   // Signed-in visitors get a single "Open Assembly" action instead of the
   // Log in / Get started pair — mirrors www.assembly.com's signed-in nav.
   // The menu is portaled to <body>, so it needs the client to have mounted.
@@ -258,9 +273,11 @@ export function StudioNav({
   // The scrolled pill now matches the surface theme: a light capsule in light
   // contexts, a dark one over a dark hero/theme (darkTop). So contents are light
   // only in a dark context — dark otherwise, whether at rest or scrolled.
-  // The dropdown sheet and the mobile menu are both page-coloured, so the
-  // contents go back to the theme's ink while either is open.
-  const overImage = lightAtRest && !scrolled && !panelOpen && !mobileMenuOpen;
+  // The mobile menu is page-coloured, so the contents go back to the theme's
+  // ink while it is open. The dropdown is a floating card, so the bar keeps
+  // its over-photo look while one is down.
+  const overImage =
+    ((lightAtRest && !scrolled) || overPhoto) && !mobileMenuOpen;
   const glass = glassUntil !== undefined && scrolled && !pastGlass;
   const lightContent = softGlass ? false : darkTop || overImage;
   // Resolved site theme — the nav CTA turns lime in light mode only.
@@ -271,6 +288,11 @@ export function StudioNav({
   // light contents, à la Superpower.
   // Sticks to the top; the announcement bar above it scrolls away in flow.
   const position = "sticky top-0";
+  // The rows shrink by 8px when scrolled (h-14→h-12, h-16→h-14); a margin that
+  // grows by the same amount on the same curve keeps the flow height fixed.
+  const steady = `transition-[color,background-color,border-color,margin-bottom] ${
+    steadyHeight && scrolled ? "mb-2" : "mb-0"
+  }`;
   // Full-bleed bar (Linear-style): transparent at the top, then a full-width
   // frosted surface with a hairline bottom border on scroll — no floating pill,
   // no side gutters, no drop shadow. Tracks the surface: a light near-opaque
@@ -363,8 +385,14 @@ export function StudioNav({
     }`;
   // A group reads as current while you're on any page inside it, so "Product"
   // stays lit through /templates.
+  // The open menu's trigger takes a soft pill, as on linear.app, so the card
+  // below reads as belonging to it.
   const groupTriggerCls = (group: NavGroup) =>
     `${linkBase} ${
+      lightContent
+        ? "aria-expanded:bg-white/10 aria-expanded:text-white"
+        : "aria-expanded:bg-foreground/[0.06] aria-expanded:text-foreground"
+    } ${
       group.items.some((item) => isCurrent(item.href))
         ? lightContent
           ? "text-white"
@@ -423,11 +451,14 @@ export function StudioNav({
         : "bg-foreground text-background"
   }`;
   // The demo CTA sits beside Get started, so it takes the primary's geometry
-  // with the outline treatment the mobile sheet already uses for it.
+  // with the outline treatment the mobile sheet already uses for it. Over a
+  // photo it takes a light glass fill, blurred, because a bare outline lost
+  // its edge against busy, pale parts of the picture. Dark halves it: over the
+  // near-black bar the same glass glared brighter than the page around it.
   const secondaryCtaCls = `whitespace-nowrap rounded-full border px-4 py-1.5 text-sm transition-colors ${
     lightContent
-      ? "border-white/20 text-white hover:bg-white/10"
-      : "border-foreground/20 text-foreground hover:bg-foreground/[0.06]"
+      ? "border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/15 [[data-theme=dark]_&]:border-white/10 [[data-theme=dark]_&]:bg-white/[0.05] [[data-theme=dark]_&]:hover:bg-white/[0.09]"
+      : "border-foreground/[0.03] bg-foreground/[0.05] text-foreground hover:bg-foreground/[0.08] [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/[0.06]"
   }`;
   const logoInvert = lightContent ? "brightness-0 invert" : "";
 
@@ -543,11 +574,16 @@ export function StudioNav({
           : window.scrollY > SCROLL_THRESHOLD + MARGIN,
       );
       if (glassUntil !== undefined) setPastGlass(window.scrollY > glassUntil);
+      setOverPhoto(
+        clearOver !== undefined &&
+          window.scrollY >= clearOver[0] &&
+          window.scrollY < clearOver[1],
+      );
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [glassUntil]);
+  }, [glassUntil, clearOver]);
 
   return (
     <>
@@ -571,7 +607,7 @@ export function StudioNav({
           so the fill cannot lag the bar it is covering for either. */}
       <header
         ref={mobileHeaderRef}
-        className={`${position} transition-colors ${ease} lg:hidden [[data-toc-bar]_&]:bg-background [[data-toc-bar]_&]:transition-none ${navBorder} ${mobileMenuOpen ? "pointer-events-none z-[70]" : "z-50"}`}
+        className={`${position} ${steady} ${ease} lg:hidden [[data-toc-bar]_&]:bg-background [[data-toc-bar]_&]:transition-none ${navBorder} ${mobileMenuOpen ? "pointer-events-none z-[70]" : "z-50"}`}
       >
         {/* The strip. Dropped on a post or a policy, where the contents bar is
             drawn directly under the nav: two stacked strips with two hairlines
@@ -582,6 +618,10 @@ export function StudioNav({
           aria-hidden
           className={`pointer-events-none absolute inset-x-0 top-0 h-full transition-opacity ${ease} [[data-toc-bar]_&]:opacity-0 [[data-toc-bar]_&]:transition-none ${overImage ? "opacity-0" : ""} ${mobileMenuOpen ? "invisible" : ""}`}
           style={navStripStyle}
+        />
+        <div
+          aria-hidden
+          className={`${PHOTO_SCRIM} ${ease} ${scrolled && overPhoto && overImage ? "opacity-100" : "opacity-0"}`}
         />
         <div
           className={`relative z-10 flex items-center justify-between px-6 transition-[height] ${ease} ${scrolled ? "h-12" : "h-14"}`}
@@ -617,23 +657,27 @@ export function StudioNav({
 
       {/* Desktop header — full-bleed bar: transparent at the top, frosted
           full-width surface with a hairline bottom border on scroll */}
-      <header
-        className={`${position} z-50 hidden transition-colors ${ease} lg:block`}
-      >
+      <header className={`${position} ${steady} z-50 hidden ${ease} lg:block`}>
         {/* The provider wraps the bar AND the sheet below it: the panel is a
             sibling of the triggers now, not a child, so they have to share one
             open-state from above both. */}
-        <NavDropdownGroup onOpenChange={setPanelOpen}>
+        <NavDropdownGroup>
           <div
             aria-hidden
-            className={`pointer-events-none absolute inset-x-0 top-0 h-full transition-opacity ${ease} ${scrolled ? "opacity-100" : "opacity-0"}`}
+            className={`pointer-events-none absolute inset-x-0 top-0 h-full transition-opacity ${ease} ${scrolled && !overImage ? "opacity-100" : "opacity-0"}`}
             style={navStripStyle}
           />
-          {!minimal && <NavBarFill />}
+          <div
+            aria-hidden
+            className={`${PHOTO_SCRIM} ${ease} ${scrolled && overPhoto && overImage ? "opacity-100" : "opacity-0"}`}
+          />
           {/* Fades in with the strip behind it, on the same curve, so the bar
               and its closing rule arrive as one surface rather than the
               hairline landing first over a still-transparent bar. */}
-          <NavBarBorder visible={bordered || scrolled} easeClassName={ease} />
+          <NavBarBorder
+            visible={bordered || (scrolled && !overImage)}
+            easeClassName={ease}
+          />
           <div
             className={`relative z-10 mx-auto flex items-center ${contentRail} ${scrolled ? "h-14" : "h-16"}`}
             style={{ transition: rowTransition }}
@@ -812,7 +856,10 @@ export function StudioNav({
             aria-modal="true"
             aria-label="Menu"
             tabIndex={-1}
-            className={`fixed inset-x-0 bottom-0 z-[60] flex flex-col outline-none lg:hidden ${menuSurface}`}
+            // Opened under the announcement band, it takes the page sheet's
+            // turned corners (rounded-t-2xl, root-shell.tsx) so it reads as
+            // the same sheet rather than a square slab laid over the band.
+            className={`fixed inset-x-0 bottom-0 z-[60] flex flex-col outline-none lg:hidden ${menuSurface} ${menuTop > 0 ? "rounded-t-2xl" : ""}`}
             style={{ top: menuTop }}
           >
             {/* Match the mobile header's padding (px-6) and height exactly so the

@@ -136,11 +136,17 @@ const MASK = {
 export function BuilderGridRails({
   fadeTop = true,
   fadeBottom = true,
+  soft = false,
 }: {
   /** False where the bed above this one already carries the rails. */
   fadeTop?: boolean;
   /** False where the bed below this one carries them on. */
   fadeBottom?: boolean;
+  /**
+   * Quieter rails in dark, for a region of large cards where the gutters
+   * between them are mostly rail and the default value read as a cage.
+   */
+  soft?: boolean;
 } = {}) {
   const mask =
     fadeTop && fadeBottom
@@ -214,7 +220,7 @@ export function BuilderGridRails({
       // in both.
       className={`pointer-events-none absolute inset-0 -z-10 hidden min-[1200px]:block ${mask}`}
     >
-            {/* NO HORIZONTAL PADDING. The rails and the horizontal rules have to
+      {/* NO HORIZONTAL PADDING. The rails and the horizontal rules have to
           share one box or the grid does not close at its corners: GridDivider
           caps itself to `max-w-[1200px]` with no inset, so when this layer
           carried the section's own `px-6 md:px-10` the outer rails sat 40px
@@ -237,7 +243,11 @@ export function BuilderGridRails({
               //
               // -translate-x-1/2 so the last rail at 100% sits ON the measure's
               // right edge rather than one pixel outside it.
-              className="absolute top-0 h-full w-px -translate-x-1/2 bg-[rgba(16,17,20,0.055)] [[data-theme=dark]_&]:bg-[rgba(232,237,239,0.085)]"
+              className={`absolute top-0 h-full w-px -translate-x-1/2 bg-[rgba(16,17,20,0.055)] ${
+                soft
+                  ? "[[data-theme=dark]_&]:bg-[rgba(232,237,239,0.05)]"
+                  : "[[data-theme=dark]_&]:bg-[rgba(232,237,239,0.085)]"
+              }`}
             />
           ))}
         </div>

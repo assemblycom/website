@@ -102,6 +102,8 @@ export interface NavItem extends NavLink {
 export interface NavGroup {
   label: string;
   items: NavItem[];
+  /** Shows the current announcement as a footer row under this group's panel. */
+  announce?: boolean;
 }
 
 export type NavEntry = NavItem | NavGroup;
@@ -170,6 +172,7 @@ export const NAV_ENTRIES: NavEntry[] = [
   { label: "Security", href: "/security" },
   {
     label: "Resources",
+    announce: true,
     // Two columns rather than one list of five: the reference product navs all
     // split theirs, and the split says what each link is before you read it —
     // the things we publish on one side, the two reference manuals on the other.
@@ -198,7 +201,7 @@ export const NAV_ENTRIES: NavEntry[] = [
         external: true,
         newTab: true,
         section: "Read",
-        description: "Ask questions and compare notes with other firms",
+        description: "Swap notes with other firms",
       },
       // External docs, but opening in the same tab (newTab omitted) — a new tab
       // read as a jarring context switch from a primary nav item.

@@ -409,8 +409,10 @@ export function HowItWorks({
             ))}
           </div>
 
-          {/* Divider between the tabs and the visual. */}
-          <div className="order-2 border-t border-border [[data-theme=dark]_&]:border-white/15 sm:order-none" />
+          {/* Divider between the tabs and the visual. Light only: in dark the
+              artwork's own edge already ends the tab row, and the line read
+              as a seam across the top of the picture. */}
+          <div className="order-2 border-t border-border sm:order-none [[data-theme=dark]_&]:hidden" />
 
           {/* Visual — crossfades to the active step. Fixed height so the panel
               never resizes between tabs (each step's card fills or centers). */}

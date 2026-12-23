@@ -480,7 +480,10 @@ export function Accordion({
           // the walls. The cost is that the questions are inset from the
           // heading above them, and the plate having room is worth more than
           // that alignment, since the plate is the thing you see move.
-          "-mx-3 max-sm:mx-0",
+          // The hover fill bleeds left into the gutter beside the heading, but
+          // not right: there it ate the page margin and ran the list nearer
+          // the edge than the heading sits from the other side.
+          "-ml-3 max-sm:ml-0",
           flushTop ? "[&>div:first-child>button]:pt-0" : "",
           // Opening rule, so the list reads as bounded rather than as a stack
           // that happens to start. Only with the dotted treatment: a solid one

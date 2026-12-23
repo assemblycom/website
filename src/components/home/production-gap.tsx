@@ -586,7 +586,11 @@ function ProductionGapExplorer({
             // size a 12px corner reads as a soft tile, and the page's other
             // large blocks are squarer than that. 8px keeps the corner from
             // being a hard miter without rounding the panel into a card.
-            "overflow-hidden rounded-xl bg-background ring-1 ring-inset ring-border [[data-theme=dark]_&]:ring-white/15 md:h-[452px]"
+            // The outline is an overlay above both columns, not a ring on
+            // this box: an inset ring paints under the visual's ground, so
+            // the visual had to redraw its own half and the two strokes met
+            // with a step at the divider.
+            "relative overflow-hidden rounded-xl bg-background after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-border after:content-[''] [[data-theme=dark]_&]:after:ring-white/15 md:h-[452px]"
           : "md:gap-x-12"
       }`}
     >

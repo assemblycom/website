@@ -111,8 +111,12 @@ function AppNotification() {
           className={`rounded-[14px] bg-[var(--mock-line)] p-px ${i > 0 ? "max-sm:hidden" : ""}`}
         >
           <div className="rounded-[13px] bg-[var(--surface)] p-[3px]">
-            <div className="flex items-center gap-3 rounded-[10px] border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 pr-3.5 sm:gap-4">
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-[8px] bg-[#ECECEC] sm:size-16 [[data-theme=dark]_&]:bg-[var(--mock-ink-soft)]">
+            <div
+              // The composer's lit edge (see DescribeCard), so every tab's
+              // screen catches light the same way in dark.
+              className="mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e] flex items-center gap-3 rounded-[10px] border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 pr-3.5 sm:gap-4"
+            >
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-[8px] bg-[#ECECEC] sm:size-16 [[data-theme=dark]_&]:bg-[#868686]">
                 {app.icon}
               </span>
               <div className="min-w-0 flex-1">
@@ -167,7 +171,7 @@ function SecuritySeals() {
     <div className="flex flex-wrap items-center justify-center gap-3 [--border:color-mix(in_oklab,var(--foreground)_14%,transparent)] sm:gap-5">
       {SECURITY_STANDARDS.map((s) => (
         <span key={s.title} className="rounded-full bg-[var(--mock-window)]">
-          <Seal label={s.seal} size="size-18 sm:size-20" lit />
+          <Seal label={s.seal} size="size-20 sm:size-24 md:size-28" lit />
         </span>
       ))}
     </div>
@@ -315,7 +319,10 @@ function Screen({ active }: { active: RegionId }) {
               it. */}
           <div className="absolute left-4 top-5 hidden md:block md:left-20 md:top-10">
             <div
-              className={`relative overflow-hidden rounded-tl-xl border-l border-t border-[var(--mock-line)] bg-[var(--mock-window)] ${UI_BOX}`}
+              // The composer's lit edge (see DescribeCard), with its glow
+              // widened to this larger screen so the light still reaches past
+              // the corner.
+              className={`mock-edge [--mock-edge-h:150%] [--mock-edge-w:120%] [--mock-edge-1:#6e6e6e] [--mock-edge-2:#555555] [--mock-edge-3:#3e3e3e] relative overflow-hidden rounded-tl-xl border-l border-t border-[var(--mock-line)] bg-[var(--mock-window)] [--mock-edge-glow:radial-gradient(110%_90%_at_0%_0%,rgba(255,255,255,0.06),transparent_70%)] ${UI_BOX}`}
             >
               {screen.node}
             </div>
@@ -351,15 +358,15 @@ function Screen({ active }: { active: RegionId }) {
 function Shot({ active }: { active: RegionId }) {
   return (
     <div className="relative h-full w-full overflow-hidden">
-      <div aria-hidden className="absolute inset-0 bg-[var(--surface)]" />
-      <Screen active={active} />
-      {/* The card's hairline, redrawn over the visual: the frame's inset ring
-          sits under this gray and was lost on its outer sides. Not on the side
-          that meets the step list, which draws its own divider there. */}
+      {/* Dark sits the tray flat on the page, with the screens a step lighter
+          so they read as surfaces, not holes. Light keeps the grey tray. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-t-xl border border-b-0 border-border md:rounded-none md:rounded-r-xl md:border-b md:border-l-0 [[data-theme=dark]_&]:border-white/15"
+        className="absolute inset-0 bg-[var(--surface)] [[data-theme=dark]_&]:bg-background"
       />
+      <div className="contents [[data-theme=dark]_&]:[--mock-window:#151515]">
+        <Screen active={active} />
+      </div>
     </div>
   );
 }

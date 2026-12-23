@@ -108,7 +108,7 @@ function Chapter({
           <div className="md:sticky md:top-28 md:self-start">
             {/* The site's stat chip, unchanged — number in ink, label in grey.
                 See the case-study detail page and the customers review strip. */}
-            <span className="inline-flex items-center gap-2.5 rounded-md bg-muted px-3 py-1.5 font-mono text-xs uppercase tracking-wide [[data-theme=dark]_&]:bg-white/[0.08]">
+            <span className="inline-flex items-center gap-2.5 rounded-md bg-[var(--surface-2)] px-3 py-1.5 font-mono text-xs uppercase tracking-wide [[data-theme=dark]_&]:bg-white/[0.08]">
               <span className="tabular-nums text-foreground">{index}</span>
               {/* A mono space is a full character wide, so at this tracking the
                   label's own word gap (7.5px) came out wider than the gap
@@ -156,7 +156,7 @@ export default function AboutPage() {
             {/* The page label, so the headline is free to be a story title
                 rather than having to announce which page this is. Same chip as
                 the chapter markers below. */}
-            <span className="inline-flex items-center rounded-md bg-muted px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-muted-foreground [word-spacing:-1.5px] [[data-theme=dark]_&]:bg-white/[0.08]">
+            <span className="inline-flex items-center rounded-md bg-[var(--surface-2)] px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-muted-foreground [word-spacing:-1.5px] [[data-theme=dark]_&]:bg-white/[0.08]">
               About Assembly
             </span>
             <h1 className="type-display mt-5 text-balance">
@@ -342,7 +342,7 @@ export default function AboutPage() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/jobs"
-            className="rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90"
+            className="rounded-full border border-transparent bg-foreground px-4 py-1.5 text-center text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
           >
             See open roles
           </Link>

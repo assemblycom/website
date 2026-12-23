@@ -4,9 +4,9 @@
  * gradient but glares on a plain page; these follow --foreground instead.
  */
 export const PAGE_PRIMARY =
-  "inline-flex w-full items-center justify-center rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5";
+  "inline-flex w-full items-center justify-center rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900";
 export const PAGE_SECONDARY =
-  "inline-flex w-full items-center justify-center rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5";
+  "inline-flex w-full items-center justify-center rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5";
 
 /** A tray holding a product window takes the darkest step in dark, so the window lifts off it. */
 export const WINDOW_TRAY_DARK = "[[data-theme=dark]_&]:bg-[var(--card)]";

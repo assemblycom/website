@@ -2864,9 +2864,12 @@ export function BuildCard({
   sidebar,
   soften = false,
   footBlur = true,
+  groundSrc,
 }: SceneProps & {
   /** The phone foot blur in the rail. Off for a page that wants a clean cut. */
   footBlur?: boolean;
+  /** A picture for the rail card's ground, in place of `background`. */
+  groundSrc?: string;
   /**
    * Blurs the ground slightly and lays a finer grain over it. For a page whose
    * picture carries a coarse baked-in grain that reads as noise at card size.
@@ -3017,10 +3020,21 @@ export function BuildCard({
         <div className="absolute -inset-px overflow-hidden">
           {/* Scaled up a touch while blurred, so the blur's soft edge falls
               outside the card instead of showing as a pale rim. */}
-          <div
-            className={`absolute inset-0 ${soften ? "scale-[1.06] blur-[5px]" : ""}`}
-            style={{ background }}
-          />
+          {groundSrc ? (
+            // Unoptimized so the picture's grain survives.
+            <Image
+              src={groundSrc}
+              alt=""
+              fill
+              unoptimized
+              className="object-cover"
+            />
+          ) : (
+            <div
+              className={`absolute inset-0 ${soften ? "scale-[1.06] blur-[5px]" : ""}`}
+              style={{ background }}
+            />
+          )}
           {soften && (
             <div
               className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
@@ -3922,7 +3936,13 @@ const PIN_FACE = "bg-[#5c78b9]";
 // a photograph, inside a bubble whose ground is already theme-scoped.
 const COMMENT_FACE = "bg-[#b34b5f]";
 
-export function ReviewCard({ plain = false }: SceneProps = {}) {
+export function ReviewCard({
+  plain = false,
+  groundSrc,
+}: SceneProps & {
+  /** A picture for the rail card's ground, in place of the flat tone. */
+  groundSrc?: string;
+} = {}) {
   // The tick toggles, like the approvals card's covers: the one live control
   // on a card about signing off.
   const [approved, setApproved] = useState(true);
@@ -3932,11 +3952,22 @@ export function ReviewCard({ plain = false }: SceneProps = {}) {
           plate is a bright object and a near-black card is what lifts it.
           Flipped in dark, where a near-black card under a photograph loses the
           plate's own edge — see the Plan card's note on this pair. */}
-      {!plain && (
+      {!plain &&
         // Pale lime in light, the agency page's Plan ground; dark keeps its
         // paper.
-        <div className="absolute -inset-px bg-[#D1E59A] [[data-theme=dark]_&]:bg-[#FBFBF5]" />
-      )}
+        (groundSrc ? (
+          <div className="absolute -inset-px overflow-hidden">
+            <Image
+              src={groundSrc}
+              alt=""
+              fill
+              unoptimized
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <div className="absolute -inset-px bg-[#D1E59A] [[data-theme=dark]_&]:bg-[#FBFBF5]" />
+        ))}
       <Scene
         boxClass={plain ? PANEL_SCENE_PHONE.vars : RAIL_SCENE_PHONE.vars}
         boxSizeClass={plain ? PANEL_SCENE_PHONE.size : RAIL_SCENE_PHONE.size}

@@ -118,16 +118,13 @@ export function BuilderPrompt({
         it was — its field is bg-white over a white-washed frame, which has
         the separation this one lost.
       */}
-      {/* rounded-lg — 8px, the radius every button on this site already
-          carries, the nav's "Book a demo" and "Get started" included. It was
-          18/22, which put the page's largest soft corner directly above a row
-          of 8px buttons and around a submit that is itself one of them; two
-          radii that far apart on one object read as two objects.
+      {/* rounded-xl — 12px: a step softer than the 8px it had, without going
+          back to the 18/22 that read as a separate object from its buttons.
           The composer's own surface takes the same number below, so the
           gradient border and the pane inside it stay on one curve.
           THE BUILDER HERO ONLY. The home hero and the bottom CTA run the same
           component at 18/22 and keep it. */}
-      <div className="composer-outer-ring v63-gradient-border v63-ring-solid v63-spin-on-hover v63-still-on-focus relative rounded-lg [--composer-submit:var(--color-neutral-900)] [[data-theme=dark]_&]:[--composer-placeholder:#FFFFFF8C] [[data-theme=dark]_&]:[--composer-ring-opacity:0.55] [[data-theme=dark]_&]:[--composer-submit:#EDEDED]">
+      <div className="composer-outer-ring v63-gradient-border v63-ring-solid v63-spin-on-hover v63-still-on-focus relative rounded-xl [--composer-submit:var(--color-neutral-900)] [[data-theme=dark]_&]:[--composer-placeholder:#FFFFFF8C] [[data-theme=dark]_&]:[--composer-ring-opacity:0.55] [[data-theme=dark]_&]:[--composer-submit:#EDEDED]">
         <V66Composer
           // The headline above already names what to type, so this box leads
           // with its own static placeholder rather than the cycling "Build …"
@@ -187,7 +184,7 @@ export function BuilderPrompt({
           value={prompt}
           onValueChange={setPrompt}
           accent={dark ? "#7DA4FF" : "#D9ED92"}
-          surfaceRadiusClass="rounded-lg"
+          surfaceRadiusClass="rounded-xl"
           // Glass in BOTH themes, so the horizon behind the hero runs through
           // the composer's frame instead of stopping at it. The inner field is
           // opaque in both (bg-white / #1b1b1b, set by the composer itself), so
@@ -205,7 +202,8 @@ export function BuilderPrompt({
           // as a soft wash, so the frame reads as a pane with light behind it
           // instead of a window onto a sharp edge passing under the controls.
           //
-          // BOTH themes carry a veil now — light a white wash, dark a black
+          // BOTH themes carry a veil now — light a wash of the page's own
+          // off-white (pure white read as a white box on the warm page), dark a black
           // one. Dark used to carry none, on the grounds that near-black
           // furniture holds up over a lit ground on its own. That was true
           // while the inner field was #1b1b1b. It stopped being true when the
@@ -222,7 +220,7 @@ export function BuilderPrompt({
           // instead of to the gap between them. Tried at 20% (the band is
           // still visibly lighter than the field) and 35% (close); 45% is
           // where the box reads as one object.
-          surfaceClassName="bg-white/55 shadow-[0_1px_2px_rgba(16,24,40,0.04)] backdrop-blur-2xl [[data-theme=dark]_&]:bg-black/45 [[data-theme=dark]_&]:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]"
+          surfaceClassName="bg-background/60 shadow-[0_1px_2px_rgba(16,24,40,0.04)] backdrop-blur-2xl [[data-theme=dark]_&]:bg-black/45 [[data-theme=dark]_&]:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]"
         />
       </div>
     </div>

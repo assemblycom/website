@@ -135,7 +135,7 @@ const SEARCH_ROW_HEIGHT = 56;
 // buttons around it. So the placeholder drops to 14 and the value keeps the
 // guard, the same split the signup sheet's email field uses.
 export const FIELD_CLS =
-  "w-full rounded-lg border border-foreground/20 bg-background px-4 py-3 text-base text-foreground outline-none sm:text-sm transition-colors placeholder:text-sm placeholder:text-muted-foreground focus:border-foreground/40";
+  "w-full rounded-lg border border-foreground/20 bg-background px-4 py-2 text-base text-foreground outline-none sm:text-sm transition-colors placeholder:text-sm placeholder:text-muted-foreground focus:border-foreground/40";
 
 function IconChevron({ open }: { open: boolean }) {
   return (

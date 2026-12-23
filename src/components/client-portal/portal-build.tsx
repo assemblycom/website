@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { SIGNUP_URL } from "@/lib/constants";
 import { CardRail, RailCard } from "@/components/ui/card-rail";
 import {
@@ -82,6 +83,7 @@ export const BUILD_STEPS = [
  */
 export function PortalBuild({
   heading = "Build the features unique to your firm",
+  eyebrow,
   body = "Tell us what you want, approve the plan, and a real app lands in your portal with logins, permissions, and branding already handled.",
   steps = BUILD_STEPS,
   cta = { label: "Describe your first app", href: SIGNUP_URL },
@@ -93,6 +95,8 @@ export function PortalBuild({
   headingClassName,
   alignLeftOnMobile = false,
 }: {
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   /** A node, so a page can set its own line break. */
   heading?: React.ReactNode;
   /**
@@ -127,8 +131,15 @@ export function PortalBuild({
       className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24"
     >
       <Reveal>
-        <div className={alignLeftOnMobile ? "text-left md:text-center" : "text-center"}>
-          <h2 className={`type-h2 mx-auto max-w-3xl text-balance ${headingClassName ?? ""}`}>
+        <div
+          className={
+            alignLeftOnMobile ? "text-left md:text-center" : "text-center"
+          }
+        >
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+          <h2
+            className={`type-h2 mx-auto max-w-3xl text-balance ${headingClassName ?? ""}`}
+          >
             {heading}
           </h2>
           {body ? (
@@ -140,14 +151,14 @@ export function PortalBuild({
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={cta.href}
-                className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+                className="w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
               >
                 {cta.label}
               </a>
               {link ? (
                 <Link
                   href={link.href}
-                  className="w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5 [[data-theme=dark]_&]:border-white/25"
+                  className="w-full rounded-full border border-foreground/20 bg-transparent px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-white/25"
                 >
                   {link.label}
                 </Link>
@@ -189,7 +200,7 @@ export function PortalBuild({
             {chips.map((label) => (
               <li
                 key={label}
-                className="rounded-full bg-muted px-3 py-1.5 font-mono text-[11px] uppercase leading-none tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]"
+                className="rounded-full bg-[var(--surface-2)] px-3 py-1.5 font-mono text-[11px] uppercase leading-none tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]"
               >
                 {label}
               </li>

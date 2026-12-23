@@ -286,7 +286,7 @@ export function Industries() {
                   <span className="mt-3 block">
                     {/* The site's eyebrow style (Diatype Mono, caps), so the
                         name reads as a tag on the picture, on a gray tag ground. */}
-                    <span className="type-eyebrow inline-block rounded-[4px] bg-[var(--surface)] px-2 py-1 text-foreground">
+                    <span className="type-eyebrow inline-block rounded-[4px] bg-[var(--surface-2)] px-2 py-1 [[data-theme=dark]_&]:bg-[var(--surface)] text-foreground">
                       {industry.label}
                     </span>
                   </span>

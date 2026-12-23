@@ -39,7 +39,7 @@ export function PlanScreen() {
           scrolls it. */}
       <div className={`${COLUMN} flex min-h-0 flex-1 flex-col gap-3.5`}>
         <p
-          className={`ml-auto w-fit max-w-[75%] shrink-0 rounded-[4px] bg-[var(--mock-well-2)] px-3.5 py-2.5 ${MOCK_BODY}`}
+          className={`ml-auto w-fit max-w-[75%] shrink-0 rounded-[4px] bg-[var(--mock-well-2)] px-3.5 py-2.5 [[data-theme=dark]_&]:bg-[var(--mock-raise)] ${MOCK_BODY}`}
         >
           Add a project tracker each client sees for their own projects.
         </p>
@@ -89,7 +89,7 @@ export function PlanScreen() {
             <span className="flex items-center gap-3">
               <span className={`${SOFT} ${MOCK_PRIMARY}`}>Auto</span>
               {/* The arrow is the type's own glyph (PP Mori), not an icon. */}
-              <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[11px] leading-none text-[color:var(--mock-window)]">
+              <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[11px] leading-none text-[color:var(--mock-window)] [[data-theme=dark]_&]:bg-[var(--mock-well-3)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)]">
                 ↑
               </span>
             </span>
@@ -103,7 +103,7 @@ export function PlanScreen() {
 /**
  * The Iterate step on a wide screen: the same builder window as the Plan
  * step, now carrying the change request and the builder's answer, with the
- * empty composer at its foot. Phones keep the chat bubbles on the photograph.
+ * empty composer at its foot. Phones draw it too, with a tighter gutter.
  */
 export function IterateScreen() {
   return (
@@ -113,11 +113,13 @@ export function IterateScreen() {
       <div
         className={`${COLUMN} flex min-h-0 flex-1 flex-col justify-start gap-3.5 overflow-hidden pb-4 pt-3`}
       >
-        <p className={`max-w-[90%] shrink-0 ${MOCK_BODY}`}>
+        {/* Off on phones: the short window there has room for the
+            request and its answer, not the turn before them. */}
+        <p className={`max-w-[90%] shrink-0 max-sm:hidden ${MOCK_BODY}`}>
           Published. Your project tracker is live in the client experience.
         </p>
         <p
-          className={`ml-auto w-fit max-w-[75%] shrink-0 rounded-[4px] bg-[var(--mock-well-2)] px-3.5 py-2.5 ${MOCK_BODY}`}
+          className={`ml-auto w-fit max-w-[75%] shrink-0 rounded-[4px] bg-[var(--mock-well-2)] px-3.5 py-2.5 [[data-theme=dark]_&]:bg-[var(--mock-raise)] ${MOCK_BODY}`}
         >
           Add a due date to every project, and sort the list so the ones due
           soonest are at the top.
@@ -149,7 +151,7 @@ export function IterateScreen() {
           <IconPlus className={`size-[14px] ${SOFT}`} />
           <span className="flex items-center gap-2.5">
             <span className={`${SOFT} ${MOCK_PRIMARY}`}>Auto</span>
-            <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[11px] leading-none text-[color:var(--mock-window)]">
+            <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[11px] leading-none text-[color:var(--mock-window)] [[data-theme=dark]_&]:bg-[var(--mock-well-3)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)]">
               ↑
             </span>
           </span>

@@ -21,7 +21,6 @@ import {
   DescribeCard,
   PlanCard,
   BuildCard,
-  IterateCard,
   TRACKER_PLAN_DOC,
 } from "@/components/client-portal/portal-build-cards";
 import { UnifiedPlatform } from "@/components/home/v2/platform-visuals";
@@ -129,7 +128,7 @@ export function HomeContentV2({
           which are an OVERLAY at z-30 that the content had to be lifted
           against; this grid is behind everything by construction. */}
       <div className="relative isolate bg-background">
-        <BuilderGridRails fadeTop={!heroRails} />
+        <BuilderGridRails fadeTop={!heroRails} soft />
 
         {/* Only where the page asks for it: V2 and V3 close their hero on
             the logo band, and a rule marks where the band ends and the
@@ -342,7 +341,7 @@ export function HomeContentV2({
                     </div>
                   </div>
                   <div className="mock-edge-strong absolute hidden sm:block sm:inset-x-0 sm:aspect-auto sm:-bottom-6 sm:top-0 sm:-translate-y-8 md:-bottom-36">
-                    <BuildCard plain tracker tall closedRight titleBar />
+                    <BuildCard plain tracker tall closedRight />
                   </div>
                 </>
               ),
@@ -354,15 +353,12 @@ export function HomeContentV2({
                 // the whole panel it was drawn at 1.5, which put a 13.5px
                 // message at 19 — larger than the section's own body copy, on
                 // the one step whose subject is a chat window.
-                <>
-                  <div className="absolute inset-y-0 left-0 right-0 sm:hidden">
-                    <IterateCard reply />
-                  </div>
-                  {/* From sm, the chat inside the builder window, as Plan. */}
-                  <div className="absolute left-1/2 top-0 hidden w-[760px] max-w-full -translate-x-1/2 sm:-bottom-6 sm:block md:-bottom-10">
-                    <IterateScreen />
-                  </div>
-                </>
+                // The builder window on phones too, inset and with a tighter
+                // gutter: white chat bubbles on the artwork were the one step
+                // on a phone that wasn't a dark screen.
+                <div className="absolute inset-x-4 top-6 -bottom-2 [&>div]:px-4 sm:inset-x-auto sm:left-1/2 sm:top-0 sm:w-[760px] sm:max-w-full sm:-translate-x-1/2 sm:-bottom-6 sm:[&>div]:px-8 md:-bottom-10">
+                  <IterateScreen />
+                </div>
               ),
             }}
           />
@@ -388,11 +384,12 @@ export function HomeContentV2({
             keeps the grid present and takes it out of focus, so it reads as
             the surface the list sits on rather than as lines over the text.
             Now a fade rather than a blur, in both themes: the page ground at
-            70% over the rails, so they recede behind the list. */}
+            40% over the rails, so they recede behind the list but still read
+            as the same grid as the sections around it. */}
         <div className="relative">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-background/70"
+            className="pointer-events-none absolute inset-0 bg-background/40"
           />
           <div className="relative">
             <Reveal variant="fade">
@@ -402,8 +399,11 @@ export function HomeContentV2({
                   second time, and the weaker of the two. */}
               <WholeStack
                 omit={["Security"]}
-                // The Plan step's lavender-to-lime ramp, not the flat blue.
-                fieldClass="bg-[linear-gradient(to_bottom,#c3cae7_0%,#bcc6e6_35%,#c6d6bd_65%,#d4e79f_85%,#dcee92_100%)]"
+                // The site's recess grey, so the white mocks sit on a neutral
+                // field with no lime; #cfcfcf read as a heavy slab. Dark takes
+                // the raised-surface grey, one quiet step off the drawer so
+                // the darker mocks still stand off it.
+                fieldClass="bg-[var(--surface-2)] [[data-theme=dark]_&]:bg-[#262626]"
               />
             </Reveal>
           </div>
@@ -439,6 +439,7 @@ export function HomeContentV2({
           heading="Client data your clients can trust you with"
           body="Your apps inherit the platform's security rather than reinventing it. SOC 2 Type II certified, with HIPAA, GDPR and CCPA support."
           link={{ label: "How Assembly keeps data safe", href: "/security" }}
+          linkPrimary
           // NO ROWS TO OPEN. The four claims are drawn with the FAQ's own
           // accordion, which is exactly what made this stretch of the page
           // read as three identical lists in a row. The seals say the same
@@ -547,9 +548,10 @@ export function HomeContentV2({
             />
           </div>
           <Reveal variant="fade">
-            {/* -mx-3 so the questions start on the measure, level with the
-                heading and with the ruled list in the section above. */}
-            <HomeFAQ listClassName="-mx-3" />
+            {/* -ml-3 so the questions start on the measure, level with the
+                heading and with the ruled list in the section above. Left
+                only: the right edge stays on the page margin. */}
+            <HomeFAQ listClassName="-ml-3" />
           </Reveal>
         </div>
 

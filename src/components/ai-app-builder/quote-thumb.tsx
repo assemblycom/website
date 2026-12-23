@@ -29,6 +29,10 @@ const CUTOUTS: Record<string, string> = {
     "/images/customers/cutouts/heritage-law-partners.webp",
   "/images/customers/zen-aegis-hero2.jpg":
     "/images/customers/cutouts/zen-aegis-hero2.webp",
+  // Flora's mask on the original photo (its own output is palette PNG), eroded
+  // a pixel and unmixed from the light studio ground so no white rim shows.
+  "/images/customers/capital-one-hero.jpg":
+    "/images/customers/cutouts/capital-one-hero.webp",
 };
 
 export function QuoteThumb({
@@ -55,7 +59,7 @@ export function QuoteThumb({
         logoSlug
           ? "bg-white text-[#1B1F24] ring-1 ring-inset ring-black/[0.06] [[data-theme=dark]_&]:bg-[#d4d4d0]"
           : cutout
-            ? "bg-[#E5E5E5] [[data-theme=dark]_&]:bg-[var(--mock-raise)]"
+            ? "bg-[var(--surface-2)] [[data-theme=dark]_&]:bg-[var(--mock-raise)]"
             : "bg-muted [[data-theme=dark]_&]:bg-white/[0.06]"
       }`}
     >

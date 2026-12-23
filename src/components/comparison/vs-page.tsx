@@ -138,7 +138,7 @@ export function VsComparisonPage({
             {/* The site's shared chip — mono, uppercase, rounded-md on the muted
               fill — the same one the stat chips and filter chips use, rather
               than a bare eyebrow line. */}
-            <span className="inline-flex items-center rounded-md bg-muted px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-muted-foreground">
+            <span className="inline-flex items-center rounded-md bg-[var(--surface-2)] px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-muted">
               Assembly vs {page.competitor}
             </span>
             <h1 className="type-display mt-4 text-balance">{page.hero.h1}</h1>
@@ -152,13 +152,13 @@ export function VsComparisonPage({
             <div className="mx-auto mt-8 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
               <a
                 href={SIGNUP_URL}
-                className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+                className="w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
               >
                 Start building for free
               </a>
               <a
                 href={DEMO_URL}
-                className="w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5 [[data-theme=dark]_&]:border-white/25"
+                className="w-full rounded-full border border-foreground/20 bg-transparent px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-white/25"
               >
                 Book a demo
               </a>
@@ -478,13 +478,13 @@ export function SplitHero({
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={SIGNUP_URL}
-            className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+            className="w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
           >
             {primaryLabel}
           </a>
           <a
             href={DEMO_URL}
-            className="w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5 [[data-theme=dark]_&]:border-white/25"
+            className="w-full rounded-full border border-foreground/20 bg-transparent px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-white/25"
           >
             Book a demo
           </a>

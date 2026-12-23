@@ -54,7 +54,7 @@ function Cell({ value }: { value: ChecklistCell }) {
         {/* The site's own tag, the one /templates, /jobs and /customers set
             their categories in. A step smaller on a phone, where the column
             is narrow. */}
-        <span className="whitespace-nowrap rounded-md bg-muted px-1.5 py-[3px] font-mono text-[10px] uppercase leading-none tracking-wide text-muted-foreground md:px-2 md:py-1 md:text-[11px] [[data-theme=dark]_&]:bg-white/[0.08]">
+        <span className="whitespace-nowrap rounded-md bg-[var(--surface-2)] px-1.5 py-[3px] font-mono text-[10px] uppercase leading-none tracking-wide text-muted-foreground md:px-2 md:py-1 md:text-[11px] [[data-theme=dark]_&]:bg-white/[0.08]">
           <span className="sr-only">Yes, on </span>
           {value.note}
         </span>

@@ -26,17 +26,31 @@ const CARD_TITLES: Record<string, string> = {
   "capital-one-luxury-travel":
     "Balancing 'Build vs. Buy' for 1,100+ Hotel Partners",
   "ditto-by-dbc": "Scaling Secure, Data-Driven Marketing Campaigns",
-  "collective-cpa": "Unifying Fragmented Accounting Services for Growing Client Teams",
+  "collective-cpa":
+    "Unifying Fragmented Accounting Services for Growing Client Teams",
   "jungle-luxe": "Peace of Mind for International Property Owners",
 };
 
 const cardTitle = (study: CaseStudy) =>
   CARD_TITLES[study.slug] ?? study.headline;
 
+// The featured row sits every portrait on one exact off-white (#F0F1EB), so
+// these use backdrop-flattened copies here only; the originals still serve
+// the pages that pair them with a colour.
+const CARD_IMAGES: Record<string, string> = {
+  "advertai-marketing": "/images/customers/advertai-marketing-offwhite.jpg",
+  "capital-one-luxury-travel":
+    "/images/customers/capital-one-hero-offwhite.jpg",
+  "collective-cpa": "/images/customers/collective-cpa-offwhite.jpg",
+  "jungle-luxe": "/images/customers/jungle-luxe-offwhite.jpg",
+};
+
+const cardImage = (study: CaseStudy) => CARD_IMAGES[study.slug] ?? study.image;
+
 // Sector tag — light pill, matching Square's category chips.
 function Tag({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]">
+    <span className="inline-flex items-center rounded-md bg-[var(--surface-2)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]">
       {label}
     </span>
   );
@@ -88,7 +102,7 @@ function FeaturedStory({ study }: { study: CaseStudy }) {
       <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-muted [[data-theme=dark]_&]:bg-white/[0.04]">
         {study.image && (
           <Image
-            src={study.image}
+            src={cardImage(study)!}
             alt={study.company}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
@@ -120,11 +134,14 @@ function FeaturedStory({ study }: { study: CaseStudy }) {
 function GridCard({ study }: { study: CaseStudy }) {
   const sector = getIndustryGroup(study.industry) ?? study.industry;
   return (
-    <Link href={`/customers/${study.slug}`} className="group flex flex-col rounded-xl">
+    <Link
+      href={`/customers/${study.slug}`}
+      className="group flex flex-col rounded-xl"
+    >
       <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted [[data-theme=dark]_&]:bg-white/[0.04]">
         {study.image && (
           <Image
-            src={study.image}
+            src={cardImage(study)!}
             alt={study.company}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

@@ -16,6 +16,7 @@ import {
   type NavGroup,
   type NavItem,
 } from "@/lib/constants";
+import { ANNOUNCEMENT } from "@/lib/announcement";
 
 // Pointer intent: leaving the trigger on the way to the panel shouldn't close
 // it, and neither should crossing a neighbouring trigger at speed.
@@ -150,33 +151,9 @@ export function NavDropdownGroup({
 }
 
 /**
- * The bar's own ground while a panel is down.
- *
- * At rest the bar is transparent and the page runs under it, which is right
- * until a solid sheet drops out of its bottom edge: then the hero shows through
- * the bar and stops at a hard line where the sheet starts, and the two read as
- * two surfaces. This fills the bar with the sheet's own ground for as long as one
- * is open, so bar and sheet are one piece of paper. It sits under the bar's
- * contents (z-10) and over the frosted band (z-auto).
- */
-export function NavBarFill() {
-  const menu = useMenu("NavBarFill");
-  const open = Boolean(menu.state.label);
-  return (
-    <div
-      aria-hidden
-      className={`pointer-events-none absolute inset-x-0 top-0 z-[5] h-full bg-background transition-opacity duration-150 ${
-        open ? "opacity-100" : "opacity-0"
-      }`}
-    />
-  );
-}
-
-/**
  * The bar's bottom hairline, drawn as an element rather than a border on the
- * header so it can fade with the sheet: while a panel is open the bar and the
- * panel are one surface, and a line across the join reads as a seam. Matches
- * the panel's own 150ms so the two settle together.
+ * header so it can fade in on scroll. It stays put while a menu is open: the
+ * menu is a card floating below the bar, not a sheet joined to it.
  *
  * Dark takes the page grid's line tone (#262626, GRID_LINE in grid-lines.tsx),
  * not #383838: the bar's line meets the grid's rails and rules, and at the
@@ -188,17 +165,15 @@ export function NavBarBorder({
 }: {
   /** Off at the top of the page, on once the bar is over content. */
   visible?: boolean;
-  /** The scroll fade rides the bar's own curve; the menu fade stays quick. */
+  /** The scroll fade rides the bar's own curve. */
   easeClassName?: string;
 }) {
-  const menu = useMenu("NavBarBorder");
-  const open = Boolean(menu.state.label);
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute inset-x-0 bottom-0 z-[6] border-b border-border transition-opacity [[data-theme=dark]_&]:border-[#262626] ${
-        open ? "duration-150" : easeClassName
-      } ${open || !visible ? "opacity-0" : "opacity-100"}`}
+      className={`pointer-events-none absolute inset-x-0 bottom-0 z-[6] border-b border-border transition-opacity [[data-theme=dark]_&]:border-[#262626] ${easeClassName} ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
     />
   );
 }
@@ -259,18 +234,10 @@ function columnsOf(group: NavGroup): { label?: string; items: NavItem[] }[] {
 }
 
 /**
- * One link in a panel column.
- *
- * At reading size rather than heading size. These were 30px, which gave five
- * links the height of a hero and left the sheet's right two thirds empty; the
- * references all set theirs at reading size and win the emphasis back with
- * columns. Full ink at rest, dimming on hover — muted-at-rest read as a menu of
- * things that were unavailable.
- *
- * No mark on the links that open a new tab. One arrow against four plain links
- * drew the eye to Community over everything else in the panel, which is the
- * opposite of what a nav should do, and the target attribute still tells a
- * screen reader.
+ * One link in a panel column: its name at full ink over a muted one-line
+ * description, the way linear.app sets its menu. Hover lays a soft tile behind
+ * the whole link rather than recolouring the text, again as Linear does, so the
+ * two lines keep their contrast while the target reads as one block.
  */
 function PanelLink({
   item,
@@ -280,7 +247,19 @@ function PanelLink({
   onNavigate: () => void;
 }) {
   const cls =
-    "type-h4 block rounded px-1 py-1 text-foreground transition-colors hover:text-muted-foreground";
+    "-mx-3 block rounded-lg px-3 py-2 transition-colors hover:bg-foreground/[0.04]";
+  const body = (
+    <>
+      <span className="block text-[15px] leading-6 text-foreground">
+        {item.label}
+      </span>
+      {item.description ? (
+        <span className="block whitespace-nowrap text-[15px] leading-6 text-muted-foreground">
+          {item.description}
+        </span>
+      ) : null}
+    </>
+  );
   if (item.external) {
     return (
       <a
@@ -290,36 +269,31 @@ function PanelLink({
         className={cls}
         onClick={onNavigate}
       >
-        {item.label}
+        {body}
       </a>
     );
   }
   return (
     <Link href={item.href} className={cls} onClick={onNavigate}>
-      {item.label}
+      {body}
     </Link>
   );
 }
 
 /**
- * The open group's panel: a full-bleed sheet dropping from under the bar, in the
- * shape Square and OpenAI use for theirs.
+ * The open group's panel, in linear.app's shape: a card floating under the
+ * bar, holding an inner panel whose columns are split by hairlines. A group
+ * marked `announce` adds the current announcement as a footer row under it.
  *
- * It replaced a 296px popover card. A card floating under one trigger makes a
- * panel of three links feel like a context menu; the sheet gives the links room
- * to be read at heading size, lines its first column up with the logo on the
- * site's own rail, and leaves space beside them for what is new — which is the
- * whole reason to open a Resources menu rather than go straight to /blog.
- *
- * Renders as a child of the sticky <header> so `inset-x-0 top-full` resolves
- * against the bar: full viewport width, flush under it, no measuring.
+ * Renders as a child of the sticky <header> so `top-full` resolves against the
+ * bar, and sits on the header's own rail so it starts under the logo.
  */
 export function NavMegaPanel({
   entries,
   railClassName,
 }: {
   entries: NavEntry[];
-  /** The header's own rail, so the first column starts under the logo. */
+  /** The header's own rail, so the card starts under the logo. */
   railClassName: string;
 }) {
   const menu = useMenu("NavMegaPanel");
@@ -337,72 +311,90 @@ export function NavMegaPanel({
   if (openGroup && openGroup !== shown) setShown(openGroup);
 
   const open = Boolean(openGroup);
-  // Handing off between triggers: the fade and the rise are there to introduce a
-  // panel onto the page, and replaying them on every switch is what read as lag.
-  // A sheet that is already down just changes what it holds.
+  // Handing off between triggers only swaps what the card holds; replaying the
+  // fade on every switch read as lag.
   const instant = menu.state.handoff;
 
   if (!shown) return null;
 
   return (
+    // z-20 keeps the card above the bar's frosted band, which hangs past the
+    // bar's bottom edge and would otherwise blur across the card's top.
     <div
-      {...{ [MENU_ATTR]: "" }}
-      onMouseEnter={() => menu.open(shown.label)}
-      onMouseLeave={() => menu.closeSoon(shown.label)}
-      // aria-hidden while closed so a screen reader doesn't read a sheet the
-      // page has faded out; the trigger owns the expanded state.
       aria-hidden={!open}
-      // z-20 puts the sheet above the bar's frosted band. That band is 135% of
-      // the bar's height — it deliberately hangs ~22px past the bottom so the
-      // blur eases off over the page — and with both at z-auto it was painting
-      // its blurred copy of the page across the top of the sheet, which is the
-      // shaded strip that made the two look unconnected.
-      className={`absolute inset-x-0 top-full z-20 border-b border-border bg-background ${
-        instant ? "" : "transition-[opacity,transform] duration-150"
-      } ${
-        open
-          ? "pointer-events-auto translate-y-0 opacity-100"
-          : `pointer-events-none opacity-0 ${instant ? "" : "-translate-y-1"}`
-      } [[data-theme=dark]_&]:border-white/10`}
+      className={`pointer-events-none absolute inset-x-0 top-full z-20 ${
+        instant ? "" : "transition-opacity duration-150"
+      } ${open ? "opacity-100" : "opacity-0"}`}
     >
-      {/* Every group is laid out in the same grid cell, with the ones that are
-          not open hidden rather than unmounted. The sheet is then always as tall
-          as the tallest panel, so a short menu (Product, two links) drops to the
-          same depth as a long one (Resources, three) and switching between
-          triggers never changes the sheet's height mid-hover.
-
-          `invisible` (visibility: hidden), not opacity: it takes the hidden
-          groups out of the accessibility tree and off the tab order, so only the
-          open panel's links can be read or focused. */}
-      <div className={`mx-auto grid ${railClassName} py-8`}>
-        {entries.filter(isNavGroup).map((group) => {
-          const current = group.label === shown.label;
-          return (
-            <div
-              key={group.label}
-              aria-hidden={!current}
-              className={`col-start-1 row-start-1 flex gap-16 ${
-                current ? "" : "invisible"
-              }`}
-            >
-              {columnsOf(group).map((column) => (
+      <div className={`mx-auto ${railClassName}`}>
+        <div
+          {...{ [MENU_ATTR]: "" }}
+          onMouseEnter={() => menu.open(shown.label)}
+          onMouseLeave={() => menu.closeSoon(shown.label)}
+          className={`${
+            open ? "pointer-events-auto" : ""
+          } mt-2 w-fit max-w-full rounded-2xl border border-border bg-[var(--surface)] p-1.5 [[data-theme=dark]_&]:bg-background shadow-[0_1px_3px_rgba(16,16,16,0.06),0_24px_56px_-12px_rgba(16,16,16,0.22)] [[data-theme=dark]_&]:border-white/10 [[data-theme=dark]_&]:shadow-[0_16px_40px_rgba(0,0,0,0.5)]`}
+        >
+          {/* Every group shares one grid cell, the closed ones `invisible`
+              rather than unmounted, so the card is always as big as the
+              largest menu and never resizes while hovering across triggers.
+              `invisible` also drops the hidden links from the tab order. */}
+          <div className="grid rounded-xl border border-foreground/[0.06] bg-[var(--surface)] [[data-theme=dark]_&]:border-white/[0.06]">
+            {entries.filter(isNavGroup).map((group) => {
+              const current = group.label === shown.label;
+              return (
                 <div
-                  key={column.label ?? group.label}
-                  className="min-w-0 basis-56"
+                  key={group.label}
+                  aria-hidden={!current}
+                  className={`col-start-1 row-start-1 flex divide-x divide-border [[data-theme=dark]_&]:divide-white/[0.06] ${
+                    current ? "" : "invisible"
+                  }`}
                 >
-                  <p className={COLUMN_LABEL}>{column.label ?? group.label}</p>
-                  <ul className="mt-3 -ml-1">
-                    {column.items.map((item) => (
-                      <li key={item.href}>
-                        <PanelLink item={item} onNavigate={menu.close} />
-                      </li>
-                    ))}
-                  </ul>
+                  {columnsOf(group).map((column) => (
+                    <div
+                      key={column.label ?? group.label}
+                      className="min-w-56 px-6 py-5"
+                    >
+                      <p className={COLUMN_LABEL}>
+                        {column.label ?? group.label}
+                      </p>
+                      <ul className="mt-2 space-y-0.5">
+                        {column.items.map((item) => (
+                          <li key={item.href}>
+                            <PanelLink item={item} onNavigate={menu.close} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          );
-        })}
+              );
+            })}
+          </div>
+          {ANNOUNCEMENT && shown.announce ? (
+            <Link
+              href={ANNOUNCEMENT.href}
+              onClick={menu.close}
+              className="group/news flex items-center justify-between gap-8 px-6 pb-3 pt-4 text-[15px]"
+            >
+              <span className="flex min-w-0 items-baseline gap-2">
+                <span className="text-foreground">New</span>
+                <span className="truncate text-muted-foreground">
+                  {ANNOUNCEMENT.text}
+                </span>
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-muted-foreground">
+                {ANNOUNCEMENT.cta}
+                <span
+                  aria-hidden
+                  className="transition-transform group-hover/news:translate-x-0.5"
+                >
+                  →
+                </span>
+              </span>
+            </Link>
+          ) : null}
+        </div>
       </div>
     </div>
   );

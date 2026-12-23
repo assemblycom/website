@@ -21,9 +21,9 @@ const HERO = {
 const ANNOUNCEMENT_POST = "/blog/copilot-rebrand-assembly";
 
 const PRIMARY_BUTTON =
-  "rounded-full border border-transparent bg-foreground px-5 py-2.5 text-center text-sm text-background transition-opacity hover:opacity-90";
+  "rounded-full border border-transparent bg-foreground px-4 py-1.5 text-center text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900";
 const SECONDARY_BUTTON =
-  "rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5";
+  "rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-1.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5";
 
 /** The wordmark, in the file cut for the ground it lands on. */
 function AssemblyWordmark() {

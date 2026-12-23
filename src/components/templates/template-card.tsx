@@ -538,7 +538,7 @@ export function TemplateCard({
           {template.description}
         </p>
         {chip && (
-          <span className="mt-3 inline-flex rounded-md bg-muted px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
+          <span className="mt-3 inline-flex rounded-md bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
             {chip}
           </span>
         )}

@@ -120,7 +120,7 @@ function Chevron({ direction }: { direction: "prev" | "next" }) {
 // buttons borrowed from somewhere else. rounded-xl is the radius the site's
 // own square controls use.
 const ARROW =
-  "flex size-11 shrink-0 items-center justify-center rounded-xl border border-border text-foreground transition-[color,border-color,opacity] hover:border-foreground/30 disabled:pointer-events-none disabled:opacity-30 [[data-theme=dark]_&]:border-white/15 [[data-theme=dark]_&]:hover:border-white/30";
+  "flex size-11 shrink-0 items-center justify-center rounded-xl border border-border text-foreground transition-[color,border-color,opacity] hover:border-foreground/30 disabled:pointer-events-none disabled:opacity-30 [[data-theme=dark]_&]:border-white/15 [[data-theme=dark]_&]:bg-white/[0.06] [[data-theme=dark]_&]:hover:border-white/30";
 
 /**
  * The pair of step arrows, for any scroller on the site.

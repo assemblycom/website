@@ -38,7 +38,7 @@ export function UpdatesHeader({
         href={X_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-block rounded-full border border-transparent bg-foreground px-5 py-2.5 text-sm text-background transition-opacity hover:opacity-90"
+        className="mt-8 inline-block rounded-full border border-transparent bg-foreground px-4 py-1.5 text-sm text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
       >
         Subscribe to updates
       </a>

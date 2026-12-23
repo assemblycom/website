@@ -226,7 +226,7 @@
   /* /pricing: the recommended plan's solid button. Off-black, the foundation
      of the palette — Haze read as purple there and was taken out.
      --pricing-brand-on is the text laid on a solid --pricing-brand fill. */
-  --pricing-brand: #101114;
+  --pricing-brand: #101010;
   --pricing-brand-on: #ffffff;
 
   /* The project tracker's bar colours, taken from the template itself.
@@ -405,10 +405,12 @@
 
      The rim does NOT move. It is white, saturation is not a thing it has, and
      raising its alpha only eats the lime next to it. */
-  --builder-glow-bloom: rgba(46, 74, 255, 0.48);
-  --builder-glow-mid: rgba(56, 90, 255, 0.66);
-  --builder-glow-halo: rgba(74, 214, 170, 0.78);
-  --builder-glow-lime: rgba(188, 240, 30, 0.92);
+  /* A brand mint (#5ae4c1) edge falling off through the brand blue
+     (#7da5ff) into the ground, with no lime. */
+  --builder-glow-bloom: rgba(125, 165, 255, 0.3);
+  --builder-glow-mid: rgba(125, 165, 255, 0.42);
+  --builder-glow-halo: rgba(90, 228, 193, 0.7);
+  --builder-glow-lime: rgba(90, 228, 193, 0.85);
   --builder-glow-rim: rgba(255, 255, 255, 0.7);
   --builder-glow-opacity: 1;
   /* WHERE THE ARC'S MASK LEAVES FULL OPACITY, as a % of the hero's height.
@@ -760,20 +762,17 @@
      Alphas run lower here than they would otherwise, because adding four rings
      accumulates where normal blending would not. */
   --builder-glow-blend: plus-lighter;
-  --builder-glow-bloom: rgba(36, 60, 158, 0.62);
-  /* #7FA7FE — the brand blue this arc is meant to be, replacing the deeper
-     #4F6BF9 it was drawn with. It is the ring that carries the visible blue
-     band (the bloom outside it is the darker falloff), so this is the stop
-     that decides what colour the horizon reads as. */
-  --builder-glow-mid: rgba(127, 167, 254, 0.5);
-  /* The mint and lime stops come DOWN with the rim, and for the same reason:
-     all three rings overlap at the arc's hottest point and plus-lighter sums
-     them. At the old alphas the sum was (290, 337, 201) — red and green both
-     clipped to 255, which is what turned the hot line into a pale band no
-     matter what hue the stops carried. At these it lands on (214, 249, 148):
-     under the clip in every channel, so the line keeps its hue. */
-  --builder-glow-halo: rgba(159, 214, 196, 0.24);
-  --builder-glow-lime: rgba(198, 232, 79, 0.32);
+  /* Brand blue at a low alpha: it adds onto near-black, so it lands as the
+     dark blue falloff outside the lit band. */
+  --builder-glow-bloom: rgba(125, 165, 255, 0.16);
+  /* #7da5ff — the brand palette's blue, kept low so on near-black it reads as
+     the dark slate the mint edge falls off into rather than a blue band. */
+  --builder-glow-mid: rgba(125, 165, 255, 0.22);
+  /* The two inner stops stay low with the rim: all three rings overlap at the
+     arc's hottest point and plus-lighter sums them, and a channel that clips
+     at 255 turns the line into a pale band. At these the sum stays under it. */
+  --builder-glow-halo: rgba(90, 228, 193, 0.3);
+  --builder-glow-lime: rgba(90, 228, 193, 0.4);
   /* THE RIM CARRIES A HUE NOW. It was pure white at 0.8, on the reasoning
      that a light source is white and the colour belongs to what it lights.
      That reasoning ignores the blend: these rings composite plus-lighter, so
@@ -782,8 +781,7 @@
      white band across its hottest part instead of a lime one, and why the
      lime and mint rings under it were invisible exactly where they were
      brightest.
-     #d9ed92 is BRAND_AURORA's lime-light stop, the same value the footer
-     band peaks on and the composer's ring opens with. Additively it is still
+     #9eeeda is the brand palette's mint, one tint up. Additively it is still
      the brightest thing in the arc — two channels at full, which reads as a
      hot line — but it reads as OUR hot line, and the ramp now runs lime to
      mint to blue out of the hole the way the footer does.
@@ -792,7 +790,7 @@
      averages toward sage — the trap this file already records — so the stop
      has to cover most of what is under it to stay lime. At 0.85 the line
      resolves near (194, 214, 143); at half that it came out olive. */
-  --builder-glow-rim: rgba(217, 237, 146, 0.85);
+  --builder-glow-rim: rgba(158, 238, 218, 0.85);
   --builder-glow-opacity: 1;
   /* Dark keeps the original ramp and bloom — see the light block for why the
      two differ. These are the values this arc was drawn with. */
@@ -886,10 +884,13 @@
     /* A faint glow from the top-left inside the panel, as linear.app's. It
        sits over the fill and is clipped with it, so the border ramp below is
        untouched. */
-    radial-gradient(
-      276px circle at 0 0,
-      rgba(255, 255, 255, 0.03),
-      transparent
+    var(
+      --mock-edge-glow,
+      radial-gradient(
+        276px circle at 0 0,
+        rgba(255, 255, 255, 0.03),
+        transparent
+      )
     ),
     linear-gradient(
       var(--mock-edge-fill, var(--mock-window)),
@@ -930,6 +931,24 @@
       );
   background-origin: border-box;
   background-clip: padding-box, padding-box, border-box, border-box;
+}
+
+/* A contained pillar shot draws its own lit window, so it takes the same top
+   light the cropped shots get from their overlay in builder-pillars, through
+   the glow layer rather than a second box over it. */
+[data-theme="dark"] .pillar-shot-contained .mock-edge {
+  --mock-edge-glow: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.055),
+    transparent 65%
+  );
+}
+
+/* The scenes in How it works sit on the panel rather than over the page, so
+   .mock-edge's deep page-black shadow read as a dark pool around each window.
+   A short, light one keeps the lift without the stain. */
+[data-theme="dark"] .how-it-works-panel .mock-edge {
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
 }
 
 /* One extra breakpoint, at 1152px. The Build step's shot is `ml-auto` and
@@ -1643,8 +1662,8 @@ html[data-theme="dark"] body {
   background: conic-gradient(
       from var(--v63-angle),
       transparent 0deg,
-      #b4bfe4 130deg,
-      #d9ed92 230deg,
+      #7da5ff 130deg,
+      #9eeeda 230deg,
       transparent 360deg
     )
     border-box;
@@ -1720,7 +1739,7 @@ html[data-theme="dark"] .v63-gradient-border:focus-within:hover::before {
   }
 }
 /* Light mode: the pale pastel ring washes out on white — and worse while
-   typing, when it dims to 50%. Deepen to punchier on-brand blue→green so the
+   typing, when it dims to 50%. Deepen to the brand blue→lavender so the
    live gradient edge stays visible, and keep it readable at focus. Only the
    color/opacity are overridden so the rest/hover/focus thickness still apply.
    Every override MUST repeat the `border-box` origin: without it the gradient
@@ -1730,8 +1749,8 @@ html:not([data-theme="dark"]) .v63-gradient-border::before {
   background: conic-gradient(
       from var(--v63-angle),
       transparent 0deg,
-      #6f96f0 120deg,
-      #93c53a 240deg,
+      #7da5ff 120deg,
+      #c6b3ff 240deg,
       transparent 360deg
     )
     border-box;
@@ -1743,9 +1762,9 @@ html:not([data-theme="dark"]) .v63-gradient-border:focus-within::before {
    small mock's border always reads as coloured and never washes out to white.
    Scoped like the light override above so it wins on specificity + order.
 
-   THE TWO STOPS ARE TOKENS, with each theme's own pair as the default. The
-   values are unchanged — deep blue/green on a light ground, pale blue/lime on
-   a dark one, which is the same hue at the value its ground can carry.
+   THE TWO STOPS ARE TOKENS, with each theme's own pair as the default, all
+   from the brand palette and no lime: blue into lavender on a light ground,
+   blue into the band's light blue on a dark one.
 
    They are tokens because one box now breaks the rule that "dark theme" and
    "dark ground" are the same thing: the hero's prompt card is #FBFBF5 paper in
@@ -1756,18 +1775,18 @@ html:not([data-theme="dark"]) .v63-gradient-border:focus-within::before {
 html:not([data-theme="dark"]) .v63-ring-solid::before {
   background: conic-gradient(
       from var(--v63-angle),
-      var(--v63-ring-a, #6f96f0) 0deg,
-      var(--v63-ring-b, #93c53a) 180deg,
-      var(--v63-ring-a, #6f96f0) 360deg
+      var(--v63-ring-a, #7da5ff) 0deg,
+      var(--v63-ring-b, #c6b3ff) 180deg,
+      var(--v63-ring-a, #7da5ff) 360deg
     )
     border-box;
 }
 html[data-theme="dark"] .v63-ring-solid::before {
   background: conic-gradient(
       from var(--v63-angle),
-      var(--v63-ring-a, #9fb0e4) 0deg,
-      var(--v63-ring-b, #cfe985) 180deg,
-      var(--v63-ring-a, #9fb0e4) 360deg
+      var(--v63-ring-a, #7da5ff) 0deg,
+      var(--v63-ring-b, #bce8f4) 180deg,
+      var(--v63-ring-a, #7da5ff) 360deg
     )
     border-box;
 }
@@ -5218,7 +5237,13 @@ html:not([data-authed]) .auth-only {
    whose gradient IS its ground — keeps its own. */
 [data-theme="dark"] .builder-pillar-card.surface-lit:not(.pillar-brand-wash) {
   background-color: var(--background);
-  background-image: none;
+  /* A faint lift at the head, back to the page by 70%: fully flat, the card
+     read as a hole the screens were floating in rather than a surface. */
+  background-image: linear-gradient(
+    to bottom,
+    var(--mock-well) 0%,
+    var(--background) 70%
+  );
 
   /* AND THE LIT EDGE HAS TO CLOSE, now that it is the only thing drawing the
      card. The ring ramps 15% white at the head down to 3.5% from 60% on, and
@@ -6538,33 +6563,6 @@ html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
   30% {
     transform: translateY(-3px);
     opacity: 1;
-  }
-}
-
-/* How far the page sheet has opened (SheetFrame, root-shell.tsx): 0 at the
-   top of the page, where the sheet is an inset card under the announcement
-   band, 1 once the band has scrolled away and the sheet is full width. After
-   linear.app. Driven by the page's own scroll timeline so the edges move in
-   the same frame as the scroll; with no timeline the sheet keeps its inset. */
-@property --sheet-p {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@keyframes sheet-open {
-  to {
-    --sheet-p: 1;
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  .sheet-open {
-    animation: sheet-open linear both;
-    animation-timeline: scroll(root);
-    /* The band's height (h-16 in announcement-bar.tsx): the sheet is fully
-       open the moment the band has gone. */
-    animation-range: 0 64px;
   }
 }
 

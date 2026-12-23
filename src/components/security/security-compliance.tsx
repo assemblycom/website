@@ -49,20 +49,16 @@ export function Seal({
   label: string;
   size?: string;
   /**
-   * In dark, draws the seal like the product mocks: its rings catch light
-   * from the top-left (the shared .mock-edge ramp) and the inner lines and
-   * fills drop to hairline strength. Light is unchanged either way.
+   * In dark, draws the seal flat at the product mocks' hairline strength: a
+   * quiet ring with no lit edge or drop shadow, which read as a 3D button on
+   * the homepage panel. Light is unchanged either way.
    */
   lit?: boolean;
 }) {
   const isLine = label !== "HIPAA" && label !== "GDPR";
-  // The ramp sized to the seal, so the falloff spans the disc rather than
-  // landing whole inside the bright end of a 540px default, and brighter at
-  // its lit end than a window's: on an 80px disc the default reads as no
-  // light at all.
   const edge = lit
-    ? "mock-edge [--mock-edge-w:160%] [--mock-edge-h:160%] [--mock-edge-1:#5e5e5e] [--mock-edge-2:#424242] [--mock-edge-3:#2c2c2c]"
-    : "";
+    ? "[[data-theme=dark]_&]:border-white/[0.12]"
+    : "[[data-theme=dark]_&]:border-[#4d4d4d]";
   const darkLine = lit
     ? "[[data-theme=dark]_&]:bg-white/[0.08]"
     : "[[data-theme=dark]_&]:bg-[#4d4d4d]";
@@ -76,7 +72,7 @@ export function Seal({
     const bottomFill = label === "CCPA" ? fill : "";
     return (
       <span
-        className={`relative flex ${size} flex-col items-center overflow-hidden rounded-full border border-border text-muted-foreground [[data-theme=dark]_&]:border-[#4d4d4d] ${edge}`}
+        className={`relative flex ${size} flex-col items-center overflow-hidden rounded-full border border-border text-muted-foreground ${edge}`}
       >
         <span
           className={`flex w-full flex-1 items-end justify-center pb-1 sm:pb-1.5 ${topFill}`}
@@ -94,24 +90,22 @@ export function Seal({
   // HIPAA (inner circle) and GDPR (ring of stars) — centered label. GDPR fills
   // the whole disc rather than insetting a second circle, so it stays visually
   // distinct from HIPAA while still reading as filled.
-  // Lit, the GDPR disc's fill goes through the ramp's own interior token:
-  // .mock-edge paints the padding box, which would cover a background-color.
   const gdprFill =
     label === "GDPR"
       ? lit
-        ? "bg-black/[0.03] [--mock-edge-fill:color-mix(in_oklab,white_4%,var(--mock-window))]"
+        ? "bg-black/[0.03] [[data-theme=dark]_&]:bg-white/[0.04]"
         : "bg-black/[0.03] [[data-theme=dark]_&]:bg-white/[0.08]"
       : "";
   return (
     <span
-      className={`relative flex ${size} flex-col items-center justify-center overflow-hidden rounded-full border border-border text-muted-foreground [[data-theme=dark]_&]:border-[#4d4d4d] ${edge} ${gdprFill}`}
+      className={`relative flex ${size} flex-col items-center justify-center overflow-hidden rounded-full border border-border text-muted-foreground ${edge} ${gdprFill}`}
     >
       {label === "HIPAA" && (
         // inset as a percentage, not fixed px, so the inner ring keeps the same
         // proportion as the seal shrinks.
         <span
           aria-hidden
-          className={`absolute inset-[9%] rounded-full border border-border/70 bg-black/[0.03] [[data-theme=dark]_&]:border-[#454545] [[data-theme=dark]_&]:bg-white/[0.05] ${lit ? "mock-edge shadow-none! [--mock-edge-w:160%] [--mock-edge-h:160%] [--mock-edge-fill:color-mix(in_oklab,white_3%,var(--mock-window))]" : ""}`}
+          className={`absolute inset-[9%] rounded-full border border-border/70 bg-black/[0.03] ${lit ? "[[data-theme=dark]_&]:border-white/[0.08] [[data-theme=dark]_&]:bg-white/[0.03]" : "[[data-theme=dark]_&]:border-[#454545] [[data-theme=dark]_&]:bg-white/[0.05]"}`}
         />
       )}
       {label === "GDPR" && (

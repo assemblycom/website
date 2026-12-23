@@ -64,7 +64,7 @@ export default async function UpdateEntryPage({
         {/* The same muted mono chip the listing dates each entry with. */}
         <time
           dateTime={entry.date}
-          className="mb-3 block w-fit whitespace-nowrap rounded-md bg-muted px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-wide text-muted-foreground lg:sticky lg:top-28 lg:mb-0 lg:self-start [[data-theme=dark]_&]:bg-white/[0.08]"
+          className="mb-3 block w-fit whitespace-nowrap rounded-md bg-[var(--surface-2)] px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-wide text-muted-foreground lg:sticky lg:top-28 lg:mb-0 lg:self-start [[data-theme=dark]_&]:bg-white/[0.08]"
         >
           {formatEntryDate(entry.date)}
         </time>

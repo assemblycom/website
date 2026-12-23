@@ -483,7 +483,7 @@ export default function AiAppBuilderPage() {
             rather than an overlay, so it starts and ends with the chapters.
             The wrapper stays `relative` because the dividers below still cap
             to the measure. */}
-        <BuilderGridRails />
+        <BuilderGridRails soft />
         {/* NO RULE OPENING THE REGION. There was a full-bleed one here, from
             when the region's only grid was two framing rails and a rule was
             the single thing marking where the chapters began. The rails now
@@ -495,6 +495,7 @@ export default function AiAppBuilderPage() {
 
         {/* Chapter 1 — the four claims. */}
         <BuilderChapter
+          eyebrow="Why Assembly"
           heading="What AI app builders promise. What Assembly proves."
           intro="Plenty of tools can generate something that looks like an app. Assembly builds one your clients and your team can actually use."
           // The hero's split, not a centred block: this chapter heads the
@@ -512,7 +513,12 @@ export default function AiAppBuilderPage() {
         {/* Split, so this title ranges left like the chapter above it and like
             the control and panel below it. Centred, it was the one thing in
             the region that did not start on the page's left line. */}
-        <BuilderChapter heading="How it works" tightBottom split />
+        <BuilderChapter
+          eyebrow="Four steps"
+          heading="How it works"
+          tightBottom
+          split
+        />
         <BuilderHowItWorks />
 
         {/* Separates the mechanism from the comparison it sets up. */}
@@ -533,7 +539,7 @@ export default function AiAppBuilderPage() {
 
         <GridDivider lineClass={BUILDER_GRID_LINE} />
 
-        <BuilderCustomerQuotes />
+        <BuilderCustomerQuotes eyebrow="Customers" />
 
         <GridDivider lineClass={BUILDER_GRID_LINE} />
 

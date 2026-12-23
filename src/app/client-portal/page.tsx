@@ -115,13 +115,13 @@ export default function ClientPortalPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={SIGNUP_URL}
-                  className="w-full rounded-full border border-transparent bg-foreground px-5 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-transparent bg-foreground px-4 py-3 text-center text-sm text-background transition-opacity hover:opacity-90 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
                 >
                   Get started
                 </a>
                 <a
                   href={DEMO_URL}
-                  className="w-full rounded-full border border-foreground/20 bg-transparent px-5 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-2.5"
+                  className="w-full rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5"
                 >
                   Book a demo
                 </a>
@@ -175,6 +175,7 @@ export default function ClientPortalPage() {
             section 5, which is where the page answers this one, so it belongs
             with the claim and not after the picture that illustrates it. */}
         <PortalProblem
+          eyebrow="Why Assembly"
           body="Stop bending your workflow to fit someone else's product."
           link={{
             // Short enough to read as a control rather than a sentence in a
@@ -192,7 +193,7 @@ export default function ClientPortalPage() {
             template rail used to say here: the handoff carries "30+ ready-made
             app templates" and the Browse templates link as this section's
             second support line rather than as a section of its own. */}
-        <PortalJourney />
+        <PortalJourney eyebrow="Client journey" />
         <GridDivider />
 
         {/* The templates, as their own section rather than a line under the
@@ -203,7 +204,10 @@ export default function ClientPortalPage() {
 
             The body is the handoff's templates line verbatim; the heading is
             this component's own, which the page already had before. */}
-        <PortalReadyMade body="30+ ready-made app templates. Every one is a working app: install it, use it as is, or tell the builder what to change." />
+        <PortalReadyMade
+          eyebrow="Ready-made apps"
+          body="30+ ready-made app templates. Every one is a working app: install it, use it as is, or tell the builder what to change."
+        />
         <GridDivider />
 
         {/* Section 5, and the target of the jump link above.
@@ -222,11 +226,11 @@ export default function ClientPortalPage() {
 
             Both components are still used by the two /solutions/* pages and
             were left alone. */}
-        <PortalCustomizations id="customizations" />
+        <PortalCustomizations id="customizations" eyebrow="Customization" />
         <GridDivider />
 
         {/* Section 6. */}
-        <PortalFrictionless />
+        <PortalFrictionless eyebrow="Client experience" />
 
         {/* Section 7. NO DIVIDER ABOVE IT: this section sits on its own
             tinted band and draws `border-y` itself, so the page's rule landed
@@ -237,9 +241,9 @@ export default function ClientPortalPage() {
             as a support line of its own; it reads as an orphan under the
             three rows, so it stays in the lead paragraph where this page
             already had it. */}
-        <PortalStack />
+        <PortalStack eyebrow="Integrations" />
 
-        <PortalTrust />
+        <PortalTrust eyebrow="Security" />
         <GridDivider />
       </div>
 
@@ -262,6 +266,7 @@ export default function ClientPortalPage() {
             the customizations section, where it is making a point this row
             would only repeat. */}
         <BuilderCustomerQuotes
+          eyebrow="Customers"
           heading="Firms that stopped settling"
           body="See how firms replaced rigid tools with a portal they built around their own workflow."
           quotes={[
@@ -305,7 +310,7 @@ export default function ClientPortalPage() {
           ]}
         />
         <GridDivider />
-        <PortalPricing />
+        <PortalPricing eyebrow="Pricing" />
         <GridDivider />
       </div>
 

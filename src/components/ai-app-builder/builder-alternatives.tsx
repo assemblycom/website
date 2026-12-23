@@ -194,10 +194,10 @@ export function BuilderAlternatives() {
               // route sideways out of the argument; at full CTA size they
               // carried more weight than the hero's own buttons and sat taller
               // than the identical chip one section down.
-              className={`inline-block rounded-lg px-4 py-1.5 text-center text-sm ${
+              className={`inline-block rounded-full border px-4 py-1.5 text-center text-sm ${
                 comparison.lead
-                  ? "bg-foreground text-background transition-opacity hover:opacity-90"
-                  : "border border-foreground/20 bg-transparent text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25"
+                  ? "border-transparent bg-foreground text-background transition-opacity hover:opacity-90 [[data-theme=dark]_&]:bg-white [[data-theme=dark]_&]:text-neutral-900"
+                  : "border-foreground/20 bg-transparent text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/20"
               }`}
             >
               {comparison.label}

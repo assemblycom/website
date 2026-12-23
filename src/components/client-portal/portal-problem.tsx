@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WithEyebrow } from "@/components/ui/eyebrow";
 import { QUIET_BUTTON } from "@/components/ui/quiet-button";
 import { ViewToggle } from "@/components/ui/view-toggle";
 import Image from "next/image";
@@ -269,6 +270,7 @@ function ScreenPair({
  */
 export function PortalProblem({
   heading = "Other portals make your firm fit the software. Not Assembly.",
+  eyebrow,
   body,
   sides = [],
   screens,
@@ -281,6 +283,8 @@ export function PortalProblem({
   afterScreens,
   afterBackground,
 }: {
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   /** A node, so a vertical page can set a two-tone (primary / muted) heading. */
   heading?: React.ReactNode;
   /** A lead under the heading. /client-portal deliberately has none. */
@@ -368,7 +372,9 @@ export function PortalProblem({
               split ? "flex flex-col items-start max-md:contents" : "contents"
             }
           >
-            <h2 className="type-h2 max-w-2xl text-balance">{heading}</h2>
+            <WithEyebrow eyebrow={eyebrow}>
+              <h2 className="type-h2 max-w-2xl text-balance">{heading}</h2>
+            </WithEyebrow>
             {split && link ? (
               <Link
                 href={link.href}
@@ -514,7 +520,9 @@ export function PortalProblem({
               --muted-foreground is light's own #6b7079 here, not the navy the
               hero needs: that card is a mid blue, this tray is near-white, so
               the grey tuned against white is correct again. */}
-            <div className={`relative overflow-hidden rounded-2xl px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 ${trayBackground || trayImage ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}>
+            <div
+              className={`relative overflow-hidden rounded-2xl px-4 pb-0 pt-3 md:rounded-3xl md:px-6 md:pb-0 md:pt-4 ${trayBackground || trayImage ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}
+            >
               {/* THEIRS / OURS, inside the tray and above the screens — FROM md.
               On a phone it moves out from under the tray; see the copy below.
 
@@ -644,7 +652,9 @@ export function PortalProblem({
           {afterScreens ? (
             // No fill of its own under a background: the two rounded edges
             // antialias together and the fill shows as a pale rim at the corners.
-            <div className={`relative h-full overflow-hidden rounded-2xl md:rounded-3xl ${afterBackground ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}>
+            <div
+              className={`relative h-full overflow-hidden rounded-2xl md:rounded-3xl ${afterBackground ? "" : "bg-[var(--surface)] [[data-theme=dark]_&]:bg-[#F5F5F0]"} [[data-theme=dark]_&]:[--surface:#F5F5F0] [[data-theme=dark]_&]:[--foreground:#101114] [[data-theme=dark]_&]:[--muted-foreground:#6b7079] [[data-theme=dark]_&]:[--border:#e8e9ec] [[data-theme=dark]_&]:[--background:#ffffff]`}
+            >
               {afterBackground ? (
                 <div
                   className="absolute -inset-px"

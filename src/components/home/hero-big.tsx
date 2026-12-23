@@ -353,7 +353,7 @@ export function HeroBig({
           <a
             href={DEMO_URL}
             onClick={() => trackHeroCta("bigtype-demo")}
-            className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-foreground/20 bg-transparent px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-1.5"
+            className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-foreground/20 [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5"
           >
             Book a demo
           </a>

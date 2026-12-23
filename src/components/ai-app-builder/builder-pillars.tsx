@@ -344,7 +344,7 @@ function FeatureCard({
           // CONTAINED here, so the inset is what tells you it is an object
           // lying on the card rather than a window cut into it, and spending
           // all of it would lose that. One rung, not two.
-          className={`mt-5 min-h-[268px] flex-1 px-6 sm:mt-7 sm:min-h-[280px] sm:px-10 md:mt-8 md:min-h-[300px] md:px-12 ${
+          className={`pillar-shot-contained mt-5 min-h-[268px] flex-1 px-6 sm:mt-7 sm:min-h-[280px] sm:px-10 md:mt-8 md:min-h-[300px] md:px-12 ${
             pillar.fadeFoot ? "mock-foot-fade" : ""
           }`}
         >
@@ -435,6 +435,12 @@ function FeatureCard({
             }
           >
             {pillar.visual}
+            {/* Dark only: light falling on the screen from the top, so the
+                window reads as a lit surface rather than pure black. */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-[2] hidden bg-[linear-gradient(to_bottom,rgba(255,255,255,0.055),transparent_65%)] [[data-theme=dark]_&]:block"
+            />
           </div>
         </div>
       )}

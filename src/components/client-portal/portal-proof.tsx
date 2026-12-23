@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CustomerLogo } from "@/components/customers/customer-logos";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { GRID_LINE } from "@/components/ui/grid-lines";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -56,11 +57,14 @@ const STORIES = [
  */
 export function PortalProof({
   heading = "Firms that stopped settling",
+  eyebrow,
   body = "See how firms replaced rigid tools with a portal they built around their own workflow.",
   stories = STORIES,
   linkLabel,
   visual,
 }: {
+  /** A mono caps label over the heading, as the homepage sections carry. */
+  eyebrow?: string;
   heading?: string;
   body?: string;
   stories?: {
@@ -85,6 +89,7 @@ export function PortalProof({
     <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-10 md:py-24">
       <Reveal>
         <div className="text-center">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           <h2 className="type-h2 mx-auto max-w-3xl text-balance">{heading}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-balance text-muted-foreground">
             {body}
@@ -161,7 +166,7 @@ export function PortalProof({
                   {story.stats.map((stat) => (
                     <li
                       key={stat}
-                      className="rounded-full bg-muted px-3 py-1.5 font-mono text-[11px] uppercase leading-none tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]"
+                      className="rounded-full bg-[var(--surface-2)] px-3 py-1.5 font-mono text-[11px] uppercase leading-none tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]"
                     >
                       {stat}
                     </li>

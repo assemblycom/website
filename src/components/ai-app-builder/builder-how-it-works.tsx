@@ -64,7 +64,7 @@ const STEPS: {
     step: "Step One",
     name: "Describe",
     body: "Say what you want, or start from a template.",
-    visual: <DescribeCard plain />,
+    visual: <DescribeCard plain ring={false} />,
     // 360x300
     phoneAspect: "aspect-[6/5]",
   },
@@ -174,7 +174,7 @@ export function BuilderHowItWorks() {
           // it sits on the panel it drives, and the heading keeps the full
           // step above. md:mt-4, since the panel is much larger there and a
           // 12px gap under a control that wide reads as a collision.
-          className="surface-ground mt-3 overflow-hidden rounded-3xl bg-[var(--surface)] md:mt-4"
+          className="surface-ground how-it-works-panel mt-3 overflow-hidden rounded-3xl bg-[var(--surface)] md:mt-4"
         >
           {/* Keyed on the step so the contents REMOUNT on switch and play the
               site's own fade rather than swapping hard. Keyed here and not on

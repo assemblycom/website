@@ -52,14 +52,10 @@ export function BuilderChapter({
           replayed every time, which reads as the page still loading rather
           than as content arriving. The sections it introduces carry their own
           reveals; the title above them is simply there. */}
-      {/* The site's tag chip, as on about and the sitemap, rather than bare
-          mono type set loose above the heading. */}
+      {/* The homepage's section eyebrow, plain mono over the heading, so the
+          two landing pages open their sections the same way. */}
       {eyebrow ? (
-        <p>
-          <span className="inline-flex items-center rounded-md bg-muted px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.08]">
-            {eyebrow}
-          </span>
-        </p>
+        <p className="type-eyebrow text-muted-foreground">{eyebrow}</p>
       ) : null}
       {/* Split runs the page hero's own grid, so a chapter opening a section
           and the page opening itself are the same shape rather than two

@@ -16,7 +16,7 @@ export const PRIMARY_CTA =
 /** The outline action that partners PRIMARY_CTA. Exported for the same
  * reason. */
 export const SECONDARY_CTA =
-  "inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-foreground/20 bg-transparent px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-white/20 [[data-theme=dark]_&]:text-white";
+  "inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-3 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] sm:w-auto sm:py-1.5 [[data-theme=dark]_&]:border-white/20 [[data-theme=dark]_&]:text-white [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5";
 
 export function CTA({
   heading,
@@ -235,7 +235,7 @@ export function CTA({
             <div className="mt-4 flex justify-center">
               <a
                 href={secondaryCta.href}
-                className="rounded-full border border-foreground/20 bg-transparent px-4 py-1.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/5 [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:text-white"
+                className="rounded-full border border-foreground/[0.03] bg-foreground/[0.05] px-4 py-1.5 text-center text-sm text-foreground transition-colors hover:bg-foreground/[0.08] [[data-theme=dark]_&]:border-white/25 [[data-theme=dark]_&]:text-white [[data-theme=dark]_&]:bg-transparent [[data-theme=dark]_&]:hover:bg-foreground/5"
               >
                 {secondaryCta.label}
               </a>
@@ -253,7 +253,7 @@ export function CTA({
               {["Free forever", "No credit card required"].map((label) => (
                 <li
                   key={label}
-                  className="rounded-md bg-muted px-2 py-1 font-mono text-[11px] uppercase leading-none tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]"
+                  className="rounded-md bg-[var(--surface-2)] px-2 py-1 font-mono text-[11px] uppercase leading-none tracking-wide text-muted-foreground [[data-theme=dark]_&]:bg-white/[0.06]"
                 >
                   {label}
                 </li>

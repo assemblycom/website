@@ -191,7 +191,7 @@ export function AddAppMock() {
             ring around it are two ways of saying the same thing, and with both
             the composer looked lifted AND outlined. */}
           {/* THE RAMP TRAVELS ON HOVER. The ring is painted at twice the box's
-            height and parked at its top, so the band you see is the lime→mint
+            height and parked at its top, so the band you see is the light-blue
             half of it; hovering slides the paint to its other end and the blue
             comes up through the box. Nothing moves and nothing re-renders —
             it is one background-position, which is why it can be a CSS
@@ -204,7 +204,7 @@ export function AddAppMock() {
             700ms and ease-out. The ring is decoration on a picture, and at the
             150ms a control would use it snapped — which asks to be noticed, on
             the one object this screen is already pointing at. */}
-          <div className="rounded-[12px] bg-[linear-gradient(to_bottom,#d9ed92_0%,#9fd6c4_45%,#8ea2f4_100%)] bg-[length:100%_200%] bg-[position:0%_0%] p-px transition-[background-position] duration-700 ease-out hover:bg-[position:0%_100%] motion-reduce:transition-none">
+          <div className="rounded-[12px] bg-[linear-gradient(to_bottom,#bce8f4_0%,#97b7ff_45%,#7da5ff_100%)] bg-[length:100%_200%] bg-[position:0%_0%] p-px transition-[background-position] duration-700 ease-out hover:bg-[position:0%_100%] motion-reduce:transition-none">
             <div className="rounded-[11px] bg-[var(--mock-window)] p-[3px]">
               <div
                 className={`flex flex-col gap-3 rounded-lg border bg-[var(--mock-window)] px-3 py-2.5 ${LINE}`}
