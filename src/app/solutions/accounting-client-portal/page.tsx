@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CTA, SECONDARY_CTA } from "@/components/home/cta";
+import { CTA, PHOTO_SECONDARY_CTA } from "@/components/home/cta";
 import { FAQ, type FAQEntry } from "@/components/home/faq";
 import { GridDivider, GridRails } from "@/components/ui/grid-lines";
 import { PortalSocialProof } from "@/components/client-portal/portal-social-proof";
@@ -370,7 +370,10 @@ export default function AccountingClientPortalPage() {
             <a href={DEMO_URL} className={PRIMARY_CTA}>
               Book a demo
             </a>
-            <a href={SIGNUP_URL} className={SECONDARY_CTA}>
+            <a
+              href={SIGNUP_URL}
+              className={PHOTO_SECONDARY_CTA}
+            >
               Start free
             </a>
           </>

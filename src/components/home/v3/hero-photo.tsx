@@ -15,7 +15,7 @@ import { useTheme } from "@/components/theme/theme-provider";
 import { APP_URL, DEMO_URL, SIGNUP_URL } from "@/lib/constants";
 import { COPY_VARIANTS, FALLBACK_COPY } from "@/lib/hero-variants";
 import { PRIMARY_CTA } from "@/components/home/hero-big";
-import { SECONDARY_CTA } from "@/components/home/cta";
+import { PHOTO_SECONDARY_CTA } from "@/components/home/cta";
 import { trackHeroCta } from "@/components/home/hero-experiment";
 import { STATS } from "@/components/home/trust-ticker";
 import { PROTO_HERO_BODY } from "@/components/proto/hero-copy";
@@ -401,7 +401,7 @@ export function HeroPhoto({
                         href={DEMO_URL}
                         // The same frosted tint as the nav's Book a demo, so the
                         // two over-photo secondaries read as one button.
-                        className={`${SECONDARY_CTA} border-white/20! bg-white/10! backdrop-blur-md hover:bg-white/15!`}
+                        className={PHOTO_SECONDARY_CTA}
                         onClick={() => trackHeroCta("photo-demo")}
                       >
                         Book a demo

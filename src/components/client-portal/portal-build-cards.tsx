@@ -1661,9 +1661,9 @@ export function PlanCard({
           and reads as a pale hairline drawn under the card. Over-covering by a
           pixel removes it; the parent is overflow-hidden, so the extra is
           clipped and the radius is unaffected. */}
-      {/* The vertical pages' Plan sits on a pale lime, in both themes, and
-          shows the build in progress: a light ground the white panel reads on
-          without restyling, and the Assembly mark as its loader. */}
+      {/* The vertical pages' Plan sits on the panels' grey, as Build beside
+          it does, and shows the build in progress with the Assembly mark as
+          its loader. */}
       {!plain &&
         (vertical === "agency" ? (
           // The agency page's Plan sits on a photograph — a creative at work
@@ -1687,7 +1687,7 @@ export function PlanCard({
           <div
             className={`absolute -inset-px ${
               building
-                ? `bg-[#D1E59A] ${RAIL_GROUND_DARK}`
+                ? `bg-[var(--surface)] ${RAIL_GROUND_DARK}`
                 : `bg-[#3A3A3A] ${RAIL_GROUND_DARK}`
             }`}
           />
