@@ -20,7 +20,10 @@ import Image from "next/image";
 import { MockFit } from "@/components/templates/mock-fit";
 import { fadeMask } from "@/components/ui/fade-mask";
 import { FootBlur } from "@/components/ui/foot-blur";
-import { GRAIN as PANEL_GRAIN, PANEL_BG } from "@/components/comparison/brand-panel";
+import {
+  GRAIN as PANEL_GRAIN,
+  PANEL_BG,
+} from "@/components/comparison/brand-panel";
 import { IconArrowUp } from "@/components/home/build-step-visual";
 import {
   IconApp,
@@ -189,8 +192,11 @@ const WINDOW = `overflow-hidden ${R_WINDOW} border bg-[var(--mock-window)] text-
 // been moved onto it. Light is untouched: there both tokens are #171717.
 // Dark swaps the Haze-tinted slab for a neutral grey from the mock palette:
 // the blue cast read as a colour cast rather than the firm's brand.
+// Dark takes --mock-raise, not --mock-well-2: once the dark wells dropped to
+// Linear's near-black, well-2 sat one hair off the pane and the rail stopped
+// reading as a rail.
 const BRAND_SIDEBAR =
-  "bg-[var(--mock-brand-slab)] text-white [[data-theme=dark]_&]:bg-[var(--mock-well-2)]";
+  "bg-[var(--mock-brand-slab)] text-white [[data-theme=dark]_&]:bg-[var(--mock-raise)]";
 const TABLE_HEAD = `flex items-center gap-3 border-b bg-[var(--mock-well)] px-3.5 py-2 text-[color:var(--mock-ink-soft)] ${UI_SECONDARY} ${LINE}`;
 const CHIP = `rounded px-1.5 py-[4px] ${UI_SECONDARY}`;
 const NEUTRAL = `${CHIP} bg-[var(--mock-well-2)] text-[color:var(--mock-ink-soft)]`;
@@ -904,6 +910,9 @@ export function DescribeCard({
             150ms a control would use it snapped — which asks to be noticed, on
             the one object the step is already pointing at.
 
+            The three stops are tokens, defaulting to the aurora's, so a box set
+            on a picture of another colour can take its ring from that picture.
+
             THE RAIL IS UNCHANGED. There the box sits on a photograph, where a
             band of --surface is a grey stripe over the picture rather than a
             gap in it; `contents` makes both wrappers vanish from the layout so
@@ -917,7 +926,7 @@ export function DescribeCard({
                 // only the paint is conditional (see `ring`).
                 `max-sm:-translate-y-[13px] rounded-[14px] p-px sm:mb-auto sm:mt-[66px] ${
                   ring
-                    ? "bg-[linear-gradient(to_bottom,#d9ed92_0%,#9fd6c4_45%,#8ea2f4_100%)] bg-[length:100%_200%] bg-[position:0%_0%] transition-[background-position] duration-700 ease-out group-hover/card:bg-[position:0%_100%] motion-reduce:transition-none"
+                    ? "bg-[linear-gradient(to_bottom,var(--describe-ring-1,#d9ed92)_0%,var(--describe-ring-2,#9fd6c4)_45%,var(--describe-ring-3,#8ea2f4)_100%)] bg-[length:100%_200%] bg-[position:0%_0%] transition-[background-position] duration-700 ease-out group-hover/card:bg-[position:0%_100%] motion-reduce:transition-none"
                     : // The same ring as a plain hairline. `ring` decides
                       // the PAINT, not the shape: the outer line, the band
                       // of ground inside it and the box's own border are
@@ -1087,7 +1096,9 @@ export function DescribeCard({
                 )}
                 <span
                   ref={typedRef}
-                  className={phonePrompt && !typing ? "max-sm:hidden" : undefined}
+                  className={
+                    phonePrompt && !typing ? "max-sm:hidden" : undefined
+                  }
                 >
                   {line}
                 </span>
@@ -1371,7 +1382,9 @@ export function QuestionWindow({
                     <IconCheck className="size-[8px]" />
                   </span>
                 ) : (
-                  <span className={`size-[13px] rounded-full border ${CIRCLE_TRACK}`} />
+                  <span
+                    className={`size-[13px] rounded-full border ${CIRCLE_TRACK}`}
+                  />
                 )}
               </span>
               <span
@@ -1625,17 +1638,19 @@ export function PlanCard({
         // The PHONE box, as Describe and Build take — see the note on
         // Describe's Scene. One scale across the rail's three cards.
         <Scene {...RAIL_SCENE_PHONE_PROPS}>
-          {scene ?? <ChecklistWindow
-            title={building ? "Building…" : "Plan"}
-            loader={building}
-            items={
-              vertical === "accounting"
-                ? PLAN_ITEMS_ACCOUNTING
-                : vertical === "agency"
-                  ? PLAN_ITEMS_AGENCY
-                  : PLAN_ITEMS
-            }
-          />}
+          {scene ?? (
+            <ChecklistWindow
+              title={building ? "Building…" : "Plan"}
+              loader={building}
+              items={
+                vertical === "accounting"
+                  ? PLAN_ITEMS_ACCOUNTING
+                  : vertical === "agency"
+                    ? PLAN_ITEMS_AGENCY
+                    : PLAN_ITEMS
+              }
+            />
+          )}
         </Scene>
       )}
     </>
@@ -2763,7 +2778,7 @@ function ProjectCard({
 }) {
   return (
     <div
-      className={`overflow-hidden ${R_CHROME} border bg-[var(--mock-window)] px-2 py-[7px] ${LINE}`}
+      className={`overflow-hidden ${R_CHROME} border bg-[var(--mock-window)] px-2 py-[7px] ${LINE} [[data-theme=dark]_&]:bg-[var(--mock-raise)]`}
     >
       {/* Stepped back in dark. --mock-ink is #ededed there, so a column of
           project names was the brightest type on the card — brighter than the
@@ -3167,7 +3182,7 @@ export function BuildCard({
           // grey ground than the rule it replaced. Clipping the background to
           // the padding box leaves the border area genuinely empty, so the
           // card's own ground shows through and there is no line at all.
-className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
+          className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px] translate-y-px max-lg:flex-1 min-[480px]:w-[380px] min-[480px]:translate-x-[20px]"} ${WINDOW} ${R_PANEL} rounded-b-none border-transparent [background-clip:padding-box] border-b-0 ${sidebar ? "!bg-transparent [--mock-edge-fill:transparent]" : ""} ${
             closedRight
               ? "border-r rounded-tr-[10px]"
               : "rounded-tr-none border-r-0 sm:rounded-tr-[10px] sm:border-r"
@@ -3340,28 +3355,34 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
               it read as a window whose top had been cut off. The bar comes
               back at exactly the width the nav goes away, carrying the same
               name the lit row would have. */}
-            {sidebarOnly ? null : menuBar ? (
-              <div
-                className={`flex shrink-0 items-center gap-2.5 border-b px-4 py-2 ${LINE} text-[color:var(--mock-ink)] sm:hidden`}
-              >
-                <span
-                  className={`flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border ${LINE}`}
+            {
+              sidebarOnly ? null : menuBar ? (
+                <div
+                  className={`flex shrink-0 items-center gap-2.5 border-b px-4 py-2 ${LINE} text-[color:var(--mock-ink)] sm:hidden`}
                 >
-                  <IconMenu className="size-[11px]" />
-                </span>
-                <span className="truncate text-[12.5px] leading-[1.4]">
-                  {screenName}
-                </span>
-              </div>
-            ) : null /* On a phone the plain card opens straight on the lane:
+                  <span
+                    className={`flex size-[22px] shrink-0 items-center justify-center rounded-[4px] border ${LINE}`}
+                  >
+                    <IconMenu className="size-[11px]" />
+                  </span>
+                  <span className="truncate text-[12.5px] leading-[1.4]">
+                    {screenName}
+                  </span>
+                </div>
+              ) : null /* On a phone the plain card opens straight on the lane:
                          a title bar and search over one column was more
-                         chrome than screen. */}
+                         chrome than screen. */
+            }
             {titleBar && !sidebarOnly ? (
               <div
-                className={`hidden h-[37px] shrink-0 items-center gap-2 border-b px-3 ${LINE} text-[color:var(--mock-ink)] sm:flex`}
+                className={`hidden h-[37px] shrink-0 items-center gap-2 border-b px-3 ${LINE} text-[color:var(--mock-ink-soft)] sm:flex [[data-theme=dark]_&]:bg-[var(--mock-well-2)] [[data-theme=dark]_&]:text-[color:var(--mock-ink)]/75`}
               >
                 {/* The board's own primary size, as the workspace name and
-                    column heads: a larger title read as a second type scale. */}
+                    column heads: a larger title read as a second type scale.
+                    Soft ink, as Search under it: at full ink it competed with
+                    the column heads for the first read. In dark the bar takes
+                    a step of fill and the title sits between soft and full
+                    ink: on the near-black pane soft ink all but disappeared. */}
                 <span className={`truncate ${UI_PRIMARY}`}>{screenName}</span>
               </div>
             ) : null}
@@ -3371,7 +3392,9 @@ className={`mock-edge flex shrink-0 ${plain ? "" : "w-[340px] translate-x-[25px]
               <>
                 {/* Search alone. Filters sat beside it and was the first thing the
               crop took, so the row ended on half a control. */}
-                <div className={`flex shrink-0 items-center px-3 pt-2.5 ${menuBar ? "" : "max-sm:hidden"}`}>
+                <div
+                  className={`flex shrink-0 items-center px-3 pt-2.5 ${menuBar ? "" : "max-sm:hidden"}`}
+                >
                   <span
                     className={`flex h-[22px] ${menuBar ? "w-full" : "w-[120px]"} items-center gap-1.5 ${R_CHROME} border px-2 text-[color:var(--mock-ink-soft)] ${UI_SECONDARY} ${LINE}`}
                   >

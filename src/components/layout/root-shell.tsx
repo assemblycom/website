@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { StudioNav } from "@/components/home/studio-nav";
 import {
   AnnouncementBar,
+  BAND_COLOR,
   BAND_GRAIN,
 } from "@/components/layout/announcement-bar";
 import { ANNOUNCEMENT } from "@/lib/announcement";
@@ -22,38 +23,38 @@ const OWN_NAV_PAGES = new Set(["/", "/solutions/accounting-client-portal"]);
 // The ground behind the sheet, which is also the band's: grained while the band
 // is up, so the band and the corners under it are one surface.
 const GROUND = ANNOUNCEMENT
-  ? { backgroundImage: `url("${BAND_GRAIN}")` }
+  ? { backgroundImage: `url("${BAND_GRAIN}")`, backgroundColor: BAND_COLOR }
   : undefined;
 
-// The page sheet. Its top corners are rounded while the announcement band is up,
-// so the page reads as rising out of the band; with the band down they would
-// only expose two slivers of --muted, so the sheet meets the top edge square.
-// No overflow clip, since that would stop the nav inside from sticking.
-const SHEET = `relative flex flex-1 flex-col bg-background ${
-  ANNOUNCEMENT ? "rounded-t-2xl" : ""
-}`;
+// The page sheet. While the announcement band is up the frame below turns its
+// top corners and sets it in from the sides; with the band down it meets the
+// edges square. No overflow clip, since that would stop the nav inside from
+// sticking.
+const SHEET = "relative flex flex-1 flex-col bg-background";
 
-// Rounding the sheet only rounds its own fill: the phone nav and the homepage's
-// full-bleed photo paint square over it. These two caps sit above everything at
-// the sheet's top corners and paint the band's ground outside the curve, so
-// the corners read as turned whatever is drawn under them. They scroll away
-// with the sheet, like the band.
-const CORNER = "pointer-events-none absolute top-0 z-[60] size-4 bg-muted";
-function SheetCorners() {
+// THE SHEET OPENS AS YOU SCROLL, after linear.app. At the top of the page the
+// sheet is a card under the band: 8px of the band's ground down each side and
+// 12px top corners. Over the band's own height of scroll both run to zero, so
+// by the time the band has gone the page is full width.
+//
+// Painted, not clipped. A clip-path on the sheet would also cut the phone
+// menu and anything else fixed inside it; this is a frame laid over the
+// sheet's edges instead: a box inset by the gap, rounded at the top, whose
+// spread shadow in the band's colour fills everything outside it. The wrapper
+// clips that shadow to the first screen, which is the only place the gap can
+// still show by the time it would matter. It moves on --sheet-p (globals.css).
+function SheetFrame() {
   if (!ANNOUNCEMENT) return null;
   return (
-    <>
-      <span
-        aria-hidden
-        className={`${CORNER} left-0 [mask-image:radial-gradient(circle_at_100%_100%,transparent_1rem,black_1rem)]`}
-        style={GROUND}
+    <div
+      aria-hidden
+      className="sheet-open pointer-events-none absolute inset-x-0 top-0 z-[60] h-[100svh] overflow-hidden"
+    >
+      <div
+        className="absolute inset-y-0 [inset-inline:calc((1_-_var(--sheet-p))*8px)] rounded-t-[calc((1_-_var(--sheet-p))*12px)]"
+        style={{ boxShadow: `0 0 0 24px ${BAND_COLOR}` }}
       />
-      <span
-        aria-hidden
-        className={`${CORNER} right-0 [mask-image:radial-gradient(circle_at_0%_100%,transparent_1rem,black_1rem)]`}
-        style={GROUND}
-      />
-    </>
+    </div>
   );
 }
 
@@ -125,7 +126,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col bg-muted" style={GROUND}>
         <AnnouncementBar />
         <div className={SHEET}>
-          <SheetCorners />
+          <SheetFrame />
           {nav}
           <main id="main" className="flex-1">
             {children}
@@ -141,7 +142,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col bg-muted" style={GROUND}>
         <AnnouncementBar />
         <div className={SHEET}>
-          <SheetCorners />
+          <SheetFrame />
           {nav}
           <main id="main" className="flex-1">
             {children}

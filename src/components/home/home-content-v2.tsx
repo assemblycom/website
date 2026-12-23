@@ -67,6 +67,7 @@ import { IterateScreen, PlanScreen } from "@/components/home/v2/plan-screen";
  * Exported so a page composing its own hero can put the same band under it,
  * with the same reveal, rather than restating the pairing.
  */
+
 export function HomeProofBand({
   rails = false,
   headroom = false,
@@ -173,26 +174,24 @@ export function HomeContentV2({
             // draws its photograph about 450 tall and /ai-app-builder's step
             // stage is 400, so at 560 this one read as the odd one out.
             visualHeightClass="h-[320px] sm:h-[400px] md:h-[460px]"
-            // The site's own photography, one per step, standing in while the
-            // step screens are redone. Named for what they are of: the phone
-            // in hand for describing, the laptop for the plan, two people
-            // reviewing a screen for publish.
+            // Abstract glowing-line art, one piece per step, so the four read as
+            // one set and the screen on each stays the subject.
             stepImages={{
               describe: {
-                src: "/images/mocks/describe-phone.webp",
-                alt: "Someone holding a phone on a sofa",
+                src: "/images/mocks/describe-lines.webp",
+                alt: "Glowing blue lines on a dark ground",
               },
               plan: {
-                src: "/images/mocks/describe-laptop.webp",
-                alt: "Someone reading at a laptop in afternoon light",
+                src: "/images/mocks/plan-lines.webp",
+                alt: "Glowing teal lines on a dark ground",
               },
               build: {
-                src: "/images/mocks/public-store-bg.jpg",
-                alt: "Two people reviewing a screen together",
+                src: "/images/mocks/publish-lines.webp",
+                alt: "Glowing violet lines on a dark ground",
               },
               iterate: {
-                src: "/images/mocks/describe-sneakers.webp",
-                alt: "Someone talking in a sunlit sitting room",
+                src: "/images/mocks/iterate-lines.webp",
+                alt: "Glowing blue lines on a dark ground",
               },
             }}
             // The product pages' own step scenes, laid over the photographs:
@@ -205,28 +204,16 @@ export function HomeContentV2({
             // session — what you typed, what came back, what got built — so
             // the prompt, the plan document and the published app all have to
             // name the same thing. /ai-app-builder keeps the calendar.
-            // THE PLAN STEP SITS ON A GRADIENT, not on its photograph. Its
-            // screen is a DOCUMENT — a white page — and a white page on a
-            // photograph is still a white page, with the picture behind it
-            // doing no work. The ramp is the builder's own lime-to-blue, read
-            // top to bottom, so the one step that is about what the AI came
-            // back with wears the AI's colours. The other three keep their
-            // pictures: each of those is a screen, and a screen on a desk is
-            // a thing someone is doing.
-            // THE PUBLISHED APP'S PHOTOGRAPH IS SOFTENED. That step lays a
-            // whole portal screen over its picture — a sidebar, a list and
-            // three progress bars against two people at a desk — and the two
-            // competed, both in focus. The others put one object on a shot
-            // that is still the picture.
-            blurSteps={["describe", "build", "iterate"]}
-            stepGrounds={{
-              plan: "bg-[linear-gradient(to_bottom,#c3cae7_0%,#bcc6e6_35%,#c6d6bd_65%,#d4e79f_85%,#dcee92_100%)]",
-            }}
+            // Every step's ground is softened and grained, so the screen laid
+            // on it stays the thing in focus.
+            blurSteps={["describe", "plan", "build", "iterate"]}
             stepUi={{
               // CENTRED. The composer carries `sm:mt-[66px] sm:mb-auto`, which
               // is the arithmetic that drops it clear of the "Describe" heading
               // on /ai-app-builder's panel. There is no heading over it here,
               // so that offset just sat it high in the picture.
+              // The ring takes the blue of the lines behind it, not the
+              // aurora's lime, so the box belongs to its picture.
               describe: (
                 // 620 WIDE FROM sm, WHICH IS THE SCENE'S OWN DESIGN WIDTH.
                 // MockFit scales a scene to the frame it is given, and this
@@ -240,7 +227,7 @@ export function HomeContentV2({
                 // ZOOMED 1.2 FROM md: with the panel at 460 the scene is held
                 // by its height, so a wider frame did not enlarge it; the
                 // composer read small on a desktop-wide photograph.
-                <div className="absolute inset-y-0 left-0 right-0 [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-w:335px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:246px]! max-sm:[&_.template-mock-fit>div]:h-[246px]! max-sm:[&_.template-mock-fit>div]:w-[335px]!">
+                <div className="absolute inset-y-0 left-0 right-0 [--describe-ring-1:#b4bfe4] [--describe-ring-2:#8ea2f4] [--describe-ring-3:#7da4ff] [&_.template-mock-fit>div>div]:my-auto! sm:left-1/2 sm:w-[620px] sm:max-w-full sm:-translate-x-1/2 md:scale-[1.2] max-sm:[&_.template-mock-fit]:[--template-mock-w:335px]! max-sm:[&_.template-mock-fit]:[--template-mock-h:246px]! max-sm:[&_.template-mock-fit>div]:h-[246px]! max-sm:[&_.template-mock-fit>div]:w-[335px]!">
                   {/* The short prompt on a phone, where the long one wrapped; the
                       full sentence from sm. `contents`, so the scene still measures
                       against this frame. */}
@@ -354,7 +341,7 @@ export function HomeContentV2({
                       </PhoneShell>
                     </div>
                   </div>
-                  <div className="absolute hidden sm:block sm:inset-x-0 sm:aspect-auto sm:-bottom-6 sm:top-0 md:-bottom-36">
+                  <div className="mock-edge-strong absolute hidden sm:block sm:inset-x-0 sm:aspect-auto sm:-bottom-6 sm:top-0 sm:-translate-y-8 md:-bottom-36">
                     <BuildCard plain tracker tall closedRight titleBar />
                   </div>
                 </>

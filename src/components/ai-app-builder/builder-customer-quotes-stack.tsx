@@ -153,11 +153,10 @@ export function BuilderCustomerQuotesStack({
               <Link
                 href={q.href}
                 aria-label={`Read ${q.firm}'s story`}
-                // right-3 and top-[24px] are the header's own inset and its
-                // first text line, which is what the arrow is set against —
-                // both moved with the padding above rather than being
-                // numbers of their own.
-                className="group/story absolute right-4 top-[40px] flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/40"
+                // Centred on the name's line (29px down: the 16px inset plus
+                // the name and firm block centred on the 48px portrait), so
+                // it reads as part of the name rather than the whole row.
+                className="group/story absolute right-4 top-[29px] flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/40"
               >
                 {/* PP MORI'S OWN ARROW, not a drawn one. The face ships a
                     U+2192 and it is the arrow the rest of the site's type is

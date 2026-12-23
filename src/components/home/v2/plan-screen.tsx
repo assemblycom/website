@@ -10,6 +10,13 @@ const INK = "text-[color:var(--mock-ink)]";
 const SOFT = "text-[color:var(--mock-ink-soft)]";
 /** The thread's measure, centred in the window as the product centres it. */
 const COLUMN = "mx-auto w-full max-w-[520px]";
+/**
+ * The window's frame. In dark it takes the lit edge (.mock-edge, dark-only) on
+ * the steps' stretched ramp (.mock-edge-strong): the window is near-black on a near-black
+ * picture, and the light along its rim is what sets it off the ground without
+ * tinting the picture.
+ */
+const WINDOW = `mock-edge mock-edge-strong flex size-full flex-col overflow-hidden rounded-t-[14px] border border-b-0 ${LINE} bg-[var(--mock-window)] px-8 pb-5 pt-5 ${INK}`;
 
 /**
  * The Plan step on a wide screen: the builder's own plan view, filling the
@@ -26,9 +33,7 @@ const COLUMN = "mx-auto w-full max-w-[520px]";
 export function PlanScreen() {
   const doc = TRACKER_PLAN_DOC;
   return (
-    <div
-      className={`flex size-full flex-col overflow-hidden rounded-t-[14px] border border-b-0 ${LINE} bg-[var(--mock-window)] px-8 pb-5 pt-5 ${INK}`}
-    >
+    <div className={WINDOW}>
       {/* The thread. The plan card has no foot: it runs down behind the
           composer and its text fades out just above the tray, as the product
           scrolls it. */}
@@ -62,7 +67,7 @@ export function PlanScreen() {
           corners holding the Requirements row, and the white text box as its
           own bordered box tucked into the tray's foot. 6px on the tray and box, 4px on the buttons. */}
       <div
-        className={`${COLUMN} shrink-0 rounded-[6px] bg-[var(--mock-well-2)]`}
+        className={`${COLUMN} shrink-0 rounded-[6px] bg-[var(--mock-well-2)] [[data-theme=dark]_&]:bg-[var(--mock-raise)]`}
       >
         <div className="flex items-center justify-between py-1.5 pl-4 pr-1.5">
           <span className={`flex items-center gap-2 ${MOCK_BODY}`}>
@@ -84,7 +89,7 @@ export function PlanScreen() {
             <span className="flex items-center gap-3">
               <span className={`${SOFT} ${MOCK_PRIMARY}`}>Auto</span>
               {/* The arrow is the type's own glyph (PP Mori), not an icon. */}
-              <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[13px] leading-none text-[color:var(--mock-window)]">
+              <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[11px] leading-none text-[color:var(--mock-window)]">
                 ↑
               </span>
             </span>
@@ -102,9 +107,7 @@ export function PlanScreen() {
  */
 export function IterateScreen() {
   return (
-    <div
-      className={`flex size-full flex-col overflow-hidden rounded-t-[14px] border border-b-0 ${LINE} bg-[var(--mock-window)] px-8 pb-5 pt-5 ${INK}`}
-    >
+    <div className={WINDOW}>
       {/* The thread from the top of the window, opening on the previous turn
           (the publish), so the window has no empty band above it. */}
       <div
@@ -131,7 +134,7 @@ export function IterateScreen() {
         </p>
       </div>
       <div
-        className={`${COLUMN} shrink-0 rounded-[6px] border ${LINE} bg-[var(--mock-window)] px-3 pb-2 pt-2.5`}
+        className={`${COLUMN} shrink-0 rounded-[6px] border ${LINE} bg-[var(--mock-well)] px-3 pb-2 pt-2.5`}
       >
         {/* The caret sits at the field's start, before the placeholder, as
             in a focused empty input. Hard on/off blink, the site's own. */}
@@ -146,7 +149,7 @@ export function IterateScreen() {
           <IconPlus className={`size-[14px] ${SOFT}`} />
           <span className="flex items-center gap-2.5">
             <span className={`${SOFT} ${MOCK_PRIMARY}`}>Auto</span>
-            <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[13px] leading-none text-[color:var(--mock-window)]">
+            <span className="flex size-6 items-center justify-center rounded-[4px] bg-[var(--mock-ink)] text-[11px] leading-none text-[color:var(--mock-window)]">
               ↑
             </span>
           </span>

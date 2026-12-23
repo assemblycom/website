@@ -461,8 +461,10 @@ export function HowItWorks({
                       // nothing down each side, so it is drawn slightly
                       // larger than the cell and the band is cropped off.
                       className={`object-cover object-center ${
+                        // A phone crops in on a few curves and draws them
+                        // larger, so the full blur turns them to smears there.
                         blurSteps?.includes(step.id)
-                          ? "scale-105 blur-[7px]"
+                          ? "scale-105 blur-[2px] sm:blur-[7px]"
                           : blurStepsMobile?.includes(step.id)
                             ? "max-sm:scale-105 max-sm:blur-[7px]"
                             : ""

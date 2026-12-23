@@ -43,7 +43,7 @@ const REGIONS = [
     header: "Built-in CRM and client portal",
     body: "Contacts and companies live in one CRM. Clients get a branded experience on your domain to message your team, share files, sign contracts, pay, and more.",
     shortBody:
-      "Contacts and companies in one CRM. On your branded domain, clients message your team, share files, sign contracts, pay, and more.",
+      "Contacts and companies in one CRM. On your branded domain, clients message you, share files, sign, pay, and more.",
   },
   {
     id: "sidebar",

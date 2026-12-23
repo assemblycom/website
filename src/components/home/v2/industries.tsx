@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { GRAIN } from "@/components/comparison/brand-panel";
 import { CardRail } from "@/components/ui/card-rail";
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -242,29 +243,39 @@ export function Industries() {
                 >
                   <span className="relative block aspect-[3/4] overflow-hidden rounded-xl sm:aspect-[4/3]">
                     {industry.image ? (
-                      <Image
-                        src={industry.image.src}
-                        alt={industry.image.alt}
-                        fill
-                        sizes="(min-width: 1024px) 272px, (min-width: 640px) 30vw, 45vw"
-                        // EAGER, NOT LAZY. Nine cards of 272px sit a screen into
-                        // the page, well inside the margin a browser loads lazy
-                        // images within — and most of them still did not load,
-                        // because the row is a nine-item grid whose cards are the
-                        // same size and the observer settles on a few of them.
-                        // The result was a section of empty slots with names on
-                        // them. Eager rather than `priority`: they should load
-                        // without being preloaded ahead of the hero.
-                        loading="eager"
-                        style={
-                          {
-                            objectPosition: industry.image.position,
-                            transformOrigin: industry.image.position,
-                            "--zoom": industry.image.zoom ?? 1,
-                          } as CSSProperties
-                        }
-                        className="object-cover transition-transform duration-500 ease-out scale-[var(--zoom)] group-hover:scale-[calc(var(--zoom)*1.04)] motion-reduce:transition-none"
-                      />
+                      <>
+                        <Image
+                          src={industry.image.src}
+                          alt={industry.image.alt}
+                          fill
+                          sizes="(min-width: 1024px) 272px, (min-width: 640px) 30vw, 45vw"
+                          // EAGER, NOT LAZY. Nine cards of 272px sit a screen into
+                          // the page, well inside the margin a browser loads lazy
+                          // images within — and most of them still did not load,
+                          // because the row is a nine-item grid whose cards are the
+                          // same size and the observer settles on a few of them.
+                          // The result was a section of empty slots with names on
+                          // them. Eager rather than `priority`: they should load
+                          // without being preloaded ahead of the hero.
+                          loading="eager"
+                          style={
+                            {
+                              objectPosition: industry.image.position,
+                              transformOrigin: industry.image.position,
+                              "--zoom": industry.image.zoom ?? 1,
+                            } as CSSProperties
+                          }
+                          className="object-cover transition-transform duration-500 ease-out scale-[var(--zoom)] group-hover:scale-[calc(var(--zoom)*1.04)] motion-reduce:transition-none"
+                        />
+                        {/* A light grain, the steps section's own, so the
+                          photographs read as one set with the rest of the
+                          page's pictures. */}
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-0 opacity-50 mix-blend-overlay"
+                          style={{ backgroundImage: GRAIN }}
+                        />
+                      </>
                     ) : (
                       // The slot keeps the card's shape while an industry is
                       // still without a shot, so dropping real pictures in later

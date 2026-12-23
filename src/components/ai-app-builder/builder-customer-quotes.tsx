@@ -152,12 +152,9 @@ export function BuilderCustomerQuotes({
   // So the rest state follows the last card the pointer entered. It still
   // OPENS on the first, because 0 is where this starts.
   //
-  // The CSS is otherwise untouched: `:not(:hover)` still gates the rest rules,
-  // so they cannot compete with the `hover:` rules on an individual card, and
-  // the hover behaviour is the same pure-CSS one it always was. All the state
-  // does is move which card the `:not(:hover)` rules select, via `data-rest`.
-  // That is also why this is a `data-` attribute and not a className: the
-  // selector lives with the other rest rules in one place.
+  // `data-rest` alone opens a card; hover only moves it. Driving the open card
+  // from hover made the row snap shut whenever the pointer crossed the gap
+  // between two cards, so switching cards jumped through an all-closed frame.
   const [rest, setRest] = useState(0);
 
   return (
@@ -198,14 +195,8 @@ export function BuilderCustomerQuotes({
         // A row of four identical closed cards gives a reader nothing to read
         // and no reason to think anything would happen if they moved the
         // pointer. Opening one states the pattern: this is what a card does.
-        //
-        // `&:not(:hover)` is doing the work, and the `:not` is why this needs
-        // no state and no specificity fight. The default-open rules apply only
-        // while the pointer is OUTSIDE the row, so they can never compete with
-        // the `hover:` rules on an individual card — the moment the row is
-        // hovered they all switch off together and the hovered card is the
-        // only thing growing.
-        className="mt-10 hidden md:mt-12 md:flex md:h-[400px] md:flex-row md:gap-3 md:[&:not(:hover)>li[data-rest]]:grow-[3] md:[&:not(:hover)>li[data-rest]_blockquote]:mt-5 md:[&:not(:hover)>li[data-rest]_blockquote]:max-h-40 md:[&:not(:hover)>li[data-rest]_blockquote]:translate-y-0 md:[&:not(:hover)>li[data-rest]_blockquote]:opacity-100"
+
+        className="mt-10 hidden md:mt-12 md:flex md:h-[400px] md:flex-row md:gap-3"
       >
         {quotes.map((q, i) => (
           <li
@@ -236,8 +227,10 @@ export function BuilderCustomerQuotes({
             //
             // A NEUTRAL CARD. --surface is the ground the pillar cards above
             // already use, so the row is the page's own material with pictures
-            // set into it and every ink on it is an ordinary token.
-            className={`group overflow-hidden rounded-xl bg-[var(--surface)] p-5 ${BUILDER_RAIL_HALO_WIDE} transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:min-w-0 md:flex-1 md:hover:grow-[3] md:focus-within:grow-[3]`}
+            // set into it and every ink on it is an ordinary token. In dark
+            // the rail halo reads as a drop shadow round each card, so it
+            // is dropped there.
+            className={`group overflow-hidden rounded-xl bg-[var(--surface)] p-5 ${BUILDER_RAIL_HALO_WIDE} [[data-theme=dark]_&]:shadow-none transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:min-w-0 md:flex-1 md:data-[rest]:grow-[3]`}
           >
             <Link href={q.href} className="flex h-full flex-col">
               {/* THE THUMBNAIL IS ONE SIZE IN BOTH STATES.
@@ -294,7 +287,7 @@ export function BuilderCustomerQuotes({
                   160px open is five lines at 19/1.375; the longest of these
                   four sets to four at the width an open card has, so the
                   clamp is headroom rather than a crop. */}
-              <blockquote className="overflow-hidden text-[19px] leading-snug text-foreground transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:mt-0 md:max-h-0 md:translate-y-1 md:opacity-0 md:group-hover:mt-5 md:group-hover:max-h-40 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:mt-5 md:group-focus-within:max-h-40 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 max-md:mt-5">
+              <blockquote className="overflow-hidden text-[19px] leading-snug text-foreground transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none md:mt-0 md:max-h-0 md:translate-y-1 md:opacity-0 md:group-data-[rest]:mt-5 md:group-data-[rest]:max-h-40 md:group-data-[rest]:translate-y-0 md:group-data-[rest]:opacity-100 md:group-data-[rest]:delay-200 md:group-data-[rest]:duration-300 max-md:mt-5">
                 “{q.quote}”
               </blockquote>
 

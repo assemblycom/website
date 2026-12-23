@@ -14,6 +14,23 @@ import { CustomerLogo } from "@/components/customers/customer-logos";
  * on a near-black page rather than glaring. The hairline holds its edge on a
  * light card.
  */
+/**
+ * Portraits shot on a coloured studio ground (lime, blue), cut out so the tile
+ * behind them paints the ground instead: a neutral grey a step off the card in
+ * each theme, rather than a colour baked into the photograph. Cut with Flora's
+ * background removal; the originals stay in use everywhere else.
+ */
+const CUTOUTS: Record<string, string> = {
+  "/images/customers/collective-cpa.jpg":
+    "/images/customers/cutouts/collective-cpa.webp",
+  "/images/customers/advertai-marketing.jpg":
+    "/images/customers/cutouts/advertai-marketing.webp",
+  "/images/customers/heritage-law-partners.jpg":
+    "/images/customers/cutouts/heritage-law-partners.webp",
+  "/images/customers/zen-aegis-hero2.jpg":
+    "/images/customers/cutouts/zen-aegis-hero2.webp",
+};
+
 export function QuoteThumb({
   logoSlug,
   image,
@@ -31,12 +48,15 @@ export function QuoteThumb({
    *  retina screen doubles it again. */
   sizes: string;
 }) {
+  const cutout = CUTOUTS[image];
   return (
     <div
       className={`relative shrink-0 overflow-hidden ${className} ${
         logoSlug
           ? "bg-white text-[#1B1F24] ring-1 ring-inset ring-black/[0.06] [[data-theme=dark]_&]:bg-[#d4d4d0]"
-          : "bg-muted [[data-theme=dark]_&]:bg-white/[0.06]"
+          : cutout
+            ? "bg-[#E5E5E5] [[data-theme=dark]_&]:bg-[var(--mock-raise)]"
+            : "bg-muted [[data-theme=dark]_&]:bg-white/[0.06]"
       }`}
     >
       {logoSlug ? (
@@ -47,7 +67,7 @@ export function QuoteThumb({
         </div>
       ) : (
         <Image
-          src={image}
+          src={cutout ?? image}
           alt=""
           fill
           sizes={sizes}

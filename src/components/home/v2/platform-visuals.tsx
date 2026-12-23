@@ -112,7 +112,7 @@ function AppNotification() {
         >
           <div className="rounded-[13px] bg-[var(--surface)] p-[3px]">
             <div className="flex items-center gap-3 rounded-[10px] border border-[var(--mock-line)] bg-[var(--mock-window)] p-2 pr-3.5 sm:gap-4">
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-[8px] bg-[#ECECEC] sm:size-16">
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-[8px] bg-[#ECECEC] sm:size-16 [[data-theme=dark]_&]:bg-[var(--mock-ink-soft)]">
                 {app.icon}
               </span>
               <div className="min-w-0 flex-1">
@@ -167,7 +167,7 @@ function SecuritySeals() {
     <div className="flex flex-wrap items-center justify-center gap-3 [--border:color-mix(in_oklab,var(--foreground)_14%,transparent)] sm:gap-5">
       {SECURITY_STANDARDS.map((s) => (
         <span key={s.title} className="rounded-full bg-[var(--mock-window)]">
-          <Seal label={s.seal} size="size-18 sm:size-20" />
+          <Seal label={s.seal} size="size-18 sm:size-20" lit />
         </span>
       ))}
     </div>

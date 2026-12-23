@@ -328,7 +328,10 @@ function FAQItem({
             viewBox="0 0 20 20"
             fill="none"
             aria-hidden
-            className={`shrink-0 text-muted-foreground transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-foreground motion-reduce:transition-none ${
+            // The drawn chevron sits 7px inside its 20px box, so the box is
+            // pulled out by that much and the mark lands on the row's 12px
+            // inset, level with the question's on the left.
+            className={`-mr-[7px] shrink-0 text-muted-foreground transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-foreground motion-reduce:transition-none ${
               open ? "rotate-0" : "-rotate-90"
             }`}
           >

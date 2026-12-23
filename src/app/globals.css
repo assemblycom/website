@@ -53,17 +53,19 @@
   /* Light palette tuned toward Linear's calm, slightly-cool neutral scale:
      a soft near-black (not pure #000), cooler mid-grays for secondary text,
      and faint hairline borders so surfaces read as layered rather than boxed. */
+  /* Black and greys are the brand palette's: #101010 ink, #707070 and
+     #a0a0a0 for quieter text. Hairlines and trays stay neutral (equal RGB). */
   --background: #ffffff;
-  --foreground: #101114;
-  --muted: #f6f7f9;
-  --muted-foreground: #6b7079;
-  --border: #e8e9ec;
-  --accent: #101114;
+  --foreground: #101010;
+  --muted: #f5f5f5;
+  --muted-foreground: #707070;
+  --border: #e8e8e8;
+  --accent: #101010;
   --accent-foreground: #ffffff;
   /* Design-system Card tokens (light defaults); the hero's template row
      overrides --card/--card-foreground inline per theme. */
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #101010;
   /* The one grey every picture slot sits on — the tray under a product shot,
      a rail card's panel, a placeholder holding a slot open. These had drifted
      apart (bg-muted, bg-neutral-100, --portal-ground, and four different
@@ -470,15 +472,15 @@
   /* Dark scale: strictly NEUTRAL grays (equal RGB — any blue cast reads cheap
      on OLED, à la Cursor's dark mode) stepping up from the ground in only two
      surface levels, with hairlines kept quiet. */
-  --background: #0a0a0a;
+  --background: #101010;
   /* Softened off-white (not pure white) — full-bright text/icons read harsh on
      the neutral dark ground. */
   --foreground: #d9d9d9;
   --muted: #1c1c1c;
-  --muted-foreground: #8f8f8f;
+  --muted-foreground: #a0a0a0;
   /* Hairlines lifted off the near-black ground so dividers and card outlines
      stay legible in dark mode (a lower value vanished against the surfaces). */
-  --border: #383838;
+  --border: #404040;
   --accent: #d9d9d9;
   --accent-foreground: #f2f2f2;
   --card: #151515;
@@ -640,18 +642,24 @@
      reads cheap on OLED). Ink is lifted off the body --foreground #d9d9d9,
      which went muddy once it sat on a lifted panel instead of the near-black
      ground. */
-  --mock-window: #212121;
+  /* LINEAR'S DARK UI, IN NEUTRAL GREY. Near-black layers about seven points
+     apart (#101010 panel, #141414 and #1a1a1a raised), edges as an 8% white
+     hairline rather than a grey line, after linear.app's own product shots.
+     Their values carry a faint blue; these keep equal RGB, as the rest of the
+     site's dark greys do. The notes below were written for the earlier
+     #212121 set and describe the roles, not these numbers. */
+  --mock-window: #101010;
   /* See --mock-well-soft in :root. Dark's own midpoint, between #212121 and
      the well's #292929. */
-  --mock-well-soft: #252525;
-  --mock-well: #292929;
-  --mock-well-2: #303030;
+  --mock-well-soft: #121212;
+  --mock-well: #141414;
+  --mock-well-2: #1a1a1a;
   /* See --mock-well-3 in :root. #3a3a3a, a bigger step than the ~7 points
      between the rungs below it, and on purpose: this tone's whole job is to
      clear the event blocks sitting in its column, which are themselves drawn
      on a well. At #303030 the today column and the event under it were two
      values close enough to read as one shape. */
-  --mock-well-3: #3a3a3a;
+  --mock-well-3: #222222;
   /* #2e2e2e, not #3a3a3a. The hairline is a SEPARATION, not a feature, and
      at #3a on a #212121 panel it was a 25-point step — brighter against its
      own surface than Linear's #34343a is against #232326, which is the scale
@@ -661,12 +669,12 @@
      Light is unchanged: #e8e9ec on white is already the quiet version of the
      same idea, and a step DOWN in light is not the same number as a step up
      in dark. */
-  --mock-line: #2e2e2e;
+  --mock-line: rgba(255, 255, 255, 0.08);
   /* In dark it is a real highlight. A near-black screen on a near-black card
      has no edge of its own, and the hairline alone states one without the
      screen looking like an object — light catching a top edge is what makes a
      panel read as sitting in front of the thing behind it. */
-  --mock-edge-lit: rgba(255, 255, 255, 0.16);
+  --mock-edge-lit: rgba(255, 255, 255, 0.1);
   /* In dark the foot has to be drawn. The card is #191919 and the shot's own
      ground is #212121, so where a contained screen meets the card's bottom
      edge there is an eight-point step running flat across the full width — a
@@ -685,8 +693,8 @@
     rgba(0, 0, 0, 0.55) 88%,
     transparent 100%
   );
-  --mock-ink: #ededed;
-  --mock-ink-soft: #9a9a9a;
+  --mock-ink: #f7f7f7;
+  --mock-ink-soft: #8f8f8f;
   /* A FILL IS NOT TYPE, and it cannot take type's value. --mock-ink is
      #ededed because that is what body copy needs to read on near-black; the
      same value spread across a 320x44 button is a panel of near-white on a
@@ -700,7 +708,7 @@
      2.9:1 — which in dark is a bigger drop in number than it looks, because
      the rail is nearly black and every step away from the ink is a long one. */
   --mock-nav-rest: #686868;
-  --mock-raise: #3d3d3d;
+  --mock-raise: #262626;
   /* Below the window, not above it: the brand slab is the firm's colour and
      has to stay a distinct object, which it cannot do at #171717 against a
      #212121 panel. */
@@ -871,7 +879,18 @@
    --mock-well passes --mock-well and keeps its own tone. */
 [data-theme="dark"] .mock-edge {
   border-color: transparent;
+  /* Linear's panel: lifted off the page by a deep shadow in the page's own
+     black rather than by a lighter fill. */
+  box-shadow: 0 11px 30px 0 rgba(0, 0, 0, 0.6);
   background-image:
+    /* A faint glow from the top-left inside the panel, as linear.app's. It
+       sits over the fill and is clipped with it, so the border ramp below is
+       untouched. */
+    radial-gradient(
+      276px circle at 0 0,
+      rgba(255, 255, 255, 0.03),
+      transparent
+    ),
     linear-gradient(
       var(--mock-edge-fill, var(--mock-window)),
       var(--mock-edge-fill, var(--mock-window))
@@ -902,15 +921,15 @@
        window's own ground and is shared by all of them. */
     radial-gradient(
         ellipse var(--mock-edge-w, 540px) var(--mock-edge-h, 400px) at 0% 0%,
-        var(--mock-edge-1, #484848) 0%,
-        var(--mock-edge-2, #3a3a3a) 14%,
-        var(--mock-edge-3, #2f2f2f) 32%,
-        #272727 55%,
-        #232323 78%,
-        #212121 100%
+        var(--mock-edge-1, #363636) 0%,
+        var(--mock-edge-2, #2a2a2a) 14%,
+        var(--mock-edge-3, #222222) 32%,
+        #1a1a1a 55%,
+        #151515 78%,
+        #121212 100%
       );
   background-origin: border-box;
-  background-clip: padding-box, border-box, border-box;
+  background-clip: padding-box, padding-box, border-box, border-box;
 }
 
 /* One extra breakpoint, at 1152px. The Build step's shot is `ml-auto` and
@@ -1051,14 +1070,14 @@ textarea:-webkit-autofill:focus {
   --background: #101010;
   --foreground: #ededed;
   --muted: #1c1c1c;
-  --muted-foreground: #a3a3a3;
+  --muted-foreground: #a0a0a0;
   --border: #2a2a2a;
 }
 [data-theme="dark"] .section-contrast {
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #101010;
   --muted: #f5f5f5;
-  --muted-foreground: #737373;
+  --muted-foreground: #707070;
   --border: #e5e5e5;
 }
 
@@ -1068,12 +1087,12 @@ textarea:-webkit-autofill:focus {
    the dark-ui variant below for anything that hardcodes a dark override. */
 .light-island {
   --background: #ffffff;
-  --foreground: #101114;
-  --muted: #f6f7f9;
-  --muted-foreground: #6b7079;
-  --border: #e8e9ec;
+  --foreground: #101010;
+  --muted: #f5f5f5;
+  --muted-foreground: #707070;
+  --border: #e8e8e8;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #101010;
   /* The light ground a card or tray sits on (:root's), so a light island can
      carry its own grey tray as well as white cards. */
   --surface: #f5f5f5;
@@ -1104,11 +1123,11 @@ textarea:-webkit-autofill:focus {
    design tokens so every token-based component inside flips with no per-
    component restyling. Uses the same token set as the hero's dark row. */
 .page-dark {
-  --background: #0a0a0b;
+  --background: #101010;
   --foreground: #ededed;
-  --muted: #1a1a1c;
-  --muted-foreground: #a3a3a3;
-  --border: #262629;
+  --muted: #1c1c1c;
+  --muted-foreground: #a0a0a0;
+  --border: #262626;
   --accent: #ededed;
   --accent-foreground: #ffffff;
   /* Set color too (not just the token) so untinted text that inherits `color`
@@ -6520,4 +6539,50 @@ html[data-waitlist-keyboard] .waitlist-chip:focus-visible {
     transform: translateY(-3px);
     opacity: 1;
   }
+}
+
+/* How far the page sheet has opened (SheetFrame, root-shell.tsx): 0 at the
+   top of the page, where the sheet is an inset card under the announcement
+   band, 1 once the band has scrolled away and the sheet is full width. After
+   linear.app. Driven by the page's own scroll timeline so the edges move in
+   the same frame as the scroll; with no timeline the sheet keeps its inset. */
+@property --sheet-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes sheet-open {
+  to {
+    --sheet-p: 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .sheet-open {
+    animation: sheet-open linear both;
+    animation-timeline: scroll(root);
+    /* The band's height (h-16 in announcement-bar.tsx): the sheet is fully
+       open the moment the band has gone. */
+    animation-range: 0 64px;
+  }
+}
+
+/* The announcement band's ground (BAND_COLOR, announcement-bar.tsx): the
+   brand palette's light blue, in both themes, so the band is one light strip
+   over the page whichever way it is set. */
+:root {
+  --band: #bce8f4;
+}
+
+/* A longer, brighter lit edge for the four step screens on the homepage: the
+   screens are near-black on near-black pictures, so the shared ramp is
+   stretched (the light runs further round the rim before it falls off) and
+   starts brighter. Only the dark .mock-edge rule reads these. */
+.mock-edge-strong {
+  --mock-edge-w: 220%;
+  --mock-edge-h: 220%;
+  --mock-edge-1: #8a8a8a;
+  --mock-edge-2: #6e6e6e;
+  --mock-edge-3: #4a4a4a;
 }
